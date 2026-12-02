@@ -242,11 +242,14 @@
       gap: 8px;
       overflow-x: auto;
       padding: 2px 2px 10px;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(163, 181, 172, 0.45) transparent;
       -webkit-overflow-scrolling: touch;
       margin-bottom: 6px;
     }
-    .chip-scroller::-webkit-scrollbar { display: none; }
+    .chip-scroller::-webkit-scrollbar { height: 6px; }
+    .chip-scroller::-webkit-scrollbar-thumb { background: rgba(163, 181, 172, 0.45); border-radius: 999px; }
+    .chip-scroller::-webkit-scrollbar-track { background: transparent; }
     .vibe-chip {
       flex: 0 0 auto;
       padding: 9px 14px;
@@ -4562,6 +4565,16 @@
       if (!a || (a.tagName !== "INPUT" && a.tagName !== "TEXTAREA")) document.body.classList.remove("kbd-open");
     }, 100);
   });
+  (function enableChipWheelScroll() {
+    const scroller = document.querySelector(".chip-scroller");
+    if (!scroller) return;
+    scroller.addEventListener("wheel", (e) => {
+      if (e.deltaY !== 0 && !e.shiftKey) {
+        scroller.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  })();
   restoreFiltersFromUrl();
   updateBadges();
   loadEveningWeather();
