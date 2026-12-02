@@ -1,0 +1,31 @@
+{
+  "name": "Orlando Lights & Holiday Hub 2026",
+  "short_name": "Orlando Lights",
+  "description": "132 Central Florida holiday events, tree lightings, Christmas concerts, parades, snow shows, Santa visits, and 30 FM light drive stops within 80 miles of Orlando.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1612",
+  "theme_color": "#0B1612",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
