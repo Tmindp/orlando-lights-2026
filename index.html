@@ -2219,7 +2219,7 @@
   function normalizeEventRow(rawObj, rowIndex) {
     const lookup = {};
     Object.keys(rawObj).forEach(k => {
-      lookup[k.trim().toLowerCase().replace(/\s+/g, "_")] = (rawObj[k] || "").trim();
+      lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] == null ? "" : rawObj[k]).trim();
     });
 
     const title = lookup.title || lookup.event_name || lookup.name || "";
@@ -2276,7 +2276,7 @@
   }
 
   function rowsToObjects(rows, requiredHeader, isEvents = false) {
-    const headerIdx = rows.findIndex(r => r.some(cell => cell.trim().toLowerCase() === requiredHeader.toLowerCase()));
+    const headerIdx = rows.findIndex(r => r.some(cell => String(cell || "").trim().toLowerCase() === requiredHeader.toLowerCase()));
     if (headerIdx === -1) return [];
     const headers = rows[headerIdx];
     const items = [];
@@ -4194,6 +4194,7 @@
   let storyTheme = "pine";
   let storyDebounceTimer = null;
   let lastStoryDataUrl = "";
+  let lastStoryFile = null;
 
   function setStoryTitle(title) {
     const inp = document.getElementById("storyTitleInput");
@@ -4432,7 +4433,6 @@
     }
   }
 
-  let lastStoryFile = null;
   async function shareStoryImage() {
     if (canShareStoryFile(lastStoryFile)) {
       try {
