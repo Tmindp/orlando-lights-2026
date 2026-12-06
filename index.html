@@ -242,11 +242,14 @@
       gap: 8px;
       overflow-x: auto;
       padding: 2px 2px 10px;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(163, 181, 172, 0.45) transparent;
       -webkit-overflow-scrolling: touch;
       margin-bottom: 6px;
     }
-    .chip-scroller::-webkit-scrollbar { display: none; }
+    .chip-scroller::-webkit-scrollbar { height: 6px; }
+    .chip-scroller::-webkit-scrollbar-thumb { background: rgba(163, 181, 172, 0.45); border-radius: 999px; }
+    .chip-scroller::-webkit-scrollbar-track { background: transparent; }
     .vibe-chip {
       flex: 0 0 auto;
       padding: 9px 14px;
@@ -1331,6 +1334,10 @@
     body.day-mode .pill-crowd-low { background: #ECFDF5; color: #065F46; }
     .pill-crowd-high { background: rgba(251, 146, 60, 0.18); color: #FDBA74; border: 1px solid rgba(251, 146, 60, 0.35); }
     body.day-mode .pill-crowd-high { background: #FFF7ED; color: #9A3412; }
+    .pill-treats { background: rgba(251, 191, 36, 0.20); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.42); }
+    body.day-mode .pill-treats { background: #FEF3C7; color: #92400E; border: 1px solid rgba(217, 119, 6, 0.3); }
+    .pill-break { background: rgba(56, 189, 248, 0.20); color: #BAE6FD; border: 1px solid rgba(56, 189, 248, 0.42); }
+    body.day-mode .pill-break { background: #E0F2FE; color: #075985; border: 1px solid rgba(2, 132, 199, 0.3); }
 
     .ride-chip.vibe-tiktok {
       background: rgba(244, 114, 182, 0.14);
@@ -1499,6 +1506,8 @@
       <div class="chip-scroller" role="group" aria-label="Filter holiday events">
         <button class="vibe-chip toggle-chip" id="toggle-TONIGHT" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> Tonight</button>
         <button class="vibe-chip toggle-chip" id="toggle-FREE" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> Free</button>
+        <button class="vibe-chip toggle-chip" id="toggle-TREATS" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span aria-hidden="true">🍪</span> Free treats</button>
+        <button class="vibe-chip toggle-chip" id="toggle-BREAK" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span aria-hidden="true">🎒</span> School break</button>
         <button class="vibe-chip toggle-chip" id="toggle-UNDER15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span aria-hidden="true">💵</span> Under $15</button>
         <button class="vibe-chip toggle-chip" id="toggle-LATE" aria-pressed="false" onclick="toggleFilterFlag('late')"><span aria-hidden="true">🌃</span> Open late</button>
         <button class="vibe-chip toggle-chip" id="toggle-NOCAR" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span aria-hidden="true">🚆</span> No car</button>
@@ -1569,6 +1578,7 @@
         <p style="font-size:0.84rem; color:var(--muted);">Stamp each house as you visit to unlock Route Complete badges for your Story Card.</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> FM Music Synced Only</button>
         <div class="view-toggle-group" role="group" aria-label="Light drives view mode">
           <button class="view-toggle-btn active" id="lgListBtn" onclick="setLightsViewMode('list')">📋 List</button>
           <button class="view-toggle-btn" id="lgMapBtn" onclick="setLightsViewMode('map')">🗺️ Map</button>
@@ -2219,7 +2229,7 @@
   function normalizeEventRow(rawObj, rowIndex) {
     const lookup = {};
     Object.keys(rawObj).forEach(k => {
-      lookup[k.trim().toLowerCase().replace(/\s+/g, "_")] = (rawObj[k] || "").trim();
+      lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] == null ? "" : rawObj[k]).trim();
     });
 
     const title = lookup.title || lookup.event_name || lookup.name || "";
@@ -2276,7 +2286,7 @@
   }
 
   function rowsToObjects(rows, requiredHeader, isEvents = false) {
-    const headerIdx = rows.findIndex(r => r.some(cell => cell.trim().toLowerCase() === requiredHeader.toLowerCase()));
+    const headerIdx = rows.findIndex(r => r.some(cell => String(cell || "").trim().toLowerCase() === requiredHeader.toLowerCase()));
     if (headerIdx === -1) return [];
     const headers = rows[headerIdx];
     const items = [];
@@ -2733,13 +2743,13 @@
            blob.includes("tiffany") || blob.includes("projection");
   }
 
-  const filterFlags = { tonight: false, free: false, under15: false, late: false, nocar: false, indoor: false };
+  const filterFlags = { tonight: false, free: false, treats: false, schoolbreak: false, under15: false, late: false, nocar: false, indoor: false };
 
   function syncFiltersToUrl() {
     try {
       const p = new URLSearchParams(window.location.search);
       if (activeVibe && activeVibe !== "ALL") p.set("cat", activeVibe.toLowerCase()); else p.delete("cat");
-      ["tonight", "free", "under15", "late", "nocar", "indoor"].forEach(k => {
+      ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
         if (filterFlags[k]) p.set(k, "1"); else p.delete(k);
       });
       const q = document.getElementById("searchInput").value.trim();
@@ -2750,15 +2760,15 @@
   }
 
   function restoreFiltersFromUrl() {
-    ["tonight", "free", "under15", "late", "nocar", "indoor"].forEach(k => {
+    ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
       if (urlParams.get(k) === "1") filterFlags[k] = true;
     });
     const cat = (urlParams.get("cat") || "").toUpperCase();
     if (cat && document.getElementById("chip-" + cat)) activeVibe = cat;
     const q = urlParams.get("q");
     if (q) document.getElementById("searchInput").value = q;
-    ["tonight", "free", "under15", "late", "nocar", "indoor"].forEach(k => {
-      const btn = document.getElementById("toggle-" + k.toUpperCase());
+    ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+      const btn = document.getElementById(flagDomId(k));
       if (btn) {
         btn.classList.toggle("active", filterFlags[k]);
         btn.setAttribute("aria-pressed", String(filterFlags[k]));
@@ -2772,9 +2782,13 @@
     });
   }
 
+  function flagDomId(flag) {
+    return flag === "schoolbreak" ? "toggle-BREAK" : "toggle-" + flag.toUpperCase();
+  }
+
   function toggleFilterFlag(flag) {
     filterFlags[flag] = !filterFlags[flag];
-    const btn = document.getElementById("toggle-" + flag.toUpperCase());
+    const btn = document.getElementById(flagDomId(flag));
     if (btn) {
       btn.classList.toggle("active", filterFlags[flag]);
       btn.setAttribute("aria-pressed", String(filterFlags[flag]));
@@ -2810,6 +2824,26 @@
   function isSensoryFriendly(ev) {
     const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
     return blob.includes("sensory") || blob.includes("low-sensory") || blob.includes("autism") || blob.includes("quiet");
+  }
+
+  function isFreeTreatsEvent(ev) {
+    const blob = `${ev.Title || ""} ${ev.Admission_Cost || ""} ${ev.Insider_Tip || ""} ${ev.Category || ""}`.toLowerCase();
+    const mentionsTreat = blob.includes("hot cocoa") || blob.includes("hot chocolate") || blob.includes("cookies") ||
+                          blob.includes("pancake") || blob.includes("free food") || blob.includes("free breakfast") ||
+                          blob.includes("free treats") || blob.includes("cocoa & cookies") || blob.includes("cocoa and cookies") ||
+                          blob.includes("free snack");
+    if (!mentionsTreat) return false;
+    const isFree = (ev.Price_Tier || "").toLowerCase() === "free" || (ev.Admission_Cost || "").toLowerCase().includes("$0") || (ev.Admission_Cost || "").toLowerCase().includes("free");
+    return isFree || blob.includes("free cocoa") || blob.includes("free hot cocoa") || blob.includes("free cookies") || blob.includes("free kids' pancakes") || blob.includes("free food") || blob.includes("free breakfast");
+  }
+
+  function isSchoolBreakEvent(ev) {
+    const start = parseLocalDate(ev.Start_Date);
+    const end = parseLocalDate(ev.End_Date || ev.Start_Date, true);
+    if (!start || !end) return false;
+    const breakStart = new Date(2026, 11, 19, 0, 0, 0); // Sat Dec 19, 2026
+    const breakEnd = new Date(2027, 0, 5, 23, 59, 59);   // Tue Jan 5, 2027
+    return start <= breakEnd && end >= breakStart;
   }
 
   function isUnder15Event(ev) {
@@ -3389,7 +3423,7 @@
     setTimeout(() => lightsMap.invalidateSize(), 60);
     lightsLayer.clearLayers();
 
-    allLights.forEach((s, idx) => {
+    getFilteredLights().forEach((s, idx) => {
       const [baseLat, baseLon] = getLightCoords(s);
       const jitterLat = baseLat + ((idx % 5) - 2) * 0.006;
       const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.006;
@@ -3444,9 +3478,9 @@
   function clearAllFilters() {
     activeVibe = "ALL";
     showPast = false;
-    ["tonight", "free", "under15", "late", "nocar", "indoor"].forEach(k => {
+    ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
       filterFlags[k] = false;
-      const b = document.getElementById("toggle-" + k.toUpperCase());
+      const b = document.getElementById(flagDomId(k));
       if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
     });
     if (nearMeActive) {
@@ -3537,6 +3571,8 @@
             ${isOpenLate(ev) ? '<span class="pill pill-late">🌃 Open late</span>' : (isBedtimeFriendly(ev) ? '<span class="parking-mini">🌙 Bedtime-friendly</span>' : '')}
             ${isNoCarNeeded(ev) ? '<span class="pill pill-nocar">🚆 No car</span>' : ''}
             ${(() => { const cb = getCrowdBadge(ev); return cb ? `<span class="pill ${cb.cls}">${cb.text}</span>` : ''; })()}
+            ${isFreeTreatsEvent(ev) ? '<span class="pill pill-treats">🍪 Free treats</span>' : ''}
+            ${isSchoolBreakEvent(ev) ? '<span class="pill pill-break">🎒 School break</span>' : ''}
             ${freeParking ? '<span class="parking-mini">🅿️ Free parking</span>' : ''}
             ${sensory ? '<span class="pill pill-sensory">🧩 Sensory</span>' : ''}
           </div>
@@ -3603,6 +3639,8 @@
     const pills = [];
     if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 Tonight <span aria-hidden="true">×</span></button>`);
     if (filterFlags.free) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('free')">💸 Free <span aria-hidden="true">×</span></button>`);
+    if (filterFlags.treats) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('treats')">🍪 Free treats <span aria-hidden="true">×</span></button>`);
+    if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 School break <span aria-hidden="true">×</span></button>`);
     if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 Under $15 <span aria-hidden="true">×</span></button>`);
     if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 Open late <span aria-hidden="true">×</span></button>`);
     if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 No car <span aria-hidden="true">×</span></button>`);
@@ -3634,7 +3672,7 @@
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
     const zone = document.getElementById("zoneFilter").value;
 
-    const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.free || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
+    const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
     renderActiveFiltersStrip(q, zone);
     document.getElementById("clearFiltersBtn").classList.toggle("hidden", !hasActiveFilter);
 
@@ -3647,6 +3685,8 @@
 
       if (filterFlags.tonight && !isHappeningTonight(ev)) return false;
       if (filterFlags.free && (ev.Price_Tier || "").toLowerCase() !== "free") return false;
+      if (filterFlags.treats && !isFreeTreatsEvent(ev)) return false;
+      if (filterFlags.schoolbreak && !isSchoolBreakEvent(ev)) return false;
       if (filterFlags.under15 && !isUnder15Event(ev)) return false;
       if (filterFlags.late && !isOpenLate(ev)) return false;
       if (filterFlags.nocar && !isNoCarNeeded(ev)) return false;
@@ -3669,7 +3709,7 @@
     const freeCount = filtered.filter(e => (e.Price_Tier || "").toLowerCase() === "free").length;
     document.getElementById("resultCount").textContent = `${filtered.length} events shown`;
     document.getElementById("freeCounter").textContent = `${freeCount} free`;
-    const activeToggleCount = ["tonight", "free", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0);
+    const activeToggleCount = ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0);
     const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
     document.getElementById("mainFeedHeading").textContent =
       stacked ? "Matching events" :
@@ -3683,6 +3723,8 @@
       activeVibe === "SNOW" ? "❄️ Snow & Winter Fun" :
       filterFlags.tonight ? "🌙 Happening tonight" :
       filterFlags.free ? "💸 Free Holiday Events" :
+      filterFlags.treats ? "🍪 Free Treats, Cocoa & Food Events" :
+      filterFlags.schoolbreak ? "🎒 School Break Picks (Dec 19 – Jan 5)" :
       filterFlags.under15 ? "💵 Budget Picks (Under $15)" :
       filterFlags.late ? "🌃 Open Late (9 PM+)" :
       filterFlags.nocar ? "🚆 No Car Needed (Transit & Walkable)" :
@@ -3898,10 +3940,32 @@
     }
   }
 
+  let fmOnlyActive = false;
+
+  function isFmSyncedLight(stop) {
+    const fm = String(stop.FM_Radio_Station || "").toLowerCase();
+    return fm.includes("fm") || fm.includes("synced");
+  }
+
+  function toggleFmOnly() {
+    fmOnlyActive = !fmOnlyActive;
+    const btn = document.getElementById("toggle-FMONLY");
+    if (btn) {
+      btn.classList.toggle("active", fmOnlyActive);
+      btn.setAttribute("aria-pressed", String(fmOnlyActive));
+    }
+    renderLights();
+    if (lightsViewMode === "map") renderLightsMap();
+  }
+
+  function getFilteredLights() {
+    return fmOnlyActive ? allLights.filter(isFmSyncedLight) : allLights;
+  }
+
   function renderLights() {
     const container = document.getElementById("lightsContainer");
     const groups = {};
-    allLights.forEach(item => {
+    getFilteredLights().forEach(item => {
       const key = item.Cluster_Name || "Central Florida Displays";
       if (!groups[key]) groups[key] = [];
       groups[key].push(item);
@@ -4194,6 +4258,7 @@
   let storyTheme = "pine";
   let storyDebounceTimer = null;
   let lastStoryDataUrl = "";
+  let lastStoryFile = null;
 
   function setStoryTitle(title) {
     const inp = document.getElementById("storyTitleInput");
@@ -4432,7 +4497,6 @@
     }
   }
 
-  let lastStoryFile = null;
   async function shareStoryImage() {
     if (canShareStoryFile(lastStoryFile)) {
       try {
@@ -4562,6 +4626,16 @@
       if (!a || (a.tagName !== "INPUT" && a.tagName !== "TEXTAREA")) document.body.classList.remove("kbd-open");
     }, 100);
   });
+  (function enableChipWheelScroll() {
+    const scroller = document.querySelector(".chip-scroller");
+    if (!scroller) return;
+    scroller.addEventListener("wheel", (e) => {
+      if (e.deltaY !== 0 && !e.shiftKey) {
+        scroller.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  })();
   restoreFiltersFromUrl();
   updateBadges();
   loadEveningWeather();
