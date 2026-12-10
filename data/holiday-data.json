@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "bakedAt": "2026-12-08T22:55:00Z",
+  "bakedAt": "2026-12-10T23:27:00Z",
   "source": "Central_Florida_Holiday_Hub_2026",
   "eventCount": 156,
-  "lightCount": 30,
+  "lightCount": 35,
   "events": [
     {
       "ID": "EVT-001",
@@ -508,7 +508,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.6761,
-      "Lng": -81.5095
+      "Lng": -81.5095,
+      "Photo_URL": "https://www.apopka.gov/ImageRepository/Document?documentID=7620"
     },
     {
       "ID": "EVT-020",
@@ -933,7 +934,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.7589,
-      "Lng": -81.3178
+      "Lng": -81.3178,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "ID": "EVT-036",
@@ -987,7 +989,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.6611,
-      "Lng": -81.3239
+      "Lng": -81.3239,
+      "Photo_URL": "https://www.casselberry.org/ImageRepository/Document?documentID=15049"
     },
     {
       "ID": "EVT-038",
@@ -1144,7 +1147,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.0258,
-      "Lng": -80.927
+      "Lng": -80.927,
+      "Photo_URL": "https://www.cityofnsb.com/Images/SocialMedia/IconModuleCalendar.png"
     },
     {
       "ID": "EVT-045",
@@ -1533,7 +1537,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.9125,
-      "Lng": -81.2131
+      "Lng": -81.2131,
+      "Photo_URL": "https://www.deltonafl.gov/ImageRepository/Document?documentID=64"
     },
     {
       "ID": "EVT-060",
@@ -1558,7 +1563,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.9489,
-      "Lng": -81.2986
+      "Lng": -81.2986,
+      "Photo_URL": "https://savethemanatee.org/wp-content/uploads/2023/09/SMC-Logo_Blue-Border.png"
     },
     {
       "ID": "EVT-061",
@@ -2872,7 +2878,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "High (Weekends)",
       "Lat": 28.4858,
-      "Lng": -81.4314
+      "Lng": -81.4314,
+      "Photo_URL": "https://visitorlando.widen.net/content/feccbmgxzo/png/7893-christmas-santa-2025.png?crop=true&keep=c&color=ffffffff&u=f46jg8&w=640&h=640"
     },
     {
       "ID": "EVT-111",
@@ -2949,7 +2956,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.3556,
-      "Lng": -81.4044
+      "Lng": -81.4044,
+      "Photo_URL": "https://media.gatorland.com/prod/uploads/Holiday-Ho-Ho-Ho-Down-2026-Tease600w.jpg"
     },
     {
       "ID": "EVT-114",
@@ -3028,7 +3036,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5422,
-      "Lng": -81.3792
+      "Lng": -81.3792,
+      "Photo_URL": "https://www.orlando.gov/files/sharedassets/public/v/2/departments/edv/main-streets/mainstreetslogo_2019_sml.png"
     },
     {
       "ID": "EVT-117",
@@ -3053,7 +3062,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5256,
-      "Lng": -81.3514
+      "Lng": -81.3514,
+      "Photo_URL": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/92b54f2f85fcfe8bbcef8059b4e757d67cf6b4222fcc707364dbb061aa25c4a3-w800.webp"
     },
     {
       "ID": "EVT-118",
@@ -3078,7 +3088,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.4597,
-      "Lng": -81.3114
+      "Lng": -81.3114,
+      "Photo_URL": "https://irp.cdn-website.com/c3449cf5/dms3rep/multi/opt/Gateway+Dirstrict+-1920w.jpg"
     },
     {
       "ID": "EVT-119",
@@ -3103,7 +3114,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.4986,
-      "Lng": -81.3106
+      "Lng": -81.3106,
+      "Photo_URL": "https://www.orlando.gov/files/oc-templates/00000000-0000-0000-0000-000000000000/7d7464b8-f248-4433-b870-efe915aca122/v/3639/082018_lakeeola_skyline2-min-min.jpg?t=639319991730640688"
     },
     {
       "ID": "EVT-120",
@@ -3128,7 +3140,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5536,
-      "Lng": -81.3647
+      "Lng": -81.3647,
+      "Photo_URL": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197281834%2F294769705627%2F1%2Foriginal.20261104-183010%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.506%26fp-y%3D0.349%26s%3De2112984d590618a2159aedc34fb06ec"
     },
     {
       "ID": "EVT-121",
@@ -3178,7 +3191,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.6003,
-      "Lng": -81.3547
+      "Lng": -81.3547,
+      "Photo_URL": "https://wpfd.org/wp-content/uploads/2020/05/Public-education-scaled-2048x960.jpg"
     },
     {
       "ID": "EVT-123",
@@ -3360,7 +3374,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.6744,
-      "Lng": -81.5106
+      "Lng": -81.5106,
+      "Photo_URL": "https://www.apopka.gov/ImageRepository/Document?documentID=7629"
     },
     {
       "ID": "EVT-130",
@@ -3465,7 +3480,8 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5867,
-      "Lng": -81.4191
+      "Lng": -81.4191,
+      "Photo_URL": "https://uploads.tickettailorassets.com/c_crop,dpr_1.0,h_637,q_100,w_2000,x_0,y_1/c_scale,h_373,w_1172/v1/production/userfiles/xktvi1wjndtttd7zf9l8.jpg?_a=BAAAEvDQ"
     },
     {
       "ID": "EVT-134",
@@ -3858,7 +3874,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.7589,
-      "Lng": -81.2756
+      "Lng": -81.2756,
+      "Photo_URL": "https://cdn.evbstatic.com/s3-build/perm_001/6ce389/django/images/logos/eb_orange_on_white_1200x630.png"
     },
     {
       "ID": "EVT-149",
@@ -3883,7 +3900,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.8022,
-      "Lng": -81.3264
+      "Lng": -81.3264,
+      "Photo_URL": "https://www.seminoleharley.com/portals/dx1templatedefault/social_preview.jpg"
     },
     {
       "ID": "EVT-150",
@@ -3908,7 +3926,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.4439,
-      "Lng": -81.4697
+      "Lng": -81.4697,
+      "Photo_URL": "https://dickslastresort.com/wp-content/uploads/2026/04/dlrlogo-1.png"
     },
     {
       "ID": "EVT-151",
@@ -3933,7 +3952,8 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.4645,
-      "Lng": -81.6225
+      "Lng": -81.6225,
+      "Photo_URL": "https://ocls.org/wp-content/uploads/2026/09/Horizon-West-Location_880x660.png"
     },
     {
       "ID": "EVT-152",
@@ -3958,7 +3978,8 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.4508,
-      "Lng": -81.4914
+      "Lng": -81.4914,
+      "Photo_URL": "https://ocls.org/wp-content/uploads/2024/08/Southwest-Location_880x660.jpg"
     },
     {
       "ID": "EVT-153",
@@ -3983,7 +4004,8 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.4645,
-      "Lng": -81.6225
+      "Lng": -81.6225,
+      "Photo_URL": "https://ocls.org/wp-content/uploads/2026/09/Horizon-West-Location_880x660.png"
     },
     {
       "ID": "EVT-154",
@@ -4008,7 +4030,8 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.5986,
-      "Lng": -81.3917
+      "Lng": -81.3917,
+      "Photo_URL": "https://ocls.org/wp-content/uploads/2015/09/2025May19-13-1_ocls-1.jpg"
     },
     {
       "ID": "EVT-155",
@@ -4032,7 +4055,8 @@
       "Close_Time": "17:30:00",
       "Crowd_Level": "Med",
       "Lat": 28.5383,
-      "Lng": -81.3792
+      "Lng": -81.3792,
+      "Photo_URL": "https://www.orlando.gov/files/sharedassets/public/v/1/neighborhood-centers/college-park/dsc_0586-590x340.jpg?dimension=pageimagefullwidth&w=992"
     },
     {
       "ID": "EVT-156",
@@ -4057,7 +4081,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.6042,
-      "Lng": -81.3644
+      "Lng": -81.3644,
+      "Photo_URL": "https://visitorlando.widen.net/content/aiygwoy9sy/jpeg/46342-christmas-survival-guide-logo.jpg?crop=true&keep=c&color=ffffffff&u=f46jg8&w=640&h=640"
     },
     {
       "ID": "EVT-157",
@@ -4082,7 +4107,8 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.6011,
-      "Lng": -81.3247
+      "Lng": -81.3247,
+      "Photo_URL": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1181633175%2F2827966581961%2F1%2Foriginal.20260407-202312%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D65931fb1fe0080e87acb67301e9285b2"
     }
   ],
   "lights": [
@@ -4093,8 +4119,8 @@
       "Neighborhood_City": "East Orlando",
       "Street_Address": "4241 N Econlockhatchee Trail, Orlando, FL 32817",
       "FM_Radio_Station": "Visual Display",
-      "Hours": "6:00 PM – 10:00 PM (Lights on Dec 1; full show Dec 7 – Jan 1)",
-      "Highlights_and_Notes": "Top-ranked East Orlando yard with push-button snow flurries, Disney inflatables, holiday music, and occasional Santa visits on a cul-de-sac.",
+      "Hours": "6:00 PM – 10:00 PM (On Dec 1; full show Dec 7 – Jan 1)",
+      "Highlights_and_Notes": "Top-ranked East Orlando cul-de-sac near UCF with push-button snow flurries, Disney inflatables, holiday music, a Christmas countdown clock on the garage, donation box, and occasional Santa visits.",
       "Best_Order_Stop": "Stop 1",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4241+N+Econlockhatchee+Trail+Orlando+FL"
     },
@@ -4117,8 +4143,8 @@
       "Neighborhood_City": "Downtown Orlando",
       "Street_Address": "512 E Washington St, Orlando, FL 32801",
       "FM_Radio_Station": "Visual Display",
-      "Hours": "6:00 PM – 10:00 PM (Evenings in Dec)",
-      "Highlights_and_Notes": "The famous 2811 Clemwood Street display was donated and relocated to The Eola House at Lake Eola Park for 2026—walkable and paired with Lake Eola lights.",
+      "Hours": "Evenings in Dec",
+      "Highlights_and_Notes": "Relocated from 2811 Clemwood St to The Eola House at Lake Eola Park for 2026 so you can pair it with Lake Eola strolls.",
       "Best_Order_Stop": "Stop 3",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512+E+Washington+St%2C+Orlando%2C+FL+32801"
     },
@@ -4153,8 +4179,8 @@
       "Neighborhood_City": "Lake Nona",
       "Street_Address": "9800 Old Patina Way, Orlando, FL 32832",
       "FM_Radio_Station": "Synced Audio",
-      "Hours": "6:00 PM – 10:00 PM (Thanksgiving – Jan 1)",
-      "Highlights_and_Notes": "Thousands of dancing lights synced to festive music right near Oh, What Fun!; park on Old Patina Way across Caroline Park Dr.",
+      "Hours": "6:00 PM – 10:00 PM (Thanksgiving – New Year's)",
+      "Highlights_and_Notes": "Thousands of dancing lights synced to music near Oh, What Fun!; limited parking in front—park on Old Patina Way across Caroline Park Dr and walk over.",
       "Best_Order_Stop": "Stop 3",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9800+Old+Patina+Way%2C+Orlando%2C+FL+32832"
     },
@@ -4321,8 +4347,8 @@
       "Neighborhood_City": "Winter Springs",
       "Street_Address": "1601 N Wind Ct, Winter Springs, FL 32708",
       "FM_Radio_Station": "91.3 FM",
-      "Hours": "6:30 PM – 10:45 PM",
-      "Highlights_and_Notes": "Synchronized holiday light show with video screen & music on 91.3 FM in Winter Springs; park along the street without blocking driveways.",
+      "Hours": "6:30 PM – 10:45 PM (All Dec; aiming for Dec 1, check for any delay)",
+      "Highlights_and_Notes": "Synchronized musical light show on 91.3 FM with a video screen (Frozen/holiday mixes); park along the street without blocking driveways and check the cul-de-sac for a bonus display.",
       "Best_Order_Stop": "Stop 1",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1601+N+Wind+Ct+Winter+Springs+FL"
     },
@@ -4445,6 +4471,66 @@
       "Highlights_and_Notes": "Replaces the retired Jeater Bend display; pair this festive Celebration Ave stretch (including Christmas Crescendo) with Celebration's nightly snowfall.",
       "Best_Order_Stop": "Stop 1",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1100+Celebration+Ave%2C+Celebration%2C+FL+34747"
+    },
+    {
+      "Route_ID": "LGT-31",
+      "Cluster_Name": "Route F: Winter Springs, Oviedo & Lake Mary",
+      "Display_Name": "Wolverine Trail Inflatables & Grinch",
+      "Neighborhood_City": "Winter Springs",
+      "Street_Address": "1209 Wolverine Trl, Winter Springs, FL 32708",
+      "FM_Radio_Station": "Visual Display",
+      "Hours": "Evenings in Dec (Grinch on Christmas Eve starting 8:00 PM)",
+      "Highlights_and_Notes": "Yard packed with inflatables and Christmas lights near Bivona; Grinch visits Christmas Eve starting at 8 PM for photos and candy canes.",
+      "Best_Order_Stop": "Stop 7",
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1209+Wolverine+Trl%2C+Winter+Springs%2C+FL+32708"
+    },
+    {
+      "Route_ID": "LGT-32",
+      "Cluster_Name": "Route F: Winter Springs, Oviedo & Lake Mary",
+      "Display_Name": "Sleeping Rock Court Holiday Lights",
+      "Neighborhood_City": "Winter Springs",
+      "Street_Address": "991 Sleeping Rock Ct, Winter Springs, FL 32708",
+      "FM_Radio_Station": "Visual Display",
+      "Hours": "Evenings in Dec",
+      "Highlights_and_Notes": "Standout Winter Springs neighborhood display near Wolverine Trail and Bivona.",
+      "Best_Order_Stop": "Stop 8",
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=991+Sleeping+Rock+Ct%2C+Winter+Springs%2C+FL+32708"
+    },
+    {
+      "Route_ID": "LGT-33",
+      "Cluster_Name": "Route B: Lake Nona & East Park",
+      "Display_Name": "Great Commission Way (Moss Park)",
+      "Neighborhood_City": "Lake Nona / Moss Park",
+      "Street_Address": "11403 Great Commission Way, Orlando, FL 32832",
+      "FM_Radio_Station": "Visual Display",
+      "Hours": "Evenings in Dec",
+      "Highlights_and_Notes": "High-wattage Moss Park/Lake Nona display and former Orlando Sentinel Twinkly Awards winner.",
+      "Best_Order_Stop": "Stop 4",
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=11403+Great+Commission+Way%2C+Orlando%2C+FL+32832"
+    },
+    {
+      "Route_ID": "LGT-34",
+      "Cluster_Name": "Route A: East Orlando & Conway",
+      "Display_Name": "Lights of Newbridge Lane",
+      "Neighborhood_City": "East Orlando",
+      "Street_Address": "Newbridge Ln, Orlando, FL",
+      "FM_Radio_Station": "Visual Display",
+      "Hours": "6:00 PM – 10:00 PM (Thanksgiving – Dec 31)",
+      "Highlights_and_Notes": "East Orlando display near Cross Christmas featuring snow machine effects and dancing lights.",
+      "Best_Order_Stop": "Stop 4",
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Newbridge+Ln%2C+Orlando%2C+FL"
+    },
+    {
+      "Route_ID": "LGT-35",
+      "Cluster_Name": "Route C: Winter Park & Maitland",
+      "Display_Name": "Winter Park Lights on Waunaqua",
+      "Neighborhood_City": "Winter Park / Conway",
+      "Street_Address": "7510 Waunaqua Dr, Winter Park, FL",
+      "FM_Radio_Station": "Visual Display",
+      "Hours": "Evenings in Dec",
+      "Highlights_and_Notes": "Less crowded than heavy Conway/Johanessen spots; located just north of Georgeann Street (formerly Conway Christmas Light on Blonigen).",
+      "Best_Order_Stop": "Stop 7",
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=7510+Waunaqua+Dr%2C+Winter+Park%2C+FL"
     }
   ]
 }
