@@ -1,0 +1,3398 @@
+const SHEET_ID = "1u5zx8INs-RQrcDUfbo1KlYPn6ff3-nJSZ9472fgVfH4";
+const APP_URL = "https://orlando-lights-2026.netlify.app/";
+const PROXY_DATA_URL = "/api/sheet-data";
+const STATIC_DATA_URL = "/data/holiday-data.json";
+const EVENTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
+const LIGHTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
+
+const store = {
+  get(key, fallback = null) {
+    try { const v = window.localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+  },
+  getJSON(key, fallback) {
+    try { const v = JSON.parse(this.get(key, "null")); return Array.isArray(v) ? v : fallback; } catch (e) { return fallback; }
+  }
+};
+
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function jsArg(value) {
+  return esc(String(value == null ? "" : value).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+}
+const FAILED_PHOTO_KEY = "cfl_failed_photos_v1";
+const failedPhotoUrls = new Set((() => {
+  try { return JSON.parse(sessionStorage.getItem(FAILED_PHOTO_KEY) || "[]"); } catch (e) { return []; }
+})());
+
+function markPhotoFailed(url) {
+  if (!url) return;
+  failedPhotoUrls.add(url);
+  try { sessionStorage.setItem(FAILED_PHOTO_KEY, JSON.stringify(Array.from(failedPhotoUrls).slice(-150))); } catch (e) {}
+}
+
+function isNetlifyHost() {
+  const h = String(window.location.hostname || "").toLowerCase();
+  return window.location.protocol === "https:" && h && h !== "localhost" && h !== "127.0.0.1";
+}
+
+// Allow https:// URLs as well as local relative paths like /images/disney.jpg
+// Load external https:// URLs directly (avoiding /.netlify/images 403 blocks on un-allowlisted domains)
+function safePhotoUrl(url) {
+  let u = String(url || "").trim();
+  if (!u) return "";
+  if (u.toLowerCase().includes("iconmodulecalendar.png")) return "";
+  // Unwrap Next.js / Eventbrite image proxy URLs to their underlying CDN image
+  const nextMatch = u.match(/[?&]url=([^&]+)/i);
+  if (u.includes("/_next/image") && nextMatch) {
+    try { u = decodeURIComponent(nextMatch[1]); } catch (e) {}
+  }
+  if (failedPhotoUrls.has(u)) return "";
+  if (/^(\/?images\/[a-zA-Z0-9._\-\/]+)$/.test(u)) return esc(u.startsWith("/") ? u : "/" + u);
+  if (/^https:\/\//i.test(u)) {
+    return esc(u);
+  }
+  return "";
+}
+
+function getBannerMeta(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  if (blob.includes("santa photo") || blob.includes("santa's wonderland") || blob.includes("santa workshop") || blob.includes("santa's marketplace") || blob.includes("santa at the eola") || blob.includes("gator claus") || blob.includes("cookies with santa")) {
+    return { cls: "theme-santa", icon: "🎅", label: "Photos with Santa" };
+  }
+  if (isConcertEvent(ev)) return { cls: "theme-concert", icon: "🎵", label: "Christmas Concert" };
+  if (blob.includes("boat")) return { cls: "theme-boat", icon: "⛵", label: "Lighted Boat Parade" };
+  if (blob.includes("movie") || blob.includes("stage") || blob.includes("shakes") || blob.includes("ballet")) {
+    return { cls: "theme-movie", icon: "🎬", label: "Holiday Show & Movie" };
+  }
+  if (blob.includes("farm") || blob.includes("mansion") || blob.includes("bok tower") || blob.includes("forest")) {
+    return { cls: "theme-farm", icon: "🏡", label: "Historic & Farm Holiday" };
+  }
+  if (blob.includes("market") || blob.includes("walk") || blob.includes("gingerbread") || blob.includes("resort")) {
+    return { cls: "theme-market", icon: "🎁", label: "Holiday Market & Displays" };
+  }
+  if (blob.includes("snow") || blob.includes("ice!")) {
+    return { cls: "theme-snow", icon: "❄️", label: "Snow & Winter Fun" };
+  }
+  if (blob.includes("theme park") || blob.includes("busch gardens") || blob.includes("seaworld") || blob.includes("legoland") || blob.includes("universal") || blob.includes("epcot")) {
+    return { cls: "theme-park", icon: "🎢", label: "Theme Park Holidays" };
+  }
+  return { cls: "theme-lights", icon: "🎄", label: "Holiday Lights & Trees" };
+}
+
+function openPhotoLightbox(url, title, caption) {
+  document.getElementById("photoModalTitle").textContent = title;
+  const img = document.getElementById("lightboxImg");
+  img.src = url;
+  img.alt = title;
+  document.getElementById("lightboxCaption").textContent = caption;
+  openModal("photoModal");
+}
+
+function handlePhotoError(imgEl, cls, icon, label, rawUrl = "") {
+  if (rawUrl) markPhotoFailed(rawUrl);
+  const wrap = imgEl.closest(".card-media");
+  if (!wrap) return;
+  wrap.classList.remove("has-photo");
+  const btnParent = wrap.closest(".card-media-btn");
+  if (btnParent) {
+    btnParent.removeAttribute("onclick");
+    btnParent.style.cursor = "default";
+  }
+  const zoomHint = wrap.querySelector(".zoom-hint");
+  if (zoomHint) zoomHint.remove();
+  imgEl.outerHTML = `<div class="fallback-banner ${cls}"><span class="fallback-icon">${icon}</span><span class="fallback-label">${label}</span></div>`;
+}
+
+function safeUrl(url) {
+  const u = String(url || "").trim();
+  return /^https?:\/\//i.test(u) ? esc(u) : "#";
+}
+
+let toastTimer = null;
+function showToast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px;";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function triggerHaptic(ms = 18) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+}
+
+let confettiPieces = [];
+let confettiRaf = null;
+function fireConfetti(originX = null, originY = null, count = 36) {
+  const canvas = document.getElementById("confettiCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!confettiRaf) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  const cx = Number.isFinite(originX) ? originX : canvas.width / 2;
+  const cy = Number.isFinite(originY) ? originY : canvas.height * 0.65;
+  const colors = ["#34D399", "#FCD34D", "#F87171", "#FFFFFF", "#38BDF8", "#F472B6"];
+  for (let i = 0; i < count; i++) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+    const speed = Math.random() * 9 + 4;
+    confettiPieces.push({
+      x: cx + (Math.random() - 0.5) * 44,
+      y: cy + (Math.random() - 0.5) * 16,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      size: Math.random() * 6 + 4.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1
+    });
+  }
+  if (confettiRaf) return;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0);
+    confettiPieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.34;
+      p.vx *= 0.99;
+      p.rot += p.vrot;
+      p.life -= 0.022;
+      if (p.life > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+    });
+    if (confettiPieces.length) {
+      confettiRaf = requestAnimationFrame(tick);
+    } else {
+      confettiRaf = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  confettiRaf = requestAnimationFrame(tick);
+}
+
+let allEvents = [];
+let allLights = [];
+let activeVibe = "ALL";
+let showPast = false;
+let savedIds = store.getJSON("cfl_saved_2026", []);
+let stampedStops = store.getJSON("cfl_stamped_stops_2026", []);
+let lastFocusedEl = null;
+
+const urlParams = new URLSearchParams(window.location.search);
+const isAdmin = urlParams.get("admin") === "1";
+if (isAdmin) {
+  document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("hidden"));
+}
+
+(function initCountdown() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let xmas = new Date(now.getFullYear(), 11, 25);
+  if (today > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+  const diffDays = Math.round((xmas - today) / (1000 * 60 * 60 * 24));
+  const pill = document.getElementById("countdownPill");
+  const m = now.getMonth(), d = now.getDate();
+  if (m === 11 && d >= 26) {
+    const nye = new Date(now.getFullYear(), 11, 31);
+    const toNye = Math.round((nye - today) / (1000 * 60 * 60 * 24));
+    pill.textContent = toNye === 0 ? "🎆 Happy New Year's Eve! Lights on through Jan 3" : `🎆 ${toNye} days to NYE • Lights on through Jan 3`;
+  } else if (m === 0 && d <= 3) {
+    pill.textContent = "✨ Final nights! Holiday lights on through Jan 3";
+  } else if (diffDays === 0) {
+    pill.textContent = "🎄 Merry Christmas!";
+  } else if (diffDays === 1) {
+    pill.textContent = "🎅 1 day to Christmas!";
+  } else {
+    pill.textContent = `🎅 ${diffDays} days to Christmas`;
+  }
+})();
+
+// --- Theme: bright Day mode while the sun is up (readable outdoors), glowing Night mode after sunset.
+// A manual choice from the header button always wins and is remembered.
+const DEFAULT_SUNSET_HOUR = 17.5; // ~5:30 PM in Orlando during December, refined by the weather API
+let themeChosenManually = !!store.get("cfl_theme");
+
+function applyTheme(isDay) {
+  document.body.classList.toggle("day-mode", isDay);
+  const btn = document.getElementById("themeToggle");
+  const label = isDay ? "Switch to night mode" : "Switch to day mode";
+  btn.textContent = isDay ? "🌙" : "☀️";
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isDay ? "#123124" : "#0B1612");
+}
+
+function isDaylightNow(sunsetHour = DEFAULT_SUNSET_HOUR) {
+  const now = new Date();
+  const h = now.getHours() + now.getMinutes() / 60;
+  return h >= 7 && h < sunsetHour;
+}
+
+(function initTheme() {
+  const saved = store.get("cfl_theme");
+  applyTheme(saved ? saved === "day" : isDaylightNow());
+})();
+
+function toggleThemeMode() {
+  const isDay = !document.body.classList.contains("day-mode");
+  themeChosenManually = true;
+  store.set("cfl_theme", isDay ? "day" : "night");
+  applyTheme(isDay);
+}
+
+function toggleUtilityDrawer() {
+  const drawer = document.getElementById("utilityDrawer");
+  const btn = document.getElementById("utilityToggle");
+  const isHidden = drawer.classList.toggle("hidden");
+  btn.setAttribute("aria-expanded", String(!isHidden));
+}
+
+function showSkeletons() {
+  const grid = document.getElementById("eventsGrid");
+  grid.innerHTML = Array.from({ length: 6 }, () => `
+    <div class="skeleton-card">
+      <div class="skel-line" style="width:45%;"></div>
+      <div class="skel-line" style="width:85%; height:20px;"></div>
+      <div class="skel-line" style="width:60%;"></div>
+      <div class="skel-line" style="width:100%; height:44px;"></div>
+    </div>
+  `).join("");
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let cur = [], val = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+    else if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { cur.push(val.trim()); val = ""; }
+    else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+      if (ch === '\r') i++;
+      cur.push(val.trim());
+      if (cur.some(cell => cell !== "")) rows.push(cur);
+      cur = []; val = "";
+    } else { val += ch; }
+  }
+  if (val !== "" || cur.length) { cur.push(val.trim()); rows.push(cur); }
+  return rows;
+}
+
+function toIsoDate(raw) {
+  const v = String(raw || "").trim();
+  if (!v) return "";
+  let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if (m) {
+    const yr = m[3].length === 2 ? "20" + m[3] : m[3];
+    return `${yr}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+  }
+  m = v.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/);
+  if (m) return `${m[1]}-${String(+m[2] + 1).padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  return v;
+}
+
+function parseLocalDate(iso, endOfDay = false) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  return endOfDay ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59) : new Date(+m[1], +m[2] - 1, +m[3]);
+}
+
+// Old builds keyed saved events by a title/city/date slug. Kept so earlier saves & shared links still resolve.
+function legacySlugId(title, city, startDate) {
+  const slug = `${title}-${city}-${startDate}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return slug ? `evt-${slug}` : "";
+}
+
+function buildLegacyIdMap() {
+  const map = new Map();
+  allEvents.forEach(e => {
+    const legacy = legacySlugId(e.Title, e.City, e.Start_Date);
+    if (legacy && legacy !== e.ID) map.set(legacy, e.ID);
+  });
+  return map;
+}
+
+function normalizeEventRow(rawObj, rowIndex) {
+  const lookup = {};
+  Object.keys(rawObj).forEach(k => {
+    lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] == null ? "" : rawObj[k]).trim();
+  });
+
+  const title = lookup.title || lookup.event_name || lookup.name || "";
+  const city = lookup.city || lookup.location || "Central Florida";
+  const startDate = toIsoDate(lookup.start_date || lookup.date || "");
+  const endDate = toIsoDate(lookup.end_date) || startDate;
+
+  // The sheet's banner rows get merged into the first header cell by Google's CSV export
+  // (e.g. "CENTRAL FLORIDA HOLIDAY HUB ... Last Updated: Nov 30, 2026 ID"), so also accept any header ending in "_id".
+  const idKey = ["id", "event_id", "evt_id"].find(k => lookup[k]) || Object.keys(lookup).find(k => /(^|_)id$/.test(k) && lookup[k]);
+  let stableId = idKey ? lookup[idKey] : "";
+  if (!stableId) {
+    stableId = legacySlugId(title, city, startDate) || `evt-row-${rowIndex}`;
+  }
+
+  const costStr = lookup.admission_cost || lookup.cost || lookup.price || "Check Website";
+  const priceTier = lookup.price_tier || ((costStr.includes("$0") || costStr.toLowerCase().includes("free")) ? "Free" : "Paid ($)");
+  const photoUrl = lookup.photo_url || lookup.image_url || lookup.photo || "";
+  const photoSpotFlag = lookup.photo_spot || "";
+  const treatSpot = lookup.treat_spot || lookup.cocoa_spot || lookup.treat || "";
+  const sponsor = lookup.sponsor || lookup.partner || lookup.presented_by || "";
+
+  return {
+    ID: stableId,
+    Title: title,
+    City: city,
+    Drive_Zone: lookup.drive_zone || lookup.zone || "0-25 Mins (Core)",
+    Category: lookup.category || "Holiday Event",
+    Audience_Vibe: lookup.audience_vibe || lookup.vibe || "Family & Date Night",
+    Start_Date: startDate,
+    End_Date: endDate,
+    Admission_Cost: costStr,
+    Price_Tier: priceTier,
+    Parking_Details: lookup.parking_details || lookup.parking || "Check venue website for parking details.",
+    Best_Time: lookup.best_time || "Evening",
+    Insider_Tip: lookup.insider_tip || lookup.tips || "Arrive early for easier parking.",
+    Status: lookup.status || "Upcoming",
+    Source_URL: lookup.source_url || lookup.url || "#",
+    Photo_URL: photoUrl,
+    Photo_Spot: photoSpotFlag,
+    Treat_Spot: treatSpot,
+    Sponsor: sponsor,
+    Open_Days: lookup.open_days || "",
+    Open_Time: lookup.open_time || "",
+    Close_Time: lookup.close_time || "",
+    With_Friends: lookup.with_friends || "",
+    No_Car_Needed: lookup.no_car_needed || "",
+    Stroller_OK: lookup.stroller_ok || "",
+    Crowd_Level: lookup.crowd_level || "",
+    Lat: lookup.lat ? parseFloat(lookup.lat) : null,
+    Lng: lookup.lng ? parseFloat(lookup.lng) : null,
+    Faith_Based: lookup.faith_based || lookup.christian || lookup.religious || ""
+  };
+}
+
+function rowsToObjects(rows, requiredHeader, isEvents = false) {
+  const headerIdx = rows.findIndex(r => r.some(cell => String(cell || "").trim().toLowerCase() === requiredHeader.toLowerCase()));
+  if (headerIdx === -1) return [];
+  const headers = rows[headerIdx];
+  const items = [];
+  rows.slice(headerIdx + 1).forEach((r, idx) => {
+    const rawObj = {};
+    headers.forEach((h, cIdx) => { rawObj[h] = r[cIdx] || ""; });
+    if (isEvents) {
+      const normalized = normalizeEventRow(rawObj, idx + 1);
+      if (normalized.Title && normalized.ID) items.push(normalized);
+    } else {
+      if (rawObj.Display_Name || rawObj.Route_ID) {
+        if (!rawObj.Route_ID) rawObj.Route_ID = `LGT-ROW-${idx + 1}`;
+        items.push(rawObj);
+      }
+    }
+  });
+  return items;
+}
+
+const DATA_CACHE_KEY = "cfl_sheet_cache_v2";
+let dataSource = "baked";       // "live" | "cache" | "baked"
+let dataTimestamp = BAKED_TIMESTAMP;
+let firstLoadDone = false;
+let incomingLinkHandled = false;
+let pendingFocusEventId = null;
+
+function readDataCache() {
+  try {
+    const c = JSON.parse(store.get(DATA_CACHE_KEY, "null"));
+    if (
+      c &&
+      Array.isArray(c.events) &&
+      c.events.length >= BAKED_EVENTS.length &&
+      (c.t || 0) > BAKED_TIMESTAMP
+    ) return c;
+  } catch (e) {}
+  return null;
+}
+
+function timeAgo(t) {
+  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (mins < 2) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
+  const days = Math.round(hrs / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+}
+
+function updateSyncStatus() {
+  const syncText = document.getElementById("syncText");
+  const syncDot = document.getElementById("syncDot");
+  const banner = document.getElementById("offlineBanner");
+  // Because all 210 events & 56 light stops are baked in, visitors ALWAYS have the complete guide — never show an outage banner
+  syncDot.classList.remove("warn");
+  banner.classList.add("hidden");
+  if (dataSource === "live") {
+    syncText.textContent = `Live • ${allEvents.length} events & ${allLights.length} light stops`;
+  } else if (dataSource === "cache") {
+    syncText.textContent = `Synced ${timeAgo(dataTimestamp)} • ${allEvents.length} events & ${allLights.length} stops`;
+  } else {
+    syncText.textContent = `Verified 2026 • ${allEvents.length} events & ${allLights.length} light stops`;
+  }
+}
+
+function isValidCsvText(text) {
+  const t = String(text || "").trim();
+  return t.length > 40 && !t.startsWith("<");
+}
+
+async function fetchCsv(url, signal) {
+  const res = await fetch(url + "&_t=" + Date.now(), signal ? { signal, cache: "no-store" } : { cache: "no-store" });
+  if (!res.ok) throw new Error("Fetch failed: " + res.status);
+  const txt = await res.text();
+  if (!isValidCsvText(txt)) throw new Error("Non-CSV response");
+  return txt;
+}
+
+async function fetchProxyData(signal) {
+  const res = await fetch(PROXY_DATA_URL, signal ? { signal, cache: "no-store" } : { cache: "no-store" });
+  if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+  const ct = (res.headers.get("content-type") || "").toLowerCase();
+  if (!ct.includes("application/json")) throw new Error("Proxy non-JSON");
+  const json = await res.json();
+  if (!json || !json.ok) throw new Error("Proxy error");
+  return json;
+}
+
+async function fetchStaticSnapshot(signal) {
+  const res = await fetch(STATIC_DATA_URL, signal ? { signal } : {});
+  if (!res.ok) throw new Error("Static snapshot HTTP " + res.status);
+  return res.json();
+}
+
+function cleanSharedParamsFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("lineup");
+    params.delete("event");
+    const qs = params.toString();
+    history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+  } catch (e) {}
+}
+
+function handleIncomingLinks() {
+  if (incomingLinkHandled) return;
+  const lineupParam = urlParams.get("lineup");
+  const eventParam = urlParams.get("event");
+  if (!lineupParam && !eventParam) { incomingLinkHandled = true; return; }
+
+  const validIdSet = new Set(allEvents.map(e => e.ID));
+  const legacyMap = buildLegacyIdMap();
+  const resolve = id => legacyMap.get(id) || id;
+  let resolvedSomething = false;
+
+  if (lineupParam) {
+    const incoming = lineupParam.split(",").map(x => resolve(x.trim())).filter(id => validIdSet.has(id));
+    if (incoming.length > 0) {
+      resolvedSomething = true;
+      savedIds = Array.from(new Set([...incoming, ...savedIds]));
+      store.set("cfl_saved_2026", JSON.stringify(savedIds));
+      switchView("plan", document.getElementById("dock-plan"));
+      showToast(`🎄 Loaded ${incoming.length} shared stop(s) into My Lineup!`);
+    }
+  }
+  if (eventParam) {
+    const id = resolve(eventParam.trim());
+    if (validIdSet.has(id)) {
+      resolvedSomething = true;
+      pendingFocusEventId = id;
+    }
+  }
+
+  if (!resolvedSomething) {
+    showToast("That shared link points to events that are no longer listed.");
+  }
+  incomingLinkHandled = true;
+  cleanSharedParamsFromUrl();
+}
+
+function focusSharedEvent() {
+  if (!pendingFocusEventId) return;
+  const ev = allEvents.find(e => e.ID === pendingFocusEventId);
+  pendingFocusEventId = null;
+  if (!ev) return;
+  activeVibe = "ALL";
+  Object.keys(filterFlags).forEach(k => { filterFlags[k] = false; });
+  if (nearMeActive) {
+    nearMeActive = false;
+    userAreaLabel = "";
+  }
+  document.getElementById("searchInput").value = "";
+  document.getElementById("zoneFilter").value = "ALL";
+  visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+  syncFilterControlsUI();
+  if (isPastEvent(ev) && !showPast) toggleShowPast(); else renderEvents(true);
+  if (eventsViewMode !== "list") setEventsViewMode("list");
+  switchView("events", document.getElementById("dock-events"));
+  const card = Array.from(document.querySelectorAll(".event-card")).find(c => c.dataset.eventId === ev.ID);
+  if (card) {
+    card.classList.add("shared-highlight");
+    setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    showToast(`🎄 A friend shared ${ev.Title} — tap + Save to add it.`);
+  }
+}
+
+function renderAll() {
+  updateBadges();
+  renderEvents();
+  renderLights();
+  renderPlan();
+}
+
+function refreshAll() {
+  fetchSheetData(true);
+  loadEveningWeather(userLocation ? userLocation.lat : 28.5383, userLocation ? userLocation.lon : -81.3792);
+}
+
+function applyLoadedDataset(eventsArr, lightsArr, source, ts) {
+  if (eventsArr && eventsArr.length) allEvents = eventsArr;
+  if (lightsArr && lightsArr.length) allLights = lightsArr;
+  dataSource = source;
+  dataTimestamp = ts;
+
+  const legacyMap = buildLegacyIdMap();
+  if (legacyMap.size) {
+    savedIds = Array.from(new Set(savedIds.map(id => legacyMap.get(id) || id)));
+  }
+  handleIncomingLinks();
+
+  const validIdSet = new Set(allEvents.map(e => e.ID));
+  savedIds = savedIds.filter(id => validIdSet.has(id));
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+
+  if (!firstLoadDone) {
+    firstLoadDone = true;
+    const partnerParam = (urlParams.get("partner") || urlParams.get("sponsor") || "").trim().toLowerCase();
+    if (partnerParam === "adventhealth" || partnerParam === "advent") {
+      activeVibe = "ADVENTHEALTH";
+      syncFilterControlsUI();
+    }
+  }
+
+  updateSyncStatus();
+  renderAll();
+  focusSharedEvent();
+}
+
+async function fetchSheetData(manual = false) {
+  const syncText = document.getElementById("syncText");
+
+  // Step 1: Instant zero-latency boot from freshest local dataset (localStorage cache or full 210-event baked snapshot)
+  if (!allEvents.length) {
+    const cached = readDataCache();
+    if (cached) {
+      applyLoadedDataset(
+        cached.events,
+        (cached.lights && cached.lights.length >= BAKED_LIGHTS.length) ? cached.lights : BAKED_LIGHTS,
+        "cache",
+        cached.t || BAKED_TIMESTAMP
+      );
+    } else {
+      applyLoadedDataset(
+        BAKED_EVENTS.map((ev, i) => normalizeEventRow(ev, i + 1)),
+        BAKED_LIGHTS,
+        "baked",
+        BAKED_TIMESTAMP
+      );
+    }
+  }
+
+  // Skip network calls completely when opened as a local file://
+  if (window.location.protocol === "file:") {
+    if (manual) showToast(`✓ Showing all ${allEvents.length} verified 2026 events.`);
+    return;
+  }
+
+  if (manual) syncText.textContent = "Checking for updates...";
+
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), manual ? 20000 : 12000) : null;
+  const signal = controller ? controller.signal : undefined;
+
+  let liveEvents = null;
+  let liveLights = null;
+  let liveTimestamp = 0;
+
+  // Step 2: Try same-origin Netlify Function proxy (/api/sheet-data) first — never blocked by ad blockers or Google 429s
+  try {
+    const proxy = await fetchProxyData(signal);
+    const proxyTs = Number(proxy.fetchedAt) || 0;
+    const minFreshTs = manual ? BAKED_TIMESTAMP : Math.max(BAKED_TIMESTAMP, dataTimestamp);
+    if (proxyTs && proxyTs <= minFreshTs) {
+      // Stale CDN edge cache generated before the latest baked build — don't overwrite newer baked entries
+      if (manual) throw new Error("Proxy cache older than baked data");
+    } else {
+      if (isValidCsvText(proxy.eventsCsv)) {
+        const parsed = rowsToObjects(parseCSV(proxy.eventsCsv), "Title", true);
+        if (parsed.length >= BAKED_EVENTS.length) liveEvents = parsed;
+      }
+      if (isValidCsvText(proxy.lightsCsv)) {
+        const parsed = rowsToObjects(parseCSV(proxy.lightsCsv), "Display_Name", false);
+        if (parsed.length >= BAKED_LIGHTS.length) liveLights = parsed;
+      }
+      if (liveEvents || liveLights) liveTimestamp = proxyTs || Date.now();
+    }
+  } catch (e) {
+    // Proxy unavailable (e.g. static drag-and-drop deploy without Functions) or serving a stale CDN cache.
+    // On initial load, quietly check same-origin /data/holiday-data.json instead of hitting docs.google.com directly.
+    if (!manual) {
+      try {
+        const snap = await fetchStaticSnapshot(signal);
+        const snapTs = snap && snap.bakedAt ? Date.parse(snap.bakedAt) : 0;
+        if (snap && Array.isArray(snap.events) && snap.events.length >= BAKED_EVENTS.length && snapTs > dataTimestamp) {
+          liveEvents = snap.events.map((ev, i) => normalizeEventRow(ev, i + 1));
+          liveLights = Array.isArray(snap.lights) && snap.lights.length >= BAKED_LIGHTS.length ? snap.lights : null;
+          liveTimestamp = snapTs;
+        }
+      } catch (e2) {}
+    } else {
+      // Explicit user tap on "↻ Refresh": try direct Google Sheet CSV as a final fallback
+      const [evResult, lgResult] = await Promise.allSettled([
+        fetchCsv(EVENTS_CSV_URL, signal),
+        fetchCsv(LIGHTS_CSV_URL, signal)
+      ]);
+      try {
+        if (evResult.status === "fulfilled") {
+          const parsed = rowsToObjects(parseCSV(evResult.value), "Title", true);
+          if (parsed.length >= BAKED_EVENTS.length) liveEvents = parsed;
+        }
+        if (lgResult.status === "fulfilled") {
+          const parsed = rowsToObjects(parseCSV(lgResult.value), "Display_Name", false);
+          if (parsed.length >= BAKED_LIGHTS.length) liveLights = parsed;
+        }
+        if (liveEvents || liveLights) liveTimestamp = Date.now();
+      } catch (e3) {}
+    }
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
+
+  if ((liveEvents && liveEvents.length) || (liveLights && liveLights.length)) {
+    const effectiveTs = liveTimestamp || Date.now();
+    const nextEvents = (liveEvents && liveEvents.length) ? liveEvents : allEvents;
+    const nextLights = (liveLights && liveLights.length) ? liveLights : allLights;
+    store.set(DATA_CACHE_KEY, JSON.stringify({
+      t: effectiveTs,
+      events: nextEvents,
+      lights: nextLights
+    }));
+    applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs);
+    if (manual) showToast(`✓ Updated! ${nextEvents.length} events & ${nextLights.length} light stops.`);
+  } else {
+    updateSyncStatus();
+    if (manual) showToast(`✓ All ${allEvents.length} verified events are up to date.`);
+  }
+}
+
+function formatFriendlyDateRange(startStr, endStr) {
+  if (!startStr) return "2026 Holiday Season";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const parsePart = (s) => {
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return { year: m[1], month: months[parseInt(m[2], 10) - 1], day: parseInt(m[3], 10) };
+  };
+  const sObj = parsePart(startStr);
+  const eObj = parsePart(endStr || startStr);
+  if (!sObj) return startStr;
+  if (!eObj || startStr === endStr) return `${sObj.month} ${sObj.day}`;
+  if (sObj.month === eObj.month && sObj.year === eObj.year) return `${sObj.month} ${sObj.day}–${eObj.day}`;
+  return `${sObj.month} ${sObj.day}–${eObj.month} ${eObj.day}`;
+}
+
+function isCanceledEvent(ev) {
+  const st = (ev.Status || "").toLowerCase();
+  const title = (ev.Title || "").toLowerCase();
+  return st.includes("cancel") || title.includes("canceled") || title.includes("cancelled");
+}
+
+function isPausedEvent(ev) {
+  const st = (ev.Status || "").toLowerCase();
+  return st.includes("paused") || st.includes("postponed");
+}
+
+function isPastEvent(ev) {
+  const st = (ev.Status || "").toLowerCase();
+  if (st.includes("closed") || st.includes("ended")) return true;
+  const end = parseLocalDate(ev.End_Date || ev.Start_Date, true);
+  if (!end) return false;
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  return end < todayStart;
+}
+
+function getEventDurationDays(ev) {
+  const start = parseLocalDate(ev.Start_Date);
+  const end = parseLocalDate(ev.End_Date || ev.Start_Date);
+  if (!start || !end) return 999;
+  return Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1);
+}
+
+function compareEventsSmart(a, b) {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+
+  const getRank = (ev) => {
+    const start = parseLocalDate(ev.Start_Date);
+    const end = parseLocalDate(ev.End_Date || ev.Start_Date, true);
+    const past = isPastEvent(ev);
+    if (past) return { tier: 3, primary: -(end ? end.getTime() : 0), secondary: 0 };
+
+    const duration = getEventDurationDays(ev);
+    const isToday = !!start && !!end && start <= todayEnd && end >= todayStart;
+    const isFree = (ev.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
+
+    // Tier 0: Today's special events (single-day or short-run <= 4 days) — free first
+    if (isToday && duration <= 4) {
+      return { tier: 0, primary: isFree, secondary: duration };
+    }
+    // Tier 1: Soonest upcoming events (starts after today) — chronological by Start_Date
+    if (start && start > todayEnd) {
+      return { tier: 1, primary: start.getTime(), secondary: isFree };
+    }
+    // Tier 2: Ongoing all-season displays — soonest End_Date first
+    if (isToday) {
+      return { tier: 2, primary: end ? end.getTime() : Number.MAX_SAFE_INTEGER, secondary: isFree };
+    }
+    return { tier: 2, primary: Number.MAX_SAFE_INTEGER, secondary: isFree };
+  };
+
+  const ra = getRank(a);
+  const rb = getRank(b);
+  if (ra.tier !== rb.tier) return ra.tier - rb.tier;
+  if (ra.primary !== rb.primary) return ra.primary - rb.primary;
+  if (ra.secondary !== rb.secondary) return ra.secondary - rb.secondary;
+  return (a.Title || "").localeCompare(b.Title || "");
+}
+
+function formatStatusLabel(ev) {
+  if (isCanceledEvent(ev)) return { label: "🚫 " + (ev.Status || "CANCELED"), cls: "pill-canceled" };
+  if (isPausedEvent(ev)) return { label: "⚠️ " + (ev.Status || "PAUSED"), cls: "pill-paused" };
+  if (isPastEvent(ev)) return { label: "Ended", cls: "pill-closed" };
+  if (isHappeningTonight(ev) && getEventDurationDays(ev) <= 4) {
+    return { label: "🔥 Happening today", cls: "pill-season" };
+  }
+  const st = (ev.Status || "").toLowerCase();
+  if (st.includes("fast") || st.includes("sold")) return { label: "🎟️ Tickets selling fast", cls: "pill-fast" };
+  if (isHappeningTonight(ev) || st.includes("open now") || st.includes("running")) {
+    return { label: "Running this season", cls: "pill-season" };
+  }
+  if (st.includes("soon")) return { label: "Opening soon", cls: "pill-soon" };
+  return { label: ev.Status || "Upcoming", cls: "pill-upcoming" };
+}
+
+function getPriceBadge(ev) {
+  const tier = (ev.Price_Tier || "").toLowerCase();
+  if (tier === "free" || (ev.Admission_Cost || "").includes("$0")) return { text: "FREE", cls: "price-free" };
+  if (tier.includes("$$$")) return { text: "$$$", cls: "price-paid" };
+  if (tier.includes("$$")) return { text: "$$", cls: "price-paid" };
+  return { text: "$", cls: "price-paid" };
+}
+
+function isIndoorFriendly(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("indoor") || blob.includes("ice!") || blob.includes("aquarium") ||
+         blob.includes("stage") || blob.includes("shakes") || blob.includes("church") ||
+         blob.includes("candlelight") || blob.includes("singing christmas trees") || blob.includes("rdv") ||
+         blob.includes("sanctuary") || blob.includes("chapel") || blob.includes("kia center") || blob.includes("news-journal");
+}
+
+function isConcertEvent(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("concert") || blob.includes("symphony") || blob.includes("orchestra") ||
+         blob.includes("philharmonic") || blob.includes("choir") || blob.includes("chorale") ||
+         blob.includes("singing christmas trees") || blob.includes("violectric") ||
+         blob.includes("holiday pops") || blob.includes("mariachi") ||
+         blob.includes("trans-siberian") || blob.includes("candlelight processional");
+}
+
+function isAdventHealthEvent(ev) {
+  const blob = `${ev.Sponsor || ""} ${ev.Title || ""} ${ev.Insider_Tip || ""}`.toLowerCase();
+  return blob.includes("adventhealth") || blob.includes("advent health");
+}
+
+function getSponsorLabel(ev) {
+  if (ev.Sponsor && ev.Sponsor.trim()) return ev.Sponsor.trim();
+  const blob = `${ev.Title || ""} ${ev.Insider_Tip || ""}`.toLowerCase();
+  if (blob.includes("adventhealth for children")) return "AdventHealth for Children";
+  if (blob.includes("adventhealth") || blob.includes("advent health")) return "AdventHealth";
+  return "";
+}
+
+function getGiveBackNote(ev) {
+  const blob = `${ev.Title || ""} ${ev.Insider_Tip || ""}`.toLowerCase();
+  if (blob.includes("drive out hunger") || blob.includes("second harvest")) {
+    return "Bring canned goods or non-perishable food for the Holiday Drive Out Hunger Bus (Second Harvest Food Bank).";
+  }
+  if (blob.includes("toys for tots") || blob.includes("pediatric cancer")) {
+    return "Supports AdventHealth for Children's pediatric cancer program and Toys for Tots.";
+  }
+  return "";
+}
+
+function isSantaEvent(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("santa") || blob.includes("gator claus") || blob.includes("mrs. claus") || blob.includes("st. nick");
+}
+
+function isPhotoSpot(ev) {
+  if (ev.Photo_Spot && ev.Photo_Spot.toLowerCase() !== "no" && ev.Photo_Spot.toLowerCase() !== "false") return true;
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("tree stroll") || blob.includes("dazzling") || blob.includes("lantern") ||
+         blob.includes("snow") || blob.includes("nights of lights") || blob.includes("photo") ||
+         blob.includes("tiffany") || blob.includes("projection");
+}
+
+const filterFlags = { tonight: false, weekend: false, free: false, treats: false, schoolbreak: false, under15: false, late: false, nocar: false, indoor: false };
+let selectedDate = "";
+let activeSort = "smart";
+
+function toLocalIsoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function formatShortDateLabel(iso) {
+  const d = parseLocalDate(iso);
+  if (!d) return iso;
+  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+}
+
+function syncFiltersToUrl() {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    if (activeVibe && activeVibe !== "ALL") p.set("cat", activeVibe.toLowerCase()); else p.delete("cat");
+    ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+      if (filterFlags[k]) p.set(k, "1"); else p.delete(k);
+    });
+    if (selectedDate) p.set("date", selectedDate); else p.delete("date");
+    if (activeSort && activeSort !== "smart") p.set("sort", activeSort); else p.delete("sort");
+    const q = document.getElementById("searchInput").value.trim();
+    if (q) p.set("q", q); else p.delete("q");
+    const qs = p.toString();
+    history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+  } catch (e) {}
+}
+
+function syncFilterControlsUI() {
+  document.querySelectorAll("[data-flag]").forEach(btn => {
+    const active = !!filterFlags[btn.dataset.flag];
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("[data-vibe]").forEach(btn => {
+    const active = activeVibe !== "ALL" && btn.dataset.vibe === activeVibe;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("[data-near-btn]").forEach(btn => {
+    btn.classList.toggle("active", nearMeActive);
+    btn.setAttribute("aria-pressed", String(nearMeActive));
+    btn.textContent = nearMeActive && userAreaLabel ? `📍 ${userAreaLabel}` : "📍 Near me";
+  });
+  const dateInput = document.getElementById("dateFilter");
+  if (dateInput && dateInput.value !== selectedDate) dateInput.value = selectedDate;
+  const clearDateBtn = document.getElementById("clearDateBtn");
+  if (clearDateBtn) clearDateBtn.classList.toggle("hidden", !selectedDate);
+  document.querySelectorAll("[data-date-preset]").forEach(btn => {
+    const isAct = !!selectedDate && btn.dataset.datePreset === selectedDate;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-pressed", String(isAct));
+  });
+  const sortEl = document.getElementById("sortSelect");
+  if (sortEl && sortEl.value !== activeSort) sortEl.value = activeSort;
+  const pastBtn = document.getElementById("pastToggle");
+  if (pastBtn) {
+    pastBtn.classList.toggle("active", showPast);
+    pastBtn.setAttribute("aria-pressed", String(showPast));
+    pastBtn.textContent = showPast ? "Include past events ✓" : "Include past events";
+  }
+  const zoneEl = document.getElementById("zoneFilter");
+  const zone = zoneEl ? zoneEl.value : "ALL";
+  const activeCount =
+    Object.values(filterFlags).filter(Boolean).length +
+    (selectedDate ? 1 : 0) +
+    (nearMeActive ? 1 : 0) +
+    (activeVibe !== "ALL" ? 1 : 0) +
+    (zone !== "ALL" ? 1 : 0) +
+    (showPast ? 1 : 0);
+  const badge = document.getElementById("filtersCountBadge");
+  const openBtn = document.getElementById("openFiltersBtn");
+  if (badge) {
+    badge.textContent = String(activeCount);
+    badge.classList.toggle("hidden", activeCount === 0);
+  }
+  if (openBtn) openBtn.classList.toggle("has-active", activeCount > 0);
+}
+
+function renderDatePresets() {
+  const row = document.getElementById("datePresetRow");
+  if (!row) return;
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const addDays = n => new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+  const presets = [];
+  const seen = new Set();
+  const pushPreset = (label, d) => {
+    const iso = toLocalIsoDate(d);
+    if (seen.has(iso)) return;
+    seen.add(iso);
+    presets.push({ label, iso });
+  };
+  pushPreset("Today", base);
+  pushPreset("Tomorrow", addDays(1));
+  // Add upcoming Fri, Sat, Sun
+  for (let i = 0; i <= 7; i++) {
+    const d = addDays(i);
+    const dow = d.getDay();
+    if (dow === 5) pushPreset(`Fri ${d.getMonth() + 1}/${d.getDate()}`, d);
+    if (dow === 6) pushPreset(`Sat ${d.getMonth() + 1}/${d.getDate()}`, d);
+    if (dow === 0) pushPreset(`Sun ${d.getMonth() + 1}/${d.getDate()}`, d);
+    if (presets.length >= 5) break;
+  }
+  row.innerHTML = presets.map(p => {
+    const active = selectedDate === p.iso;
+    return `<button type="button" class="sheet-chip toggle-chip ${active ? 'active' : ''}" data-date-preset="${p.iso}" aria-pressed="${active}" onclick="onDateFilterChange('${p.iso}')">📅 ${esc(p.label)}</button>`;
+  }).join("");
+}
+
+function onDateFilterChange(isoStr) {
+  const val = String(isoStr || "").trim();
+  selectedDate = (val && val === selectedDate) ? "" : val;
+  if (selectedDate) {
+    filterFlags.tonight = false;
+    filterFlags.weekend = false;
+  }
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function onSortChange(sortVal) {
+  activeSort = sortVal || "smart";
+  if (activeSort === "distance" && !userLocation) {
+    toggleNearMe();
+    return;
+  }
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents(true);
+}
+
+function updateFilterSheetCounts() {
+  if (!allEvents.length) return;
+  const base = allEvents.filter(ev => showPast || !isPastEvent(ev));
+  const flagTests = {
+    tonight: isHappeningTonight,
+    weekend: isHappeningThisWeekend,
+    free: e => (e.Price_Tier || "").toLowerCase() === "free",
+    under15: isUnder15Event,
+    treats: isFreeTreatsEvent,
+    late: isOpenLate,
+    nocar: isNoCarNeeded,
+    indoor: isIndoorFriendly,
+    schoolbreak: isSchoolBreakEvent
+  };
+  Object.entries(flagTests).forEach(([k, fn]) => {
+    const el = document.querySelector(`[data-count-flag="${k}"]`);
+    if (el) el.textContent = String(base.filter(fn).length);
+  });
+  const vibeTests = {
+    PARADES: isParadeEvent,
+    CONCERTS: isConcertEvent,
+    SANTA: isSantaEvent,
+    SNOW: e => {
+      const b = `${e.Title} ${e.City} ${e.Category} ${e.Audience_Vibe} ${e.Insider_Tip}`.toLowerCase();
+      return b.includes("snow") || b.includes("ice!");
+    },
+    FRIENDS: isWithFriendsEvent,
+    PICS: isPhotoSpot,
+    DATE: e => `${e.Title} ${e.Category} ${e.Audience_Vibe} ${e.Insider_Tip}`.toLowerCase().includes("date night"),
+    FAITH: isFaithEvent,
+    SENSORY: isSensoryFriendly,
+    ADVENTHEALTH: isAdventHealthEvent
+  };
+  Object.entries(vibeTests).forEach(([k, fn]) => {
+    const el = document.querySelector(`[data-count-vibe="${k}"]`);
+    if (el) el.textContent = String(base.filter(fn).length);
+  });
+}
+
+function openFiltersSheet(triggerEl = null) {
+  renderDatePresets();
+  syncFilterControlsUI();
+  updateFilterSheetCounts();
+  openModal("filtersModal", triggerEl);
+}
+
+function restoreFiltersFromUrl() {
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+    if (urlParams.get(k) === "1") filterFlags[k] = true;
+  });
+  const dateParam = (urlParams.get("date") || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) selectedDate = dateParam;
+  const sortParam = (urlParams.get("sort") || "").trim().toLowerCase();
+  if (["smart", "distance", "free", "late"].includes(sortParam)) activeSort = sortParam;
+  const cat = (urlParams.get("cat") || "").toUpperCase();
+  if (cat && document.querySelector(`[data-vibe="${cat}"]`)) activeVibe = cat;
+  const q = urlParams.get("q");
+  if (q) document.getElementById("searchInput").value = q;
+  syncFilterControlsUI();
+}
+
+function toggleFilterFlag(flag) {
+  filterFlags[flag] = !filterFlags[flag];
+  if (filterFlags[flag] && (flag === "tonight" || flag === "weekend")) {
+    selectedDate = "";
+    if (flag === "tonight") filterFlags.weekend = false;
+    if (flag === "weekend") filterFlags.tonight = false;
+  }
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function isParadeEvent(ev) {
+  const blob = `${ev.Title || ""} ${ev.Category || ""}`.toLowerCase();
+  return blob.includes("parade");
+}
+
+function isBoatParade(ev) {
+  const blob = `${ev.Title || ""} ${ev.Category || ""}`.toLowerCase();
+  return blob.includes("parade") && blob.includes("boat");
+}
+
+function isFaithEvent(ev) {
+  const flag = (ev.Faith_Based || "").trim().toLowerCase();
+  if (flag === "no" || flag === "false") return false;
+  if (flag === "yes" || flag === "true") return true;
+  const blob = `${ev.Title || ""} ${ev.Category || ""} ${ev.Insider_Tip || ""}`.toLowerCase();
+  return blob.includes("church") || blob.includes("nativity") || blob.includes("bethlehem") ||
+         blob.includes("singing christmas trees") || blob.includes("candlelight processional") ||
+         blob.includes("candlelight service") || blob.includes("christmas eve service") ||
+         blob.includes("c.s. lewis") || blob.includes("st. luke's") || blob.includes("chapel") ||
+         blob.includes("sanctuary") || blob.includes("manger") || blob.includes("gospel") ||
+         blob.includes("biblical") || blob.includes("first baptist") || blob.includes("northland") ||
+         blob.includes("worship") || blob.includes("cathedral") || blob.includes("messiah");
+}
+
+function isSensoryFriendly(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("sensory") || blob.includes("low-sensory") || blob.includes("autism") || blob.includes("quiet");
+}
+
+function isFreeTreatsEvent(ev) {
+  const blob = `${ev.Title || ""} ${ev.Admission_Cost || ""} ${ev.Insider_Tip || ""} ${ev.Category || ""}`.toLowerCase();
+  const mentionsTreat = blob.includes("hot cocoa") || blob.includes("hot chocolate") || blob.includes("cookies") ||
+                        blob.includes("pancake") || blob.includes("free food") || blob.includes("free breakfast") ||
+                        blob.includes("free treats") || blob.includes("cocoa & cookies") || blob.includes("cocoa and cookies") ||
+                        blob.includes("free snack");
+  if (!mentionsTreat) return false;
+  const isFree = (ev.Price_Tier || "").toLowerCase() === "free" || (ev.Admission_Cost || "").toLowerCase().includes("$0") || (ev.Admission_Cost || "").toLowerCase().includes("free");
+  return isFree || blob.includes("free cocoa") || blob.includes("free hot cocoa") || blob.includes("free cookies") || blob.includes("free kids' pancakes") || blob.includes("free food") || blob.includes("free breakfast");
+}
+
+function isSchoolBreakEvent(ev) {
+  const start = parseLocalDate(ev.Start_Date);
+  const end = parseLocalDate(ev.End_Date || ev.Start_Date, true);
+  if (!start || !end) return false;
+  const breakStart = new Date(2026, 11, 19, 0, 0, 0); // Sat Dec 19, 2026
+  const breakEnd = new Date(2027, 0, 5, 23, 59, 59);   // Tue Jan 5, 2027
+  return start <= breakEnd && end >= breakStart;
+}
+
+function isUnder15Event(ev) {
+  const tier = (ev.Price_Tier || "").toLowerCase();
+  const cost = (ev.Admission_Cost || "").toLowerCase();
+  if (tier === "free" || cost.includes("$0") || cost.includes("free")) return true;
+  if (cost.includes("carload") || cost.includes("per car") || cost.includes("vehicle")) return false;
+  const matches = [...cost.matchAll(/\$(\d+(?:\.\d+)?)/g)].map(m => parseFloat(m[1]));
+  if (matches.length) return Math.min(...matches) <= 15;
+  return false;
+}
+
+function isNoCarNeeded(ev) {
+  const flag = (ev.No_Car_Needed || "").trim().toLowerCase();
+  if (flag === "yes" || flag === "true") return true;
+  if (flag === "no" || flag === "false") return false;
+  const blob = `${ev.Title} ${ev.Parking_Details} ${ev.Insider_Tip}`.toLowerCase();
+  return blob.includes("sunrail") || blob.includes("lymmo") || blob.includes("walkable");
+}
+
+function getCrowdBadge(ev) {
+  const c = (ev.Crowd_Level || "").trim().toLowerCase();
+  if (!c) return null;
+  if (c.startsWith("low")) return { text: "👥 Chill crowd", cls: "pill-crowd-low" };
+  if (c.startsWith("high")) return { text: "🔥 Busy wknds", cls: "pill-crowd-high" };
+  return null;
+}
+
+function isWithFriendsEvent(ev) {
+  const blob = `${ev.Title} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip}`.toLowerCase();
+  // Filter out toddler / little-kid-specific mornings so With Friends stays curated for teens & college crews
+  const kidOnly = blob.includes("breakfast with santa") || blob.includes("cookies with santa") ||
+                  blob.includes("storytime") || blob.includes("toddler") || blob.includes("preschool") ||
+                  blob.includes("low-sensory") || blob.includes("breakfast with the grinch") ||
+                  blob.includes("santa photo") || blob.includes("santa at the eola");
+  if (kidOnly) return false;
+  const teenVibe = blob.includes("teen") || blob.includes("skating") || blob.includes("snow slide") ||
+                   blob.includes("street party") || blob.includes("krampus") || blob.includes("night market") ||
+                   blob.includes("after dark") || blob.includes("5k") || blob.includes("stroll") ||
+                   blob.includes("violectric") || blob.includes("snowfall") || blob.includes("dazzling") ||
+                   blob.includes("ice!") || blob.includes("concert") || blob.includes("festival") ||
+                   blob.includes("parade") || blob.includes("scavenger") || blob.includes("theme park") ||
+                   blob.includes("light walk") || blob.includes("lantern") || blob.includes("jingle jam") ||
+                   blob.includes("trans-siberian") || blob.includes("block party");
+  if (teenVibe) return true;
+  return (ev.With_Friends || "").toLowerCase() === "yes" && isOpenLate(ev);
+}
+
+function parseTimeMinutes(str) {
+  const m = String(str || "").trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm)?$/i);
+  if (!m) return null;
+  let h = parseInt(m[1], 10), min = parseInt(m[2] || "0", 10);
+  const ap = (m[3] || "").toLowerCase();
+  if (ap === "pm" && h < 12) h += 12;
+  if (ap === "am" && h === 12) h = 0;
+  return h * 60 + min;
+}
+
+function isOpenLate(ev) {
+  const closeM = parseTimeMinutes(ev.Close_Time);
+  if (closeM !== null) {
+    return closeM >= 21 * 60 || closeM <= 180; // 9:00 PM or later (including midnight–3 AM)
+  }
+  const bt = (ev.Best_Time || "").toLowerCase();
+  return /\b(9:30|10:00|10:30|11:00|11:30|12:00)\s*pm\b|midnight|late\s*night/.test(bt);
+}
+
+function getLiveTimeBadge(ev) {
+  if (isPastEvent(ev)) return null;
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  const start = parseLocalDate(ev.Start_Date);
+  const endDay = parseLocalDate(ev.End_Date || ev.Start_Date);
+  const duration = getEventDurationDays(ev);
+
+  // 1. Upcoming events starting within the next 1–3 days get an accurate countdown pill
+  if (start && start > todayStart) {
+    const daysUntil = Math.round((start - todayStart) / (1000 * 60 * 60 * 24));
+    if (daysUntil === 1) return { text: "⏰ Tomorrow!", cls: "pill-soon" };
+    if (daysUntil >= 2 && daysUntil <= 3) {
+      const dayName = start.toLocaleDateString("en-US", { weekday: "short" });
+      return { text: `🗓️ This ${dayName}`, cls: "pill-soon" };
+    }
+    return null;
+  }
+
+  // 2. Active events currently open right now get real-time Open / Closing Soon status
+  if (isHappeningTonight(ev)) {
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    const openM = parseTimeMinutes(ev.Open_Time);
+    const closeM = parseTimeMinutes(ev.Close_Time);
+    if (openM !== null && closeM !== null && nowMins >= openM && nowMins < closeM) {
+      if (closeM - nowMins <= 60) return { text: `⏰ Closes in ${closeM - nowMins}m`, cls: "pill-closing-soon" };
+      return { text: "🟢 Open now", cls: "pill-open-now" };
+    }
+  }
+
+  // 3. Multi-week seasonal runs (5+ days) that have already started and are in their final 3 days
+  if (duration >= 5 && endDay && endDay >= todayStart) {
+    const daysLeft = Math.round((endDay - todayStart) / (1000 * 60 * 60 * 24));
+    if (daysLeft === 0) return { text: "⏳ Final night!", cls: "pill-last-wknd" };
+    if (daysLeft >= 1 && daysLeft <= 3) {
+      const endWeekday = endDay.toLocaleDateString("en-US", { weekday: "short" });
+      return { text: `⏳ Ends ${endWeekday} (${daysLeft}d left)`, cls: "pill-last-wknd" };
+    }
+  }
+
+  return null;
+}
+
+function isBedtimeFriendly(ev) {
+  const closeM = parseTimeMinutes(ev.Close_Time);
+  return closeM !== null && closeM <= 20 * 60 + 30;
+}
+
+function isHappeningOnDate(ev, dateObj) {
+  if (!dateObj || isCanceledEvent(ev)) return false;
+  const dayStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0);
+  const dayEnd = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 23, 59, 59);
+  const start = parseLocalDate(ev.Start_Date);
+  const end = parseLocalDate(ev.End_Date, true);
+  if (!start || !end || start > dayEnd || end < dayStart) return false;
+  if (ev.Open_Days && ev.Open_Days.trim()) {
+    const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+    const key = days[dateObj.getDay()];
+    const lower = ev.Open_Days.toLowerCase();
+    if (!lower.includes("daily") && !lower.includes(key)) return false;
+  }
+  return true;
+}
+
+function getUpcomingWeekendDates() {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dow = base.getDay(); // 0=Sun, 5=Fri, 6=Sat
+  const add = n => new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+  if (dow === 0) return [base];
+  if (dow === 6) return [base, add(1)];
+  const daysToFri = (5 - dow + 7) % 7;
+  return [add(daysToFri), add(daysToFri + 1), add(daysToFri + 2)];
+}
+
+function isHappeningThisWeekend(ev) {
+  return getUpcomingWeekendDates().some(d => isHappeningOnDate(ev, d));
+}
+
+function isHappeningTonight(ev) {
+  const now = new Date();
+  if (!isHappeningOnDate(ev, now)) return false;
+  const closeM = parseTimeMinutes(ev.Close_Time);
+  if (closeM !== null && (now.getHours() * 60 + now.getMinutes()) > closeM) return false;
+  return true;
+}
+
+
+// --- Central Florida Coordinates Dictionary for Near Me & Interactive Map ---
+const CFL_COORDS = {
+  "lake buena vista": [28.3702, -81.5190],
+  "disney": [28.3702, -81.5190],
+  "celebration": [28.3183, -81.5416],
+  "downtown orlando": [28.5437, -81.3736],
+  "orlando": [28.5383, -81.3792],
+  "winter park": [28.5978, -81.3510],
+  "winter garden": [28.5653, -81.5862],
+  "ocoee": [28.5692, -81.5439],
+  "apopka": [28.6761, -81.5117],
+  "mount dora": [28.8025, -81.6445],
+  "deland": [29.0283, -81.3031],
+  "sanford": [28.8128, -81.2695],
+  "kissimmee": [28.2920, -81.4076],
+  "lake nona": [28.3752, -81.2784],
+  "altamonte springs": [28.6611, -81.3656],
+  "longwood": [28.7031, -81.3384],
+  "lake mary": [28.7589, -81.3178],
+  "oviedo": [28.6700, -81.2081],
+  "winter springs": [28.6989, -81.3081],
+  "casselberry": [28.6778, -81.3278],
+  "maitland": [28.6278, -81.3631],
+  "windermere": [28.4958, -81.5348],
+  "minneola": [28.5744, -81.7462],
+  "clermont": [28.5556, -81.7729],
+  "eustis": [28.8528, -81.6854],
+  "tavares": [28.8042, -81.7256],
+  "leesburg": [28.8108, -81.8779],
+  "st. cloud": [28.2489, -81.2812],
+  "chuluota": [28.6414, -81.1248],
+  "debary": [28.8878, -81.3267],
+  "deltona": [28.9005, -81.2637],
+  "orange city": [28.9489, -81.2987],
+  "lake helen": [28.9839, -81.2334],
+  "ormond beach": [29.2858, -81.0559],
+  "holly hill": [29.2436, -81.0378],
+  "daytona beach shores": [29.1694, -80.9853],
+  "south daytona": [29.1669, -81.0045],
+  "daytona beach": [29.1856, -81.0705],
+  "port orange": [29.1383, -81.0056],
+  "ponce inlet": [29.0964, -80.9370],
+  "new smyrna beach": [29.0258, -80.9270],
+  "edgewater": [28.9889, -80.9023],
+  "palm coast": [29.5844, -81.2079],
+  "flagler beach": [29.4750, -81.1270],
+  "bunnell": [29.4658, -81.2581],
+  "st. augustine beach": [29.8505, -81.2651],
+  "st. augustine": [29.8947, -81.3124],
+  "merritt island": [28.3592, -80.6889],
+  "cocoa village": [28.3547, -80.7247],
+  "cocoa beach": [28.3200, -80.6076],
+  "melbourne": [28.0836, -80.6081],
+  "tampa": [28.0373, -82.4195],
+  "lakeland": [28.0395, -81.9498],
+  "winter haven": [27.9889, -81.6913],
+  "lake wales": [27.9348, -81.5776],
+  "davenport": [28.1614, -81.6017],
+  "haines city": [28.1142, -81.6179],
+  "bartow": [27.8964, -81.8431],
+  "fort meade": [27.7522, -81.7979],
+  "sebring": [27.4956, -81.4409],
+  "avon park": [27.5958, -81.5061],
+  "lake placid": [27.2953, -81.3628],
+  "ocala": [29.1872, -82.1401],
+  "avalon park": [28.5117, -81.1536],
+  "dr. phillips": [28.4508, -81.4914],
+  "horizon west": [28.4645, -81.6225],
+  "baldwin park": [28.5678, -81.3282],
+  "milk district": [28.5458, -81.3514],
+  "audubon park": [28.5675, -81.3472],
+  "i-drive": [28.4437, -81.4686]
+};
+
+const DEFAULT_COORDS = [28.5383, -81.3792];
+const COORD_KEYS_LONGEST_FIRST = Object.keys(CFL_COORDS).sort((a, b) => b.length - a.length);
+
+// Most specific place name wins ("downtown orlando" over "orlando", "winter park" over "park").
+function matchCoords(text) {
+  const t = String(text || "").toLowerCase();
+  if (!t) return null;
+  const key = COORD_KEYS_LONGEST_FIRST.find(k => t.includes(k));
+  return key ? CFL_COORDS[key] : null;
+}
+
+function getCoordsForText(text) {
+  return matchCoords(text) || DEFAULT_COORDS;
+}
+
+// City first: titles like "Holiday Pops at Daytona Beach" (Orlando Phil) or
+// "A Christmas Celebration" (Longwood) must not pull the pin to the wrong town.
+function getEventCoords(ev) {
+  if (Number.isFinite(ev.Lat) && Number.isFinite(ev.Lng)) return [ev.Lat, ev.Lng];
+  return matchCoords(ev.City) || matchCoords(ev.Title) || DEFAULT_COORDS;
+}
+
+function getLightCoords(s) {
+  return matchCoords(s.Neighborhood_City) || matchCoords(s.Street_Address) || matchCoords(s.Cluster_Name) || DEFAULT_COORDS;
+}
+
+function haversineMiles(lat1, lon1, lat2, lon2) {
+  const R = 3958.8;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// Smart Cocoa & Treat Pairings (uses sheet Treat_Spot if present, else curated local spot)
+function getTreatSpot(ev) {
+  if (ev.Treat_Spot && ev.Treat_Spot.trim()) return ev.Treat_Spot.trim();
+  const blob = `${ev.Title} ${ev.City}`.toLowerCase();
+  if (blob.includes("disney springs")) return "Gideon's Bakehouse or Joffrey's Holiday Cocoa";
+  if (blob.includes("celebration")) return "Kilwins Ice Cream & Fudge or Le Macaron";
+  if (blob.includes("winter park")) return "Foxtail Coffee, Kilwins, or Barnie's on Park Ave";
+  if (blob.includes("winter garden")) return "Axum Coffee, Plant St. Market, or Kelly's Ice Cream";
+  if (blob.includes("mount dora")) return "Serendipity Cafe or Village Coffee Pot";
+  if (blob.includes("deland")) return "Trilogy Coffee Roasting Co. or Pat & Toni's Sweet Things";
+  if (blob.includes("apopka")) return "Propagate Social House or Foxtail Coffee";
+  if (blob.includes("lake nona")) return "Foxtail Coffee or Boxi Park Cocoa Stand";
+  if (blob.includes("sanford")) return "Palate Coffee Brewery or Wondermade Marshmallows";
+  if (blob.includes("downtown orlando") || blob.includes("lake eola") || blob.includes("dr. phillips")) return "Parlor Doughnuts or Foxtail Coffee (Downtown)";
+  if (blob.includes("clermont") || blob.includes("minneola")) return "Foxtail Coffee or Ritter's Frozen Custard";
+  if (blob.includes("kissimmee")) return "Abracadabra Ice Cream Factory or Resort Cocoa Bar";
+  if (blob.includes("debary") || blob.includes("deltona") || blob.includes("orange city") || blob.includes("lake helen")) return "Pat & Toni's Sweet Things (DeLand) or Jeremiah's Italian Ice (Orange City)";
+  if (blob.includes("ormond beach")) return "Copperline Coffee & Cafe or Sorrelli's Italian Ice (Granada Blvd)";
+  if (blob.includes("daytona") || blob.includes("holly hill") || blob.includes("port orange") || blob.includes("ponce inlet")) return "Angell & Phelps Chocolate Factory or Sweet Marlays' Coffee (Beach St)";
+  if (blob.includes("new smyrna") || blob.includes("edgewater")) return "Island Roasters Coffee Co. or Treats on the Beach (Flagler Ave)";
+  if (blob.includes("palm coast") || blob.includes("flagler") || blob.includes("bunnell")) return "European Village Cafes (Palm Coast) or Swillerbees Craft Donuts (Flagler Beach)";
+  if (blob.includes("st. augustine beach")) return "Kookaburra Beachside or Cold Cow Ice Cream (A1A Beach Blvd)";
+  if (blob.includes("st. augustine")) return "Claude's Chocolate, Kilwins St. George St, or The Kookaburra";
+  if (blob.includes("cocoa beach") || blob.includes("cocoa village") || blob.includes("merritt island")) return "Ossorio Bakery & Cafe (Cocoa Village) or The Fat Donkey (Cocoa Beach)";
+  if (blob.includes("melbourne")) return "Jacqueline's Bakery & Cafe or Apocalypse Coffee Roasters (Melbourne)";
+  if (blob.includes("lakeland") || blob.includes("winter haven") || blob.includes("lake wales")) return "Black & Brew Coffee House (Lakeland) or Richard's Fine Coffees (Winter Haven)";
+  if (blob.includes("sebring") || blob.includes("avon park") || blob.includes("lake placid")) return "Sebring Soda & Ice Cream Works (Circle Park)";
+  if (blob.includes("ocala")) return "Symmetry Coffee Company or Downtown Ocala Ice Cream";
+  if (blob.includes("st. cloud")) return "Cupcake Cottage or Sip & Dip Donuts (St. Cloud)";
+  return "Grab hot cocoa at a nearby local coffee shop on the way!";
+}
+
+// --- Real-Time Live + Evening Weather (Open-Meteo, keyless) ---
+let tonightRainChance = 0;
+let isRainingNow = false;
+
+const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
+
+async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orlando") {
+  const pill = document.getElementById("weatherPill");
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&daily=sunset&timezone=America%2FNew_York&forecast_days=1`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("Weather fetch failed");
+    const data = await res.json();
+
+    const sunsetIso = data.daily && data.daily.sunset && data.daily.sunset[0];
+    const sm = String(sunsetIso || "").match(/T(\d{2}):(\d{2})/);
+    if (sm && !themeChosenManually) applyTheme(isDaylightNow(+sm[1] + +sm[2] / 60));
+
+    const cur = data.current || {};
+    const estHourStr = new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/New_York" }).format(new Date());
+    const nowHour = Math.min(23, Math.max(0, parseInt(estHourStr, 10) || 18));
+    const temp = Math.round(cur.temperature_2m ?? data.hourly.temperature_2m[nowHour] ?? 70);
+    const temp8pm = Math.round((data.hourly && data.hourly.temperature_2m && data.hourly.temperature_2m[20]) ?? temp);
+    window._weatherSnapshot = { temp, temp8pm, sunsetIso, label };
+
+    // Detect active rain/showers right now via live measurements or WMO weather code
+    const activePrecip = (cur.precipitation || 0) > 0 || (cur.rain || 0) > 0 || (cur.showers || 0) > 0;
+    const rainCode = RAIN_WMO_CODES.has(cur.weather_code);
+    isRainingNow = activePrecip || rainCode;
+
+    // Peak rain probability from current hour through 10:00 PM tonight
+    const endHour = Math.max(nowHour, 22);
+    const probs = (data.hourly && data.hourly.precipitation_probability) || [];
+    let peakRain = 0;
+    for (let h = nowHour; h <= Math.min(endHour, probs.length - 1); h++) {
+      if (probs[h] > peakRain) peakRain = probs[h];
+    }
+    tonightRainChance = Math.round(peakRain);
+
+    if (isRainingNow) {
+      pill.textContent = `🌧️ ${temp}°F • Raining now`;
+    } else {
+      const icon = tonightRainChance >= 40 ? "☔" : temp <= 58 ? "🧥" : "🌡️";
+      pill.textContent = `${icon} ${temp}°F • ${tonightRainChance}% rain tonight`;
+    }
+  } catch (e) {
+    pill.textContent = "🌙 Orlando Evening Guide";
+  }
+}
+
+function onWeatherClick() {
+  const snap = window._weatherSnapshot || { temp: 68, temp8pm: 65, sunsetIso: "", label: "Orlando" };
+  let sunsetFriendly = "5:32 PM";
+  const sm = String(snap.sunsetIso || "").match(/T(\d{2}):(\d{2})/);
+  if (sm) {
+    const hr = (+sm[1] % 12) || 12;
+    sunsetFriendly = `${hr}:${sm[2]} PM`;
+  }
+  const jacketCue = snap.temp8pm <= 58 ? "🧥 Bring a warm jacket — chilly after dark."
+    : snap.temp8pm <= 68 ? "🧥 Light jacket or hoodie recommended for 8 PM."
+    : "🦟 Mild Florida evening — bring bug spray for park walks.";
+  const rainCue = isRainingNow ? "🌧️ Raining right now — tap below for indoor holiday picks."
+    : tonightRainChance >= 40 ? `☔ ${tonightRainChance}% chance of rain tonight — indoor picks recommended.`
+    : `✨ Clear skies (${tonightRainChance}% rain) — lights look best after sunset (${sunsetFriendly}).`;
+
+  document.getElementById("weatherModalBody").innerHTML = `
+    <div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px; display:grid; gap:6px;">
+      <div><strong>Now:</strong> ${snap.temp}°F • <strong>At 8:00 PM:</strong> ${snap.temp8pm}°F</div>
+      <div><strong>Sunset:</strong> ${sunsetFriendly} (best light viewing starts ~20 min after)</div>
+      <div>${rainCue}</div>
+      <div>${jacketCue}</div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+      <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">☔ Show Indoor Picks</button>
+      <button class="btn btn-gold" onclick="closeModal('weatherModal')">Got it</button>
+    </div>
+  `;
+  openModal("weatherModal");
+}
+
+// --- Near Me Geolocation Sorting (with Manual Area Picker Fallback) ---
+let userLocation = null;
+let userAreaLabel = "";
+let nearMeActive = false;
+
+function applyNearLocation(lat, lon, areaLabel = "") {
+  userLocation = { lat, lon };
+  userAreaLabel = areaLabel;
+  nearMeActive = true;
+  if (activeSort === "smart") activeSort = "distance";
+  syncFilterControlsUI();
+  loadEveningWeather(lat, lon, areaLabel || "Near You");
+  renderEvents();
+}
+
+function selectManualArea(label, lat, lon) {
+  closeModal("locationModal");
+  applyNearLocation(lat, lon, label);
+  showToast(`📍 Sorting events near ${label}!`);
+}
+
+function openManualLocationFallback(reasonMsg) {
+  const filtersEl = document.getElementById("filtersModal");
+  if (filtersEl && filtersEl.classList.contains("open")) closeModal("filtersModal");
+  const msgEl = document.getElementById("locationModalMsg");
+  if (msgEl && reasonMsg) msgEl.textContent = reasonMsg;
+  openModal("locationModal");
+}
+
+function toggleNearMe() {
+  if (nearMeActive) {
+    nearMeActive = false;
+    userAreaLabel = "";
+    if (activeSort === "distance") activeSort = "smart";
+    syncFilterControlsUI();
+    renderEvents();
+    return;
+  }
+  if (!navigator.geolocation || !window.isSecureContext) {
+    openManualLocationFallback("Location services aren't available here — pick the area closest to you:");
+    return;
+  }
+  document.querySelectorAll("[data-near-btn]").forEach(b => { b.textContent = "📍 Locating..."; });
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      applyNearLocation(pos.coords.latitude, pos.coords.longitude, "");
+      showToast("📍 Sorting events & weather for your location!");
+    },
+    (err) => {
+      syncFilterControlsUI();
+      const reason = (err && err.code === 1)
+        ? "Location access is off — pick your area below to sort by distance:"
+        : "Couldn't get a GPS lock right now — pick your area below:";
+      openManualLocationFallback(reason);
+    },
+    { timeout: 7000, maximumAge: 300000 }
+  );
+}
+
+function getEventDistanceMiles(ev) {
+  if (!userLocation) return null;
+  const [lat, lon] = getEventCoords(ev);
+  return haversineMiles(userLocation.lat, userLocation.lon, lat, lon);
+}
+
+// --- One-Tap Add to Calendar (.ics) ---
+function openCalendarPicker(id) {
+  const ev = allEvents.find(e => e.ID === id);
+  if (!ev) return;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const defaultDate = (ev.Start_Date && ev.Start_Date > todayIso) ? ev.Start_Date : todayIso;
+  const isMultiDay = ev.Start_Date && ev.End_Date && ev.Start_Date !== ev.End_Date;
+
+  document.getElementById("calModalBody").innerHTML = `
+    <p style="font-weight:700; margin-bottom:8px;">${esc(ev.Title)}</p>
+    <div class="form-row">
+      <label for="calDatePick">${isMultiDay ? "Which night are you going?" : "Event date"}</label>
+      <input type="date" class="field" id="calDatePick" value="${esc(defaultDate)}" />
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+      <button class="btn btn-gold" onclick="openGoogleCal('${jsArg(ev.ID)}')">📅 Google Calendar ↗</button>
+      <button class="btn btn-link" onclick="downloadEventIcs('${jsArg(ev.ID)}', document.getElementById('calDatePick').value); closeModal('calModal');">⬇️ Apple / Outlook (.ics)</button>
+    </div>
+  `;
+  openModal("calModal");
+}
+
+function openGoogleCal(id) {
+  const ev = allEvents.find(e => e.ID === id);
+  if (!ev) return;
+  const picked = (document.getElementById("calDatePick") && document.getElementById("calDatePick").value) || ev.Start_Date || "2026-12-05";
+  const d = picked.replace(/-/g, "");
+  const details = `Price: ${ev.Admission_Cost} | Hours: ${ev.Best_Time} | Parking: ${ev.Parking_Details} | Tip: ${ev.Insider_Tip}`;
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.Title)}&dates=${d}T180000/${d}T210000&ctz=America/New_York&location=${encodeURIComponent(ev.City + ", FL")}&details=${encodeURIComponent(details)}`;
+  window.open(url, "_blank", "noopener");
+  closeModal("calModal");
+}
+
+function downloadEventIcs(id, pickedDate = "") {
+  const ev = allEvents.find(e => e.ID === id);
+  if (!ev) return;
+  const useDate = (pickedDate || ev.Start_Date || "2026-12-05").replace(/-/g, "");
+  const dtstamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, " ");
+  const desc = escIcs(`Price: ${ev.Admission_Cost} | Hours: ${ev.Best_Time} | Parking: ${ev.Parking_Details} | Tip: ${ev.Insider_Tip} | Cocoa/Treat: ${getTreatSpot(ev)}`);
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Orlando Lights Holiday Hub 2026//EN",
+    "BEGIN:VEVENT",
+    `UID:${ev.ID}-${useDate}@orlando-lights-2026`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART;TZID=America/New_York:${useDate}T180000`,
+    `DTEND;TZID=America/New_York:${useDate}T210000`,
+    `SUMMARY:${escIcs(ev.Title)}`,
+    `LOCATION:${escIcs(ev.City + ", FL")}`,
+    `DESCRIPTION:${desc}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${ev.Title.replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("📅 Calendar invite downloaded!");
+  return;
+}
+
+function _unused_old_ics(id) {
+  const startRaw = (ev.Start_Date || "2026-12-05").replace(/-/g, "");
+  const endDateObj = parseLocalDate(ev.End_Date || ev.Start_Date) || new Date(2026, 11, 5);
+  endDateObj.setDate(endDateObj.getDate() + 1); // iCal all-day DTEND is exclusive
+  const endRaw = `${endDateObj.getFullYear()}${String(endDateObj.getMonth() + 1).padStart(2, "0")}${String(endDateObj.getDate()).padStart(2, "0")}`;
+  const clean = (s) => String(s || "").replace(/[\,;]/g, " ").replace(/\n/g, " ");
+  const desc = clean(`Price: ${ev.Admission_Cost} | Hours: ${ev.Best_Time} | Parking: ${ev.Parking_Details} | Tip: ${ev.Insider_Tip} | Cocoa/Treat: ${getTreatSpot(ev)}`);
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Orlando Lights Holiday Hub 2026//EN",
+    "BEGIN:VEVENT",
+    `UID:${ev.ID}@orlando-lights-2026`,
+    `DTSTART;VALUE=DATE:${startRaw}`,
+    `DTEND;VALUE=DATE:${endRaw}`,
+    `SUMMARY:${clean(ev.Title)}`,
+    `LOCATION:${clean(ev.City)}, FL`,
+    `DESCRIPTION:${desc}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${ev.Title.replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("📅 Calendar invite downloaded!");
+}
+
+// --- Interactive Leaflet Maps (Explore & Light Drives) ---
+let eventsViewMode = "list";
+let lightsViewMode = "list";
+let eventsMap = null;
+let eventsLayer = null;
+let lightsMap = null;
+let lightsLayer = null;
+
+function getTileUrl() {
+  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+}
+
+const EVENTS_PAGE_SIZE = 24;
+let visibleEventsLimit = EVENTS_PAGE_SIZE;
+let lightRouteBounds = {};
+let activeLightMapCluster = "ALL";
+const ROUTE_COLORS = ["#10B981", "#F59E0B", "#F87171", "#38BDF8", "#C084FC", "#F472B6", "#14B8A6", "#FB923C"];
+
+let leafletPromise = null;
+function ensureLeaflet() {
+  if (typeof L !== "undefined") return Promise.resolve();
+  if (leafletPromise) return leafletPromise;
+  leafletPromise = new Promise((resolve, reject) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(link);
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+    script.onload = () => {
+      // Load MarkerCluster plugin (non-fatal fallback to standard LayerGroup if offline)
+      const mcCss = document.createElement("link");
+      mcCss.rel = "stylesheet";
+      mcCss.href = "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css";
+      document.head.appendChild(mcCss);
+      const mcScript = document.createElement("script");
+      mcScript.src = "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js";
+      mcScript.onload = resolve;
+      mcScript.onerror = resolve;
+      document.head.appendChild(mcScript);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return leafletPromise;
+}
+
+async function setEventsViewMode(mode) {
+  eventsViewMode = mode;
+  const listBtn = document.getElementById("evListBtn");
+  const mapBtn = document.getElementById("evMapBtn");
+  listBtn.classList.toggle("active", mode === "list");
+  listBtn.setAttribute("aria-pressed", String(mode === "list"));
+  mapBtn.classList.toggle("active", mode === "map");
+  mapBtn.setAttribute("aria-pressed", String(mode === "map"));
+  document.getElementById("eventsMapLegend").classList.toggle("hidden", mode !== "map");
+  document.getElementById("eventsMapWrap").classList.toggle("hidden", mode !== "map");
+  document.getElementById("eventsGrid").classList.toggle("hidden", mode === "map");
+  const loadMore = document.getElementById("loadMoreWrap");
+  if (loadMore && mode === "map") loadMore.classList.add("hidden");
+  if (mode === "map") {
+    await ensureLeaflet().catch(() => showToast("Map needs a connection to load."));
+    renderEvents(true);
+  } else {
+    renderEvents(true);
+  }
+}
+
+async function setLightsViewMode(mode) {
+  lightsViewMode = mode;
+  const listBtn = document.getElementById("lgListBtn");
+  const mapBtn = document.getElementById("lgMapBtn");
+  listBtn.classList.toggle("active", mode === "list");
+  listBtn.setAttribute("aria-pressed", String(mode === "list"));
+  mapBtn.classList.toggle("active", mode === "map");
+  mapBtn.setAttribute("aria-pressed", String(mode === "map"));
+  document.getElementById("lightsMapLegend").classList.toggle("hidden", mode !== "map");
+  document.getElementById("lightsMapWrap").classList.toggle("hidden", mode !== "map");
+  document.getElementById("lightsContainer").classList.toggle("hidden", mode === "map");
+  if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderLightsMap(); }
+}
+
+function renderEventsMap(filteredEvents) {
+  if (typeof L === "undefined") return;
+  if (!eventsMap) {
+    eventsMap = L.map("eventsMapWrap").setView([28.5383, -81.3792], 10);
+    L.tileLayer(getTileUrl(), { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 }).addTo(eventsMap);
+    eventsLayer = (typeof L.markerClusterGroup === "function")
+      ? L.markerClusterGroup({
+          maxClusterRadius: 42,
+          spiderfyOnMaxZoom: true,
+          showCoverageOnHover: false,
+          iconCreateFunction: (cluster) => {
+            const count = cluster.getChildCount();
+            const cls = count >= 15 ? "holiday-cluster large" : "holiday-cluster";
+            const sz = count >= 15 ? 44 : 38;
+            return L.divIcon({
+              html: `<span>${count}</span>`,
+              className: cls,
+              iconSize: L.point(sz, sz)
+            });
+          }
+        }).addTo(eventsMap)
+      : L.layerGroup().addTo(eventsMap);
+  }
+  setTimeout(() => eventsMap.invalidateSize(), 60);
+  eventsLayer.clearLayers();
+
+  filteredEvents.forEach((ev, idx) => {
+    const [baseLat, baseLon] = getEventCoords(ev);
+    const jitterLat = baseLat + ((idx % 7) - 3) * 0.0028;
+    const jitterLon = baseLon + ((Math.floor(idx / 7) % 7) - 3) * 0.0028;
+    const badge = getPriceBadge(ev).text;
+    const isSaved = savedIds.includes(ev.ID);
+    const popup = `
+      <div style="min-width:190px;">
+        <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(ev.Title)}</div>
+        <div style="font-size:11px; color:#4B5751; margin-bottom:4px;">${esc(ev.City)} • ${badge} • ${esc(formatFriendlyDateRange(ev.Start_Date, ev.End_Date))}</div>
+        <div style="font-size:11px; margin-bottom:7px;">☕ ${esc(getTreatSpot(ev))}</div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          <a href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Official Info ↗</a>
+          <button type="button" class="map-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">${isSaved ? '✓ Saved' : '+ Save'}</button>
+        </div>
+      </div>`;
+    L.circleMarker([jitterLat, jitterLon], {
+      radius: 8,
+      fillColor: badge === "FREE" ? "#10B981" : "#F59E0B",
+      color: "#FFFFFF",
+      weight: 2,
+      fillOpacity: 0.92
+    }).bindPopup(popup).addTo(eventsLayer);
+  });
+}
+
+function focusLightRouteOnMap(cluster) {
+  activeLightMapCluster = cluster;
+  document.querySelectorAll("#lightsMapLegend .route-legend-btn").forEach(b => {
+    const isAct = b.dataset.cluster === cluster;
+    b.classList.toggle("active", isAct);
+    b.setAttribute("aria-pressed", String(isAct));
+  });
+  if (!lightsMap) return;
+  if (cluster === "ALL") {
+    const allPts = Object.values(lightRouteBounds).flat();
+    if (allPts.length) lightsMap.fitBounds(allPts, { padding: [26, 26], maxZoom: 12 });
+  } else if (lightRouteBounds[cluster] && lightRouteBounds[cluster].length) {
+    lightsMap.fitBounds(lightRouteBounds[cluster], { padding: [36, 36], maxZoom: 13 });
+  }
+}
+
+function renderLightsMap() {
+  if (typeof L === "undefined") return;
+  if (!lightsMap) {
+    lightsMap = L.map("lightsMapWrap").setView([28.58, -81.38], 10);
+    L.tileLayer(getTileUrl(), { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 }).addTo(lightsMap);
+    lightsLayer = L.layerGroup().addTo(lightsMap);
+  }
+  setTimeout(() => lightsMap.invalidateSize(), 60);
+  lightsLayer.clearLayers();
+  lightRouteBounds = {};
+
+  const groups = {};
+  getFilteredLights().forEach(item => {
+    const key = item.Cluster_Name || "Central Florida Displays";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+
+  const clusterEntries = Object.entries(groups);
+  const legendEl = document.getElementById("lightsMapLegend");
+  if (legendEl) {
+    const shortRouteLabel = name => name.replace(/^Route\s+([A-Z]):\s*/i, "$1: ").replace(/\s*\(.*$/, "").split(",")[0].trim();
+    legendEl.innerHTML =
+      `<button type="button" class="route-legend-btn ${activeLightMapCluster === 'ALL' ? 'active' : ''}" data-cluster="ALL" aria-pressed="${activeLightMapCluster === 'ALL'}" onclick="focusLightRouteOnMap('ALL')">All Routes</button>` +
+      clusterEntries.map(([cluster], cIdx) => {
+        const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
+        const isAct = activeLightMapCluster === cluster;
+        return `<button type="button" class="route-legend-btn ${isAct ? 'active' : ''}" data-cluster="${esc(cluster)}" aria-pressed="${isAct}" onclick="focusLightRouteOnMap('${jsArg(cluster)}')"><span class="legend-dot" style="background:${color};margin-right:0;"></span>${esc(shortRouteLabel(cluster))}</button>`;
+      }).join("");
+  }
+
+  clusterEntries.forEach(([cluster, unsortedStops], cIdx) => {
+    const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
+    const stops = sortStops(unsortedStops);
+    const pts = [];
+    stops.forEach((s, idx) => {
+      const [baseLat, baseLon] = getLightCoords(s);
+      const jitterLat = baseLat + ((idx % 5) - 2) * 0.004;
+      const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.004;
+      pts.push([jitterLat, jitterLon]);
+      const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
+      const fmSynced = isFmSyncedLight(s);
+      const popup = `
+        <div style="min-width:185px;">
+          <div style="font-size:10px; font-weight:800; color:${color}; text-transform:uppercase; margin-bottom:2px;">${esc(cluster)} • Stop #${idx + 1}</div>
+          <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
+          <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
+          <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
+          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
+        </div>`;
+      L.circleMarker([jitterLat, jitterLon], {
+        radius: 8,
+        fillColor: color,
+        color: "#FFFFFF",
+        weight: 2,
+        fillOpacity: 0.94
+      }).bindPopup(popup).addTo(lightsLayer);
+    });
+    lightRouteBounds[cluster] = pts;
+    if (pts.length >= 2) {
+      L.polyline(pts, {
+        color,
+        weight: 3,
+        opacity: 0.72,
+        dashArray: "6 6"
+      }).addTo(lightsLayer);
+    }
+  });
+}
+
+function switchView(view, btn) {
+  document.querySelectorAll(".dock-btn").forEach(b => {
+    b.classList.remove("active");
+    b.removeAttribute("aria-current");
+  });
+  const activeBtn = btn || document.getElementById("dock-" + view);
+  if (activeBtn) {
+    activeBtn.classList.add("active");
+    activeBtn.setAttribute("aria-current", "page");
+  }
+  ["events", "lights", "plan"].forEach(v => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+  });
+  if (view === "plan") renderPlan();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setVibe(vibe) {
+  activeVibe = (vibe !== "ALL" && activeVibe === vibe) ? "ALL" : vibe;
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function toggleShowPast() {
+  showPast = !showPast;
+  syncFilterControlsUI();
+  renderEvents();
+}
+
+function clearAllFilters() {
+  activeVibe = "ALL";
+  showPast = false;
+  selectedDate = "";
+  activeSort = "smart";
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+    filterFlags[k] = false;
+  });
+  if (nearMeActive) {
+    nearMeActive = false;
+    userAreaLabel = "";
+  }
+  document.getElementById("searchInput").value = "";
+  document.getElementById("zoneFilter").value = "ALL";
+  syncFilterControlsUI();
+  setVibe("ALL");
+}
+
+function buildEventCardHtml(ev) {
+  const statusInfo = formatStatusLabel(ev);
+  const priceBadge = getPriceBadge(ev);
+  const indoor = isIndoorFriendly(ev);
+  const concert = isConcertEvent(ev);
+  const santa = isSantaEvent(ev);
+  const sponsorLabel = getSponsorLabel(ev);
+  const giveBackNote = getGiveBackNote(ev);
+  const photoSpot = isPhotoSpot(ev);
+  const isSaved = savedIds.includes(ev.ID);
+  const friendlyDates = formatFriendlyDateRange(ev.Start_Date, ev.End_Date);
+  const distMi = getEventDistanceMiles(ev);
+  const treatSpot = getTreatSpot(ev);
+  const banner = getBannerMeta(ev);
+  const validPhoto = safePhotoUrl(ev.Photo_URL);
+
+  const mapsQuery = encodeURIComponent(`${ev.Title} ${ev.City} FL`);
+  const mapsDirUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+  const uberUrl = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${mapsQuery}`;
+  const lyftUrl = `https://ride.lyft.com/ridetype?destination[address]=${mapsQuery}`;
+  const vibeSearchQuery = encodeURIComponent(`${ev.Title.replace(/\(.*?\)/g, "").trim()} ${ev.City}`);
+  const tiktokUrl = `https://www.tiktok.com/search?q=${vibeSearchQuery}`;
+  const igUrl = `https://www.instagram.com/explore/search/keyword/?q=${vibeSearchQuery}`;
+
+  const mediaInner = validPhoto
+    ? `<img class="card-photo" src="${validPhoto}" alt="${esc(ev.Title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handlePhotoError(this, '${banner.cls}', '${banner.icon}', '${banner.label}', '${jsArg(ev.Photo_URL)}')" />`
+    : `<div class="fallback-banner ${banner.cls}"><span class="fallback-icon">${banner.icon}</span><span class="fallback-label">${banner.label}</span></div>`;
+
+  const lightboxAttr = validPhoto
+    ? `onclick="openPhotoLightbox('${jsArg(validPhoto)}', '${jsArg(ev.Title)}', '${jsArg(ev.City + ' • ' + friendlyDates)}')"`
+    : "";
+
+  const liveBadge = getLiveTimeBadge(ev);
+  const sensory = isSensoryFriendly(ev);
+  const parade = isParadeEvent(ev);
+  const boatParade = isBoatParade(ev);
+  const faith = isFaithEvent(ev);
+  const freeParking = (ev.Parking_Details || "").toLowerCase().includes("free");
+
+  const canceled = isCanceledEvent(ev);
+  const paused = isPausedEvent(ev);
+  const isLiveGlow = !canceled && !paused && ((liveBadge && (liveBadge.cls === "pill-open-now" || liveBadge.cls === "pill-closing-soon")) || statusInfo.label === "🔥 Happening today");
+  const cardStateCls = canceled ? "is-canceled-card" : paused ? "is-paused-card" : isLiveGlow ? "is-live-card" : "";
+  const statusNoticeHtml = canceled
+    ? `<div class="cancel-alert-banner" role="alert">🚫 <strong>EVENT CANCELED:</strong> ${esc(ev.Insider_Tip)}</div>`
+    : paused
+    ? `<div class="pause-alert-banner" role="status">⚠️ <strong>TEMPORARILY PAUSED:</strong> ${esc(ev.Insider_Tip)}</div>`
+    : "";
+
+  // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
+  const mediaPills = [];
+  if (sponsorLabel) mediaPills.push(`<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>`);
+  if (santa) mediaPills.push('<span class="pill pill-santa">🎅 Santa</span>');
+  if (parade) mediaPills.push(boatParade ? '<span class="pill pill-parade">⛵ Boat Parade</span>' : '<span class="pill pill-parade">🎺 Parade</span>');
+  if (concert) mediaPills.push('<span class="pill pill-concert">🎵 Concert</span>');
+  if (faith) mediaPills.push('<span class="pill pill-faith">✝️ Faith &amp; Nativity</span>');
+  if (photoSpot) mediaPills.push('<span class="pill pill-photo">📸 Photo spot</span>');
+  if (indoor) mediaPills.push('<span class="pill pill-indoor">☔ Indoor</span>');
+  const visibleMediaPills = mediaPills.slice(0, 2);
+  const overflowPills = mediaPills.slice(2);
+
+  const metaPills = [];
+  if (!canceled && !paused && liveBadge) metaPills.push(`<span class="pill ${liveBadge.cls}">${liveBadge.text}</span>`);
+  if (isOpenLate(ev)) metaPills.push('<span class="pill pill-late">🌃 Open late</span>');
+  else if (isBedtimeFriendly(ev)) metaPills.push('<span class="parking-mini">🌙 Bedtime-friendly</span>');
+  if (isFreeTreatsEvent(ev)) metaPills.push('<span class="pill pill-treats">🍪 Free treats</span>');
+  const crowdBadge = getCrowdBadge(ev);
+  if (crowdBadge) metaPills.push(`<span class="pill ${crowdBadge.cls}">${crowdBadge.text}</span>`);
+  if (freeParking) metaPills.push('<span class="parking-mini">🅿️ Free parking</span>');
+  if (isNoCarNeeded(ev)) metaPills.push('<span class="pill pill-nocar">🚆 No car</span>');
+  if (isSchoolBreakEvent(ev)) metaPills.push('<span class="pill pill-break">🎒 School break</span>');
+  if (sensory) metaPills.push('<span class="pill pill-sensory">🧩 Sensory</span>');
+  const visibleMetaPills = metaPills.slice(0, 3);
+  overflowPills.push(...metaPills.slice(3));
+
+  return `
+    <article class="event-card ${cardStateCls}" data-event-id="${esc(ev.ID)}">
+      <${validPhoto ? 'button type="button" class="card-media-btn"' : 'div'} ${lightboxAttr}>
+      <div class="card-media ${validPhoto ? 'has-photo' : ''}">
+        ${mediaInner}
+        <div class="card-media-scrim"></div>
+        <div class="media-overlay-top">
+          <div class="media-overlay-left">
+            <span class="price-badge ${priceBadge.cls}">${priceBadge.text}</span>
+            ${!(liveBadge && statusInfo.label === "Opening soon") ? `<span class="pill ${statusInfo.cls}">${esc(statusInfo.label)}</span>` : ''}
+          </div>
+          <div class="media-overlay-right">
+            ${distMi !== null ? `<span class="dist-badge">~${Math.round(distMi)} mi</span>` : ''}
+          </div>
+        </div>
+        <div class="media-overlay-bottom">
+          <div class="media-overlay-left">
+            ${visibleMediaPills.join("")}
+          </div>
+          ${validPhoto ? '<span class="zoom-hint">🔍 Tap photo</span>' : ''}
+        </div>
+      </div>
+      </${validPhoto ? 'button' : 'div'}>
+      <div class="card-body">
+        ${visibleMetaPills.length ? `<div class="quick-meta-row">${visibleMetaPills.join("")}</div>` : ''}
+        <h3 class="event-title">${esc(ev.Title)}</h3>
+        <div class="event-city-date">📍 ${esc(ev.City)} • ${esc(friendlyDates)}</div>
+        ${statusNoticeHtml}
+
+        <div class="price-hours-box">
+          <div class="ph-line"><strong>Price:</strong> <span>${esc(ev.Admission_Cost)}</span></div>
+          <div class="ph-line"><strong>Hours / Best:</strong> <span>${esc(ev.Best_Time)}</span></div>
+        </div>
+
+        <details class="insider-drawer">
+          <summary><span>🅿️ Parking, directions &amp; tips</span><span>▾</span></summary>
+          <div class="drawer-body">
+            ${overflowPills.length ? `<div class="extra-tags-line">${overflowPills.join("")}</div>` : ''}
+            <div><strong>Parking:</strong> ${esc(ev.Parking_Details)}</div>
+            <div><strong>Tip:</strong> ${esc(ev.Insider_Tip)}</div>
+            <div class="treat-line"><strong>☕ Cocoa &amp; Treat nearby:</strong> ${esc(treatSpot)}</div>
+            ${giveBackNote ? `<div class="giveback-line"><strong>🎁 Community Give-Back:</strong> ${esc(giveBackNote)}</div>` : ''}
+            <div class="ride-links">
+              <a class="ride-chip" href="${mapsDirUrl}" target="_blank" rel="noopener">🗺️ Directions ↗</a>
+              <a class="ride-chip" href="${uberUrl}" target="_blank" rel="noopener">🚗 Uber ↗</a>
+              <a class="ride-chip" href="${lyftUrl}" target="_blank" rel="noopener">🚘 Lyft ↗</a>
+            </div>
+          </div>
+        </details>
+
+        <div class="card-vibe-row" aria-label="Preview real videos on social media">
+          <span class="card-vibe-label">👀 Vibe check:</span>
+          <a class="vibe-pill-btn tiktok" href="${tiktokUrl}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
+          <a class="vibe-pill-btn ig" href="${igUrl}" target="_blank" rel="noopener">📸 IG Reels ↗</a>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-save ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">
+            ${isSaved ? '✓ Saved' : '+ Save'}
+          </button>
+          <button class="btn btn-link" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="Add to calendar" title="Add to Calendar">📅 Cal</button>
+          <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="Share event" title="Share event">
+            <svg class="share-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <a class="btn btn-link" href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener">Info ↗</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+let searchDebounceTimer = null;
+function debouncedRenderEvents() {
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(() => renderEvents(false), 150);
+}
+
+function showMoreEvents() {
+  visibleEventsLimit += EVENTS_PAGE_SIZE;
+  renderEvents(true);
+}
+
+function showAllEvents() {
+  visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+  renderEvents(true);
+}
+
+const CAT_LABELS = {
+  PARADES: "🎺 Parades",
+  FAITH: "✝️ Faith & Nativity",
+  CONCERTS: "🎵 Concerts",
+  SANTA: "🎅 Santa",
+  SNOW: "❄️ Snow",
+  FRIENDS: "👯 With friends",
+  PICS: "📸 Pics",
+  DATE: "💕 Date night",
+  SENSORY: "🧩 Sensory",
+  ADVENTHEALTH: "💙 AdventHealth"
+};
+
+function renderActiveFiltersStrip(q, zone) {
+  const strip = document.getElementById("activeFiltersStrip");
+  if (!strip) return;
+  const pills = [];
+  if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 Tonight <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.weekend) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('weekend')">🗓️ This Weekend <span aria-hidden="true">×</span></button>`);
+  if (selectedDate) pills.push(`<button class="af-pill" onclick="onDateFilterChange('')">📅 ${esc(formatShortDateLabel(selectedDate))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.free) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('free')">💸 Free <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.treats) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('treats')">🍪 Free treats <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 School break <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 Under $15 <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 Open late <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 No car <span aria-hidden="true">×</span></button>`);
+  if (nearMeActive) pills.push(`<button class="af-pill" onclick="toggleNearMe()">📍 ${esc(userAreaLabel || 'Near me')} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.indoor) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('indoor')">☔ Rainy day <span aria-hidden="true">×</span></button>`);
+  if (activeVibe !== "ALL" && CAT_LABELS[activeVibe]) {
+    pills.push(`<button class="af-pill" onclick="setVibe('ALL')">${CAT_LABELS[activeVibe]} <span aria-hidden="true">×</span></button>`);
+  }
+  if (zone !== "ALL") {
+    pills.push(`<button class="af-pill" onclick="document.getElementById('zoneFilter').value='ALL'; renderEvents();">🚗 ${esc(zone)} mins <span aria-hidden="true">×</span></button>`);
+  }
+  if (q) {
+    pills.push(`<button class="af-pill" onclick="document.getElementById('searchInput').value=''; syncFiltersToUrl(); renderEvents();">🔍 "${esc(q)}" <span aria-hidden="true">×</span></button>`);
+  }
+  if (showPast) {
+    pills.push(`<button class="af-pill" onclick="toggleShowPast()">Including past <span aria-hidden="true">×</span></button>`);
+  }
+
+  if (!pills.length) {
+    strip.classList.add("hidden");
+    strip.innerHTML = "";
+    return;
+  }
+  strip.classList.remove("hidden");
+  strip.innerHTML = `<span class="af-label">Showing:</span>${pills.join("")}<button class="af-clear" onclick="clearAllFilters()">Clear all</button>`;
+}
+
+function renderEvents(preserveLimit = false) {
+  if (!preserveLimit) visibleEventsLimit = EVENTS_PAGE_SIZE;
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const zone = document.getElementById("zoneFilter").value;
+  const pickedDateObj = selectedDate ? parseLocalDate(selectedDate) : null;
+
+  const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.weekend || !!selectedDate || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
+  syncFilterControlsUI();
+  renderActiveFiltersStrip(q, zone);
+
+  const filtered = allEvents.filter(ev => {
+    if (!showPast && !pickedDateObj && isPastEvent(ev)) return false;
+
+    const blob = `${ev.Title} ${ev.City} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip} ${ev.Parking_Details} ${ev.Sponsor || ""}`.toLowerCase();
+    if (q && !blob.includes(q)) return false;
+    if (zone !== "ALL" && !(ev.Drive_Zone || "").includes(zone)) return false;
+
+    if (pickedDateObj && !isHappeningOnDate(ev, pickedDateObj)) return false;
+    if (filterFlags.tonight && !isHappeningTonight(ev)) return false;
+    if (filterFlags.weekend && !isHappeningThisWeekend(ev)) return false;
+    if (filterFlags.free && (ev.Price_Tier || "").toLowerCase() !== "free") return false;
+    if (filterFlags.treats && !isFreeTreatsEvent(ev)) return false;
+    if (filterFlags.schoolbreak && !isSchoolBreakEvent(ev)) return false;
+    if (filterFlags.under15 && !isUnder15Event(ev)) return false;
+    if (filterFlags.late && !isOpenLate(ev)) return false;
+    if (filterFlags.nocar && !isNoCarNeeded(ev)) return false;
+    if (filterFlags.indoor && !isIndoorFriendly(ev)) return false;
+
+    if (activeVibe === "PARADES" && !isParadeEvent(ev)) return false;
+    if (activeVibe === "FAITH" && !isFaithEvent(ev)) return false;
+    if (activeVibe === "CONCERTS" && !isConcertEvent(ev)) return false;
+    if (activeVibe === "SANTA" && !isSantaEvent(ev)) return false;
+    if (activeVibe === "ADVENTHEALTH" && !isAdventHealthEvent(ev)) return false;
+    if (activeVibe === "SNOW" && !blob.includes("snow") && !blob.includes("ice!")) return false;
+    if (activeVibe === "FRIENDS" && !isWithFriendsEvent(ev)) return false;
+    if (activeVibe === "SENSORY" && !isSensoryFriendly(ev)) return false;
+    if (activeVibe === "PICS" && !isPhotoSpot(ev)) return false;
+    if (activeVibe === "DATE" && !blob.includes("date night")) return false;
+
+    return true;
+  });
+
+  const freeCount = filtered.filter(e => (e.Price_Tier || "").toLowerCase() === "free").length;
+  const noun = filtered.length === 1 ? "event" : "events";
+  document.getElementById("resultCount").textContent = `${filtered.length} ${noun} shown`;
+  document.getElementById("freeCounter").textContent = `${freeCount} free`;
+  const applyBtn = document.getElementById("filtersApplyBtn");
+  if (applyBtn) applyBtn.textContent = `Show ${filtered.length} ${noun}`;
+  const filtersEl = document.getElementById("filtersModal");
+  if (filtersEl && filtersEl.classList.contains("open")) updateFilterSheetCounts();
+
+  const activeToggleCount = ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0) + (selectedDate ? 1 : 0);
+  const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
+  document.getElementById("mainFeedHeading").textContent =
+    stacked ? "Matching events" :
+    selectedDate ? `📅 Events on ${formatShortDateLabel(selectedDate)}` :
+    filterFlags.weekend ? "🗓️ Happening this weekend" :
+    activeVibe === "ADVENTHEALTH" ? "💙 AdventHealth-Sponsored Holiday Events" :
+    activeVibe === "SANTA" ? "🎅 Photos with Santa" :
+    activeVibe === "PARADES" ? "🎺 Holiday Parades & Boat Parades" :
+    activeVibe === "FAITH" ? "✝️ Faith, Church & Nativity Events" :
+    activeVibe === "CONCERTS" ? "🎵 Christmas Concerts" :
+    activeVibe === "SENSORY" ? "🧩 Sensory-Friendly Holiday Events" :
+    activeVibe === "FRIENDS" ? "👯 Squad & Friends Hangouts" :
+    activeVibe === "SNOW" ? "❄️ Snow & Winter Fun" :
+    filterFlags.tonight ? "🌙 Happening tonight" :
+    filterFlags.free ? "💸 Free Holiday Events" :
+    filterFlags.treats ? "🍪 Free Treats, Cocoa & Food Events" :
+    filterFlags.schoolbreak ? "🎒 School Break Picks (Dec 19 – Jan 5)" :
+    filterFlags.under15 ? "💵 Budget Picks (Under $15)" :
+    filterFlags.late ? "🌃 Open Late (9 PM+)" :
+    filterFlags.nocar ? "🚆 No Car Needed (Transit & Walkable)" :
+    filterFlags.indoor ? "☔ Indoor & Rainy-Day Picks" :
+    hasActiveFilter ? "Matching events" : "All seasonal & upcoming events";
+
+  const grid = document.getElementById("eventsGrid");
+  const loadMore = document.getElementById("loadMoreWrap");
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:32px 16px; background:var(--surface); border:1px solid var(--border); border-radius:18px;">
+        <p style="font-weight:700; margin-bottom:6px;">No events match those filters</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Reset your search and filters to see everything happening in Central Florida.</p>
+        <button class="btn btn-gold" onclick="clearAllFilters()">Clear all filters</button>
+      </div>`;
+    if (loadMore) { loadMore.classList.add("hidden"); loadMore.innerHTML = ""; }
+    if (eventsViewMode === "map") renderEventsMap([]);
+    return;
+  }
+
+  if ((activeSort === "distance" || nearMeActive) && userLocation) {
+    filtered.sort((a, b) => (getEventDistanceMiles(a) ?? 999) - (getEventDistanceMiles(b) ?? 999));
+  } else if (activeSort === "free") {
+    filtered.sort((a, b) => {
+      const af = (a.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
+      const bf = (b.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
+      return (af - bf) || compareEventsSmart(a, b);
+    });
+  } else if (activeSort === "late") {
+    filtered.sort((a, b) => {
+      const al = isOpenLate(a) ? 0 : 1;
+      const bl = isOpenLate(b) ? 0 : 1;
+      return (al - bl) || compareEventsSmart(a, b);
+    });
+  } else {
+    filtered.sort(compareEventsSmart);
+  }
+  if (eventsViewMode === "map") {
+    renderEventsMap(filtered);
+  }
+
+  const slice = filtered.slice(0, visibleEventsLimit);
+  grid.innerHTML = slice.map((ev, idx) =>
+    buildEventCardHtml(ev).replace(
+      '<article class="event-card',
+      `<article class="event-card" style="--card-delay:${Math.min(idx, 12) * 20}ms;"`
+    )
+  ).join("");
+
+  if (loadMore) {
+    const remaining = filtered.length - slice.length;
+    if (remaining > 0 && eventsViewMode === "list") {
+      const nextBatch = Math.min(EVENTS_PAGE_SIZE, remaining);
+      loadMore.classList.remove("hidden");
+      loadMore.innerHTML = `
+        <span class="load-more-meta">Showing ${slice.length} of ${filtered.length} ${noun}</span>
+        <div class="load-more-actions">
+          <button type="button" class="btn btn-gold" onclick="showMoreEvents()">Show ${nextBatch} more</button>
+          <button type="button" class="btn btn-link" onclick="showAllEvents()">Show all (${filtered.length})</button>
+        </div>
+      `;
+    } else {
+      loadMore.classList.add("hidden");
+      loadMore.innerHTML = "";
+    }
+  }
+}
+
+let activeSpinMode = "ANY";
+let lastSpinId = "";
+
+function setSpinMode(mode) {
+  activeSpinMode = mode;
+  document.querySelectorAll(".spin-mode-btn").forEach(b => {
+    const isAct = b.id === "spinMode-" + mode;
+    b.classList.toggle("active", isAct);
+    b.setAttribute("aria-pressed", String(isAct));
+  });
+  surpriseMe(true);
+}
+
+function surpriseMe(keepOpen = false) {
+  triggerHaptic(20);
+  const upcoming = allEvents.filter(e => !isPastEvent(e) && !isCanceledEvent(e) && !isPausedEvent(e));
+  const isFree = e => (e.Price_Tier || "").toLowerCase() === "free";
+  const wetNight = isRainingNow || tonightRainChance >= 40;
+  const preferIndoor = list => {
+    if (!wetNight) return list;
+    const dry = list.filter(isIndoorFriendly);
+    return dry.length ? dry : list;
+  };
+
+  let pool = upcoming;
+  let title = "🎲 Vibe Spinner";
+  let tagText = "";
+
+  if (activeSpinMode === "SQUAD") {
+    pool = preferIndoor(upcoming.filter(isWithFriendsEvent));
+    title = "👯 Squad Night Pick";
+    tagText = "SQUAD VIBE";
+  } else if (activeSpinMode === "DATE") {
+    pool = preferIndoor(upcoming.filter(e => `${e.Audience_Vibe} ${e.Title} ${e.Category}`.toLowerCase().includes("date night")));
+    title = "💕 Cute Date Pick";
+    tagText = "DATE NIGHT";
+  } else if (activeSpinMode === "BROKE") {
+    pool = preferIndoor(upcoming.filter(isFree));
+    title = "💸 Broke & Free Pick";
+    tagText = "";
+  } else if (activeSpinMode === "LATE") {
+    pool = preferIndoor(upcoming.filter(isOpenLate));
+    title = "🌃 Open Late Pick";
+    tagText = "OPEN LATE (9 PM+)";
+  } else {
+    pool = preferIndoor(upcoming.filter(e => isFree(e) && isHappeningTonight(e)));
+    title = wetNight ? "☔ Tonight's Free Rainy-Day Pick" : "🎲 Tonight's Surprise Pick";
+    tagText = "TONIGHT";
+    if (!pool.length) {
+      pool = preferIndoor(upcoming.filter(isFree));
+      tagText = "";
+    }
+  }
+
+  if (!pool.length) {
+    pool = preferIndoor(upcoming);
+    tagText = "";
+  }
+  if (!pool.length) {
+    showToast("No upcoming events to pick from right now.");
+    return;
+  }
+
+  // Avoid repeating the exact same card twice in a row when spinning
+  const choices = pool.length > 1 ? pool.filter(e => e.ID !== lastSpinId) : pool;
+  const pick = choices[Math.floor(Math.random() * choices.length)];
+  lastSpinId = pick.ID;
+
+  const isSaved = savedIds.includes(pick.ID);
+  const mapsQuery = encodeURIComponent(`${pick.Title} ${pick.City} FL`);
+  const vibeSearchQuery = encodeURIComponent(`${pick.Title.replace(/\(.*?\)/g, "").trim()} ${pick.City}`);
+  const priceBadge = getPriceBadge(pick);
+  document.getElementById("surpriseModalTitle").textContent = title;
+
+  document.getElementById("surpriseContent").innerHTML = `
+    <div class="spin-card-anim">
+      <div style="margin-bottom:12px;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <span class="price-badge ${priceBadge.cls}">${esc(priceBadge.text)}</span>
+          ${tagText ? `<span class="pill pill-season">${esc(tagText)}</span>` : ''}
+          ${isOpenLate(pick) ? '<span class="pill pill-late">🌃 Open late</span>' : ''}
+          ${isNoCarNeeded(pick) ? '<span class="pill pill-nocar">🚆 No car</span>' : ''}
+        </div>
+        <h4 style="font-family:'Fraunces',serif; font-size:1.3rem; margin-bottom:4px;">${esc(pick.Title)}</h4>
+        <div style="font-size:0.84rem; color:var(--pine); font-weight:700; margin-bottom:8px;">📍 ${esc(pick.City)} • ${esc(formatFriendlyDateRange(pick.Start_Date, pick.End_Date))}</div>
+        <div style="font-size:0.83rem; background:var(--surface-soft); padding:10px 12px; border-radius:12px; margin-bottom:10px; display:grid; gap:4px;">
+          <div><strong>Price:</strong> ${esc(pick.Admission_Cost)}</div>
+          <div><strong>Hours / Best:</strong> ${esc(pick.Best_Time)}</div>
+          <div><strong>Parking:</strong> ${esc(pick.Parking_Details)}</div>
+          <div style="color:var(--amber-text);"><strong>Tip:</strong> ${esc(pick.Insider_Tip)}</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${isSaved
+          ? `<button class="btn btn-save saved" onclick="closeModal('surpriseModal')">✓ Already in Lineup</button>`
+          : `<button class="btn btn-save" onclick="toggleSave('${jsArg(pick.ID)}', this); closeModal('surpriseModal');">+ Save</button>`}
+        <a class="vibe-pill-btn tiktok" href="https://www.tiktok.com/search?q=${vibeSearchQuery}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
+        <a class="vibe-pill-btn ig" href="https://www.instagram.com/explore/search/keyword/?q=${vibeSearchQuery}" target="_blank" rel="noopener">📸 IG ↗</a>
+        <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">🗺️ Go ↗</a>
+        <button class="btn btn-gold" onclick="surpriseMe(true)">🎲 Spin Again</button>
+      </div>
+    </div>
+  `;
+  if (!keepOpen) openModal("surpriseModal");
+}
+
+// Google Maps honors only ~3 waypoints on phones, so long loops are split into legs of up to 4 stops.
+const MAX_STOPS_PER_LEG = 4;
+
+function getStopOrder(stop) {
+  const n = parseInt(String(stop.Best_Order_Stop || "").replace(/\D/g, ""), 10);
+  return Number.isFinite(n) ? n : 999;
+}
+
+function sortStops(stops) {
+  return stops
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => (getStopOrder(a.s) - getStopOrder(b.s)) || (a.i - b.i))
+    .map(x => x.s);
+}
+
+// Turn sheet addresses into something Google can route to while keeping the city:
+//   "4424 & 4564 New Broad St, Orlando, FL"          -> "4424 New Broad St, Orlando, FL"
+//   "3640 Oak Vista Ln & 1752 W Cheryl Dr, Winter Park" -> "3640 Oak Vista Ln, Winter Park"
+//   "Wekiva Blvd & Fox Hunt Trl, Longwood, FL"         -> unchanged (Google resolves intersections)
+function routableAddress(addr) {
+  const a = String(addr || "").trim();
+  const m = a.match(/^([^&,]+?)\s*&\s*([^,]+)(,.*)?$/);
+  if (!m) return a;
+  const left = m[1].trim(), right = m[2].trim(), tail = m[3] || "";
+  if (/^\d+$/.test(left)) return `${left} ${right.replace(/^\d+\s+/, "")}${tail}`;
+  if (/^\d+\s/.test(left)) return `${left}${tail}`;
+  return a;
+}
+
+function buildClusterRouteLegs(sortedStops) {
+  const addrs = sortedStops.map(s => routableAddress(s.Street_Address)).filter(Boolean);
+  if (addrs.length <= 1) {
+    return [{ from: 1, to: 1, url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addrs[0] || "Orlando FL")}` }];
+  }
+  const legs = [];
+  for (let i = 0; i < addrs.length; i += MAX_STOPS_PER_LEG) {
+    const chunk = addrs.slice(i, i + MAX_STOPS_PER_LEG);
+    let url;
+    if (chunk.length === 1) {
+      url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(chunk[0])}&travelmode=driving`;
+    } else {
+      const destination = encodeURIComponent(chunk[chunk.length - 1]);
+      const waypoints = chunk.slice(0, -1).map(a => encodeURIComponent(a)).join("%7C");
+      url = `https://www.google.com/maps/dir/?api=1&destination=${destination}&waypoints=${waypoints}&travelmode=driving`;
+    }
+    legs.push({ from: i + 1, to: i + chunk.length, url });
+  }
+  return legs;
+}
+
+function getCompletedClusters() {
+  const groups = {};
+  allLights.forEach(item => {
+    const key = item.Cluster_Name || "Central Florida Displays";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+  return Object.entries(groups)
+    .filter(([_, stops]) => stops.length > 0 && stops.every(s => stampedStops.includes(s.Route_ID)))
+    .map(([cluster]) => cluster);
+}
+
+function toggleStamp(routeId, clusterName, btnEl = null) {
+  const already = stampedStops.includes(routeId);
+  const beforeComplete = getCompletedClusters().includes(clusterName);
+  let cx = null, cy = null;
+  if (!already && btnEl && typeof btnEl.getBoundingClientRect === "function") {
+    const rect = btnEl.getBoundingClientRect();
+    cx = rect.left + rect.width / 2;
+    cy = rect.top + rect.height / 2;
+  }
+  stampedStops = already ? stampedStops.filter(x => x !== routeId) : [...stampedStops, routeId];
+  store.set("cfl_stamped_stops_2026", JSON.stringify(stampedStops));
+  triggerHaptic(15);
+  renderLights();
+
+  const afterComplete = getCompletedClusters().includes(clusterName);
+  if (!beforeComplete && afterComplete) {
+    fireConfetti(null, null, 56);
+    showToast(`🏆 Route Complete: ${clusterName}! Badge unlocked for your Story Card.`);
+  } else if (!already) {
+    fireConfetti(cx, cy, 22);
+  }
+}
+
+let fmOnlyActive = false;
+let favLightsOnlyActive = false;
+let favoriteLights = store.getJSON("cfl_fav_lights_2026", []);
+
+function isFmSyncedLight(stop) {
+  const fm = String(stop.FM_Radio_Station || "").toLowerCase();
+  return fm.includes("fm") || fm.includes("synced");
+}
+
+function toggleFmOnly() {
+  fmOnlyActive = !fmOnlyActive;
+  const btn = document.getElementById("toggle-FMONLY");
+  if (btn) {
+    btn.classList.toggle("active", fmOnlyActive);
+    btn.setAttribute("aria-pressed", String(fmOnlyActive));
+  }
+  renderLights();
+  if (lightsViewMode === "map") renderLightsMap();
+}
+
+function toggleFavLightsOnly() {
+  favLightsOnlyActive = !favLightsOnlyActive;
+  const btn = document.getElementById("toggle-FAVLIGHTS");
+  if (btn) {
+    btn.classList.toggle("active", favLightsOnlyActive);
+    btn.setAttribute("aria-pressed", String(favLightsOnlyActive));
+  }
+  renderLights();
+  if (lightsViewMode === "map") renderLightsMap();
+}
+
+function toggleFavLight(routeId) {
+  if (!routeId) return;
+  const already = favoriteLights.includes(routeId);
+  favoriteLights = already ? favoriteLights.filter(x => x !== routeId) : [...favoriteLights, routeId];
+  store.set("cfl_fav_lights_2026", JSON.stringify(favoriteLights));
+  triggerHaptic(12);
+  renderLights();
+  if (lightsViewMode === "map") renderLightsMap();
+  if (!already) showToast("⭐ Saved to favorite displays for next year!");
+}
+
+function getFilteredLights() {
+  return allLights.filter(s => {
+    if (fmOnlyActive && !isFmSyncedLight(s)) return false;
+    if (favLightsOnlyActive && !favoriteLights.includes(s.Route_ID)) return false;
+    return true;
+  });
+}
+
+function renderLightsSummary() {
+  const banner = document.getElementById("lightsSummaryBanner");
+  if (!banner) return;
+  const totalStops = allLights.length;
+  const totalStamped = allLights.filter(s => stampedStops.includes(s.Route_ID)).length;
+  const totalRoutes = new Set(allLights.map(s => s.Cluster_Name || "Central Florida Displays")).size;
+  const completedRoutes = getCompletedClusters().length;
+  const favCount = allLights.filter(s => favoriteLights.includes(s.Route_ID)).length;
+  const pct = totalStops ? Math.round((totalStamped / totalStops) * 100) : 0;
+
+  const favBtn = document.getElementById("toggle-FAVLIGHTS");
+  if (favBtn) {
+    favBtn.innerHTML = `<span aria-hidden="true">⭐</span> Favorites${favCount ? ` (${favCount})` : ""}`;
+  }
+
+  banner.innerHTML = `
+    <div class="lights-summary-top">
+      <div class="lights-summary-stats">
+        <span>🎄 <span class="stat-accent">${totalStamped}/${totalStops}</span> displays stamped</span>
+        <span>🏆 <span class="stat-accent">${completedRoutes}/${totalRoutes}</span> routes complete</span>
+        <span>⭐ <span class="stat-accent">${favCount}</span> favorite${favCount === 1 ? "" : "s"}</span>
+      </div>
+      <span style="font-size:0.76rem; font-weight:800; color:var(--amber-text);">${pct}% season progress</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+  `;
+}
+
+function renderLights() {
+  renderLightsSummary();
+  const container = document.getElementById("lightsContainer");
+  const filtered = getFilteredLights();
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div class="route-card" style="text-align:center; padding:28px 16px;">
+        <p style="font-weight:700; margin-bottom:6px;">${favLightsOnlyActive ? "No favorite displays starred yet" : "No displays match those filters"}</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${favLightsOnlyActive ? "Tap the ☆ star on any house you love to save it for next year's route." : "Turn off the active filter to view all neighborhood light routes."}</p>
+        <button class="btn btn-gold" onclick="if(fmOnlyActive) toggleFmOnly(); if(favLightsOnlyActive) toggleFavLightsOnly();">Show all displays</button>
+      </div>`;
+    return;
+  }
+
+  const groups = {};
+  filtered.forEach(item => {
+    const key = item.Cluster_Name || "Central Florida Displays";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+
+  container.innerHTML = Object.entries(groups).map(([cluster, unsortedStops]) => {
+    const stops = sortStops(unsortedStops);
+    const legs = buildClusterRouteLegs(stops);
+    const routeButtons = legs.length === 1
+      ? `<a class="btn btn-route" href="${esc(legs[0].url)}" target="_blank" rel="noopener">🗺️ Start ${stops.length}-Stop Route ↗</a>`
+      : legs.map((leg, i) => `<a class="btn btn-route" href="${esc(leg.url)}" target="_blank" rel="noopener">🗺️ ${i === 0 ? "Start" : "Then"} stops ${leg.from}–${leg.to} ↗</a>`).join("");
+    const visitedCount = stops.filter(s => stampedStops.includes(s.Route_ID)).length;
+    const pct = stops.length ? Math.round((visitedCount / stops.length) * 100) : 0;
+    const isComplete = stops.length > 0 && visitedCount === stops.length;
+
+    const nextStopIdx = stops.findIndex(s => !stampedStops.includes(s.Route_ID));
+    const nextStop = nextStopIdx >= 0 ? stops[nextStopIdx] : null;
+    const nextStopUrl = nextStop
+      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routableAddress(nextStop.Street_Address) || nextStop.Display_Name)}&travelmode=driving`
+      : "";
+    const nextStopBtn = nextStop
+      ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="Navigate to ${esc(nextStop.Display_Name)}">🧭 Next Stop (#${nextStopIdx + 1}) ↗</a>`
+      : "";
+
+    const stopsHtml = stops.map((s, idx) => {
+      const stamped = stampedStops.includes(s.Route_ID);
+      const fav = favoriteLights.includes(s.Route_ID);
+      const fmSynced = isFmSyncedLight(s);
+      return `
+        <div class="stop-row">
+          <div style="flex:1; min-width:210px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+              <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
+              <span class="fm-tuner ${fmSynced ? '' : 'visual-only'}">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
+            <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
+          </div>
+          <div class="stop-actions" style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="fav-light-btn ${fav ? 'favorited' : ''}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from favorites' : 'Star favorite display'}" title="${fav ? 'Remove favorite' : 'Favorite for next year'}" onclick="toggleFavLight('${jsArg(s.Route_ID)}')">
+              ${fav ? '★' : '☆'}
+            </button>
+            <button class="stamp-btn ${stamped ? 'stamped' : ''}" aria-pressed="${stamped}" onclick="toggleStamp('${jsArg(s.Route_ID)}', '${jsArg(cluster)}', this)">
+              ${stamped ? '✓ I was here 🎄' : 'Stamp visit'}
+            </button>
+            <a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''))}" target="_blank" rel="noopener">Map ↗</a>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="route-card">
+        <div class="route-head">
+          <div>
+            <div class="route-title">${esc(cluster)} ${isComplete ? '🏆' : ''}</div>
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${stops.length} stop${stops.length === 1 ? '' : 's'} in loop</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${nextStopBtn}${routeButtons}</div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>${isComplete ? '🏆 Route Complete!' : `${visitedCount}/${stops.length} stops visited 🎄`}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+        ${stopsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function getSavedEvents() {
+  return savedIds.map(id => allEvents.find(e => e.ID === id)).filter(Boolean);
+}
+
+function moveSavedEvent(id, delta) {
+  const idx = savedIds.indexOf(id);
+  const next = idx + delta;
+  if (idx < 0 || next < 0 || next >= savedIds.length) return;
+  const copy = [...savedIds];
+  [copy[idx], copy[next]] = [copy[next], copy[idx]];
+  savedIds = copy;
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+  renderPlan();
+}
+
+function renderPlan() {
+  const container = document.getElementById("planContainer");
+  const actionsEl = document.getElementById("planActions");
+  const routeLink = document.getElementById("planRouteLink");
+  const chosen = getSavedEvents();
+  if (actionsEl) actionsEl.classList.toggle("hidden", !chosen.length);
+
+  if (!chosen.length) {
+    if (routeLink) routeLink.classList.add("hidden");
+    container.innerHTML = `
+      <div class="route-card" style="text-align:center; padding:32px 16px;">
+        <p style="font-size:1rem; font-weight:700; margin-bottom:6px;">My Lineup is empty</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Tap <strong>+ Save</strong> on any event in Explore to build your night out and share a link with friends.</p>
+        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">Browse Events</button>
+      </div>`;
+    return;
+  }
+
+  if (routeLink) {
+    if (chosen.length >= 2) {
+      const stops = chosen.slice(0, 10).map(e => `${e.Title} ${e.City} FL`);
+      const dest = encodeURIComponent(stops[stops.length - 1]);
+      const waypoints = stops.slice(0, -1).map(s => encodeURIComponent(s)).join("%7C");
+      routeLink.href = `https://www.google.com/maps/dir/?api=1&destination=${dest}&waypoints=${waypoints}&travelmode=driving`;
+      routeLink.classList.remove("hidden");
+    } else {
+      routeLink.classList.add("hidden");
+    }
+  }
+
+  container.innerHTML = chosen.map((e, i) => {
+    const mapsQuery = encodeURIComponent(`${e.Title} ${e.City} FL`);
+    const reorderHtml = chosen.length > 1 ? `
+      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', -1)" aria-label="Move stop up" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', 1)" aria-label="Move stop down" title="Move down" ${i === chosen.length - 1 ? 'disabled' : ''}>↓</button>
+    ` : "";
+    return `
+      <div class="route-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div style="flex:1; min-width:210px;">
+          <span class="price-badge ${getPriceBadge(e).cls}" style="margin-bottom:6px; display:inline-block;">Stop #${i + 1} • ${getPriceBadge(e).text}</span>
+          <h3 style="font-family:'Fraunces',serif; font-size:1.12rem;">${esc(e.Title)}</h3>
+          <div style="font-size:0.82rem; color:var(--pine); font-weight:700;">📍 ${esc(e.City)} • ${esc(formatFriendlyDateRange(e.Start_Date, e.End_Date))}</div>
+          <div style="font-size:0.8rem; margin-top:4px;"><strong>Price:</strong> ${esc(e.Admission_Cost)} • <strong>Hours:</strong> ${esc(e.Best_Time)}</div>
+          <div style="font-size:0.8rem; margin-top:2px; color:var(--muted);"><strong>Parking:</strong> ${esc(e.Parking_Details)}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          ${reorderHtml}
+          <a class="vibe-pill-btn tiktok" href="https://www.tiktok.com/search?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
+          <a class="vibe-pill-btn ig" href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">📸 IG ↗</a>
+          <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">🗺️ Go ↗</a>
+          <button class="btn btn-link" onclick="toggleSave('${jsArg(e.ID)}'); renderPlan();">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleSave(id, btnEl = null) {
+  if (!id) return;
+  const wasEmpty = savedIds.length === 0;
+  const adding = !savedIds.includes(id);
+  savedIds = adding ? [...savedIds, id] : savedIds.filter(x => x !== id);
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+  triggerHaptic(adding ? 18 : 10);
+  if (adding) {
+    let cx = null, cy = null;
+    if (btnEl && typeof btnEl.getBoundingClientRect === "function") {
+      const rect = btnEl.getBoundingClientRect();
+      cx = rect.left + rect.width / 2;
+      cy = rect.top + rect.height / 2;
+    }
+    fireConfetti(cx, cy, wasEmpty ? 46 : 26);
+    if (wasEmpty) {
+      showToast("🎄 Saved to My Lineup! Tap Lineup below to share.");
+    } else {
+      showToast(`🎄 Saved! (${savedIds.length} in My Lineup)`);
+    }
+  }
+  updateBadges(adding);
+  syncSaveButtons(id, adding);
+}
+
+// Update only the affected Save buttons (grid + map popups) so open drawers, photos and scroll position stay put.
+function syncSaveButtons(id, isSaved) {
+  document.querySelectorAll("[data-save-id]").forEach(b => {
+    if (b.dataset.saveId !== id) return;
+    b.classList.toggle("saved", isSaved);
+    b.setAttribute("aria-pressed", String(isSaved));
+    b.textContent = isSaved ? "✓ Saved" : "+ Save";
+    if (isSaved) {
+      b.classList.remove("just-saved");
+      void b.offsetWidth;
+      b.classList.add("just-saved");
+    }
+  });
+}
+
+function updateBadges(animate = false) {
+  const badge = document.getElementById("savedBadge");
+  badge.textContent = savedIds.length;
+  if (animate) {
+    badge.classList.remove("bump");
+    void badge.offsetWidth;
+    badge.classList.add("bump");
+  }
+}
+
+function isInAppWebView() {
+  const ua = String(navigator.userAgent || "");
+  return /FBAN|FBAV|Instagram|TikTok|BytedanceWebview|LinkedInApp|Snapchat|Line\//i.test(ua);
+}
+
+function canUseNativeShare() {
+  return typeof navigator !== "undefined" && typeof navigator.share === "function" && window.isSecureContext && !isInAppWebView();
+}
+
+function canShareStoryFile(file) {
+  if (!file || !canUseNativeShare() || typeof navigator.canShare !== "function") return false;
+  try {
+    return !!navigator.canShare({ files: [file] });
+  } catch (e) {
+    return false;
+  }
+}
+
+async function shareEvent(id) {
+  const ev = allEvents.find(e => e.ID === id);
+  if (!ev) return;
+  const shareUrl = `${APP_URL}?event=${encodeURIComponent(ev.ID)}`;
+  const shareText = `🎄 Check out ${ev.Title} in ${ev.City} (${formatFriendlyDateRange(ev.Start_Date, ev.End_Date)}) — ${ev.Admission_Cost}!`;
+  if (canUseNativeShare()) {
+    try {
+      await navigator.share({ title: ev.Title, text: shareText, url: shareUrl });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  const ok = await copyText(`${shareText} ${shareUrl}`);
+  showToast(ok ? "📤 Event link copied to share!" : "Copy the link from your browser address bar.");
+}
+
+async function shareLineupLink() {
+  const chosen = getSavedEvents();
+  if (!chosen.length) {
+    showToast("Save at least one event to My Lineup first!");
+    return;
+  }
+  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
+  const text = `🎄 Here's my Central Florida Holiday Lineup (${chosen.length} stops) — tap to open:`;
+  if (canUseNativeShare()) {
+    try {
+      await navigator.share({ title: "My Holiday Lineup", text, url: link });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  const ok = await copyText(`${text} ${link}`);
+  showToast(ok ? "🔗 Preloaded lineup link copied! Send it to friends." : "Couldn't copy link automatically.");
+}
+
+async function copyGroupChatPoll() {
+  const chosen = getSavedEvents();
+  if (!chosen.length) {
+    showToast("Save at least one event to My Lineup first!");
+    return;
+  }
+  const nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"];
+  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
+  const lines = chosen.slice(0, 10).map((e, i) => {
+    const badge = getPriceBadge(e).text;
+    return `${nums[i] || (i + 1) + "."} ${e.Title} — ${e.City} (${formatFriendlyDateRange(e.Start_Date, e.End_Date)} • ${badge})`;
+  });
+  const text = `🎄 Holiday move? React or reply to vote:\n\n${lines.join("\n")}\n\nTap to see full details & directions:\n${link}`;
+  if (await copyText(text)) {
+    showToast("🗳️ Group chat poll copied! Drop it in iMessage, Snap, or Discord.");
+  } else if (canUseNativeShare()) {
+    try { await navigator.share({ title: "Vote on our Holiday Lineup", text }); } catch (e) {}
+  } else {
+    showToast("Couldn't copy automatically — try again.");
+  }
+}
+
+async function copyPlanText() {
+  const chosen = getSavedEvents();
+  if (!chosen.length) {
+    showToast("Save at least one event to My Lineup first!");
+    return;
+  }
+  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
+  const text = "🎄 My Central Florida Holiday Lineup (2026):\n\n" + chosen.map((e, i) =>
+    `${i + 1}. ${e.Title} (${e.City} • ${formatFriendlyDateRange(e.Start_Date, e.End_Date)})\n   • Price: ${e.Admission_Cost}\n   • Hours: ${e.Best_Time}\n   • Parking: ${e.Parking_Details}`
+  ).join("\n\n") + `\n\nOpen this lineup: ${link}`;
+
+  if (await copyText(text)) {
+    showToast("📋 Lineup copied! Paste it into your group chat.");
+  } else if (canUseNativeShare()) {
+    try { await navigator.share({ title: "My Holiday Lineup", text }); } catch (e) {}
+  } else {
+    showToast("Couldn't copy automatically — try again.");
+  }
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  if (typeof ctx.roundRect === "function") { ctx.roundRect(x, y, w, h, r); return; }
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+let qrLibPromise = null;
+function ensureQrLib() {
+  if (typeof window.qrcode === "function") return Promise.resolve();
+  if (qrLibPromise) return qrLibPromise;
+  qrLibPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return qrLibPromise;
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let current = "";
+  for (let i = 0; i < words.length; i++) {
+    const test = current ? current + " " + words[i] : words[i];
+    if (ctx.measureText(test).width <= maxWidth) {
+      current = test;
+    } else {
+      if (current) lines.push(current);
+      current = words[i];
+      if (lines.length === maxLines - 1) {
+        const rest = [current, ...words.slice(i + 1)].join(" ");
+        let trimmed = rest;
+        while (trimmed.length > 3 && ctx.measureText(trimmed + "…").width > maxWidth) {
+          trimmed = trimmed.slice(0, -1);
+        }
+        lines.push(trimmed === rest ? trimmed : trimmed + "…");
+        return lines;
+      }
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, maxLines);
+}
+
+let storyTheme = "pine";
+let storyDebounceTimer = null;
+let lastStoryDataUrl = "";
+let lastStoryFile = null;
+
+function setStoryTitle(title) {
+  const inp = document.getElementById("storyTitleInput");
+  if (inp) inp.value = title;
+  renderStoryCardCanvas();
+}
+
+function setStoryTheme(theme) {
+  storyTheme = theme;
+  ["pine", "film", "neon"].forEach(t => {
+    const b = document.getElementById("stTheme-" + t);
+    if (b) {
+      b.classList.toggle("active", t === theme);
+      b.setAttribute("aria-pressed", String(t === theme));
+    }
+  });
+  renderStoryCardCanvas();
+}
+
+function debouncedStoryRender() {
+  clearTimeout(storyDebounceTimer);
+  storyDebounceTimer = setTimeout(renderStoryCardCanvas, 120);
+}
+
+async function openStoryCardStudio() {
+  const chosen = getSavedEvents();
+  const completedRoutes = getCompletedClusters();
+  if (!chosen.length && !completedRoutes.length) {
+    showToast("Save at least one event or complete a Light Drive first!");
+    return;
+  }
+  openModal("storyModal");
+  await ensureQrLib().catch(() => {});
+  await renderStoryCardCanvas();
+}
+
+const STORY_THEMES = {
+  pine: {
+    bgStops: ["#091A14", "#164331", "#0A1410"],
+    orb1: "rgba(252, 211, 77, 0.14)",
+    orb2: "rgba(52, 211, 153, 0.12)",
+    border: "#FCD34D",
+    kicker: "#FCD34D",
+    title: "#FFFFFF",
+    cardBg: "rgba(255, 255, 255, 0.10)",
+    cardStroke: "rgba(255, 255, 255, 0.14)",
+    meta: "#34D399",
+    evTitle: "#FFFFFF",
+    evSub: "#FDE68A",
+    footer: "#A3B5AC",
+    qrBg: "#FFFFFF",
+    qrFg: "#091A14"
+  },
+  film: {
+    bgStops: ["#FAF6EE", "#F3EBD9", "#EFE5CF"],
+    orb1: "rgba(217, 119, 6, 0.10)",
+    orb2: "rgba(27, 67, 50, 0.08)",
+    border: "#1B4332",
+    kicker: "#B91C1C",
+    title: "#18201C",
+    cardBg: "#FFFFFF",
+    cardStroke: "#D8CEBC",
+    meta: "#1B4332",
+    evTitle: "#18201C",
+    evSub: "#92400E",
+    footer: "#4B5751",
+    qrBg: "#FFFFFF",
+    qrFg: "#18201C"
+  },
+  neon: {
+    bgStops: ["#0B0A1F", "#1E1145", "#090B1A"],
+    orb1: "rgba(244, 114, 182, 0.20)",
+    orb2: "rgba(56, 189, 248, 0.18)",
+    border: "#38BDF8",
+    kicker: "#F472B6",
+    title: "#FFFFFF",
+    cardBg: "rgba(255, 255, 255, 0.09)",
+    cardStroke: "rgba(56, 189, 248, 0.35)",
+    meta: "#38BDF8",
+    evTitle: "#FFFFFF",
+    evSub: "#F9A8D4",
+    footer: "#CBD5E1",
+    qrBg: "#FFFFFF",
+    qrFg: "#0B0A1F"
+  }
+};
+
+async function renderStoryCardCanvas() {
+  const chosen = getSavedEvents();
+  const completedRoutes = getCompletedClusters();
+  const th = STORY_THEMES[storyTheme] || STORY_THEMES.pine;
+  const customTitle = ((document.getElementById("storyTitleInput") && document.getElementById("storyTitleInput").value) || "My Holiday Lineup").trim() || "My Holiday Lineup";
+
+  const canvas = document.getElementById("storyCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+  grad.addColorStop(0, th.bgStops[0]);
+  grad.addColorStop(0.5, th.bgStops[1]);
+  grad.addColorStop(1, th.bgStops[2]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  ctx.fillStyle = th.orb1;
+  ctx.beginPath(); ctx.arc(920, 220, 230, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = th.orb2;
+  ctx.beginPath(); ctx.arc(160, 1650, 270, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(48, 48, 984, 1824);
+
+  if (storyTheme === "film") {
+    ctx.fillStyle = "rgba(24, 32, 28, 0.14)";
+    for (let sy = 90; sy < 1820; sy += 90) {
+      ctx.fillRect(62, sy, 16, 36);
+      ctx.fillRect(1002, sy, 16, 36);
+    }
+  }
+
+  ctx.fillStyle = th.kicker;
+  ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("ORLANDO LIGHTS & HOLIDAY HUB • 2026", 96, 138);
+
+  ctx.fillStyle = th.title;
+  ctx.font = "700 68px 'Fraunces', Georgia, serif";
+  const headLines = wrapCanvasText(ctx, customTitle, 888, 2);
+  headLines.forEach((ln, idx) => ctx.fillText(ln, 96, 222 + idx * 78));
+
+  let y = headLines.length > 1 ? 355 : 292;
+  const shown = chosen.slice(0, 4);
+  const extraCount = Math.max(0, chosen.length - shown.length);
+
+  shown.forEach((ev, idx) => {
+    ctx.fillStyle = th.cardBg;
+    ctx.beginPath();
+    roundRectPath(ctx, 96, y, 888, 260, 26);
+    ctx.fill();
+    ctx.strokeStyle = th.cardStroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const badge = getPriceBadge(ev).text;
+    ctx.fillStyle = th.meta;
+    ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`STOP #${idx + 1}  •  ${badge}  •  ${ev.City.toUpperCase()}`, 132, y + 52);
+
+    ctx.fillStyle = th.evTitle;
+    ctx.font = "700 38px 'Fraunces', Georgia, serif";
+    const titleLines = wrapCanvasText(ctx, ev.Title, 816, 2);
+    titleLines.forEach((ln, li) => ctx.fillText(ln, 132, y + 106 + li * 46));
+
+    ctx.fillStyle = th.evSub;
+    ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+    const subText = `📅 ${formatFriendlyDateRange(ev.Start_Date, ev.End_Date)}  •  ⏰ ${ev.Best_Time}`;
+    const subLines = wrapCanvasText(ctx, subText, 816, 1);
+    ctx.fillText(subLines[0] || "", 132, y + (titleLines.length > 1 ? 214 : 182));
+
+    y += 282;
+  });
+
+  if (extraCount > 0) {
+    ctx.fillStyle = th.kicker;
+    ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`+ ${extraCount} more stop${extraCount === 1 ? "" : "s"} in this lineup ✨`, 96, y + 36);
+    y += 66;
+  }
+
+  if (completedRoutes.length > 0 && y < 1540) {
+    ctx.fillStyle = th.cardBg;
+    ctx.beginPath();
+    roundRectPath(ctx, 96, y + 8, 888, 128, 22);
+    ctx.fill();
+    ctx.fillStyle = th.kicker;
+    ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`🏆 LIGHT DRIVE BADGES UNLOCKED (${completedRoutes.length})`, 132, y + 56);
+    ctx.fillStyle = th.evTitle;
+    ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+    const rLines = wrapCanvasText(ctx, completedRoutes.slice(0, 2).join(" • "), 816, 1);
+    ctx.fillText(rLines[0] || "", 132, y + 102);
+  }
+
+  // Footer + Scannable QR Code to this exact lineup
+  const shareLink = chosen.length
+    ? `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`
+    : APP_URL;
+
+  let drewQr = false;
+  if (typeof window.qrcode === "function") {
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(shareLink);
+      qr.make();
+      const modCount = qr.getModuleCount();
+      const qrBox = 196;
+      const pad = 14;
+      const qrX = 984 - qrBox;
+      const qrY = 1838 - qrBox;
+      ctx.fillStyle = th.qrBg;
+      ctx.beginPath();
+      roundRectPath(ctx, qrX, qrY, qrBox, qrBox, 18);
+      ctx.fill();
+      const cell = (qrBox - pad * 2) / modCount;
+      ctx.fillStyle = th.qrFg;
+      for (let r = 0; r < modCount; r++) {
+        for (let c = 0; c < modCount; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(qrX + pad + c * cell, qrY + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+      drewQr = true;
+    } catch (e) {}
+  }
+
+  ctx.fillStyle = th.kicker;
+  ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(drewQr ? "SCAN TO STEAL THIS LINEUP →" : "BUILD YOURS FREE", 96, 1742);
+  ctx.fillStyle = th.footer;
+  ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("orlando-lights-2026.netlify.app", 96, 1794);
+
+  lastStoryDataUrl = canvas.toDataURL("image/png");
+  document.getElementById("storyPreview").src = lastStoryDataUrl;
+  document.getElementById("storyDownloadLink").href = lastStoryDataUrl;
+
+  // Pre-build File object so navigator.share executes synchronously inside the user's tap gesture
+  lastStoryFile = null;
+  try {
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+    if (blob && typeof File === "function") {
+      lastStoryFile = new File([blob], "Orlando-Lights-Lineup-2026.png", { type: "image/png" });
+    }
+  } catch (e) {}
+
+  const shareBtn = document.getElementById("storyShareBtn");
+  if (shareBtn) {
+    shareBtn.textContent = canShareStoryFile(lastStoryFile) ? "📤 Share Story" : "⬇️ Save Story Card";
+  }
+}
+
+async function shareStoryImage() {
+  if (canShareStoryFile(lastStoryFile)) {
+    try {
+      await navigator.share({ files: [lastStoryFile], title: "My Orlando Holiday Lineup" });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  const a = document.getElementById("storyDownloadLink");
+  if (a && lastStoryDataUrl) {
+    a.click();
+    showToast("🖼️ Story Card saved! Press & hold image on mobile if needed.");
+  }
+}
+
+let lastClearedSaved = [];
+function clearSaved() {
+  if (!savedIds.length) return;
+  lastClearedSaved = [...savedIds];
+  savedIds = [];
+  store.set("cfl_saved_2026", "[]");
+  updateBadges();
+  renderEvents();
+  renderPlan();
+  const el = document.getElementById("toast");
+  el.innerHTML = 'My Lineup cleared. <button class="toast-undo-btn" onclick="undoClearSaved()">Undo</button>';
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 5000);
+}
+function undoClearSaved() {
+  if (!lastClearedSaved.length) return;
+  savedIds = [...lastClearedSaved];
+  lastClearedSaved = [];
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+  updateBadges();
+  renderEvents();
+  renderPlan();
+  showToast("🎄 Lineup restored!");
+}
+
+let modalScrollY = 0;
+function openModal(id, triggerEl = null) {
+  if (!document.querySelector(".modal-bg.open")) {
+    lastFocusedEl = triggerEl || document.activeElement;
+    modalScrollY = window.scrollY || 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${modalScrollY}px`;
+    document.body.style.width = "100%";
+    document.body.classList.add("modal-open");
+  }
+  const modal = document.getElementById(id);
+  modal.classList.add("open");
+  const firstFocusable = modal.querySelector("button, input, select, a[href]");
+  if (firstFocusable) firstFocusable.focus();
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("open");
+  if (!document.querySelector(".modal-bg.open")) {
+    document.body.classList.remove("modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, modalScrollY);
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  const openModals = document.querySelectorAll(".modal-bg.open");
+  if (!openModals.length) return;
+  if (e.key === "Escape") {
+    openModals.forEach(m => closeModal(m.id));
+    return;
+  }
+  if (e.key === "Tab") {
+    const activeModal = openModals[openModals.length - 1];
+    const focusables = [...activeModal.querySelectorAll("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])")]
+      .filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); });
+});
+
+async function saveNewLight() {
+  const name = document.getElementById("newLightName").value.trim();
+  const cluster = document.getElementById("newLightCluster").value;
+  const address = document.getElementById("newLightAddress").value.trim();
+  const fm = document.getElementById("newLightFM").value.trim() || "Visual Display";
+  const notes = document.getElementById("newLightNotes").value.trim() || "Neighborhood holiday light display.";
+
+  if (!name || !address) {
+    showToast("Enter both a display name and street address.");
+    return;
+  }
+
+  const newId = "LGT-" + String(allLights.length + 1).padStart(2, "0");
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const newStop = {
+    Route_ID: newId,
+    Cluster_Name: cluster,
+    Display_Name: name,
+    Neighborhood_City: address.split(",")[1] ? address.split(",")[1].trim() : "Central FL",
+    Street_Address: address,
+    FM_Radio_Station: fm,
+    Hours: "6:00 PM – 10:00 PM",
+    Highlights_and_Notes: notes,
+    Best_Order_Stop: "New Stop",
+    Google_Maps_Route_Link: mapsUrl
+  };
+
+  allLights.push(newStop);
+  renderLights();
+
+  const tsvRow = [newStop.Route_ID, newStop.Cluster_Name, newStop.Display_Name, newStop.Neighborhood_City, newStop.Street_Address, newStop.FM_Radio_Station, newStop.Hours, newStop.Highlights_and_Notes, newStop.Best_Order_Stop, newStop.Google_Maps_Route_Link].join("\t");
+  const copied = await copyText(tsvRow);
+  closeModal("submitModal");
+  showToast(copied ? "Preview added & row copied — paste into Neighborhood_Lights." : "Preview added, but copying failed.");
+}
+
+async function copyAppsScript() {
+  const ok = await copyText(document.getElementById("appsScriptCode").textContent);
+  showToast(ok ? "48-Hour Apps Script copied!" : "Couldn't copy — select the code manually.");
+}
+
+document.addEventListener("focusin", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) document.body.classList.add("kbd-open");
+});
+document.addEventListener("focusout", () => {
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (!a || (a.tagName !== "INPUT" && a.tagName !== "TEXTAREA")) document.body.classList.remove("kbd-open");
+  }, 100);
+});
+(function enableChipWheelScroll() {
+  const scroller = document.querySelector(".chip-scroller");
+  if (!scroller) return;
+  scroller.addEventListener("wheel", (e) => {
+    if (scroller.scrollWidth > scroller.clientWidth && e.deltaY !== 0 && !e.shiftKey) {
+      scroller.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+})();
+(function initScrollTopBtn() {
+  const btn = document.getElementById("scrollTopBtn");
+  if (!btn) return;
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      btn.classList.toggle("visible", window.scrollY > 560);
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+// --- Offline PWA Service Worker & One-Tap Native Install ---
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const box = document.getElementById("nativeInstallBox");
+  if (box) box.classList.remove("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const box = document.getElementById("nativeInstallBox");
+  if (box) box.classList.add("hidden");
+  showToast("📲 App installed! Ready for offline light drives.");
+});
+
+async function triggerNativeInstall() {
+  if (!deferredInstallPrompt) return;
+  try {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    const box = document.getElementById("nativeInstallBox");
+    if (box) box.classList.add("hidden");
+    if (choice && choice.outcome === "accepted") {
+      closeModal("installModal");
+    }
+  } catch (e) {}
+}
+
+if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+restoreFiltersFromUrl();
+updateBadges();
+loadEveningWeather();
+fetchSheetData();

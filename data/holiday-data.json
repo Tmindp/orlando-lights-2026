@@ -5564,7 +5564,7 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Full-yard pixel matrix with singing light bulbs and neighborhood candy cane archway.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Lake+Nona+Town+Center+Orlando+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=10532+Oakwood+Ct%2C+Orlando%2C+FL+32832"
     },
     {
       "Route_ID": "LGT-05",
@@ -6190,5 +6190,6 @@
       "Best_Order_Stop": "Stop 5",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=75+King+St+St+Augustine+FL+32084"
     }
-  ]
+  ],
+  "updated_at": "2026-12-11T15:18:59Z"
 }
