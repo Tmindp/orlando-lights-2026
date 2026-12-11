@@ -1728,6 +1728,360 @@
       .view-toggle-btn { padding: 5px 9px; font-size: 0.74rem; }
     }
 
+    /* v8.8: Deeper UI/UX Pass — Structured Filters, Progressive Feed & Rich Maps */
+    .explore-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .search-form {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .search-form .field {
+      padding-left: 36px;
+      min-height: 44px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+    .filters-open-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .filters-open-btn.has-active {
+      border-color: var(--pine);
+      background: rgba(52, 211, 153, 0.14);
+    }
+    body.day-mode .filters-open-btn.has-active {
+      background: #E8F5EE;
+      color: #1B4332;
+    }
+    .filters-open-btn:active { transform: scale(0.96); }
+    .filters-badge {
+      background: var(--pine);
+      color: var(--btn-save-active-ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .surprise-toolbar-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+    .surprise-toolbar-btn:active { transform: scale(0.96); }
+
+    .quick-chips-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .quick-chips-wrap .chip-scroller {
+      padding: 2px 2px 6px;
+      margin-bottom: 0;
+      scrollbar-width: none;
+    }
+    .quick-chips-wrap .chip-scroller::-webkit-scrollbar { display: none; }
+
+    .feed-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .feed-meta-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Structured Filter Sheet Modal (bottom sheet on mobile) */
+    .filter-sheet-box {
+      max-width: 560px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .filter-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .filter-sheet-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      gap: 16px;
+    }
+    .sheet-section { display: grid; gap: 8px; }
+    .sheet-section-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .sheet-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sheet-chip {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .sheet-chip:active { transform: scale(0.96); }
+    .sheet-chip.active {
+      background: var(--pine);
+      color: var(--btn-save-active-ink);
+      border-color: var(--pine);
+    }
+    .sheet-chip.toggle-chip.active {
+      background: var(--gold-bright);
+      color: #111A16;
+      border-color: var(--gold-bright);
+    }
+    .chip-count {
+      font-size: 0.7rem;
+      font-weight: 800;
+      opacity: 0.75;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    body.day-mode .sheet-chip:not(.active) .chip-count {
+      background: rgba(15, 41, 30, 0.08);
+    }
+    .filter-sheet-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex: 0 0 auto;
+    }
+    @media (max-width: 640px) {
+      .modal-bg.sheet-modal {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-bg.sheet-modal .filter-sheet-box {
+        max-width: 100%;
+        width: 100%;
+        max-height: 86dvh;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+      }
+      .explore-toolbar { gap: 7px; }
+      .search-form { flex: 1 1 100%; }
+      .toolbar-actions { width: 100%; }
+      .filters-open-btn, .surprise-toolbar-btn { flex: 1; justify-content: center; }
+    }
+
+    /* Progressive Feed Load More */
+    .load-more-wrap {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .load-more-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .load-more-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Floating Scroll-to-Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      z-index: 1040;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .scroll-top-btn:active { transform: scale(0.92); }
+
+    /* Interactive Map Legends & Holiday Cluster Bubbles */
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .route-legend-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .route-legend-btn.active {
+      border-color: var(--pine);
+      background: rgba(52, 211, 153, 0.14);
+    }
+    body.day-mode .route-legend-btn.active {
+      background: #E8F5EE;
+      color: #1B4332;
+    }
+    .holiday-cluster {
+      background: rgba(16, 185, 129, 0.28);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .holiday-cluster span {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0F3D2C;
+      color: #FCD34D;
+      border: 2px solid #FCD34D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+    .holiday-cluster.large span {
+      width: 36px;
+      height: 36px;
+      font-size: 13px;
+      background: #D97706;
+      color: #FFFFFF;
+      border-color: #FEF3C7;
+    }
+
+    .share-svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1783,72 +2137,59 @@
     <button onclick="refreshAll()">↻ Try again</button>
   </div>
   <section id="view-events" aria-label="Explore Holiday Events">
-    <!-- Combinable Filter Toggles + Category Chips + Surprise Me -->
-    <div class="chip-wrap">
-      <div class="chip-scroller" role="group" aria-label="Filter holiday events">
-        <button class="vibe-chip toggle-chip" id="toggle-TONIGHT" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> Tonight</button>
-        <button class="vibe-chip toggle-chip" id="toggle-FREE" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> Free</button>
-        <button class="vibe-chip toggle-chip" id="toggle-TREATS" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span aria-hidden="true">🍪</span> Free treats</button>
-        <button class="vibe-chip toggle-chip" id="toggle-BREAK" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span aria-hidden="true">🎒</span> School break</button>
-        <button class="vibe-chip toggle-chip" id="toggle-UNDER15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span aria-hidden="true">💵</span> Under $15</button>
-        <button class="vibe-chip toggle-chip" id="toggle-LATE" aria-pressed="false" onclick="toggleFilterFlag('late')"><span aria-hidden="true">🌃</span> Open late</button>
-        <button class="vibe-chip toggle-chip" id="toggle-NOCAR" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span aria-hidden="true">🚆</span> No car</button>
-        <button class="vibe-chip toggle-chip" id="chip-NEAR" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> Near me</button>
-        <button class="vibe-chip toggle-chip" id="toggle-INDOOR" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span aria-hidden="true">☔</span> Rainy day</button>
-        <span class="chip-divider" aria-hidden="true"></span>
-        <button class="vibe-chip" id="chip-PARADES" aria-pressed="false" onclick="setVibe('PARADES')"><span aria-hidden="true">🎺</span> Parades</button>
-        <button class="vibe-chip" id="chip-CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> Concerts</button>
-        <button class="vibe-chip" id="chip-SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> Santa</button>
-        <button class="vibe-chip" id="chip-SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span aria-hidden="true">❄️</span> Snow</button>
-        <button class="vibe-chip" id="chip-FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span aria-hidden="true">👯</span> With friends</button>
-        <button class="vibe-chip" id="chip-PICS" aria-pressed="false" onclick="setVibe('PICS')"><span aria-hidden="true">📸</span> Pics</button>
-        <button class="vibe-chip" id="chip-DATE" aria-pressed="false" onclick="setVibe('DATE')"><span aria-hidden="true">💕</span> Date night</button>
-        <button class="vibe-chip" id="chip-FAITH" aria-pressed="false" onclick="setVibe('FAITH')"><span aria-hidden="true">✝️</span> Faith &amp; Nativity</button>
-        <button class="vibe-chip" id="chip-SENSORY" aria-pressed="false" onclick="setVibe('SENSORY')"><span aria-hidden="true">🧩</span> Sensory</button>
-        <button class="vibe-chip" id="chip-ADVENTHEALTH" aria-pressed="false" onclick="setVibe('ADVENTHEALTH')"><span aria-hidden="true">💙</span> AdventHealth</button>
-        <button class="vibe-chip surprise" onclick="surpriseMe()"><span aria-hidden="true">🎲</span> Surprise me</button>
+    <!-- Compact Search + Filters + Surprise Toolbar -->
+    <div class="explore-toolbar">
+      <form class="search-form" onsubmit="event.preventDefault(); document.getElementById('searchInput').blur(); renderEvents();">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" class="field" id="searchInput" aria-label="Search events, concerts, or cities" placeholder="Search events, concerts, cities..." oninput="debouncedRenderEvents()" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      </form>
+      <div class="toolbar-actions">
+        <button type="button" class="filters-open-btn" id="openFiltersBtn" onclick="openFiltersSheet(this)" aria-haspopup="dialog" aria-controls="filtersModal">
+          <span aria-hidden="true">🎛️</span> Filters <span class="filters-badge hidden" id="filtersCountBadge">0</span>
+        </button>
+        <button type="button" class="surprise-toolbar-btn" onclick="surpriseMe()">
+          <span aria-hidden="true">🎲</span> Surprise
+        </button>
       </div>
     </div>
 
-    <div class="filter-shell">
-      <div class="controls-grid">
-        <div class="field-group">
-          <label class="field-label" for="searchInput">Search events, concerts, or cities</label>
-          <form onsubmit="event.preventDefault(); document.getElementById('searchInput').blur(); renderEvents();"><input type="search" class="field" id="searchInput" placeholder="Disney Springs, Holiday Pops, snow..." oninput="debouncedRenderEvents()" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /></form>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="zoneFilter">Drive time from downtown Orlando</label>
-          <select class="field" id="zoneFilter" onchange="renderEvents()">
-            <option value="ALL">All distances (up to 80 miles)</option>
-            <option value="0-25">0–25 mins (Orlando, Winter Park, Winter Garden, Ocoee)</option>
-            <option value="25-50">25–50 mins (Disney, Celebration, Mount Dora, DeLand)</option>
-            <option value="50-90">50–90 mins (Daytona, Tampa, Bok Tower, St. Augustine)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="filter-footer">
-        <div>
-          <span id="resultCount" aria-live="polite">Loading...</span> •
-          <span class="free-highlight" id="freeCounter"></span>
-        </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()">Include past events</button>
-        </div>
+    <!-- Curated Quick Chips (Full 19-filter set lives in Filters Sheet) -->
+    <div class="quick-chips-wrap">
+      <div class="chip-scroller" role="group" aria-label="Quick holiday filters">
+        <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> Tonight</button>
+        <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> Free</button>
+        <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> Near me</button>
+        <button type="button" class="vibe-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> Santa</button>
+        <button type="button" class="vibe-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> Concerts</button>
+        <button type="button" class="vibe-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span aria-hidden="true">❄️</span> Snow</button>
       </div>
     </div>
 
     <div class="active-filters-strip hidden" id="activeFiltersStrip" aria-label="Active filters"></div>
 
     <div class="section-head" style="align-items:center; gap:8px;">
-      <h2 class="section-title" id="mainFeedHeading">Seasonal &amp; upcoming events</h2>
+      <div class="feed-header-left">
+        <h2 class="section-title" id="mainFeedHeading">Seasonal &amp; upcoming events</h2>
+        <div class="feed-meta-line">
+          <span id="resultCount" aria-live="polite">Loading...</span> •
+          <span class="free-highlight" id="freeCounter"></span>
+        </div>
+      </div>
       <div class="view-toggle-group" role="group" aria-label="Events view mode">
         <button class="view-toggle-btn active" id="evListBtn" aria-pressed="true" onclick="setEventsViewMode('list')">📋 List</button>
         <button class="view-toggle-btn" id="evMapBtn" aria-pressed="false" onclick="setEventsViewMode('map')">🗺️ Map</button>
       </div>
     </div>
+    <div id="eventsMapLegend" class="map-legend hidden">
+      <span><span class="legend-dot" style="background:#10B981;"></span>Free</span>
+      <span><span class="legend-dot" style="background:#F59E0B;"></span>Paid / Ticketed</span>
+      <span>• Tap clusters to zoom in &amp; save stops</span>
+    </div>
     <div id="eventsMapWrap" class="map-box hidden"></div>
     <div class="cards-grid" id="eventsGrid"></div>
+    <div id="loadMoreWrap" class="load-more-wrap hidden"></div>
   </section>
 
   <!-- VIEW 2: GAMIFIED LIGHT DRIVES -->
@@ -1874,6 +2215,7 @@
       </div>
       <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener">🎵 Open Spotify Playlists ↗</a>
     </div>
+    <div id="lightsMapLegend" class="map-legend hidden" role="group" aria-label="Jump to light drive route on map"></div>
     <div id="lightsMapWrap" class="map-box hidden"></div>
     <div id="lightsContainer"></div>
   </section>
@@ -1903,11 +2245,75 @@
   <button class="admin-link admin-only hidden" onclick="openModal('adminModal', this)">⚙️ Sheet &amp; Auto-Sync Setup</button>
 </footer>
 
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+
 <nav class="bottom-dock" aria-label="Primary navigation">
   <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> Explore</button>
   <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> Light Drives</button>
   <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> Lineup <span class="badge-count" id="savedBadge">0</span></button>
 </nav>
+
+<!-- DIALOG: Structured Filter Sheet -->
+<div class="modal-bg sheet-modal" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersModalTitle">
+  <div class="modal-box filter-sheet-box">
+    <div class="filter-sheet-head">
+      <h3 id="filtersModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🎛️ Filter Holiday Events</h3>
+      <button class="close-modal-btn" aria-label="Close filters" onclick="closeModal('filtersModal')">&times;</button>
+    </div>
+    <div class="filter-sheet-body">
+      <div class="sheet-section">
+        <div class="sheet-section-title">Quick Toggles (Combine any)</div>
+        <div class="sheet-chip-grid" role="group" aria-label="Combinable filter toggles">
+          <button type="button" class="sheet-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span>🌙 Tonight</span><span class="chip-count" data-count-flag="tonight"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span>💸 Free</span><span class="chip-count" data-count-flag="free"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="under15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span>💵 Under $15</span><span class="chip-count" data-count-flag="under15"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="treats" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span>🍪 Free treats</span><span class="chip-count" data-count-flag="treats"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="late" aria-pressed="false" onclick="toggleFilterFlag('late')"><span>🌃 Open late</span><span class="chip-count" data-count-flag="late"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="nocar" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span>🚆 No car</span><span class="chip-count" data-count-flag="nocar"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span>☔ Rainy day</span><span class="chip-count" data-count-flag="indoor"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="schoolbreak" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span>🎒 School break</span><span class="chip-count" data-count-flag="schoolbreak"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()">📍 Near me</button>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <div class="sheet-section-title">Category &amp; Vibe</div>
+        <div class="sheet-chip-grid" role="group" aria-label="Event category and vibe">
+          <button type="button" class="sheet-chip" data-vibe="PARADES" aria-pressed="false" onclick="setVibe('PARADES')"><span>🎺 Parades</span><span class="chip-count" data-count-vibe="PARADES"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span>🎵 Concerts</span><span class="chip-count" data-count-vibe="CONCERTS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span>🎅 Santa</span><span class="chip-count" data-count-vibe="SANTA"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span>❄️ Snow</span><span class="chip-count" data-count-vibe="SNOW"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span>👯 With friends</span><span class="chip-count" data-count-vibe="FRIENDS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="PICS" aria-pressed="false" onclick="setVibe('PICS')"><span>📸 Pics</span><span class="chip-count" data-count-vibe="PICS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="DATE" aria-pressed="false" onclick="setVibe('DATE')"><span>💕 Date night</span><span class="chip-count" data-count-vibe="DATE"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="FAITH" aria-pressed="false" onclick="setVibe('FAITH')"><span>✝️ Faith &amp; Nativity</span><span class="chip-count" data-count-vibe="FAITH"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SENSORY" aria-pressed="false" onclick="setVibe('SENSORY')"><span>🧩 Sensory</span><span class="chip-count" data-count-vibe="SENSORY"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="ADVENTHEALTH" aria-pressed="false" onclick="setVibe('ADVENTHEALTH')"><span>💙 AdventHealth</span><span class="chip-count" data-count-vibe="ADVENTHEALTH"></span></button>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <div class="sheet-section-title">Drive Distance &amp; Dates</div>
+        <div class="field-group">
+          <label class="field-label" for="zoneFilter">Drive time from downtown Orlando</label>
+          <select class="field" id="zoneFilter" onchange="renderEvents()">
+            <option value="ALL">All distances (up to 80 miles)</option>
+            <option value="0-25">0–25 mins (Orlando, Winter Park, Winter Garden, Ocoee)</option>
+            <option value="25-50">25–50 mins (Disney, Celebration, Mount Dora, DeLand)</option>
+            <option value="50-90">50–90 mins (Daytona, Tampa, Bok Tower, St. Augustine)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()">Include past events</button>
+        </div>
+      </div>
+    </div>
+    <div class="filter-sheet-foot">
+      <button type="button" class="btn btn-link" onclick="clearAllFilters()">Reset all</button>
+      <button type="button" class="btn btn-gold" id="filtersApplyBtn" onclick="closeModal('filtersModal')">Show events</button>
+    </div>
+  </div>
+</div>
 
 <!-- DIALOG: Vibe Spinner (Surprise Me) -->
 <div class="modal-bg" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseModalTitle">
@@ -2721,19 +3127,16 @@
     pendingFocusEventId = null;
     if (!ev) return;
     activeVibe = "ALL";
-    document.querySelectorAll(".vibe-chip[id^='chip-']").forEach(p => {
-      if (p.id === "chip-NEAR") return;
-      p.classList.remove("active");
-      p.setAttribute("aria-pressed", "false");
-    });
+    Object.keys(filterFlags).forEach(k => { filterFlags[k] = false; });
     if (nearMeActive) {
       nearMeActive = false;
-      const nearBtn = document.getElementById("chip-NEAR");
-      if (nearBtn) { nearBtn.classList.remove("active"); nearBtn.setAttribute("aria-pressed", "false"); nearBtn.textContent = "📍 Near me"; }
+      userAreaLabel = "";
     }
     document.getElementById("searchInput").value = "";
     document.getElementById("zoneFilter").value = "ALL";
-    if (isPastEvent(ev) && !showPast) toggleShowPast(); else renderEvents();
+    visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+    syncFilterControlsUI();
+    if (isPastEvent(ev) && !showPast) toggleShowPast(); else renderEvents(true);
     if (eventsViewMode !== "list") setEventsViewMode("list");
     switchView("events", document.getElementById("dock-events"));
     const card = Array.from(document.querySelectorAll(".event-card")).find(c => c.dataset.eventId === ev.ID);
@@ -2777,12 +3180,7 @@
       const partnerParam = (urlParams.get("partner") || urlParams.get("sponsor") || "").trim().toLowerCase();
       if (partnerParam === "adventhealth" || partnerParam === "advent") {
         activeVibe = "ADVENTHEALTH";
-        document.querySelectorAll(".vibe-chip[id^='chip-']").forEach(p => {
-          if (p.id === "chip-NEAR") return;
-          const isAct = p.id === "chip-ADVENTHEALTH";
-          p.classList.toggle("active", isAct);
-          p.setAttribute("aria-pressed", String(isAct));
-        });
+        syncFilterControlsUI();
       }
     }
 
@@ -3077,40 +3475,103 @@
     } catch (e) {}
   }
 
+  function syncFilterControlsUI() {
+    document.querySelectorAll("[data-flag]").forEach(btn => {
+      const active = !!filterFlags[btn.dataset.flag];
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-vibe]").forEach(btn => {
+      const active = activeVibe !== "ALL" && btn.dataset.vibe === activeVibe;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-near-btn]").forEach(btn => {
+      btn.classList.toggle("active", nearMeActive);
+      btn.setAttribute("aria-pressed", String(nearMeActive));
+      btn.textContent = nearMeActive && userAreaLabel ? `📍 ${userAreaLabel}` : "📍 Near me";
+    });
+    const pastBtn = document.getElementById("pastToggle");
+    if (pastBtn) {
+      pastBtn.classList.toggle("active", showPast);
+      pastBtn.setAttribute("aria-pressed", String(showPast));
+      pastBtn.textContent = showPast ? "Include past events ✓" : "Include past events";
+    }
+    const zoneEl = document.getElementById("zoneFilter");
+    const zone = zoneEl ? zoneEl.value : "ALL";
+    const activeCount =
+      Object.values(filterFlags).filter(Boolean).length +
+      (nearMeActive ? 1 : 0) +
+      (activeVibe !== "ALL" ? 1 : 0) +
+      (zone !== "ALL" ? 1 : 0) +
+      (showPast ? 1 : 0);
+    const badge = document.getElementById("filtersCountBadge");
+    const openBtn = document.getElementById("openFiltersBtn");
+    if (badge) {
+      badge.textContent = String(activeCount);
+      badge.classList.toggle("hidden", activeCount === 0);
+    }
+    if (openBtn) openBtn.classList.toggle("has-active", activeCount > 0);
+  }
+
+  function updateFilterSheetCounts() {
+    if (!allEvents.length) return;
+    const base = allEvents.filter(ev => showPast || !isPastEvent(ev));
+    const flagTests = {
+      tonight: isHappeningTonight,
+      free: e => (e.Price_Tier || "").toLowerCase() === "free",
+      under15: isUnder15Event,
+      treats: isFreeTreatsEvent,
+      late: isOpenLate,
+      nocar: isNoCarNeeded,
+      indoor: isIndoorFriendly,
+      schoolbreak: isSchoolBreakEvent
+    };
+    Object.entries(flagTests).forEach(([k, fn]) => {
+      const el = document.querySelector(`[data-count-flag="${k}"]`);
+      if (el) el.textContent = String(base.filter(fn).length);
+    });
+    const vibeTests = {
+      PARADES: isParadeEvent,
+      CONCERTS: isConcertEvent,
+      SANTA: isSantaEvent,
+      SNOW: e => {
+        const b = `${e.Title} ${e.City} ${e.Category} ${e.Audience_Vibe} ${e.Insider_Tip}`.toLowerCase();
+        return b.includes("snow") || b.includes("ice!");
+      },
+      FRIENDS: isWithFriendsEvent,
+      PICS: isPhotoSpot,
+      DATE: e => `${e.Title} ${e.Category} ${e.Audience_Vibe} ${e.Insider_Tip}`.toLowerCase().includes("date night"),
+      FAITH: isFaithEvent,
+      SENSORY: isSensoryFriendly,
+      ADVENTHEALTH: isAdventHealthEvent
+    };
+    Object.entries(vibeTests).forEach(([k, fn]) => {
+      const el = document.querySelector(`[data-count-vibe="${k}"]`);
+      if (el) el.textContent = String(base.filter(fn).length);
+    });
+  }
+
+  function openFiltersSheet(triggerEl = null) {
+    syncFilterControlsUI();
+    updateFilterSheetCounts();
+    openModal("filtersModal", triggerEl);
+  }
+
   function restoreFiltersFromUrl() {
     ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
       if (urlParams.get(k) === "1") filterFlags[k] = true;
     });
     const cat = (urlParams.get("cat") || "").toUpperCase();
-    if (cat && document.getElementById("chip-" + cat)) activeVibe = cat;
+    if (cat && document.querySelector(`[data-vibe="${cat}"]`)) activeVibe = cat;
     const q = urlParams.get("q");
     if (q) document.getElementById("searchInput").value = q;
-    ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
-      const btn = document.getElementById(flagDomId(k));
-      if (btn) {
-        btn.classList.toggle("active", filterFlags[k]);
-        btn.setAttribute("aria-pressed", String(filterFlags[k]));
-      }
-    });
-    document.querySelectorAll(".vibe-chip[id^='chip-']").forEach(b => {
-      if (b.id === "chip-NEAR") return;
-      const isAct = activeVibe !== "ALL" && b.id === "chip-" + activeVibe;
-      b.classList.toggle("active", isAct);
-      b.setAttribute("aria-pressed", String(isAct));
-    });
-  }
-
-  function flagDomId(flag) {
-    return flag === "schoolbreak" ? "toggle-BREAK" : "toggle-" + flag.toUpperCase();
+    syncFilterControlsUI();
   }
 
   function toggleFilterFlag(flag) {
     filterFlags[flag] = !filterFlags[flag];
-    const btn = document.getElementById(flagDomId(flag));
-    if (btn) {
-      btn.classList.toggle("active", filterFlags[flag]);
-      btn.setAttribute("aria-pressed", String(filterFlags[flag]));
-    }
+    syncFilterControlsUI();
     syncFiltersToUrl();
     renderEvents();
   }
@@ -3523,13 +3984,10 @@
   let nearMeActive = false;
 
   function applyNearLocation(lat, lon, areaLabel = "") {
-    const btn = document.getElementById("chip-NEAR");
     userLocation = { lat, lon };
     userAreaLabel = areaLabel;
     nearMeActive = true;
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-    btn.textContent = areaLabel ? `📍 ${areaLabel}` : "📍 Near me";
+    syncFilterControlsUI();
     loadEveningWeather(lat, lon, areaLabel || "Near You");
     renderEvents();
   }
@@ -3541,19 +3999,18 @@
   }
 
   function openManualLocationFallback(reasonMsg) {
+    const filtersEl = document.getElementById("filtersModal");
+    if (filtersEl && filtersEl.classList.contains("open")) closeModal("filtersModal");
     const msgEl = document.getElementById("locationModalMsg");
     if (msgEl && reasonMsg) msgEl.textContent = reasonMsg;
     openModal("locationModal");
   }
 
   function toggleNearMe() {
-    const btn = document.getElementById("chip-NEAR");
     if (nearMeActive) {
       nearMeActive = false;
       userAreaLabel = "";
-      btn.classList.remove("active");
-      btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "📍 Near me";
+      syncFilterControlsUI();
       renderEvents();
       return;
     }
@@ -3561,14 +4018,14 @@
       openManualLocationFallback("Location services aren't available here — pick the area closest to you:");
       return;
     }
-    btn.textContent = "📍 Locating...";
+    document.querySelectorAll("[data-near-btn]").forEach(b => { b.textContent = "📍 Locating..."; });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         applyNearLocation(pos.coords.latitude, pos.coords.longitude, "");
         showToast("📍 Sorting events & weather for your location!");
       },
       (err) => {
-        btn.textContent = "📍 Near me";
+        syncFilterControlsUI();
         const reason = (err && err.code === 1)
           ? "Location access is off — pick your area below to sort by distance:"
           : "Couldn't get a GPS lock right now — pick your area below:";
@@ -3699,6 +4156,12 @@
     return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   }
 
+  const EVENTS_PAGE_SIZE = 24;
+  let visibleEventsLimit = EVENTS_PAGE_SIZE;
+  let lightRouteBounds = {};
+  let activeLightMapCluster = "ALL";
+  const ROUTE_COLORS = ["#10B981", "#F59E0B", "#F87171", "#38BDF8", "#C084FC", "#F472B6", "#14B8A6", "#FB923C"];
+
   let leafletPromise = null;
   function ensureLeaflet() {
     if (typeof L !== "undefined") return Promise.resolve();
@@ -3710,7 +4173,18 @@
       document.head.appendChild(link);
       const script = document.createElement("script");
       script.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
-      script.onload = resolve;
+      script.onload = () => {
+        // Load MarkerCluster plugin (non-fatal fallback to standard LayerGroup if offline)
+        const mcCss = document.createElement("link");
+        mcCss.rel = "stylesheet";
+        mcCss.href = "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css";
+        document.head.appendChild(mcCss);
+        const mcScript = document.createElement("script");
+        mcScript.src = "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js";
+        mcScript.onload = resolve;
+        mcScript.onerror = resolve;
+        document.head.appendChild(mcScript);
+      };
       script.onerror = reject;
       document.head.appendChild(script);
     });
@@ -3725,9 +4199,17 @@
     listBtn.setAttribute("aria-pressed", String(mode === "list"));
     mapBtn.classList.toggle("active", mode === "map");
     mapBtn.setAttribute("aria-pressed", String(mode === "map"));
+    document.getElementById("eventsMapLegend").classList.toggle("hidden", mode !== "map");
     document.getElementById("eventsMapWrap").classList.toggle("hidden", mode !== "map");
     document.getElementById("eventsGrid").classList.toggle("hidden", mode === "map");
-    if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderEvents(); }
+    const loadMore = document.getElementById("loadMoreWrap");
+    if (loadMore && mode === "map") loadMore.classList.add("hidden");
+    if (mode === "map") {
+      await ensureLeaflet().catch(() => showToast("Map needs a connection to load."));
+      renderEvents(true);
+    } else {
+      renderEvents(true);
+    }
   }
 
   async function setLightsViewMode(mode) {
@@ -3738,6 +4220,7 @@
     listBtn.setAttribute("aria-pressed", String(mode === "list"));
     mapBtn.classList.toggle("active", mode === "map");
     mapBtn.setAttribute("aria-pressed", String(mode === "map"));
+    document.getElementById("lightsMapLegend").classList.toggle("hidden", mode !== "map");
     document.getElementById("lightsMapWrap").classList.toggle("hidden", mode !== "map");
     document.getElementById("lightsContainer").classList.toggle("hidden", mode === "map");
     if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderLightsMap(); }
@@ -3748,16 +4231,31 @@
     if (!eventsMap) {
       eventsMap = L.map("eventsMapWrap").setView([28.5383, -81.3792], 10);
       L.tileLayer(getTileUrl(), { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 }).addTo(eventsMap);
-      eventsLayer = L.layerGroup().addTo(eventsMap);
+      eventsLayer = (typeof L.markerClusterGroup === "function")
+        ? L.markerClusterGroup({
+            maxClusterRadius: 42,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            iconCreateFunction: (cluster) => {
+              const count = cluster.getChildCount();
+              const cls = count >= 15 ? "holiday-cluster large" : "holiday-cluster";
+              const sz = count >= 15 ? 44 : 38;
+              return L.divIcon({
+                html: `<span>${count}</span>`,
+                className: cls,
+                iconSize: L.point(sz, sz)
+              });
+            }
+          }).addTo(eventsMap)
+        : L.layerGroup().addTo(eventsMap);
     }
     setTimeout(() => eventsMap.invalidateSize(), 60);
     eventsLayer.clearLayers();
 
     filteredEvents.forEach((ev, idx) => {
       const [baseLat, baseLon] = getEventCoords(ev);
-      // Subtle jitter so multiple events in the same city remain individually clickable
-      const jitterLat = baseLat + ((idx % 7) - 3) * 0.004;
-      const jitterLon = baseLon + ((Math.floor(idx / 7) % 7) - 3) * 0.004;
+      const jitterLat = baseLat + ((idx % 7) - 3) * 0.0028;
+      const jitterLon = baseLon + ((Math.floor(idx / 7) % 7) - 3) * 0.0028;
       const badge = getPriceBadge(ev).text;
       const isSaved = savedIds.includes(ev.ID);
       const popup = `
@@ -3780,6 +4278,22 @@
     });
   }
 
+  function focusLightRouteOnMap(cluster) {
+    activeLightMapCluster = cluster;
+    document.querySelectorAll("#lightsMapLegend .route-legend-btn").forEach(b => {
+      const isAct = b.dataset.cluster === cluster;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-pressed", String(isAct));
+    });
+    if (!lightsMap) return;
+    if (cluster === "ALL") {
+      const allPts = Object.values(lightRouteBounds).flat();
+      if (allPts.length) lightsMap.fitBounds(allPts, { padding: [26, 26], maxZoom: 12 });
+    } else if (lightRouteBounds[cluster] && lightRouteBounds[cluster].length) {
+      lightsMap.fitBounds(lightRouteBounds[cluster], { padding: [36, 36], maxZoom: 13 });
+    }
+  }
+
   function renderLightsMap() {
     if (typeof L === "undefined") return;
     if (!lightsMap) {
@@ -3789,27 +4303,64 @@
     }
     setTimeout(() => lightsMap.invalidateSize(), 60);
     lightsLayer.clearLayers();
+    lightRouteBounds = {};
 
-    getFilteredLights().forEach((s, idx) => {
-      const [baseLat, baseLon] = getLightCoords(s);
-      const jitterLat = baseLat + ((idx % 5) - 2) * 0.006;
-      const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.006;
-      const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
-      const fmSynced = isFmSyncedLight(s);
-      const popup = `
-        <div style="min-width:180px;">
-          <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
-          <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
-          <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
-          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
-        </div>`;
-      L.circleMarker([jitterLat, jitterLon], {
-        radius: 8,
-        fillColor: "#F87171",
-        color: "#FCD34D",
-        weight: 2,
-        fillOpacity: 0.92
-      }).bindPopup(popup).addTo(lightsLayer);
+    const groups = {};
+    getFilteredLights().forEach(item => {
+      const key = item.Cluster_Name || "Central Florida Displays";
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(item);
+    });
+
+    const clusterEntries = Object.entries(groups);
+    const legendEl = document.getElementById("lightsMapLegend");
+    if (legendEl) {
+      const shortRouteLabel = name => name.replace(/^Route\s+([A-Z]):\s*/i, "$1: ").replace(/\s*\(.*$/, "").split(",")[0].trim();
+      legendEl.innerHTML =
+        `<button type="button" class="route-legend-btn ${activeLightMapCluster === 'ALL' ? 'active' : ''}" data-cluster="ALL" aria-pressed="${activeLightMapCluster === 'ALL'}" onclick="focusLightRouteOnMap('ALL')">All Routes</button>` +
+        clusterEntries.map(([cluster], cIdx) => {
+          const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
+          const isAct = activeLightMapCluster === cluster;
+          return `<button type="button" class="route-legend-btn ${isAct ? 'active' : ''}" data-cluster="${esc(cluster)}" aria-pressed="${isAct}" onclick="focusLightRouteOnMap('${jsArg(cluster)}')"><span class="legend-dot" style="background:${color};margin-right:0;"></span>${esc(shortRouteLabel(cluster))}</button>`;
+        }).join("");
+    }
+
+    clusterEntries.forEach(([cluster, unsortedStops], cIdx) => {
+      const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
+      const stops = sortStops(unsortedStops);
+      const pts = [];
+      stops.forEach((s, idx) => {
+        const [baseLat, baseLon] = getLightCoords(s);
+        const jitterLat = baseLat + ((idx % 5) - 2) * 0.004;
+        const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.004;
+        pts.push([jitterLat, jitterLon]);
+        const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
+        const fmSynced = isFmSyncedLight(s);
+        const popup = `
+          <div style="min-width:185px;">
+            <div style="font-size:10px; font-weight:800; color:${color}; text-transform:uppercase; margin-bottom:2px;">${esc(cluster)} • Stop #${idx + 1}</div>
+            <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
+            <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
+            <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
+            <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
+          </div>`;
+        L.circleMarker([jitterLat, jitterLon], {
+          radius: 8,
+          fillColor: color,
+          color: "#FFFFFF",
+          weight: 2,
+          fillOpacity: 0.94
+        }).bindPopup(popup).addTo(lightsLayer);
+      });
+      lightRouteBounds[cluster] = pts;
+      if (pts.length >= 2) {
+        L.polyline(pts, {
+          color,
+          weight: 3,
+          opacity: 0.72,
+          dashArray: "6 6"
+        }).addTo(lightsLayer);
+      }
     });
   }
 
@@ -3832,22 +4383,14 @@
 
   function setVibe(vibe) {
     activeVibe = (vibe !== "ALL" && activeVibe === vibe) ? "ALL" : vibe;
-    document.querySelectorAll(".vibe-chip[id^='chip-']").forEach(p => {
-      if (p.id === "chip-NEAR") return;
-      const isAct = activeVibe !== "ALL" && p.id === "chip-" + activeVibe;
-      p.classList.toggle("active", isAct);
-      p.setAttribute("aria-pressed", String(isAct));
-    });
+    syncFilterControlsUI();
     syncFiltersToUrl();
     renderEvents();
   }
 
   function toggleShowPast() {
     showPast = !showPast;
-    const btn = document.getElementById("pastToggle");
-    btn.classList.toggle("active", showPast);
-    btn.setAttribute("aria-pressed", String(showPast));
-    btn.textContent = showPast ? "Include past events ✓" : "Include past events";
+    syncFilterControlsUI();
     renderEvents();
   }
 
@@ -3856,20 +4399,14 @@
     showPast = false;
     ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
       filterFlags[k] = false;
-      const b = document.getElementById(flagDomId(k));
-      if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
     });
     if (nearMeActive) {
       nearMeActive = false;
-      const nearBtn = document.getElementById("chip-NEAR");
-      if (nearBtn) { nearBtn.classList.remove("active"); nearBtn.setAttribute("aria-pressed", "false"); nearBtn.textContent = "📍 Near me"; }
+      userAreaLabel = "";
     }
     document.getElementById("searchInput").value = "";
     document.getElementById("zoneFilter").value = "ALL";
-    const pastBtn = document.getElementById("pastToggle");
-    pastBtn.classList.remove("active");
-    pastBtn.setAttribute("aria-pressed", "false");
-    pastBtn.textContent = "Include past events";
+    syncFilterControlsUI();
     setVibe("ALL");
   }
 
@@ -4009,7 +4546,9 @@
               ${isSaved ? '✓ Saved' : '+ Save'}
             </button>
             <button class="btn btn-link" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="Add to calendar" title="Add to Calendar">📅 Cal</button>
-            <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="Share event">📤</button>
+            <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="Share event" title="Share event">
+              <svg class="share-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </button>
             <a class="btn btn-link" href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener">Info ↗</a>
           </div>
         </div>
@@ -4020,7 +4559,17 @@
   let searchDebounceTimer = null;
   function debouncedRenderEvents() {
     clearTimeout(searchDebounceTimer);
-    searchDebounceTimer = setTimeout(renderEvents, 150);
+    searchDebounceTimer = setTimeout(() => renderEvents(false), 150);
+  }
+
+  function showMoreEvents() {
+    visibleEventsLimit += EVENTS_PAGE_SIZE;
+    renderEvents(true);
+  }
+
+  function showAllEvents() {
+    visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+    renderEvents(true);
   }
 
   const CAT_LABELS = {
@@ -4047,7 +4596,7 @@
     if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 Under $15 <span aria-hidden="true">×</span></button>`);
     if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 Open late <span aria-hidden="true">×</span></button>`);
     if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 No car <span aria-hidden="true">×</span></button>`);
-    if (nearMeActive) pills.push(`<button class="af-pill" onclick="toggleNearMe()">📍 Near me <span aria-hidden="true">×</span></button>`);
+    if (nearMeActive) pills.push(`<button class="af-pill" onclick="toggleNearMe()">📍 ${esc(userAreaLabel || 'Near me')} <span aria-hidden="true">×</span></button>`);
     if (filterFlags.indoor) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('indoor')">☔ Rainy day <span aria-hidden="true">×</span></button>`);
     if (activeVibe !== "ALL" && CAT_LABELS[activeVibe]) {
       pills.push(`<button class="af-pill" onclick="setVibe('ALL')">${CAT_LABELS[activeVibe]} <span aria-hidden="true">×</span></button>`);
@@ -4071,11 +4620,13 @@
     strip.innerHTML = `<span class="af-label">Showing:</span>${pills.join("")}<button class="af-clear" onclick="clearAllFilters()">Clear all</button>`;
   }
 
-  function renderEvents() {
+  function renderEvents(preserveLimit = false) {
+    if (!preserveLimit) visibleEventsLimit = EVENTS_PAGE_SIZE;
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
     const zone = document.getElementById("zoneFilter").value;
 
     const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
+    syncFilterControlsUI();
     renderActiveFiltersStrip(q, zone);
 
     const filtered = allEvents.filter(ev => {
@@ -4109,8 +4660,14 @@
     });
 
     const freeCount = filtered.filter(e => (e.Price_Tier || "").toLowerCase() === "free").length;
-    document.getElementById("resultCount").textContent = `${filtered.length} events shown`;
+    const noun = filtered.length === 1 ? "event" : "events";
+    document.getElementById("resultCount").textContent = `${filtered.length} ${noun} shown`;
     document.getElementById("freeCounter").textContent = `${freeCount} free`;
+    const applyBtn = document.getElementById("filtersApplyBtn");
+    if (applyBtn) applyBtn.textContent = `Show ${filtered.length} ${noun}`;
+    const filtersEl = document.getElementById("filtersModal");
+    if (filtersEl && filtersEl.classList.contains("open")) updateFilterSheetCounts();
+
     const activeToggleCount = ["tonight", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0);
     const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
     document.getElementById("mainFeedHeading").textContent =
@@ -4134,13 +4691,15 @@
       hasActiveFilter ? "Matching events" : "All seasonal & upcoming events";
 
     const grid = document.getElementById("eventsGrid");
+    const loadMore = document.getElementById("loadMoreWrap");
     if (!filtered.length) {
       grid.innerHTML = `
         <div style="grid-column:1/-1; text-align:center; padding:32px 16px; background:var(--surface); border:1px solid var(--border); border-radius:18px;">
           <p style="font-weight:700; margin-bottom:6px;">No events match those filters</p>
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Reset your search and chips to see everything happening in Central Florida.</p>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Reset your search and filters to see everything happening in Central Florida.</p>
           <button class="btn btn-gold" onclick="clearAllFilters()">Clear all filters</button>
         </div>`;
+      if (loadMore) { loadMore.classList.add("hidden"); loadMore.innerHTML = ""; }
       if (eventsViewMode === "map") renderEventsMap([]);
       return;
     }
@@ -4153,12 +4712,32 @@
     if (eventsViewMode === "map") {
       renderEventsMap(filtered);
     }
-    grid.innerHTML = filtered.map((ev, idx) =>
+
+    const slice = filtered.slice(0, visibleEventsLimit);
+    grid.innerHTML = slice.map((ev, idx) =>
       buildEventCardHtml(ev).replace(
         '<article class="event-card',
-        `<article class="event-card" style="--card-delay:${Math.min(idx, 12) * 25}ms;"`
+        `<article class="event-card" style="--card-delay:${Math.min(idx, 12) * 20}ms;"`
       )
     ).join("");
+
+    if (loadMore) {
+      const remaining = filtered.length - slice.length;
+      if (remaining > 0 && eventsViewMode === "list") {
+        const nextBatch = Math.min(EVENTS_PAGE_SIZE, remaining);
+        loadMore.classList.remove("hidden");
+        loadMore.innerHTML = `
+          <span class="load-more-meta">Showing ${slice.length} of ${filtered.length} ${noun}</span>
+          <div class="load-more-actions">
+            <button type="button" class="btn btn-gold" onclick="showMoreEvents()">Show ${nextBatch} more</button>
+            <button type="button" class="btn btn-link" onclick="showAllEvents()">Show all (${filtered.length})</button>
+          </div>
+        `;
+      } else {
+        loadMore.classList.add("hidden");
+        loadMore.innerHTML = "";
+      }
+    }
   }
 
   let activeSpinMode = "ANY";
@@ -5105,11 +5684,24 @@
     const scroller = document.querySelector(".chip-scroller");
     if (!scroller) return;
     scroller.addEventListener("wheel", (e) => {
-      if (e.deltaY !== 0 && !e.shiftKey) {
+      if (scroller.scrollWidth > scroller.clientWidth && e.deltaY !== 0 && !e.shiftKey) {
         scroller.scrollLeft += e.deltaY;
         e.preventDefault();
       }
     }, { passive: false });
+  })();
+  (function initScrollTopBtn() {
+    const btn = document.getElementById("scrollTopBtn");
+    if (!btn) return;
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        btn.classList.toggle("visible", window.scrollY > 560);
+        ticking = false;
+      });
+    }, { passive: true });
   })();
   restoreFiltersFromUrl();
   updateBadges();
