@@ -1616,6 +1616,118 @@
     }
     .area-pick-btn:active { transform: scale(0.96); }
 
+    /* v8.7: UI/UX Quick-Win Polish */
+    .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .toast.show { pointer-events: auto; }
+    .toast-undo-btn { pointer-events: auto; }
+
+    .card-vibe-row { margin-top: auto; }
+    .card-actions { margin-top: 0; }
+    .dock-btn, .view-toggle-btn, .zoom-hint { white-space: nowrap; }
+    .zoom-hint { flex-shrink: 0; }
+    .media-overlay-bottom { align-items: flex-end; }
+
+    .event-card.is-live-card {
+      animation: cardEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--card-delay, 0ms);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(252, 211, 77, 0.55), 0 0 18px rgba(251, 191, 36, 0.16);
+    }
+    body.day-mode .event-card.is-live-card {
+      box-shadow: 0 4px 16px rgba(15, 41, 30, 0.08), 0 0 0 1.5px rgba(217, 119, 6, 0.55);
+    }
+
+    .extra-tags-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .fm-tuner.visual-only {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-color: var(--border);
+      font-weight: 700;
+    }
+
+    .story-modal-box { max-width: 660px; }
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 205px;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+    .story-layout .story-controls { margin-bottom: 0; }
+    .story-preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .story-preview {
+      width: auto;
+      max-width: 100%;
+      max-height: 360px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .story-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .story-preview { max-height: 220px; }
+    }
+
+    .plan-reorder-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 6px 10px;
+    }
+    .plan-reorder-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .map-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #1B4332;
+      background: #ECFDF5;
+      color: #1B4332;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .map-save-btn.saved {
+      background: #1B4332;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: calc(10px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+      }
+      .hero-top-pills { margin-bottom: 6px; gap: 6px; }
+      .hero-sub { font-size: 0.78rem; }
+      .filter-shell { padding: 10px; margin-bottom: 12px; }
+      .controls-grid { gap: 8px; }
+      .field { padding: 8px 10px; }
+      .filter-footer { margin-top: 8px; }
+      .dock-btn {
+        font-size: 0.75rem;
+        padding: 9px 4px;
+        gap: 4px;
+      }
+      .view-toggle-btn { padding: 5px 9px; font-size: 0.74rem; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1721,8 +1833,7 @@
           <span class="free-highlight" id="freeCounter"></span>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button class="mini-toggle" id="pastToggle" onclick="toggleShowPast()">Include past events</button>
-          <button class="reset-btn hidden" id="clearFiltersBtn" onclick="clearAllFilters()">Clear all filters</button>
+          <button class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()">Include past events</button>
         </div>
       </div>
     </div>
@@ -1732,8 +1843,8 @@
     <div class="section-head" style="align-items:center; gap:8px;">
       <h2 class="section-title" id="mainFeedHeading">Seasonal &amp; upcoming events</h2>
       <div class="view-toggle-group" role="group" aria-label="Events view mode">
-        <button class="view-toggle-btn active" id="evListBtn" onclick="setEventsViewMode('list')">📋 List</button>
-        <button class="view-toggle-btn" id="evMapBtn" onclick="setEventsViewMode('map')">🗺️ Map</button>
+        <button class="view-toggle-btn active" id="evListBtn" aria-pressed="true" onclick="setEventsViewMode('list')">📋 List</button>
+        <button class="view-toggle-btn" id="evMapBtn" aria-pressed="false" onclick="setEventsViewMode('map')">🗺️ Map</button>
       </div>
     </div>
     <div id="eventsMapWrap" class="map-box hidden"></div>
@@ -1750,8 +1861,8 @@
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> FM Music Synced Only</button>
         <div class="view-toggle-group" role="group" aria-label="Light drives view mode">
-          <button class="view-toggle-btn active" id="lgListBtn" onclick="setLightsViewMode('list')">📋 List</button>
-          <button class="view-toggle-btn" id="lgMapBtn" onclick="setLightsViewMode('map')">🗺️ Map</button>
+          <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')">📋 List</button>
+          <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')">🗺️ Map</button>
         </div>
         <button class="btn btn-gold admin-only hidden" onclick="openModal('submitModal', this)">+ Copy a display for the sheet</button>
       </div>
@@ -1774,7 +1885,8 @@
         <h2 class="section-title" style="font-size:1.35rem;">My Lineup</h2>
         <p style="font-size:0.84rem; color:var(--muted);">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener">🗺️ Route Lineup ↗</a>
         <button class="btn btn-gold" onclick="shareLineupLink()">🔗 Send Link</button>
         <button class="btn btn-link" onclick="copyGroupChatPoll()">🗳️ Copy GC Poll</button>
         <button class="btn btn-link" onclick="openStoryCardStudio()">🖼️ Story Card</button>
@@ -1794,7 +1906,7 @@
 <nav class="bottom-dock" aria-label="Primary navigation">
   <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> Explore</button>
   <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> Light Drives</button>
-  <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> My Lineup <span class="badge-count" id="savedBadge">0</span></button>
+  <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> Lineup <span class="badge-count" id="savedBadge">0</span></button>
 </nav>
 
 <!-- DIALOG: Vibe Spinner (Surprise Me) -->
@@ -1805,11 +1917,11 @@
       <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('surpriseModal')">&times;</button>
     </div>
     <div class="spinner-modes" role="group" aria-label="Spinner vibe mode">
-      <button type="button" class="spin-mode-btn active" id="spinMode-ANY" onclick="setSpinMode('ANY')">🎲 Any</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-SQUAD" onclick="setSpinMode('SQUAD')">👯 Squad Night</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-DATE" onclick="setSpinMode('DATE')">💕 Cute Date</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-BROKE" onclick="setSpinMode('BROKE')">💸 Broke &amp; Free</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-LATE" onclick="setSpinMode('LATE')">🌃 Open Late</button>
+      <button type="button" class="spin-mode-btn active" id="spinMode-ANY" aria-pressed="true" onclick="setSpinMode('ANY')">🎲 Any</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-SQUAD" aria-pressed="false" onclick="setSpinMode('SQUAD')">👯 Squad Night</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-DATE" aria-pressed="false" onclick="setSpinMode('DATE')">💕 Cute Date</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-BROKE" aria-pressed="false" onclick="setSpinMode('BROKE')">💸 Broke &amp; Free</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-LATE" aria-pressed="false" onclick="setSpinMode('LATE')">🌃 Open Late</button>
     </div>
     <div id="surpriseContent"></div>
   </div>
@@ -1837,32 +1949,36 @@
 
 <!-- DIALOG: Story Card Studio -->
 <div class="modal-bg" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
-  <div class="modal-box">
+  <div class="modal-box story-modal-box">
     <div class="modal-head">
       <h3 id="storyModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🖼️ Story Card Studio</h3>
       <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('storyModal')">&times;</button>
     </div>
-    <div class="story-controls">
-      <div class="field-group">
-        <label class="field-label" for="storyTitleInput">Card headline</label>
-        <input type="text" class="field" id="storyTitleInput" value="My Holiday Lineup" maxlength="32" oninput="debouncedStoryRender()" placeholder="e.g., Finals Week Escape" />
+    <div class="story-layout">
+      <div class="story-controls">
+        <div class="field-group">
+          <label class="field-label" for="storyTitleInput">Card headline</label>
+          <input type="text" class="field" id="storyTitleInput" value="My Holiday Lineup" maxlength="32" oninput="debouncedStoryRender()" placeholder="e.g., Finals Week Escape" />
+        </div>
+        <div class="story-preset-row" aria-label="Quick headline presets">
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle('My Holiday Lineup')">Holiday Lineup</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Orlando Lights Crawl')">Lights Crawl</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Finals Week Escape')">Finals Escape</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Squad Holiday Night')">Squad Night</button>
+        </div>
+        <div class="story-theme-row" role="group" aria-label="Story card theme">
+          <button type="button" class="story-pill-btn active" id="stTheme-pine" aria-pressed="true" onclick="setStoryTheme('pine')">🎄 Pine Glow</button>
+          <button type="button" class="story-pill-btn" id="stTheme-film" aria-pressed="false" onclick="setStoryTheme('film')">📸 Film Strip</button>
+          <button type="button" class="story-pill-btn" id="stTheme-neon" aria-pressed="false" onclick="setStoryTheme('neon')">🌆 Midnight Neon</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); line-height:1.4;">
+          Includes a scannable QR code to your lineup. On a phone, tap <strong>Share Story</strong> or <strong>press &amp; hold</strong> the preview to save.
+        </p>
       </div>
-      <div class="story-preset-row" aria-label="Quick headline presets">
-        <button type="button" class="story-pill-btn" onclick="setStoryTitle('My Holiday Lineup')">Holiday Lineup</button>
-        <button type="button" class="story-pill-btn" onclick="setStoryTitle('Orlando Lights Crawl')">Lights Crawl</button>
-        <button type="button" class="story-pill-btn" onclick="setStoryTitle('Finals Week Escape')">Finals Escape</button>
-        <button type="button" class="story-pill-btn" onclick="setStoryTitle('Squad Holiday Night')">Squad Night</button>
-      </div>
-      <div class="story-theme-row" role="group" aria-label="Story card theme">
-        <button type="button" class="story-pill-btn active" id="stTheme-pine" onclick="setStoryTheme('pine')">🎄 Pine Glow</button>
-        <button type="button" class="story-pill-btn" id="stTheme-film" onclick="setStoryTheme('film')">📸 Film Strip</button>
-        <button type="button" class="story-pill-btn" id="stTheme-neon" onclick="setStoryTheme('neon')">🌆 Midnight Neon</button>
+      <div class="story-preview-col">
+        <img id="storyPreview" class="story-preview" alt="My Holiday Lineup story card" />
       </div>
     </div>
-    <img id="storyPreview" class="story-preview" alt="My Holiday Lineup story card" />
-    <p style="font-size:0.8rem; color:var(--muted); text-align:center; margin-bottom:12px;">
-      Includes a scannable QR code to your lineup. On a phone, tap <strong>Share Story</strong> or <strong>press &amp; hold</strong> to save.
-    </p>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
       <button class="btn btn-gold" id="storyShareBtn" onclick="shareStoryImage()">📤 Share Story</button>
       <a class="btn btn-link" id="storyDownloadLink" download="Orlando-Lights-Lineup-2026.png">⬇️ Download</a>
@@ -3603,8 +3719,12 @@
 
   async function setEventsViewMode(mode) {
     eventsViewMode = mode;
-    document.getElementById("evListBtn").classList.toggle("active", mode === "list");
-    document.getElementById("evMapBtn").classList.toggle("active", mode === "map");
+    const listBtn = document.getElementById("evListBtn");
+    const mapBtn = document.getElementById("evMapBtn");
+    listBtn.classList.toggle("active", mode === "list");
+    listBtn.setAttribute("aria-pressed", String(mode === "list"));
+    mapBtn.classList.toggle("active", mode === "map");
+    mapBtn.setAttribute("aria-pressed", String(mode === "map"));
     document.getElementById("eventsMapWrap").classList.toggle("hidden", mode !== "map");
     document.getElementById("eventsGrid").classList.toggle("hidden", mode === "map");
     if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderEvents(); }
@@ -3612,8 +3732,12 @@
 
   async function setLightsViewMode(mode) {
     lightsViewMode = mode;
-    document.getElementById("lgListBtn").classList.toggle("active", mode === "list");
-    document.getElementById("lgMapBtn").classList.toggle("active", mode === "map");
+    const listBtn = document.getElementById("lgListBtn");
+    const mapBtn = document.getElementById("lgMapBtn");
+    listBtn.classList.toggle("active", mode === "list");
+    listBtn.setAttribute("aria-pressed", String(mode === "list"));
+    mapBtn.classList.toggle("active", mode === "map");
+    mapBtn.setAttribute("aria-pressed", String(mode === "map"));
     document.getElementById("lightsMapWrap").classList.toggle("hidden", mode !== "map");
     document.getElementById("lightsContainer").classList.toggle("hidden", mode === "map");
     if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderLightsMap(); }
@@ -3635,12 +3759,16 @@
       const jitterLat = baseLat + ((idx % 7) - 3) * 0.004;
       const jitterLon = baseLon + ((Math.floor(idx / 7) % 7) - 3) * 0.004;
       const badge = getPriceBadge(ev).text;
+      const isSaved = savedIds.includes(ev.ID);
       const popup = `
-        <div style="min-width:180px;">
+        <div style="min-width:190px;">
           <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(ev.Title)}</div>
           <div style="font-size:11px; color:#4B5751; margin-bottom:4px;">${esc(ev.City)} • ${badge} • ${esc(formatFriendlyDateRange(ev.Start_Date, ev.End_Date))}</div>
-          <div style="font-size:11px; margin-bottom:6px;">☕ ${esc(getTreatSpot(ev))}</div>
-          <a href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Official Info ↗</a>
+          <div style="font-size:11px; margin-bottom:7px;">☕ ${esc(getTreatSpot(ev))}</div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+            <a href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Official Info ↗</a>
+            <button type="button" class="map-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">${isSaved ? '✓ Saved' : '+ Save'}</button>
+          </div>
         </div>`;
       L.circleMarker([jitterLat, jitterLon], {
         radius: 8,
@@ -3667,10 +3795,11 @@
       const jitterLat = baseLat + ((idx % 5) - 2) * 0.006;
       const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.006;
       const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
+      const fmSynced = isFmSyncedLight(s);
       const popup = `
         <div style="min-width:180px;">
           <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
-          <div style="font-size:11px; color:#B91C1C; font-weight:700; margin-bottom:3px;">📻 ${esc(s.FM_Radio_Station)}</div>
+          <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
           <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
           <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
         </div>`;
@@ -3685,8 +3814,15 @@
   }
 
   function switchView(view, btn) {
-    document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
+    document.querySelectorAll(".dock-btn").forEach(b => {
+      b.classList.remove("active");
+      b.removeAttribute("aria-current");
+    });
+    const activeBtn = btn || document.getElementById("dock-" + view);
+    if (activeBtn) {
+      activeBtn.classList.add("active");
+      activeBtn.setAttribute("aria-current", "page");
+    }
     ["events", "lights", "plan"].forEach(v => {
       document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
     });
@@ -3710,6 +3846,7 @@
     showPast = !showPast;
     const btn = document.getElementById("pastToggle");
     btn.classList.toggle("active", showPast);
+    btn.setAttribute("aria-pressed", String(showPast));
     btn.textContent = showPast ? "Include past events ✓" : "Include past events";
     renderEvents();
   }
@@ -3731,6 +3868,7 @@
     document.getElementById("zoneFilter").value = "ALL";
     const pastBtn = document.getElementById("pastToggle");
     pastBtn.classList.remove("active");
+    pastBtn.setAttribute("aria-pressed", "false");
     pastBtn.textContent = "Include past events";
     setVibe("ALL");
   }
@@ -3772,7 +3910,6 @@
     const parade = isParadeEvent(ev);
     const boatParade = isBoatParade(ev);
     const faith = isFaithEvent(ev);
-    const friends = isWithFriendsEvent(ev);
     const freeParking = (ev.Parking_Details || "").toLowerCase().includes("free");
 
     const canceled = isCanceledEvent(ev);
@@ -3784,6 +3921,33 @@
       : paused
       ? `<div class="pause-alert-banner" role="status">⚠️ <strong>TEMPORARILY PAUSED:</strong> ${esc(ev.Insider_Tip)}</div>`
       : "";
+
+    // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
+    const mediaPills = [];
+    if (sponsorLabel) mediaPills.push(`<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>`);
+    if (santa) mediaPills.push('<span class="pill pill-santa">🎅 Santa</span>');
+    if (parade) mediaPills.push(boatParade ? '<span class="pill pill-parade">⛵ Boat Parade</span>' : '<span class="pill pill-parade">🎺 Parade</span>');
+    if (concert) mediaPills.push('<span class="pill pill-concert">🎵 Concert</span>');
+    if (faith) mediaPills.push('<span class="pill pill-faith">✝️ Faith &amp; Nativity</span>');
+    if (photoSpot) mediaPills.push('<span class="pill pill-photo">📸 Photo spot</span>');
+    if (indoor) mediaPills.push('<span class="pill pill-indoor">☔ Indoor</span>');
+    const visibleMediaPills = mediaPills.slice(0, 2);
+    const overflowPills = mediaPills.slice(2);
+
+    const metaPills = [];
+    if (!canceled && !paused && liveBadge) metaPills.push(`<span class="pill ${liveBadge.cls}">${liveBadge.text}</span>`);
+    if (isOpenLate(ev)) metaPills.push('<span class="pill pill-late">🌃 Open late</span>');
+    else if (isBedtimeFriendly(ev)) metaPills.push('<span class="parking-mini">🌙 Bedtime-friendly</span>');
+    if (isFreeTreatsEvent(ev)) metaPills.push('<span class="pill pill-treats">🍪 Free treats</span>');
+    const crowdBadge = getCrowdBadge(ev);
+    if (crowdBadge) metaPills.push(`<span class="pill ${crowdBadge.cls}">${crowdBadge.text}</span>`);
+    if (freeParking) metaPills.push('<span class="parking-mini">🅿️ Free parking</span>');
+    if (isNoCarNeeded(ev)) metaPills.push('<span class="pill pill-nocar">🚆 No car</span>');
+    if (isSchoolBreakEvent(ev)) metaPills.push('<span class="pill pill-break">🎒 School break</span>');
+    if (sensory) metaPills.push('<span class="pill pill-sensory">🧩 Sensory</span>');
+    const visibleMetaPills = metaPills.slice(0, 3);
+    overflowPills.push(...metaPills.slice(3));
+
     return `
       <article class="event-card ${cardStateCls}" data-event-id="${esc(ev.ID)}">
         <${validPhoto ? 'button type="button" class="card-media-btn"' : 'div'} ${lightboxAttr}>
@@ -3801,29 +3965,14 @@
           </div>
           <div class="media-overlay-bottom">
             <div class="media-overlay-left">
-              ${sponsorLabel ? `<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>` : ''}
-              ${santa ? '<span class="pill pill-santa">🎅 Santa</span>' : ''}
-              ${parade ? (boatParade ? '<span class="pill pill-parade">⛵ Boat Parade</span>' : '<span class="pill pill-parade">🎺 Parade</span>') : ''}
-              ${faith ? '<span class="pill pill-faith">✝️ Faith &amp; Nativity</span>' : ''}
-              ${concert ? '<span class="pill pill-concert">🎵 Concert</span>' : ''}
-              ${photoSpot ? '<span class="pill pill-photo">📸 Photo spot</span>' : ''}
-              ${indoor ? '<span class="pill pill-indoor">☔ Indoor</span>' : ''}
+              ${visibleMediaPills.join("")}
             </div>
             ${validPhoto ? '<span class="zoom-hint">🔍 Tap photo</span>' : ''}
           </div>
         </div>
         </${validPhoto ? 'button' : 'div'}>
         <div class="card-body">
-          <div class="quick-meta-row">
-            ${(!canceled && !paused && liveBadge) ? `<span class="pill ${liveBadge.cls}">${liveBadge.text}</span>` : ''}
-            ${isOpenLate(ev) ? '<span class="pill pill-late">🌃 Open late</span>' : (isBedtimeFriendly(ev) ? '<span class="parking-mini">🌙 Bedtime-friendly</span>' : '')}
-            ${isNoCarNeeded(ev) ? '<span class="pill pill-nocar">🚆 No car</span>' : ''}
-            ${(() => { const cb = getCrowdBadge(ev); return cb ? `<span class="pill ${cb.cls}">${cb.text}</span>` : ''; })()}
-            ${isFreeTreatsEvent(ev) ? '<span class="pill pill-treats">🍪 Free treats</span>' : ''}
-            ${isSchoolBreakEvent(ev) ? '<span class="pill pill-break">🎒 School break</span>' : ''}
-            ${freeParking ? '<span class="parking-mini">🅿️ Free parking</span>' : ''}
-            ${sensory ? '<span class="pill pill-sensory">🧩 Sensory</span>' : ''}
-          </div>
+          ${visibleMetaPills.length ? `<div class="quick-meta-row">${visibleMetaPills.join("")}</div>` : ''}
           <h3 class="event-title">${esc(ev.Title)}</h3>
           <div class="event-city-date">📍 ${esc(ev.City)} • ${esc(friendlyDates)}</div>
           ${statusNoticeHtml}
@@ -3836,6 +3985,7 @@
           <details class="insider-drawer">
             <summary><span>🅿️ Parking, directions &amp; tips</span><span>▾</span></summary>
             <div class="drawer-body">
+              ${overflowPills.length ? `<div class="extra-tags-line">${overflowPills.join("")}</div>` : ''}
               <div><strong>Parking:</strong> ${esc(ev.Parking_Details)}</div>
               <div><strong>Tip:</strong> ${esc(ev.Insider_Tip)}</div>
               <div class="treat-line"><strong>☕ Cocoa &amp; Treat nearby:</strong> ${esc(treatSpot)}</div>
@@ -3927,7 +4077,6 @@
 
     const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
     renderActiveFiltersStrip(q, zone);
-    document.getElementById("clearFiltersBtn").classList.toggle("hidden", !hasActiveFilter);
 
     const filtered = allEvents.filter(ev => {
       if (!showPast && isPastEvent(ev)) return false;
@@ -4017,7 +4166,11 @@
 
   function setSpinMode(mode) {
     activeSpinMode = mode;
-    document.querySelectorAll(".spin-mode-btn").forEach(b => b.classList.toggle("active", b.id === "spinMode-" + mode));
+    document.querySelectorAll(".spin-mode-btn").forEach(b => {
+      const isAct = b.id === "spinMode-" + mode;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-pressed", String(isAct));
+    });
     surpriseMe(true);
   }
 
@@ -4047,7 +4200,7 @@
     } else if (activeSpinMode === "BROKE") {
       pool = preferIndoor(upcoming.filter(isFree));
       title = "💸 Broke & Free Pick";
-      tagText = "100% FREE";
+      tagText = "";
     } else if (activeSpinMode === "LATE") {
       pool = preferIndoor(upcoming.filter(isOpenLate));
       title = "🌃 Open Late Pick";
@@ -4055,10 +4208,10 @@
     } else {
       pool = preferIndoor(upcoming.filter(e => isFree(e) && isHappeningTonight(e)));
       title = wetNight ? "☔ Tonight's Free Rainy-Day Pick" : "🎲 Tonight's Surprise Pick";
-      tagText = "FREE • TONIGHT";
+      tagText = "TONIGHT";
       if (!pool.length) {
         pool = preferIndoor(upcoming.filter(isFree));
-        tagText = "FREE PICK";
+        tagText = "";
       }
     }
 
@@ -4242,18 +4395,19 @@
 
       const stopsHtml = stops.map((s, idx) => {
         const stamped = stampedStops.includes(s.Route_ID);
+        const fmSynced = isFmSyncedLight(s);
         return `
           <div class="stop-row">
             <div style="flex:1; min-width:210px;">
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
                 <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
-                <span class="fm-tuner">📻 ${esc(s.FM_Radio_Station)}</span>
+                <span class="fm-tuner ${fmSynced ? '' : 'visual-only'}">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</span>
               </div>
               <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
               <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
             </div>
             <div class="stop-actions" style="display:flex; gap:6px; align-items:center;">
-              <button class="stamp-btn ${stamped ? 'stamped' : ''}" onclick="toggleStamp('${jsArg(s.Route_ID)}', '${jsArg(cluster)}', this)">
+              <button class="stamp-btn ${stamped ? 'stamped' : ''}" aria-pressed="${stamped}" onclick="toggleStamp('${jsArg(s.Route_ID)}', '${jsArg(cluster)}', this)">
                 ${stamped ? '✓ I was here 🎄' : 'Stamp visit'}
               </button>
               <a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''))}" target="_blank" rel="noopener">Map ↗</a>
@@ -4284,10 +4438,30 @@
     }).join("");
   }
 
+  function getSavedEvents() {
+    return savedIds.map(id => allEvents.find(e => e.ID === id)).filter(Boolean);
+  }
+
+  function moveSavedEvent(id, delta) {
+    const idx = savedIds.indexOf(id);
+    const next = idx + delta;
+    if (idx < 0 || next < 0 || next >= savedIds.length) return;
+    const copy = [...savedIds];
+    [copy[idx], copy[next]] = [copy[next], copy[idx]];
+    savedIds = copy;
+    store.set("cfl_saved_2026", JSON.stringify(savedIds));
+    renderPlan();
+  }
+
   function renderPlan() {
     const container = document.getElementById("planContainer");
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const actionsEl = document.getElementById("planActions");
+    const routeLink = document.getElementById("planRouteLink");
+    const chosen = getSavedEvents();
+    if (actionsEl) actionsEl.classList.toggle("hidden", !chosen.length);
+
     if (!chosen.length) {
+      if (routeLink) routeLink.classList.add("hidden");
       container.innerHTML = `
         <div class="route-card" style="text-align:center; padding:32px 16px;">
           <p style="font-size:1rem; font-weight:700; margin-bottom:6px;">My Lineup is empty</p>
@@ -4297,8 +4471,24 @@
       return;
     }
 
+    if (routeLink) {
+      if (chosen.length >= 2) {
+        const stops = chosen.slice(0, 10).map(e => `${e.Title} ${e.City} FL`);
+        const dest = encodeURIComponent(stops[stops.length - 1]);
+        const waypoints = stops.slice(0, -1).map(s => encodeURIComponent(s)).join("%7C");
+        routeLink.href = `https://www.google.com/maps/dir/?api=1&destination=${dest}&waypoints=${waypoints}&travelmode=driving`;
+        routeLink.classList.remove("hidden");
+      } else {
+        routeLink.classList.add("hidden");
+      }
+    }
+
     container.innerHTML = chosen.map((e, i) => {
       const mapsQuery = encodeURIComponent(`${e.Title} ${e.City} FL`);
+      const reorderHtml = chosen.length > 1 ? `
+        <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', -1)" aria-label="Move stop up" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', 1)" aria-label="Move stop down" title="Move down" ${i === chosen.length - 1 ? 'disabled' : ''}>↓</button>
+      ` : "";
       return `
         <div class="route-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
           <div style="flex:1; min-width:210px;">
@@ -4308,7 +4498,8 @@
             <div style="font-size:0.8rem; margin-top:4px;"><strong>Price:</strong> ${esc(e.Admission_Cost)} • <strong>Hours:</strong> ${esc(e.Best_Time)}</div>
             <div style="font-size:0.8rem; margin-top:2px; color:var(--muted);"><strong>Parking:</strong> ${esc(e.Parking_Details)}</div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            ${reorderHtml}
             <a class="vibe-pill-btn tiktok" href="https://www.tiktok.com/search?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
             <a class="vibe-pill-btn ig" href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">📸 IG ↗</a>
             <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">🗺️ Go ↗</a>
@@ -4335,7 +4526,7 @@
       }
       fireConfetti(cx, cy, wasEmpty ? 46 : 26);
       if (wasEmpty) {
-        showToast("🎄 Saved to My Lineup! Tap My Lineup below to share.");
+        showToast("🎄 Saved to My Lineup! Tap Lineup below to share.");
       } else {
         showToast(`🎄 Saved! (${savedIds.length} in My Lineup)`);
       }
@@ -4344,9 +4535,9 @@
     syncSaveButtons(id, adding);
   }
 
-  // Update only the affected Save buttons so open drawers, photos and scroll position stay put.
+  // Update only the affected Save buttons (grid + map popups) so open drawers, photos and scroll position stay put.
   function syncSaveButtons(id, isSaved) {
-    document.querySelectorAll("#eventsGrid [data-save-id]").forEach(b => {
+    document.querySelectorAll("[data-save-id]").forEach(b => {
       if (b.dataset.saveId !== id) return;
       b.classList.toggle("saved", isSaved);
       b.setAttribute("aria-pressed", String(isSaved));
@@ -4405,7 +4596,7 @@
   }
 
   async function shareLineupLink() {
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const chosen = getSavedEvents();
     if (!chosen.length) {
       showToast("Save at least one event to My Lineup first!");
       return;
@@ -4425,7 +4616,7 @@
   }
 
   async function copyGroupChatPoll() {
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const chosen = getSavedEvents();
     if (!chosen.length) {
       showToast("Save at least one event to My Lineup first!");
       return;
@@ -4447,7 +4638,7 @@
   }
 
   async function copyPlanText() {
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const chosen = getSavedEvents();
     if (!chosen.length) {
       showToast("Save at least one event to My Lineup first!");
       return;
@@ -4531,7 +4722,10 @@
     storyTheme = theme;
     ["pine", "film", "neon"].forEach(t => {
       const b = document.getElementById("stTheme-" + t);
-      if (b) b.classList.toggle("active", t === theme);
+      if (b) {
+        b.classList.toggle("active", t === theme);
+        b.setAttribute("aria-pressed", String(t === theme));
+      }
     });
     renderStoryCardCanvas();
   }
@@ -4542,7 +4736,7 @@
   }
 
   async function openStoryCardStudio() {
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const chosen = getSavedEvents();
     const completedRoutes = getCompletedClusters();
     if (!chosen.length && !completedRoutes.length) {
       showToast("Save at least one event or complete a Light Drive first!");
@@ -4605,7 +4799,7 @@
   };
 
   async function renderStoryCardCanvas() {
-    const chosen = allEvents.filter(e => savedIds.includes(e.ID));
+    const chosen = getSavedEvents();
     const completedRoutes = getCompletedClusters();
     const th = STORY_THEMES[storyTheme] || STORY_THEMES.pine;
     const customTitle = ((document.getElementById("storyTitleInput") && document.getElementById("storyTitleInput").value) || "My Holiday Lineup").trim() || "My Holiday Lineup";
@@ -4830,7 +5024,27 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") document.querySelectorAll(".modal-bg.open").forEach(m => closeModal(m.id));
+    const openModals = document.querySelectorAll(".modal-bg.open");
+    if (!openModals.length) return;
+    if (e.key === "Escape") {
+      openModals.forEach(m => closeModal(m.id));
+      return;
+    }
+    if (e.key === "Tab") {
+      const activeModal = openModals[openModals.length - 1];
+      const focusables = [...activeModal.querySelectorAll("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])")]
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   document.querySelectorAll(".modal-bg").forEach(bg => {
