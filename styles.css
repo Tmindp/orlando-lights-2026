@@ -2574,4 +2574,86 @@ body.day-mode .date-input {
   background: var(--gold-soft);
 }
 
+/* Low-key Community Support Card & Links */
+a.util-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.util-btn-support {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(252, 211, 77, 0.36);
+  color: #FDE68A;
+}
+@media (hover: hover) {
+  .util-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .util-btn-support:hover { background: rgba(251, 191, 36, 0.26); }
+}
+
+.support-wrap {
+  max-width: 1120px;
+  margin: 22px auto 0;
+  width: 100%;
+  padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+}
+.support-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.10) 0%, rgba(19, 36, 29, 0.94) 68%);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+body.day-mode .support-card {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 70%);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+.support-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.support-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.support-text {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.support-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+}
+@media (hover: hover) {
+  .support-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+}
+.modal-support-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.45;
+  text-align: center;
+}
+.modal-support-note a {
+  color: var(--amber-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+footer {
+  margin-top: 16px;
+}
+
 .hidden { display: none !important; }
