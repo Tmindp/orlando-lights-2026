@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.3" />
+  <link rel="stylesheet" href="/styles.css?v=9.4" />
 </head>
 <body>
 
@@ -62,7 +62,12 @@
     <div class="hero-row">
       <div>
         <h1>Orlando Lights &amp; Holiday Hub</h1>
-        <p class="hero-sub">2026 tree lightings, Christmas concerts, snow shows &amp; FM light drives within 80 miles</p>
+        <p class="hero-sub">Your free local guide to magical Central Florida holiday nights — glowing lights, snow shows, concerts &amp; neighborhood drives.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="hero-guide-btn" id="openGuideBtn" onclick="openModal('guideModal', this)" aria-haspopup="dialog" aria-controls="guideModal">
+            ✨ See everything you can do <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -72,6 +77,7 @@
         <span id="syncText">Syncing 2026 events...</span>
       </div>
       <div class="utility-actions">
+        <button class="util-btn" onclick="openModal('guideModal', this)">✨ Feature Guide</button>
         <button class="util-btn" onclick="openCommunityModal('event', this)">📬 Suggest / Report</button>
         <button class="util-btn" onclick="openModal('installModal', this)">📲 Save App</button>
         <button class="util-btn" onclick="refreshAll()">↻ Refresh</button>
@@ -542,6 +548,87 @@
   </div>
 </div>
 
+<!-- DIALOG: Welcome & Interactive Feature Guide -->
+<div class="modal-bg sheet-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+  <div class="modal-box filter-sheet-box guide-sheet-box">
+    <div class="filter-sheet-head">
+      <h3 id="guideModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">✨ Welcome to Orlando Lights 2026</h3>
+      <button type="button" class="close-modal-btn" aria-label="Close feature guide" onclick="closeModal('guideModal')">&times;</button>
+    </div>
+    <div class="filter-sheet-body">
+      <p class="guide-intro">
+        Plan unforgettable Central Florida holiday nights within 80 miles of Orlando — 210+ verified events and 56 glowing neighborhood displays, completely free with no account needed.
+      </p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">🎄 Smart Filters &amp; Night Picker</div>
+            <div class="guide-card-desc">Filter 210+ verified events by Tonight, This Weekend, any calendar date, Free, Under $15, Santa, Snow, Concerts, Rainy Day, Sensory, or Near Me.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('filters')">Open Filters →</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">🎲 Vibe Spinner ("Surprise Me")</div>
+            <div class="guide-card-desc">Not sure where to go? Spin for an instant pick matched to your mood — Squad Night, Cute Date, Broke &amp; Free, or Open Late.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('surprise')">Spin a Pick →</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">🚗 11 Neighborhood Light Drives</div>
+            <div class="guide-card-desc">Cruise 56 glowing residential displays with photo route previews, FM radio stations, exact map pins, visit stamps, favorites &amp; Next Stop GPS.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('lights')">Explore Light Drives →</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">📌 Smart Lineup &amp; 1-Tap Night Plans</div>
+            <div class="guide-card-desc">Start with 5 local itineraries or build your own — auto-optimize drive order, view drive times, pair a nearby light drive &amp; export to your calendar (.ics).</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')">Open My Lineup →</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">🖼️ Share Links, Polls &amp; Story Cards</div>
+            <div class="guide-card-desc">Text friends a preloaded lineup link, copy a group-chat vote poll, or download a custom QR Story Card for Instagram &amp; Snapchat.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')">Try Lineup Tools →</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title">🗺️ Maps, Weather, Offline &amp; Local Tips</div>
+            <div class="guide-card-desc">Switch any tab to Map view, tap the weather pill for tonight's forecast, install to your home screen for offline drives, or submit a glowing house.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('install')">Save App</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('community')">Suggest a Tip</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="filter-sheet-foot">
+      <span style="font-size:0.76rem; color:var(--muted);">Updated nightly from our curated 2026 sheet</span>
+      <button type="button" class="btn btn-gold" onclick="closeModal('guideModal')">Start Exploring</button>
+    </div>
+  </div>
+</div>
+
 <!-- DIALOG: Public Community Submission (Netlify Forms) -->
 <div class="modal-bg" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityModalTitle">
   <div class="modal-box">
@@ -595,7 +682,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=9.3"></script>
-<script src="/app.js?v=9.3"></script>
+<script src="/data/baked-data.js?v=9.4"></script>
+<script src="/app.js?v=9.4"></script>
 </body>
 </html>

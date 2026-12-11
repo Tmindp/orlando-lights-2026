@@ -3913,6 +3913,25 @@ async function submitCommunityForm(e) {
     }
   }
 }
+
+function guideJump(target) {
+  closeModal("guideModal");
+  if (target === "filters") {
+    switchView("events", document.getElementById("dock-events"));
+    openFiltersSheet();
+  } else if (target === "surprise") {
+    switchView("events", document.getElementById("dock-events"));
+    surpriseMe();
+  } else if (target === "lights") {
+    switchView("lights", document.getElementById("dock-lights"));
+  } else if (target === "plan") {
+    switchView("plan", document.getElementById("dock-plan"));
+  } else if (target === "install") {
+    openModal("installModal");
+  } else if (target === "community") {
+    openCommunityModal("display");
+  }
+}
 // --- Offline PWA Service Worker & One-Tap Native Install ---
 let deferredInstallPrompt = null;
 

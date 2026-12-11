@@ -114,7 +114,8 @@ body {
   background: rgba(252, 211, 77, 0.16);
   border: 1px solid rgba(252, 211, 77, 0.4);
   color: #FDE68A;
-  padding: 4px 11px;
+  min-height: 36px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 800;
@@ -134,9 +135,11 @@ h1 {
   line-height: 1.15;
 }
 .hero-sub {
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.86);
-  margin-top: 3px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 4px;
 }
 .menu-btn {
   flex: 0 0 auto;
@@ -2474,6 +2477,101 @@ body.day-mode .date-input {
   border-radius: 8px;
   margin-bottom: 6px;
   display: block;
+}
+
+/* v9.4: Hero Guide Pill, Balanced Top Pills & Interactive Feature Guide Sheet */
+.hero-top-pills .weather-pill {
+  min-height: 36px;
+  padding: 5px 12px;
+}
+.hero-cta-row {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hero-guide-btn {
+  background: rgba(252, 211, 77, 0.16);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  color: #FEF3C7;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+}
+@media (hover: hover) {
+  .hero-guide-btn:hover {
+    background: rgba(252, 211, 77, 0.26);
+    border-color: rgba(252, 211, 77, 0.7);
+  }
+}
+.hero-guide-btn:active { transform: scale(0.97); }
+
+.guide-sheet-box { max-width: 640px; }
+.guide-intro {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.guide-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+}
+.guide-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 0.98rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.guide-card-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.guide-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-jump-btn {
+  background: var(--surface);
+  color: var(--amber-text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.guide-jump-btn:hover {
+  border-color: var(--gold-accent);
+  background: var(--gold-soft);
 }
 
 .hidden { display: none !important; }
