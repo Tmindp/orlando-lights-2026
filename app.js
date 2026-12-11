@@ -214,6 +214,7 @@ let allEvents = [];
 let allLights = [];
 let activeVibe = "ALL";
 let showPast = false;
+let showCanceled = false;
 let savedIds = store.getJSON("cfl_saved_2026", []);
 let stampedStops = store.getJSON("cfl_stamped_stops_2026", []);
 let lastFocusedEl = null;
@@ -428,6 +429,15 @@ function rowsToObjects(rows, requiredHeader, isEvents = false) {
     } else {
       if (rawObj.Display_Name || rawObj.Route_ID) {
         if (!rawObj.Route_ID) rawObj.Route_ID = `LGT-ROW-${idx + 1}`;
+        const lat = parseFloat(rawObj.Lat);
+        const lng = parseFloat(rawObj.Lng);
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+          rawObj.Lat = lat;
+          rawObj.Lng = lng;
+        } else {
+          delete rawObj.Lat;
+          delete rawObj.Lng;
+        }
         items.push(rawObj);
       }
     }
@@ -435,7 +445,7 @@ function rowsToObjects(rows, requiredHeader, isEvents = false) {
   return items;
 }
 
-const DATA_CACHE_KEY = "cfl_sheet_cache_v2";
+const DATA_CACHE_KEY = "cfl_sheet_cache_v3";
 let dataSource = "baked";       // "live" | "cache" | "baked"
 let dataTimestamp = BAKED_TIMESTAMP;
 let firstLoadDone = false;
@@ -570,8 +580,10 @@ function focusSharedEvent() {
   document.getElementById("searchInput").value = "";
   document.getElementById("zoneFilter").value = "ALL";
   visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+  if (isCanceledEvent(ev) && !showCanceled) showCanceled = true;
+  if (isPastEvent(ev) && !showPast) showPast = true;
   syncFilterControlsUI();
-  if (isPastEvent(ev) && !showPast) toggleShowPast(); else renderEvents(true);
+  renderEvents(true);
   if (eventsViewMode !== "list") setEventsViewMode("list");
   switchView("events", document.getElementById("dock-events"));
   const card = Array.from(document.querySelectorAll(".event-card")).find(c => c.dataset.eventId === ev.ID);
@@ -753,12 +765,15 @@ function formatFriendlyDateRange(startStr, endStr) {
 function isCanceledEvent(ev) {
   const st = (ev.Status || "").toLowerCase();
   const title = (ev.Title || "").toLowerCase();
-  return st.includes("cancel") || title.includes("canceled") || title.includes("cancelled");
+  const tip = (ev.Insider_Tip || "").toLowerCase();
+  if (st.includes("cancel")) return true;
+  if (st.includes("open now") && title.includes("festival canceled")) return false;
+  return title.includes("(canceled") || title.includes("(cancelled") || tip.includes("⚠️ canceled");
 }
 
 function isPausedEvent(ev) {
-  const st = (ev.Status || "").toLowerCase();
-  return st.includes("paused") || st.includes("postponed");
+  const blob = `${ev.Status || ""} ${ev.Insider_Tip || ""} ${ev.Best_Time || ""}`.toLowerCase();
+  return blob.includes("paused") || blob.includes("postponed") || blob.includes("temporarily closed");
 }
 
 function isPastEvent(ev) {
@@ -957,6 +972,12 @@ function syncFilterControlsUI() {
     pastBtn.setAttribute("aria-pressed", String(showPast));
     pastBtn.textContent = showPast ? "Include past events ✓" : "Include past events";
   }
+  const canceledBtn = document.getElementById("canceledToggle");
+  if (canceledBtn) {
+    canceledBtn.classList.toggle("active", showCanceled);
+    canceledBtn.setAttribute("aria-pressed", String(showCanceled));
+    canceledBtn.textContent = showCanceled ? "Include canceled ✓" : "Include canceled";
+  }
   const zoneEl = document.getElementById("zoneFilter");
   const zone = zoneEl ? zoneEl.value : "ALL";
   const activeCount =
@@ -965,7 +986,8 @@ function syncFilterControlsUI() {
     (nearMeActive ? 1 : 0) +
     (activeVibe !== "ALL" ? 1 : 0) +
     (zone !== "ALL" ? 1 : 0) +
-    (showPast ? 1 : 0);
+    (showPast ? 1 : 0) +
+    (showCanceled ? 1 : 0);
   const badge = document.getElementById("filtersCountBadge");
   const openBtn = document.getElementById("openFiltersBtn");
   if (badge) {
@@ -1031,7 +1053,7 @@ function onSortChange(sortVal) {
 
 function updateFilterSheetCounts() {
   if (!allEvents.length) return;
-  const base = allEvents.filter(ev => showPast || !isPastEvent(ev));
+  const base = allEvents.filter(ev => (showPast || !isPastEvent(ev)) && (showCanceled || !isCanceledEvent(ev)));
   const flagTests = {
     tonight: isHappeningTonight,
     weekend: isHappeningThisWeekend,
@@ -1400,7 +1422,15 @@ function getEventCoords(ev) {
   return matchCoords(ev.City) || matchCoords(ev.Title) || DEFAULT_COORDS;
 }
 
+function hasExactLightCoords(s) {
+  if (!s) return false;
+  const lat = Number(s.Lat);
+  const lng = Number(s.Lng);
+  return Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0;
+}
+
 function getLightCoords(s) {
+  if (hasExactLightCoords(s)) return [Number(s.Lat), Number(s.Lng)];
   return matchCoords(s.Neighborhood_City) || matchCoords(s.Street_Address) || matchCoords(s.Cluster_Name) || DEFAULT_COORDS;
 }
 
@@ -1875,26 +1905,42 @@ function renderLightsMap() {
       }).join("");
   }
 
+  const coordCounts = {};
   clusterEntries.forEach(([cluster, unsortedStops], cIdx) => {
     const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
     const stops = sortStops(unsortedStops);
     const pts = [];
     stops.forEach((s, idx) => {
       const [baseLat, baseLon] = getLightCoords(s);
-      const jitterLat = baseLat + ((idx % 5) - 2) * 0.004;
-      const jitterLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.004;
-      pts.push([jitterLat, jitterLon]);
+      let pinLat, pinLon;
+      if (hasExactLightCoords(s)) {
+        const key = `${baseLat.toFixed(4)},${baseLon.toFixed(4)}`;
+        const dup = coordCounts[key] || 0;
+        coordCounts[key] = dup + 1;
+        const angle = dup * 2.1;
+        pinLat = baseLat + (dup ? Math.sin(angle) * 0.00025 : 0);
+        pinLon = baseLon + (dup ? Math.cos(angle) * 0.00025 : 0);
+      } else {
+        pinLat = baseLat + ((idx % 5) - 2) * 0.004;
+        pinLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.004;
+      }
+      pts.push([pinLat, pinLon]);
       const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
       const fmSynced = isFmSyncedLight(s);
+      const popupThumb = safePhotoUrl(s.Photo_URL);
+      const popupThumbHtml = popupThumb
+        ? `<img class="map-popup-thumb" src="${popupThumb}" alt="${esc(s.Display_Name)}" referrerpolicy="no-referrer" onerror="this.remove();" />`
+        : "";
       const popup = `
-        <div style="min-width:185px;">
+        <div style="min-width:190px;">
+          ${popupThumbHtml}
           <div style="font-size:10px; font-weight:800; color:${color}; text-transform:uppercase; margin-bottom:2px;">${esc(cluster)} • Stop #${idx + 1}</div>
           <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
           <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
           <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
           <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
         </div>`;
-      L.circleMarker([jitterLat, jitterLon], {
+      L.circleMarker([pinLat, pinLon], {
         radius: 8,
         fillColor: color,
         color: "#FFFFFF",
@@ -1944,9 +1990,16 @@ function toggleShowPast() {
   renderEvents();
 }
 
+function toggleShowCanceled() {
+  showCanceled = !showCanceled;
+  syncFilterControlsUI();
+  renderEvents();
+}
+
 function clearAllFilters() {
   activeVibe = "ALL";
   showPast = false;
+  showCanceled = false;
   selectedDate = "";
   activeSort = "smart";
   ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
@@ -2036,6 +2089,13 @@ function buildEventCardHtml(ev) {
   if (sensory) metaPills.push('<span class="pill pill-sensory">🧩 Sensory</span>');
   const visibleMetaPills = metaPills.slice(0, 3);
   overflowPills.push(...metaPills.slice(3));
+  const nearLight = findNearestLightStop(ev, 20);
+  const nearLightHtml = nearLight ? `
+    <div class="light-pair-box">
+      <span>🚗 <strong>Pair with Light Drive:</strong> ${esc(nearLight.stop.Display_Name)} <span class="light-pair-dist">(~${nearLight.miles.toFixed(1)} mi • ~${nearLight.mins} min)</span></span>
+      <button type="button" class="light-pair-btn" onclick="jumpToLightCluster('${jsArg(nearLight.cluster)}')">View route →</button>
+    </div>
+  ` : "";
 
   return `
     <article class="event-card ${cardStateCls}" data-event-id="${esc(ev.ID)}">
@@ -2079,6 +2139,7 @@ function buildEventCardHtml(ev) {
             <div><strong>Tip:</strong> ${esc(ev.Insider_Tip)}</div>
             <div class="treat-line"><strong>☕ Cocoa &amp; Treat nearby:</strong> ${esc(treatSpot)}</div>
             ${giveBackNote ? `<div class="giveback-line"><strong>🎁 Community Give-Back:</strong> ${esc(giveBackNote)}</div>` : ''}
+            ${nearLightHtml}
             <div class="ride-links">
               <a class="ride-chip" href="${mapsDirUrl}" target="_blank" rel="noopener">🗺️ Directions ↗</a>
               <a class="ride-chip" href="${uberUrl}" target="_blank" rel="noopener">🚗 Uber ↗</a>
@@ -2164,6 +2225,9 @@ function renderActiveFiltersStrip(q, zone) {
   if (showPast) {
     pills.push(`<button class="af-pill" onclick="toggleShowPast()">Including past <span aria-hidden="true">×</span></button>`);
   }
+  if (showCanceled) {
+    pills.push(`<button class="af-pill" onclick="toggleShowCanceled()">Including canceled <span aria-hidden="true">×</span></button>`);
+  }
 
   if (!pills.length) {
     strip.classList.add("hidden");
@@ -2180,12 +2244,17 @@ function renderEvents(preserveLimit = false) {
   const zone = document.getElementById("zoneFilter").value;
   const pickedDateObj = selectedDate ? parseLocalDate(selectedDate) : null;
 
-  const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.weekend || !!selectedDate || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast;
+  const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.weekend || !!selectedDate || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled;
   syncFilterControlsUI();
   renderActiveFiltersStrip(q, zone);
 
+  let hiddenCanceledCount = 0;
   const filtered = allEvents.filter(ev => {
     if (!showPast && !pickedDateObj && isPastEvent(ev)) return false;
+    if (!showCanceled && isCanceledEvent(ev)) {
+      hiddenCanceledCount++;
+      return false;
+    }
 
     const blob = `${ev.Title} ${ev.City} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip} ${ev.Parking_Details} ${ev.Sponsor || ""}`.toLowerCase();
     if (q && !blob.includes(q)) return false;
@@ -2220,6 +2289,16 @@ function renderEvents(preserveLimit = false) {
   const noun = filtered.length === 1 ? "event" : "events";
   document.getElementById("resultCount").textContent = `${filtered.length} ${noun} shown`;
   document.getElementById("freeCounter").textContent = `${freeCount} free`;
+  const canceledNoteEl = document.getElementById("canceledHiddenNote");
+  if (canceledNoteEl) {
+    if (!showCanceled && hiddenCanceledCount > 0) {
+      canceledNoteEl.classList.remove("hidden");
+      canceledNoteEl.innerHTML = `• ${hiddenCanceledCount} canceled hidden (<button type="button" class="canceled-reveal-btn" onclick="toggleShowCanceled()">Show</button>)`;
+    } else {
+      canceledNoteEl.classList.add("hidden");
+      canceledNoteEl.innerHTML = "";
+    }
+  }
   const applyBtn = document.getElementById("filtersApplyBtn");
   if (applyBtn) applyBtn.textContent = `Show ${filtered.length} ${noun}`;
   const filtersEl = document.getElementById("filtersModal");
@@ -2580,6 +2659,94 @@ function renderLightsSummary() {
   `;
 }
 
+function estimateDriveMinutes(straightMiles) {
+  const roadMiles = Math.max(0.2, straightMiles * 1.25);
+  const mph = straightMiles > 18 ? 46 : straightMiles > 6 ? 32 : 24;
+  return Math.max(2, Math.round((roadMiles / mph) * 60));
+}
+
+function findNearestLightStop(ev, maxMiles = 20) {
+  if (!ev || !allLights.length) return null;
+  const [eLat, eLng] = getEventCoords(ev);
+  let best = null;
+  for (const s of allLights) {
+    const [sLat, sLng] = getLightCoords(s);
+    const miles = haversineMiles(eLat, eLng, sLat, sLng);
+    if (miles <= maxMiles && (!best || miles < best.miles)) {
+      best = {
+        stop: s,
+        cluster: s.Cluster_Name || "Central Florida Displays",
+        miles,
+        mins: estimateDriveMinutes(miles)
+      };
+    }
+  }
+  return best;
+}
+
+function findNearestLightClusterForCoords(lat, lon, maxMiles = 35) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !allLights.length) return null;
+  let bestStop = null;
+  let bestMiles = Infinity;
+  for (const s of allLights) {
+    const [sLat, sLng] = getLightCoords(s);
+    const miles = haversineMiles(lat, lon, sLat, sLng);
+    if (miles < bestMiles) {
+      bestMiles = miles;
+      bestStop = s;
+    }
+  }
+  if (!bestStop || bestMiles > maxMiles) return null;
+  const cluster = bestStop.Cluster_Name || "Central Florida Displays";
+  const clusterStops = sortStops(allLights.filter(s => (s.Cluster_Name || "Central Florida Displays") === cluster));
+  const fmCount = clusterStops.filter(isFmSyncedLight).length;
+  const photoUrl = (clusterStops.find(s => s.Photo_URL && s.Photo_URL.trim()) || {}).Photo_URL || "";
+  const destAddr = routableAddress(bestStop.Street_Address) || bestStop.Display_Name;
+  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destAddr)}&travelmode=driving`;
+  return {
+    cluster,
+    leadStop: bestStop,
+    stops: clusterStops,
+    fmCount,
+    photoUrl,
+    miles: bestMiles,
+    mins: estimateDriveMinutes(bestMiles),
+    mapsUrl
+  };
+}
+
+function jumpToLightCluster(clusterName) {
+  if (!clusterName) return;
+  let rerenderLights = false;
+  if (favLightsOnlyActive) {
+    favLightsOnlyActive = false;
+    const fb = document.getElementById("toggle-FAVLIGHTS");
+    if (fb) { fb.classList.remove("active"); fb.setAttribute("aria-pressed", "false"); }
+    rerenderLights = true;
+  }
+  if (fmOnlyActive) {
+    const hasFm = allLights.some(s => (s.Cluster_Name || "Central Florida Displays") === clusterName && isFmSyncedLight(s));
+    if (!hasFm) {
+      fmOnlyActive = false;
+      const mb = document.getElementById("toggle-FMONLY");
+      if (mb) { mb.classList.remove("active"); mb.setAttribute("aria-pressed", "false"); }
+      rerenderLights = true;
+    }
+  }
+  if (rerenderLights) renderLights();
+  if (lightsViewMode !== "list") setLightsViewMode("list");
+  switchView("lights", document.getElementById("dock-lights"));
+  setTimeout(() => {
+    const cards = Array.from(document.querySelectorAll("#lightsContainer .route-card"));
+    const target = cards.find(c => c.dataset.cluster === clusterName);
+    if (target) {
+      target.classList.add("shared-highlight");
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => target.classList.remove("shared-highlight"), 2600);
+    }
+  }, 80);
+}
+
 function renderLights() {
   renderLightsSummary();
   const container = document.getElementById("lightsContainer");
@@ -2610,6 +2777,9 @@ function renderLights() {
     const visitedCount = stops.filter(s => stampedStops.includes(s.Route_ID)).length;
     const pct = stops.length ? Math.round((visitedCount / stops.length) * 100) : 0;
     const isComplete = stops.length > 0 && visitedCount === stops.length;
+    const fmCount = stops.filter(isFmSyncedLight).length;
+    const clusterPhoto = (stops.find(s => safePhotoUrl(s.Photo_URL)) || {}).Photo_URL || "";
+    const safeClusterPhoto = safePhotoUrl(clusterPhoto);
 
     const nextStopIdx = stops.findIndex(s => !stampedStops.includes(s.Route_ID));
     const nextStop = nextStopIdx >= 0 ? stops[nextStopIdx] : null;
@@ -2647,8 +2817,37 @@ function renderLights() {
       `;
     }).join("");
 
+    if (safeClusterPhoto) {
+      return `
+        <div class="route-card has-hero" data-cluster="${esc(cluster)}">
+          <div class="route-hero">
+            <img src="${safeClusterPhoto}" alt="${esc(cluster)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();" />
+            <div class="route-hero-scrim"></div>
+            <div class="route-hero-content">
+              <div class="route-title">${esc(cluster)} ${isComplete ? '🏆' : ''}</div>
+              <div class="route-hero-badges">
+                <span class="route-hero-pill">${stops.length} stop${stops.length === 1 ? '' : 's'}</span>
+                ${fmCount > 0 ? `<span class="route-hero-pill fm">📻 ${fmCount} FM synced</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="route-card-body">
+            <div class="route-action-bar">${nextStopBtn}${routeButtons}</div>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>${isComplete ? '🏆 Route Complete!' : `${visitedCount}/${stops.length} stops visited 🎄`}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+            ${stopsHtml}
+          </div>
+        </div>
+      `;
+    }
+
     return `
-      <div class="route-card">
+      <div class="route-card" data-cluster="${esc(cluster)}">
         <div class="route-head">
           <div>
             <div class="route-title">${esc(cluster)} ${isComplete ? '🏆' : ''}</div>
@@ -2667,6 +2866,202 @@ function renderLights() {
       </div>
     `;
   }).join("");
+}
+
+const CURATED_ITINERARIES = [
+  {
+    id: "downtown-walk",
+    badge: "Free • Walkable • Core",
+    title: "Free Downtown Orlando Lights Walk",
+    eventIds: ["EVT-208", "EVT-107", "EVT-206", "EVT-022"]
+  },
+  {
+    id: "south-snow",
+    badge: "Free • Family Nightly",
+    title: "Snow & Lights South Loop",
+    eventIds: ["EVT-001", "EVT-003", "EVT-023"]
+  },
+  {
+    id: "wp-date",
+    badge: "Date Night • Winter Park",
+    title: "Winter Park & Leu Gardens Date Night",
+    eventIds: ["EVT-209", "EVT-009", "EVT-203"]
+  },
+  {
+    id: "west-orange",
+    badge: "Free • West Side",
+    title: "West Orange Cozy Evening",
+    eventIds: ["EVT-096", "EVT-024", "EVT-105"]
+  },
+  {
+    id: "st-augustine",
+    badge: "Iconic 80-Mi Road Trip",
+    title: "St. Augustine Nights of Lights Day Trip",
+    eventIds: ["EVT-018", "EVT-198", "EVT-189", "EVT-190"]
+  }
+];
+
+function renderCuratedItinerariesGrid() {
+  const byId = new Map(allEvents.map(e => [e.ID, e]));
+  return `
+    <div class="curated-grid">
+      ${CURATED_ITINERARIES.map(plan => {
+        const stops = plan.eventIds.map(id => byId.get(id)).filter(Boolean);
+        const stopNames = stops.map(s => esc(s.Title.replace(/\s*\(.*?\)\s*/g, " ").trim())).join(" → ");
+        return `
+          <div class="curated-card">
+            <div>
+              <span class="curated-badge">${esc(plan.badge)}</span>
+              <div class="curated-title">${esc(plan.title)}</div>
+              <div class="curated-stops">${stops.length} stops: ${stopNames || "Curated 2026 evening route"}</div>
+            </div>
+            <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('${jsArg(plan.id)}')">✨ Load Night Plan →</button>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function loadCuratedItinerary(planId) {
+  const plan = CURATED_ITINERARIES.find(p => p.id === planId);
+  if (!plan) return;
+  const validSet = new Set(allEvents.map(e => e.ID));
+  const nextIds = plan.eventIds.filter(id => validSet.has(id));
+  if (!nextIds.length) {
+    showToast("Events are still syncing — try again in a second.");
+    return;
+  }
+  savedIds = nextIds;
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+  triggerHaptic(18);
+  fireConfetti(null, null, 38);
+  updateBadges(true);
+  renderEvents(true);
+  renderPlan();
+  showToast(`✨ Loaded "${plan.title}" (${nextIds.length} stops)!`);
+}
+
+function computeLineupLegMetrics(eventsList) {
+  let totalMiles = 0;
+  let totalMins = 0;
+  const legs = [];
+  for (let i = 0; i < eventsList.length - 1; i++) {
+    const [lat1, lon1] = getEventCoords(eventsList[i]);
+    const [lat2, lon2] = getEventCoords(eventsList[i + 1]);
+    const straight = haversineMiles(lat1, lon1, lat2, lon2);
+    const roadMiles = Math.max(0.2, straight * 1.25);
+    const mins = estimateDriveMinutes(straight);
+    totalMiles += roadMiles;
+    totalMins += mins;
+    legs.push({ miles: roadMiles, mins });
+  }
+  return { totalMiles, totalMins, legs };
+}
+
+function optimizeLineupOrder() {
+  const chosen = getSavedEvents();
+  if (chosen.length < 3) return;
+  const before = computeLineupLegMetrics(chosen).totalMiles;
+
+  const remaining = [...chosen];
+  const ordered = [];
+  if (userLocation) {
+    let bestStart = 0;
+    let bestD = Infinity;
+    remaining.forEach((ev, idx) => {
+      const [lat, lon] = getEventCoords(ev);
+      const d = haversineMiles(userLocation.lat, userLocation.lon, lat, lon);
+      if (d < bestD) { bestD = d; bestStart = idx; }
+    });
+    ordered.push(remaining.splice(bestStart, 1)[0]);
+  } else {
+    ordered.push(remaining.shift());
+  }
+
+  while (remaining.length) {
+    const [curLat, curLon] = getEventCoords(ordered[ordered.length - 1]);
+    let nextIdx = 0;
+    let bestD = Infinity;
+    remaining.forEach((ev, idx) => {
+      const [nLat, nLon] = getEventCoords(ev);
+      const d = haversineMiles(curLat, curLon, nLat, nLon);
+      if (d < bestD) { bestD = d; nextIdx = idx; }
+    });
+    ordered.push(remaining.splice(nextIdx, 1)[0]);
+  }
+
+  const after = computeLineupLegMetrics(ordered).totalMiles;
+  const savedMiles = before - after;
+  savedIds = ordered.map(e => e.ID);
+  store.set("cfl_saved_2026", JSON.stringify(savedIds));
+  triggerHaptic(15);
+  renderPlan();
+  if (savedMiles >= 0.4) {
+    showToast(`✨ Route optimized! Saves ~${savedMiles.toFixed(1)} mi of driving.`);
+  } else {
+    showToast("✓ Your lineup is already in efficient drive order!");
+  }
+}
+
+function downloadLineupIcs() {
+  const chosen = getSavedEvents();
+  if (!chosen.length) {
+    showToast("Save at least one event to My Lineup first!");
+    return;
+  }
+  const todayIso = toLocalIsoDate(new Date());
+  const dtstamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\r?\n/g, " ");
+  const dateSlotCounts = {};
+
+  const vevents = chosen.map((ev, idx) => {
+    let useIso = selectedDate || "";
+    if (!useIso) {
+      const isSingleDayFuture = ev.Start_Date && ev.Start_Date === ev.End_Date && ev.Start_Date >= todayIso;
+      if (isSingleDayFuture) useIso = ev.Start_Date;
+      else if (ev.Start_Date && ev.Start_Date > todayIso) useIso = ev.Start_Date;
+      else useIso = todayIso;
+    }
+    const slot = dateSlotCounts[useIso] || 0;
+    dateSlotCounts[useIso] = slot + 1;
+    const startMins = Math.min(21 * 60 + 30, 18 * 60 + slot * 90);
+    const endMins = Math.min(23 * 60 + 30, startMins + 85);
+    const fmtTime = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}${String(m % 60).padStart(2, "0")}00`;
+    const useDate = useIso.replace(/-/g, "");
+    const desc = escIcs(`Stop #${idx + 1} | Price: ${ev.Admission_Cost} | Hours: ${ev.Best_Time} | Parking: ${ev.Parking_Details} | Tip: ${ev.Insider_Tip} | Treat: ${getTreatSpot(ev)}`);
+    return [
+      "BEGIN:VEVENT",
+      `UID:${ev.ID}-${useDate}-${idx}@orlando-lights-2026`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART;TZID=America/New_York:${useDate}T${fmtTime(startMins)}`,
+      `DTEND;TZID=America/New_York:${useDate}T${fmtTime(endMins)}`,
+      `SUMMARY:${escIcs(`Stop ${idx + 1}: ${ev.Title}`)}`,
+      `LOCATION:${escIcs(ev.City + ", FL")}`,
+      `DESCRIPTION:${desc}`,
+      "END:VEVENT"
+    ].join("\r\n");
+  });
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Orlando Lights Holiday Hub 2026//EN",
+    "X-WR-CALNAME:My Orlando Holiday Lineup",
+    ...vevents,
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Orlando-Lights-Lineup-2026.ics";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`📅 Exported ${chosen.length}-stop itinerary to .ics!`);
 }
 
 function getSavedEvents() {
@@ -2688,16 +3083,23 @@ function renderPlan() {
   const container = document.getElementById("planContainer");
   const actionsEl = document.getElementById("planActions");
   const routeLink = document.getElementById("planRouteLink");
+  const optBtn = document.getElementById("planOptimizeBtn");
   const chosen = getSavedEvents();
   if (actionsEl) actionsEl.classList.toggle("hidden", !chosen.length);
+  if (optBtn) optBtn.classList.toggle("hidden", chosen.length < 3);
 
   if (!chosen.length) {
     if (routeLink) routeLink.classList.add("hidden");
     container.innerHTML = `
-      <div class="route-card" style="text-align:center; padding:32px 16px;">
-        <p style="font-size:1rem; font-weight:700; margin-bottom:6px;">My Lineup is empty</p>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Tap <strong>+ Save</strong> on any event in Explore to build your night out and share a link with friends.</p>
-        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">Browse Events</button>
+      <div class="route-card" style="text-align:center; padding:26px 16px;">
+        <p style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">My Lineup is empty</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Tap <strong>+ Save</strong> on any event in Explore, or start with one of our ready-made 2026 night plans below:</p>
+        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">Browse All Events</button>
+        <div class="curated-section-head">
+          <h3>✨ One-Tap Local Night Plans</h3>
+          <p>Pre-built around Central Florida neighborhoods and active holiday dates.</p>
+        </div>
+        ${renderCuratedItinerariesGrid()}
       </div>`;
     return;
   }
@@ -2714,11 +3116,25 @@ function renderPlan() {
     }
   }
 
-  container.innerHTML = chosen.map((e, i) => {
+  const metrics = computeLineupLegMetrics(chosen);
+  const summaryHtml = chosen.length >= 2 ? `
+    <div class="plan-route-summary">
+      <span>🎄 ${chosen.length} stops in your evening lineup</span>
+      <div class="plan-route-stats">
+        <span>🛣️ ~${metrics.totalMiles.toFixed(1)} mi total</span>
+        <span>⏱️ ~${metrics.totalMins} min driving</span>
+      </div>
+    </div>
+  ` : "";
+
+  const stopsHtml = chosen.map((e, i) => {
     const mapsQuery = encodeURIComponent(`${e.Title} ${e.City} FL`);
     const reorderHtml = chosen.length > 1 ? `
       <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', -1)" aria-label="Move stop up" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
       <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', 1)" aria-label="Move stop down" title="Move down" ${i === chosen.length - 1 ? 'disabled' : ''}>↓</button>
+    ` : "";
+    const legHtml = (i < chosen.length - 1 && metrics.legs[i]) ? `
+      <div class="plan-leg-connector">🚗 ~${metrics.legs[i].miles.toFixed(1)} mi • ~${metrics.legs[i].mins} min drive to Stop #${i + 2}</div>
     ` : "";
     return `
       <div class="route-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
@@ -2737,8 +3153,38 @@ function renderPlan() {
           <button class="btn btn-link" onclick="toggleSave('${jsArg(e.ID)}'); renderPlan();">Remove</button>
         </div>
       </div>
+      ${legHtml}
     `;
   }).join("");
+
+  const lastStop = chosen[chosen.length - 1];
+  const [lastLat, lastLon] = getEventCoords(lastStop);
+  const nearCluster = findNearestLightClusterForCoords(lastLat, lastLon, 35);
+  const lightPairingHtml = nearCluster ? `
+    <div class="lineup-light-pairing">
+      ${nearCluster.photoUrl ? `<img class="lineup-light-thumb" src="${safePhotoUrl(nearCluster.photoUrl)}" alt="${esc(nearCluster.cluster)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();" />` : ""}
+      <div class="lineup-light-info">
+        <div class="lineup-light-kicker">🚗 Finish the Night: Nearby Light Drive</div>
+        <div style="font-family:'Fraunces',serif; font-size:1.05rem; margin-bottom:2px;">${esc(nearCluster.cluster)}</div>
+        <div style="font-size:0.79rem; color:var(--muted);">
+          Starts near <strong>${esc(nearCluster.leadStop.Display_Name)}</strong> (~${nearCluster.miles.toFixed(1)} mi / ~${nearCluster.mins} min from Stop #${chosen.length}) • ${nearCluster.stops.length} stops${nearCluster.fmCount ? ` • 📻 ${nearCluster.fmCount} FM synced` : ""}
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" onclick="jumpToLightCluster('${jsArg(nearCluster.cluster)}')">🎄 View Light Route</button>
+        <a class="btn btn-route" href="${esc(nearCluster.mapsUrl)}" target="_blank" rel="noopener">🗺️ Go ↗</a>
+      </div>
+    </div>
+  ` : "";
+
+  const curatedLauncherHtml = `
+    <details class="curated-launcher">
+      <summary><span>✨ Want a fresh idea? Load a ready-made night plan</span><span>▾</span></summary>
+      ${renderCuratedItinerariesGrid()}
+    </details>
+  `;
+
+  container.innerHTML = summaryHtml + stopsHtml + lightPairingHtml + curatedLauncherHtml;
 }
 
 function toggleSave(id, btnEl = null) {
@@ -3346,15 +3792,127 @@ document.addEventListener("focusout", () => {
   const btn = document.getElementById("scrollTopBtn");
   if (!btn) return;
   let ticking = false;
+  let lastY = window.scrollY || 0;
+  let hideTimer = null;
+  let hoveredOrFocused = false;
+
+  const scheduleHide = () => {
+    clearTimeout(hideTimer);
+    if (hoveredOrFocused) return;
+    hideTimer = setTimeout(() => btn.classList.remove("visible"), 2800);
+  };
+
+  btn.addEventListener("mouseenter", () => { hoveredOrFocused = true; clearTimeout(hideTimer); });
+  btn.addEventListener("focus", () => { hoveredOrFocused = true; clearTimeout(hideTimer); });
+  btn.addEventListener("mouseleave", () => { hoveredOrFocused = false; if (btn.classList.contains("visible")) scheduleHide(); });
+  btn.addEventListener("blur", () => { hoveredOrFocused = false; if (btn.classList.contains("visible")) scheduleHide(); });
+
   window.addEventListener("scroll", () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      btn.classList.toggle("visible", window.scrollY > 560);
+      const y = window.scrollY || 0;
+      const delta = y - lastY;
+      lastY = y;
+      if (y <= 360 || delta > 4) {
+        clearTimeout(hideTimer);
+        btn.classList.remove("visible");
+      } else if (y > 560 && delta < -6) {
+        btn.classList.add("visible");
+        scheduleHide();
+      }
       ticking = false;
     });
   }, { passive: true });
 })();
+
+let lastCommunitySummary = "";
+
+function openCommunityModal(mode = "display", triggerEl = null) {
+  const typeEl = document.getElementById("commType");
+  const titleEl = document.getElementById("commTitle");
+  const statusEl = document.getElementById("communityFormStatus");
+  if (typeEl) {
+    if (mode === "event") typeEl.value = "Suggest a Holiday Event";
+    else if (mode === "update") typeEl.value = "Report Canceled / Changed Info";
+    else typeEl.value = "Suggest a Light Display";
+  }
+  if (statusEl) {
+    statusEl.className = "form-status-box hidden";
+    statusEl.innerHTML = "";
+  }
+  if (titleEl && mode === "update" && !titleEl.value) {
+    titleEl.placeholder = "e.g., Sanford Parade or Cross Christmas";
+  } else if (titleEl) {
+    titleEl.placeholder = mode === "event" ? "e.g., Winter Garden Tree Lighting" : "e.g., Smith Family Pixel Light Show";
+  }
+  openModal("communityModal", triggerEl);
+}
+
+async function copyCommunityFallback() {
+  if (!lastCommunitySummary) return;
+  const ok = await copyText(lastCommunitySummary);
+  showToast(ok ? "📋 Details copied!" : "Select and copy from the form fields.");
+}
+
+async function submitCommunityForm(e) {
+  e.preventDefault();
+  const form = document.getElementById("communityForm");
+  const submitBtn = document.getElementById("commSubmitBtn");
+  const statusEl = document.getElementById("communityFormStatus");
+  if (!form || !statusEl) return;
+
+  const title = (document.getElementById("commTitle").value || "").trim();
+  const location = (document.getElementById("commLocation").value || "").trim();
+  if (!title || !location) {
+    showToast("Please enter both a name and a street/city location.");
+    return;
+  }
+
+  const subType = document.getElementById("commType").value;
+  const extra = (document.getElementById("commExtra").value || "").trim();
+  const url = (document.getElementById("commUrl").value || "").trim();
+  const notes = (document.getElementById("commNotes").value || "").trim();
+  lastCommunitySummary = [
+    `[${subType}] ${title}`,
+    `Location: ${location}`,
+    extra ? `FM/Hours: ${extra}` : "",
+    url ? `Link: ${url}` : "",
+    notes ? `Notes: ${notes}` : ""
+  ].filter(Boolean).join("\n");
+
+  const body = new URLSearchParams(new FormData(form)).toString();
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+  }
+
+  try {
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    });
+    if (res.ok) {
+      form.reset();
+      statusEl.className = "form-status-box status-ok";
+      statusEl.innerHTML = "✅ <strong>Thanks!</strong> Your tip is in our curator queue and will be verified before publishing to the live map.";
+      showToast("✅ Submission received! Thank you for helping Central Florida.");
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch (err) {
+    statusEl.className = "form-status-box status-info";
+    statusEl.innerHTML = isNetlifyHost()
+      ? `Couldn't send automatically right now. <button type="button" class="canceled-reveal-btn" onclick="copyCommunityFallback()">📋 Copy your note</button> so nothing is lost.`
+      : `Preview mode (local server): Netlify Forms activates automatically when deployed. <button type="button" class="canceled-reveal-btn" onclick="copyCommunityFallback()">📋 Copy submission text</button>`;
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Tip";
+    }
+  }
+}
 // --- Offline PWA Service Worker & One-Tap Native Install ---
 let deferredInstallPrompt = null;
 

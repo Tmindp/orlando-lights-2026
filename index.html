@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.0" />
+  <link rel="stylesheet" href="/styles.css?v=9.3" />
 </head>
 <body>
 
@@ -72,6 +72,7 @@
         <span id="syncText">Syncing 2026 events...</span>
       </div>
       <div class="utility-actions">
+        <button class="util-btn" onclick="openCommunityModal('event', this)">📬 Suggest / Report</button>
         <button class="util-btn" onclick="openModal('installModal', this)">📲 Save App</button>
         <button class="util-btn" onclick="refreshAll()">↻ Refresh</button>
       </div>
@@ -125,6 +126,7 @@
         <div class="feed-meta-line">
           <span id="resultCount" aria-live="polite">Loading...</span> •
           <span class="free-highlight" id="freeCounter"></span>
+          <span id="canceledHiddenNote" class="canceled-hidden-note hidden"></span>
         </div>
       </div>
       <div class="feed-head-controls">
@@ -164,6 +166,7 @@
           <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')">📋 List</button>
           <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')">🗺️ Map</button>
         </div>
+        <button type="button" class="btn btn-link" onclick="openCommunityModal('display', this)">✨ Suggest Display</button>
         <button class="btn btn-gold admin-only hidden" onclick="openModal('submitModal', this)">+ Copy a display for the sheet</button>
       </div>
     </div>
@@ -188,7 +191,9 @@
         <p style="font-size:0.84rem; color:var(--muted);">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
       </div>
       <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()">✨ Optimize Route</button>
         <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener">🗺️ Route Lineup ↗</a>
+        <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()">📅 Export .ics</button>
         <button class="btn btn-gold" onclick="shareLineupLink()">🔗 Send Link</button>
         <button class="btn btn-link" onclick="copyGroupChatPoll()">🗳️ Copy GC Poll</button>
         <button class="btn btn-link" onclick="openStoryCardStudio()">🖼️ Story Card</button>
@@ -202,10 +207,13 @@
 
 <footer>
   <span>Orlando Lights &amp; Holiday Hub • 2026</span>
-  <button class="admin-link admin-only hidden" onclick="openModal('adminModal', this)">⚙️ Sheet &amp; Auto-Sync Setup</button>
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <button type="button" class="footer-suggest-btn" onclick="openCommunityModal('update', this)">📬 Suggest a Display or Report Update</button>
+    <button class="admin-link admin-only hidden" onclick="openModal('adminModal', this)">⚙️ Sheet &amp; Auto-Sync Setup</button>
+  </div>
 </footer>
 
-<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
 
 <nav class="bottom-dock" aria-label="Primary navigation">
   <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> Explore</button>
@@ -276,8 +284,9 @@
             <option value="50-90">50–90 mins (Daytona, Tampa, Bok Tower, St. Augustine)</option>
           </select>
         </div>
-        <div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()">Include past events</button>
+          <button type="button" class="mini-toggle" id="canceledToggle" aria-pressed="false" onclick="toggleShowCanceled()">Include canceled</button>
         </div>
       </div>
     </div>
@@ -533,10 +542,60 @@
   </div>
 </div>
 
+<!-- DIALOG: Public Community Submission (Netlify Forms) -->
+<div class="modal-bg" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="communityModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">📬 Suggest a Display or Report Update</h3>
+      <button type="button" class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('communityModal')">&times;</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+      Know a glowing neighborhood house we missed, a 2026 event change, or a weather cancellation? Send a quick tip for our nightly map update.
+    </p>
+    <form id="communityForm" name="community-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitCommunityForm(event)">
+      <input type="hidden" name="form-name" value="community-submission" />
+      <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+      <div class="form-row">
+        <label for="commType">What would you like to share?</label>
+        <select class="field" id="commType" name="submission_type">
+          <option value="Suggest a Light Display">Suggest a Light Display</option>
+          <option value="Suggest a Holiday Event">Suggest a Holiday Event</option>
+          <option value="Report Canceled / Changed Info">Report Canceled / Changed Info</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="commTitle">Display or event name *</label>
+        <input type="text" class="field" id="commTitle" name="title" required maxlength="100" placeholder="e.g., Smith Family Pixel Light Show" />
+      </div>
+      <div class="form-row">
+        <label for="commLocation">Street address or city *</label>
+        <input type="text" class="field" id="commLocation" name="location" required maxlength="140" placeholder="e.g., 1420 Oakwood Ln, Oviedo, FL" />
+      </div>
+      <div class="form-row">
+        <label for="commExtra">FM radio station, route cluster, or hours</label>
+        <input type="text" class="field" id="commExtra" name="cluster_or_fm" maxlength="100" placeholder="e.g., 98.5 FM • 6–10 PM nightly" />
+      </div>
+      <div class="form-row">
+        <label for="commUrl">Official website, Facebook, or TikTok link (optional)</label>
+        <input type="url" class="field" id="commUrl" name="source_url" maxlength="240" placeholder="https://..." />
+      </div>
+      <div class="form-row">
+        <label for="commNotes">Notes, parking tips, or what changed</label>
+        <textarea class="field" id="commNotes" name="notes" rows="3" maxlength="500" placeholder="Synced LEDs, snow machine nights, or updated schedule details..."></textarea>
+      </div>
+      <div id="communityFormStatus" class="form-status-box hidden" role="status"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="btn btn-link" onclick="closeModal('communityModal')">Cancel</button>
+        <button type="submit" class="btn btn-gold" id="commSubmitBtn">Submit Tip</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=9.2"></script>
-<script src="/app.js?v=9.0"></script>
+<script src="/data/baked-data.js?v=9.3"></script>
+<script src="/app.js?v=9.3"></script>
 </body>
 </html>

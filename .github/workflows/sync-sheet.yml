@@ -1,0 +1,36 @@
+name: Sync Holiday Data from Google Sheet
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync snapshots from Master Google Sheet
+        run: node scripts/sync-sheet.mjs
+
+      - name: Commit updated data snapshots if changed
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/holiday-data.json data/baked-data.js
+            git commit -m "chore(data): auto-sync holiday events & light drives from master sheet"
+            git push
+          else
+            echo "Data snapshots already up to date."
+          fi

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "bakedAt": "2026-12-11T16:10:22Z",
+  "bakedAt": "2026-12-11T16:40:26Z",
   "source": "Central_Florida_Holiday_Hub_2026",
   "eventCount": 210,
   "lightCount": 56,
@@ -525,7 +525,7 @@
       "Parking_Details": "Free on-site zoo parking",
       "Best_Time": "Temporarily closed due to flooding — check centralfloridazoo.org/lanterns/ for reopening dates (extended into Jan 2027)",
       "Insider_Tip": "⚠️ TEMPORARILY PAUSED (FLOODING): The Central Florida Zoo closed temporarily due to flooding; check official website for rescheduled dates extending into Jan 2027 before driving out. Over 30 handcrafted illuminated lantern displays along a 3/4-mile loop; Sensory Nights offered Dec 1 & Jan 12 (note: zoo animals are asleep).",
-      "Status": "Open Now",
+      "Status": "Temporarily Paused (Flooding)",
       "Source_URL": "https://www.centralfloridazoo.org/lanterns/",
       "Photo_URL": "https://www.centralfloridazoo.org/wp-content/uploads/2026/09/ALF-Deer-2026-1024x576.png",
       "Treat_Spot": "Wondermade Marshmallows or Palate Coffee Brewery (Downtown Sanford)",
@@ -608,7 +608,7 @@
       "Best_Time": "Select Nights 6:00 PM – 10:00 PM (Tree at 6:30 PM)",
       "Insider_Tip": "40-foot animated tree lit nightly at 6:30 PM with snowfall, live music, and easy stroller access near Margaritaville.",
       "Status": "Open Now",
-      "Source_URL": "https://www.sunsetwalk.com/",
+      "Source_URL": "https://sunsetwalk.com/events/holiday-nights/",
       "Photo_URL": "https://sunsetwalk.com/wp-content/uploads/2026/12/sunset-walk-holiday-nights-celebration-26.webp",
       "Treat_Spot": "River Street Sweets or Promenade Dessert Carts (Sunset Walk)",
       "Open_Days": "Select Nights",
@@ -635,7 +635,7 @@
       "Best_Time": "Fri–Sun Nights 6:00 PM – 9:00 PM",
       "Insider_Tip": "Animated holiday light and music projection show mapped directly onto Winter Garden City Hall on W. Plant Street.",
       "Status": "Open Now",
-      "Source_URL": "https://www.cwgdn.com/",
+      "Source_URL": "https://www.cwgdn.com/915/A-Merry-Winter-Garden-Light-Show-2026",
       "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
       "Treat_Spot": "Kelly's Homemade Ice Cream or Plant Street Market",
       "Open_Days": "Fri–Sun",
@@ -769,7 +769,7 @@
       "Parking_Details": "Park outside 1st St before 1 PM road closures",
       "Best_Time": "CANCELED due to St. Johns River / Lake Monroe flooding",
       "Insider_Tip": "⚠️ CANCELED DUE TO FLOODING: The City of Sanford officially canceled the Dec 12 parade due to high water levels on Lake Monroe and the St. Johns River impacting staging areas. One-mile nighttime parade of glowing floats, marching bands, and decorated vehicles through Historic Downtown Sanford.",
-      "Status": "Opening Soon",
+      "Status": "Canceled",
       "Source_URL": "https://sanfordfl.gov/events/2026-parade-of-lights-935-322/",
       "Photo_URL": "https://sanfordfl.gov/wp-content/uploads/2025/10/Parade-of-lights-2025-copy-805x1024.jpg",
       "Treat_Spot": "Hollerbach's Market & Bakery or Wondermade Marshmallows",
@@ -795,8 +795,8 @@
       "Parking_Details": "Free parking along Sanford RiverWalk / Ft. Mellon Park",
       "Best_Time": "CANCELED due to St. Johns River flooding",
       "Insider_Tip": "⚠️ CANCELED DUE TO FLOODING: Officially canceled due to high water levels and flooding on the St. Johns River. Illuminated boats cruise Lake Monroe past the Sanford RiverWalk; bring folding chairs along the waterfront seawall.",
-      "Status": "Upcoming",
-      "Source_URL": "https://sanfordfl.gov/",
+      "Status": "Canceled",
+      "Source_URL": "https://sanfordfl.gov/city-of-sanfords-2026-holiday-season-events/",
       "Photo_URL": "https://www.orlandodatenightguide.com/wp-content/uploads/2016/12/New-Smyrna-Beach-Boat-Parade-660-by-nightswan-1.jpg",
       "Treat_Spot": "Palate Coffee Brewery or Celery City Craft (Downtown Sanford)",
       "Open_Time": "5:00 PM",
@@ -874,7 +874,7 @@
       "Best_Time": "Select Dates & Weekends",
       "Insider_Tip": "Riverside boardwalk decked out with a 30-foot Christmas tree, nightly snow flurries, Santa visits, and holiday movies by the Wekiva River.",
       "Status": "Open Now",
-      "Source_URL": "https://wekivaisland.com/",
+      "Source_URL": "https://wekivaisland.com/winter-wonderland/",
       "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg",
       "Treat_Spot": "Without a Paddle Cafe (Wekiva Island) or Jeremiah's Italian Ice",
       "Open_Days": "Select Dates",
@@ -952,7 +952,7 @@
       "Best_Time": "6:00 PM – 9:00 PM at Reiter Park",
       "Insider_Tip": "Amphitheater holiday concert, Santa photos, and festive lights in Historic Longwood.",
       "Status": "Opening Soon",
-      "Source_URL": "https://www.longwoodfl.org/",
+      "Source_URL": "https://www.longwoodfl.org/Calendar.aspx?EID=6819",
       "Photo_URL": "https://www.rallytakesthetrain.com/img/events/christmas-in-the-park-and-celebrate-the-season-longwood-fl-dec-3-11-2026-1x1.jpg",
       "Treat_Spot": "Insomnia Cookies or Foxtail Coffee (Longwood)",
       "Open_Time": "6:00 PM",
@@ -978,7 +978,7 @@
       "Parking_Details": "Watch from your neighborhood curb or City Hall",
       "Best_Time": "6:00 PM – 9:00 PM Nightly",
       "Insider_Tip": "Santa rides through Casselberry neighborhoods with police and fire escorts handing out holiday cheer.",
-      "Status": "Open Now",
+      "Status": "Closed / Ended",
       "Source_URL": "https://www.casselberry.org/",
       "Photo_URL": "https://www.casselberry.org/ImageRepository/Document?documentID=15049",
       "Treat_Spot": "Jeremiah's Italian Ice or Dunkin' (Semoran Blvd)",
@@ -1014,9 +1014,9 @@
       "Close_Time": "9:30 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.7031,
-      "Lng": -81.3917,
-      "Faith_Based": "Yes"
+      "Lng": -81.3917
     },
     {
       "ID": "EVT-040",
@@ -1250,9 +1250,9 @@
       "Close_Time": "8:30 PM",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.5608,
-      "Lng": -81.3456,
-      "Faith_Based": "Yes"
+      "Lng": -81.3456
     },
     {
       "ID": "EVT-049",
@@ -1320,7 +1320,7 @@
       "Best_Time": "Dusk – 10:00 PM Nightly",
       "Insider_Tip": "Stroll along Lake Toho at Kissimmee Lakefront Park to see illuminated holiday sculptures and lakeside light tunnels.",
       "Status": "Open Now",
-      "Source_URL": "https://www.kissimmee.gov/",
+      "Source_URL": "https://www.kissimmee.gov/Parks-Recreation-Events/Events-Festivals/Festival-of-Lights-Parade",
       "Photo_URL": "https://www.positivelyosceola.com/wp-content/uploads/2025/12/KUAParade.jpg",
       "Treat_Spot": "Abracadabra Ice Cream Factory or Susan's Courtside Cafe (Kissimmee)",
       "Open_Days": "Daily",
@@ -1529,7 +1529,7 @@
       "Best_Time": "6:00 PM – 9:00 PM",
       "Insider_Tip": "Evening illuminated parade and festival hosted by the City of Deltona.",
       "Status": "Opening Soon",
-      "Source_URL": "https://www.deltonafl.gov/",
+      "Source_URL": "https://kidseventsthisweek.com/event/1l6mfkl0df9753",
       "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/a74ad0ef-7359-9912-7336-355c9e78f233.webp",
       "Treat_Spot": "Twistee Treat or Dunkin' (Deltona)",
       "Open_Time": "6:00 PM",
@@ -1580,7 +1580,7 @@
       "Parking_Details": "Free parking at Halifax Harbor Marina & City Island",
       "Best_Time": "5:30 PM staging / 6:00 PM parade on Halifax River",
       "Insider_Tip": "Confirmed Dec 19, 2026 by Halifax River Yacht Club: illuminated boats cruise the Halifax River past Halifax Harbor Marina and the Riverfront Esplanade.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.daytonabeach.com/event/daytona-beach-christmas-boat-parade/56216/",
       "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/upload/c_limit,h_1200,q_75,w_1200/v1/cms_resources/clients/daytonabeach/Daytona_Beach_Christmas_Boat_Parade_2_886d3698-227c-497d-acd5-63d51cb235b4.jpg",
       "Treat_Spot": "Angell & Phelps Chocolate Factory or Sweet Marlays' Coffee (Beach St)",
@@ -1607,7 +1607,7 @@
       "Best_Time": "6:00 PM along Indian River North",
       "Insider_Tip": "Watch illuminated boats pass Riverside Park and the North Causeway bridge.",
       "Status": "Opening Soon",
-      "Source_URL": "https://www.cityofnsb.com/",
+      "Source_URL": "https://www.cityofnsb.com/calendar.aspx?EID=3541",
       "Photo_URL": "https://www.outriggersnsb.com/wp-content/uploads/2023/11/2023-Boat-Parade-Outriggers-1.png",
       "Treat_Spot": "Mon Delice French Bakery or Third Wave Cafe (New Smyrna Beach)",
       "Open_Time": "6:00 PM",
@@ -1721,9 +1721,9 @@
       "With_Friends": "Yes",
       "Stroller_OK": "Yes",
       "Crowd_Level": "High (Weekends)",
+      "Faith_Based": "Yes",
       "Lat": 28.3747,
-      "Lng": -81.5494,
-      "Faith_Based": "Yes"
+      "Lng": -81.5494
     },
     {
       "ID": "EVT-067",
@@ -1771,9 +1771,9 @@
       "Treat_Spot": "Krispy Kreme (Millenia) or Foxtail Coffee",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.4875,
-      "Lng": -81.4219,
-      "Faith_Based": "Yes"
+      "Lng": -81.4219
     },
     {
       "ID": "EVT-069",
@@ -1795,9 +1795,9 @@
       "Treat_Spot": "Foxtail Coffee (SoDo / Orange Ave) or local cafe near campus",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.4594,
-      "Lng": -81.3958,
-      "Faith_Based": "Yes"
+      "Lng": -81.3958
     },
     {
       "ID": "EVT-070",
@@ -1967,8 +1967,8 @@
       "Parking_Details": "Free on-site church campus parking",
       "Best_Time": "Thu–Sat 7:00 PM / Sun 2:30 PM",
       "Insider_Tip": "Features a massive Community Choir, Youth Choir, dancers, live orchestra, and live Nativity inside St. Luke's Sanctuary.",
-      "Status": "Opening Soon",
-      "Source_URL": "https://www.st.lukes.org/",
+      "Status": "Open Now",
+      "Source_URL": "https://www.st.lukes.org/christmasconcert/",
       "Photo_URL": "https://www.st.lukes.org/wp-content/uploads/2025/04/Community-Choir-scaled-1536x944.webp",
       "Treat_Spot": "Paloma Coffee Co. (Windermere) or Kelly's Homemade Ice Cream (Dr. Phillips)",
       "Open_Days": "Thu–Sun",
@@ -1977,9 +1977,9 @@
       "With_Friends": "Yes",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.4811,
-      "Lng": -81.5167,
-      "Faith_Based": "Yes"
+      "Lng": -81.5167
     },
     {
       "ID": "EVT-077",
@@ -2081,9 +2081,9 @@
       "Close_Time": "9:00 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.5378,
-      "Lng": -81.3774,
-      "Faith_Based": "Yes"
+      "Lng": -81.3774
     },
     {
       "ID": "EVT-081",
@@ -2160,9 +2160,9 @@
       "Close_Time": "9:00 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.5378,
-      "Lng": -81.3774,
-      "Faith_Based": "Yes"
+      "Lng": -81.3774
     },
     {
       "ID": "EVT-084",
@@ -2204,7 +2204,7 @@
       "Parking_Details": "Free on-site parking at Mead Garden / Orlando Museum of Art",
       "Best_Time": "Evening Shows at Mead Garden (Dec 17–22), OMA (Dec 18–19), The Abbey (Dec 20)",
       "Insider_Tip": "Intimate string quartet holiday concerts surrounded by hundreds of LED candles; great aesthetic teen/date-night spot.",
-      "Status": "Upcoming",
+      "Status": "Opening Soon",
       "Source_URL": "https://feverup.com/en/orlando/candlelight-christmas-concerts",
       "Photo_URL": "https://cdn.mytheatreland.com/images/show/39054_show_1600x708_hero.jpg",
       "Treat_Spot": "East End Market (Gideon's Bakehouse) or Buttermilk Bakery (Winter Park)",
@@ -2232,7 +2232,7 @@
       "Best_Time": "Select Thu–Sat 7:30 PM & Sun 2:30 PM at Historic Athens Theatre",
       "Insider_Tip": "Full musical adaptation of the holiday movie classic inside DeLand's historic 1922 theater.",
       "Status": "Open Now",
-      "Source_URL": "https://athensdeland.com/",
+      "Source_URL": "https://athensdeland.com/event/a-christmas-story-the-musical/2026-12-09/",
       "Photo_URL": "https://athensdeland.com/wp-content/uploads/2026/01/ACSW3-600x762.png",
       "Treat_Spot": "Pat & Toni's Sweet Things or Trilogy Coffee Roasting Co. (DeLand)",
       "Open_Days": "Thu–Sun",
@@ -2293,9 +2293,9 @@
       "With_Friends": "Yes",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 27.9942,
-      "Lng": -81.9575,
-      "Faith_Based": "Yes"
+      "Lng": -81.9575
     },
     {
       "ID": "EVT-089",
@@ -2371,9 +2371,9 @@
       "Close_Time": "6:00 PM",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
+      "Faith_Based": "Yes",
       "Lat": 28.6983,
-      "Lng": -81.3264,
-      "Faith_Based": "Yes"
+      "Lng": -81.3264
     },
     {
       "ID": "EVT-092",
@@ -2499,7 +2499,7 @@
       "Best_Time": "Evenings after dusk (S Main St pedestrian-only)",
       "Insider_Tip": "South Main Street closes to cars for a full month of decorated trees, glowing storefronts, and holiday photo ops.",
       "Status": "Open Now",
-      "Source_URL": "https://www.cwgdn.com/",
+      "Source_URL": "https://www.cwgdn.com/916/Main-Street-Holiday-Stroll-2026",
       "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8695",
       "Treat_Spot": "Rosallie Le French Cafe or Axum Coffee",
       "Open_Days": "Daily",
@@ -2738,7 +2738,7 @@
       "Best_Time": "Dusk – 10:00 PM Nightly",
       "Insider_Tip": "Peaceful lakeside path lined with dozens of community-decorated Christmas trees overlooking Lake Minneola.",
       "Status": "Open Now",
-      "Source_URL": "https://clermontfl.gov/",
+      "Source_URL": "https://www.clermontfl.gov/254/Events",
       "Photo_URL": "https://sltablet.com/wp-content/uploads/2020/12/2-Holiday-Enchanted-Forest-at-Night.jpg",
       "Treat_Spot": "Foxtail Coffee or Ritter's Frozen Custard (Clermont)",
       "Open_Days": "Daily",
@@ -2948,7 +2948,7 @@
       "Best_Time": "Weekends (Sat–Sun) Dec 5–20",
       "Insider_Tip": "Quirky Florida holiday photo op with 'Gator Claus' in his swamp sleigh, festive elves, holiday music, and craft vendors.",
       "Status": "Open Now",
-      "Source_URL": "https://www.gatorland.com/",
+      "Source_URL": "https://www.gatorland.com/holiday-hohoho-down-2026/",
       "Photo_URL": "https://media.gatorland.com/prod/uploads/Holiday-Ho-Ho-Ho-Down-2026-Tease600w.jpg",
       "Treat_Spot": "Gatorland Pearl's Good Eats & Cocoa",
       "Open_Days": "Sat–Sun",
@@ -2974,7 +2974,7 @@
       "Best_Time": "10:00 AM – 12:00 PM",
       "Insider_Tip": "Free morning family visit with Santa Claus featuring hot cocoa, cookies, and holiday activities.",
       "Status": "Upcoming",
-      "Source_URL": "https://www.cwgdn.com/",
+      "Source_URL": "https://www.cwgdn.com/318/Special-Events",
       "Photo_URL": "https://static.wixstatic.com/media/nsplsh_c2c6af74f2854b5a835406482fe643f1~mv2.jpg/v1/crop/x_29,y_0,w_3591,h_2442/fill/w_322,h_219,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image%20by%20Maia%20I.jpg",
       "Treat_Spot": "Axum Coffee or Kelly's Homemade Ice Cream (Plant St)",
       "Open_Time": "10:00 AM",
@@ -3079,7 +3079,7 @@
       "Parking_Details": "Free parking at Hyatt House Orlando Airport (5472 Gateway Village Cir)",
       "Best_Time": "5:30 PM – 7:30 PM",
       "Insider_Tip": "Evening makers market supporting local Orlando artists and small businesses in the Gateway Main Street District.",
-      "Status": "Opening Soon",
+      "Status": "Closed / Ended",
       "Source_URL": "https://www.orlando.gov/Our-Government/Departments-Offices/Economic-Development/Business-Development/Orlando-Main-Streets/Main-Street-Events",
       "Photo_URL": "https://irp.cdn-website.com/c3449cf5/dms3rep/multi/opt/Gateway+Dirstrict+-1920w.jpg",
       "Treat_Spot": "Gateway Village cafes nearby",
@@ -3866,7 +3866,7 @@
       "Best_Time": "12:00 PM – 2:00 PM",
       "Insider_Tip": "Free community holiday afternoon hosted by Safe Tax Sanford featuring complimentary hot cocoa and Santa visits.",
       "Status": "Upcoming",
-      "Source_URL": "https://www.eventbrite.com/",
+      "Source_URL": "https://www.eventbrite.com/e/free-hot-cocoa-with-santa-a-holiday-celebration-tickets-2005658927844",
       "Photo_URL": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198943123%2F3022648180061%2F1%2Foriginal.20261130-210903?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C33%2C1080%2C540&s=b55847f91cce4e1fd3661f21a6629573",
       "Treat_Spot": "Complimentary Hot Cocoa on-site or Palate Coffee Brewery (Sanford)",
       "Open_Time": "12:00 PM",
@@ -4098,7 +4098,7 @@
       "Parking_Details": "Free surface lot parking at Aloma Cinema Grill (2155 Aloma Ave)",
       "Best_Time": "Thu, Dec 10 at 7:00 PM (18+ only)",
       "Insider_Tip": "Free live holiday flamenco music and dance performance indoors at Aloma Cinema Grill in Winter Park (ages 18+ only; includes a brief health research presentation before the show).",
-      "Status": "Opening Soon",
+      "Status": "Closed / Ended",
       "Source_URL": "https://alomacinemagrill.com/",
       "Photo_URL": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1181633175%2F2827966581961%2F1%2Foriginal.20260407-202312%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D65931fb1fe0080e87acb67301e9285b2",
       "Treat_Spot": "Aloma Cinema Grill desserts or Kelly's Homemade Ice Cream",
@@ -4179,14 +4179,14 @@
       "Insider_Tip": "Explore Frederick deBary's 1871 Victorian hunting estate glowing with candlelight and period Christmas decor; also check out Holiday Tea on Dec 19.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/903b608c-8f5e-1ecf-93c1-01ad2b4ef6bf.webp",
       "Treat_Spot": "Swamp House Grill or Foxtail Coffee (Sanford/DeBary border)",
       "Open_Time": "6:00 PM",
       "Close_Time": "8:30 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.8675,
-      "Lng": -81.3106,
-      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/903b608c-8f5e-1ecf-93c1-01ad2b4ef6bf.webp"
+      "Lng": -81.3106
     },
     {
       "ID": "EVT-161",
@@ -4204,16 +4204,16 @@
       "Insider_Tip": "Free Volusia County drive-through LED light show with nearly 10,000 synchronized lights; easy to pair with Downtown DeLand dinner or Stetson Mansion.",
       "Status": "Open Now",
       "Source_URL": "https://www.stetsonbaptistchurch.org/deland-christmas-light-show",
+      "Photo_URL": "https://api.thechurchco.com/v1/media/72109/crop/opengraph/file.jpg",
       "Treat_Spot": "Trilogy Coffee Roasting Co. or Pat & Toni's Sweet Things (DeLand)",
       "Open_Days": "Daily",
       "Open_Time": "5:30 PM",
       "Close_Time": "9:30 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
-      "Lat": 29.0357,
-      "Lng": -81.3204,
       "Faith_Based": "Yes",
-      "Photo_URL": "https://api.thechurchco.com/v1/media/72109/crop/opengraph/file.jpg"
+      "Lat": 29.0357,
+      "Lng": -81.3204
     },
     {
       "ID": "EVT-162",
@@ -4285,6 +4285,7 @@
       "Insider_Tip": "Step inside eight late-1800s and early-1900s historic homes dressed in holiday splendor across DeLand's charming Old Northwest neighborhood.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://files.secure.website/wscfus/10603581/33795332/wvhs-tourofhomes-logo-2026-ol-copy-w500-o.png",
       "Treat_Spot": "Trilogy Coffee Roasting Co. (DeLand)",
       "Open_Days": "Sat–Sun",
       "Open_Time": "11:00 AM",
@@ -4292,8 +4293,7 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.0335,
-      "Lng": -81.3095,
-      "Photo_URL": "https://files.secure.website/wscfus/10603581/33795332/wvhs-tourofhomes-logo-2026-ol-copy-w500-o.png"
+      "Lng": -81.3095
     },
     {
       "ID": "EVT-165",
@@ -4311,6 +4311,7 @@
       "Insider_Tip": "Old-Florida living history holiday festival with blacksmithing, folk Christmas music, craft vendors, historic pioneer buildings, and Santa.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/62bb4e81759fe30b76820653/1787080235814-REBNVLKR4CADRC0YLZSI/Florida+Christmas.jpg",
       "Treat_Spot": "On-site pioneer festival treats & kettle corn",
       "Open_Time": "9:00 AM",
       "Close_Time": "4:00 PM",
@@ -4318,8 +4319,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 29.1803,
-      "Lng": -81.4259,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/62bb4e81759fe30b76820653/1787080235814-REBNVLKR4CADRC0YLZSI/Florida+Christmas.jpg"
+      "Lng": -81.4259
     },
     {
       "ID": "EVT-166",
@@ -4335,8 +4335,9 @@
       "Parking_Details": "Free parking at 137 W Michigan Ave, DeLand",
       "Best_Time": "Fri–Sat Evenings",
       "Insider_Tip": "Step back into a roaring 1920s Christmas evening inside the historic 1886 Conrad/DeLand House Museum.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://static1.squarespace.com/static/5a763c9412abd99bc623a086/5a773f6ae4966bf9ce6e3f2c/691bfad5b1d4174a0afdbcdd/1787259838776/christmas+tree+1+%281%29.jpg?format=1500w",
       "Treat_Spot": "Pat & Toni's Sweet Things (Downtown DeLand)",
       "Open_Days": "Fri–Sat",
       "Open_Time": "6:00 PM",
@@ -4344,8 +4345,7 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 29.0319,
-      "Lng": -81.3045,
-      "Photo_URL": "https://static1.squarespace.com/static/5a763c9412abd99bc623a086/5a773f6ae4966bf9ce6e3f2c/691bfad5b1d4174a0afdbcdd/1787259838776/christmas+tree+1+%281%29.jpg?format=1500w"
+      "Lng": -81.3045
     },
     {
       "ID": "EVT-167",
@@ -4361,16 +4361,16 @@
       "Parking_Details": "Free downtown DeLand lots behind Athens Theatre (124 N Florida Ave)",
       "Best_Time": "Evening Concert at Historic Athens Theatre",
       "Insider_Tip": "Timeless big-band holiday swing classics performed live inside DeLand's restored 1921 historic theater.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://greatamericanbigband.com/wp-content/uploads/obb-concert-84-1024x709.jpg",
       "Treat_Spot": "Trilogy Coffee or BakeChop (Downtown DeLand)",
       "Open_Time": "7:30 PM",
       "Close_Time": "9:30 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.0295,
-      "Lng": -81.3044,
-      "Photo_URL": "https://greatamericanbigband.com/wp-content/uploads/obb-concert-84-1024x709.jpg"
+      "Lng": -81.3044
     },
     {
       "ID": "EVT-168",
@@ -4388,6 +4388,7 @@
       "Insider_Tip": "Climb aboard an old-fashioned open-air holiday train to cruise Lake Helen's twinkling Christmas lights while singing along to holiday music.",
       "Status": "Open Now",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/5a763c9412abd99bc623a086/807a2a7c-0325-4578-a0ea-53587f5f6fdd/Butler%E2%80%99s+Express+Railroad+Sign.png",
       "Treat_Spot": "Bring travel mugs of cocoa from DeLand or Orange City",
       "Open_Days": "Select Dates",
       "Open_Time": "6:00 PM",
@@ -4395,8 +4396,7 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.9839,
-      "Lng": -81.2334,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/5a763c9412abd99bc623a086/807a2a7c-0325-4578-a0ea-53587f5f6fdd/Butler%E2%80%99s+Express+Railroad+Sign.png"
+      "Lng": -81.2334
     },
     {
       "ID": "EVT-169",
@@ -4414,6 +4414,7 @@
       "Insider_Tip": "Small-town charm in 'The Gem of Florida' with decorated floats and holiday cheer—just 10 minutes from DeLand and Deltona.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/d0ce943b-efad-52ff-d24b-02294ec91ad2.webp",
       "Treat_Spot": "Local park vendors or Pat & Toni's in nearby DeLand",
       "Open_Time": "4:00 PM",
       "Close_Time": "6:00 PM",
@@ -4421,8 +4422,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.9772,
-      "Lng": -81.2336,
-      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/d0ce943b-efad-52ff-d24b-02294ec91ad2.webp"
+      "Lng": -81.2336
     },
     {
       "ID": "EVT-170",
@@ -4438,8 +4438,9 @@
       "Parking_Details": "Free parking at event staging area in Deltona",
       "Best_Time": "Morning 5K & Kids Run (Costumes encouraged!)",
       "Insider_Tip": "Wear Santa hats, gingerbread costumes, elf ears, and jingle bells for this upbeat family & teen-friendly holiday run/walk.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://rsu-photos-v2-v2prod.s3.amazonaws.com/thumbs_v3/race_189718_301731_29071efc-f2e2-499a-8eb7-2414e16c6fb5.jpg",
       "Treat_Spot": "Post-run cocoa or coffee on Saxon Blvd / Deltona Blvd",
       "Open_Time": "8:00 AM",
       "Close_Time": "11:00 AM",
@@ -4447,8 +4448,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.9005,
-      "Lng": -81.2637,
-      "Photo_URL": "https://rsu-photos-v2-v2prod.s3.amazonaws.com/thumbs_v3/race_189718_301731_29071efc-f2e2-499a-8eb7-2414e16c6fb5.jpg"
+      "Lng": -81.2637
     },
     {
       "ID": "EVT-171",
@@ -4464,16 +4464,16 @@
       "Parking_Details": "Free on-site parking at The Center at Deltona (1640 Dr. M.L.K. Blvd)",
       "Best_Time": "Afternoon (Check city schedule)",
       "Insider_Tip": "Zero pricey photo packages—bring your own phone and snap as many free festive selfies with Santa as you want!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitwestvolusia.com/news/celebrate-christmas-west-volusia",
+      "Photo_URL": "https://www.deltonafl.gov/ImageRepository/Document?documentID=3047",
       "Treat_Spot": "Jeremiah's Italian Ice or Dunkin' nearby in Deltona",
       "Open_Time": "1:00 PM",
       "Close_Time": "4:00 PM",
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.9089,
-      "Lng": -81.2136,
-      "Photo_URL": "https://www.deltonafl.gov/ImageRepository/Document?documentID=3047"
+      "Lng": -81.2136
     },
     {
       "ID": "EVT-172",
@@ -4570,6 +4570,7 @@
       "Insider_Tip": "Bring lawn chairs or blankets for a free riverside showing of 'The Santa Clause 2' right next to Rockefeller's historic winter home, The Casements.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.observerlocalnews.com/news/2026/dec/10/events-calendar-dont-miss-the-christmas-parades-in-ormond-beach-palm-coast/",
+      "Photo_URL": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Movies-on-the-Halifax-Night-Movie-edited_32B94244-E2DB-0A68-E7BD31B53EB85746_32c3ed7d-cbdb-629e-821350c0a61c8d37.jpg",
       "Treat_Spot": "Copperline Coffee or Dunn's Attic Cafe (Ormond Beach)",
       "Open_Time": "5:30 PM",
       "Close_Time": "7:30 PM",
@@ -4577,8 +4578,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 29.2877,
-      "Lng": -81.0454,
-      "Photo_URL": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Movies-on-the-Halifax-Night-Movie-edited_32B94244-E2DB-0A68-E7BD31B53EB85746_32c3ed7d-cbdb-629e-821350c0a61c8d37.jpg"
+      "Lng": -81.0454
     },
     {
       "ID": "EVT-176",
@@ -4646,8 +4646,9 @@
       "Parking_Details": "Free parking at New Smyrna Beach Sports Complex (1800 Turnbull Bay Rd)",
       "Best_Time": "6:00 PM – 9:00 PM Nightly (Dec 18–21)",
       "Insider_Tip": "Four nights of festive holiday lights and displays presented by AdventHealth New Smyrna Beach—bring cash for the $2 admission and pair with the Turnbull Bay Rd walk-through house nearby!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.cityofnsb.com/Calendar/home",
+      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/e1d20f12-f0d3-9881-8689-b0bb3f73d4cd.webp",
       "Treat_Spot": "Island Roasters Coffee Co. or Treats on the Beach (NSB)",
       "Sponsor": "AdventHealth",
       "Open_Days": "Fri–Mon",
@@ -4657,8 +4658,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.0441,
-      "Lng": -80.9554,
-      "Photo_URL": "https://iti-images.s3.us-east-1.amazonaws.com/events/e1d20f12-f0d3-9881-8689-b0bb3f73d4cd.webp"
+      "Lng": -80.9554
     },
     {
       "ID": "EVT-179",
@@ -4676,6 +4676,7 @@
       "Insider_Tip": "Catch the morning EDGEfest Christmas Parade and stay along the Indian River in Edgewater/NSB for the 6:00 PM Southeast Volusia Holiday Boat Parade the same evening!",
       "Status": "Opening Soon",
       "Source_URL": "https://1033wvyb.com/2025-volusia-county-parade-list/",
+      "Photo_URL": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/2461/files/2025/12/parade-wvyb.png",
       "Treat_Spot": "Local coffee shops on Canal St (5 mins north in NSB)",
       "Open_Time": "10:00 AM",
       "Close_Time": "12:00 PM",
@@ -4683,8 +4684,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.9889,
-      "Lng": -80.9023,
-      "Photo_URL": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/2461/files/2025/12/parade-wvyb.png"
+      "Lng": -80.9023
     },
     {
       "ID": "EVT-180",
@@ -4781,6 +4781,7 @@
       "Insider_Tip": "Scenic coastal gardens between Palm Coast and St. Augustine with Santa & Mrs. Claus, craft vendors, food trucks, kids zone, and coquina-rock beach access across A1A.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitflagler.com/blog/post/christmas-events-in-palm-coast-and-the-flagler-beaches/",
+      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/hero_desktop/public/events/cover/holiday-in-garden.jpeg?itok=fq5xMXma",
       "Treat_Spot": "Festival food trucks or Hammock Gourmet nearby on A1A",
       "Open_Time": "10:00 AM",
       "Close_Time": "3:00 PM",
@@ -4788,8 +4789,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.6319,
-      "Lng": -81.2072,
-      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/hero_desktop/public/events/cover/holiday-in-garden.jpeg?itok=fq5xMXma"
+      "Lng": -81.2072
     },
     {
       "ID": "EVT-184",
@@ -4807,6 +4807,7 @@
       "Insider_Tip": "Twinkling courtyard inspired by traditional European Christmas markets with artisan gifts, live music, and warm winter treats; benefits Vincent's Clubhouse.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitflagler.com/blog/post/christmas-events-in-palm-coast-and-the-flagler-beaches/",
+      "Photo_URL": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_80,w_1200/v1/crm/flaglercountyfl/Untitled-design_AF3BEECF-99BC-FF40-607CAC2A2DA41D5B_af71a75c-0031-c3ab-3fce48d264ce8210.png",
       "Treat_Spot": "Gelato & crepes right inside European Village courtyard",
       "Open_Time": "6:00 PM",
       "Close_Time": "9:00 PM",
@@ -4814,8 +4815,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.5583,
-      "Lng": -81.1965,
-      "Photo_URL": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_80,w_1200/v1/crm/flaglercountyfl/Untitled-design_AF3BEECF-99BC-FF40-607CAC2A2DA41D5B_af71a75c-0031-c3ab-3fce48d264ce8210.png"
+      "Lng": -81.1965
     },
     {
       "ID": "EVT-185",
@@ -4831,16 +4831,16 @@
       "Parking_Details": "Free on-site parking at 5500 E Hwy 100, Palm Coast",
       "Best_Time": "2:00 PM Matinee or 6:00 PM Evening Show",
       "Insider_Tip": "Presented by the European Performing Arts Conservatory—pair the 2 PM matinee with Palm Coast's Fantasy Lights Festival right after sunset.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.flaglerentertainment.com/",
+      "Photo_URL": "https://static.wixstatic.com/media/01e97e_6ae3f6b9b8cd461b8b9f25dc14aba40c~mv2.png/v1/fill/w_516,h_516,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_auto/01e97e_6ae3f6b9b8cd461b8b9f25dc14aba40c~mv2.png",
       "Treat_Spot": "Swillerbees Craft Donuts or European Village (Palm Coast)",
       "Open_Time": "2:00 PM",
       "Close_Time": "8:00 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.4857,
-      "Lng": -81.2016,
-      "Photo_URL": "https://static.wixstatic.com/media/01e97e_6ae3f6b9b8cd461b8b9f25dc14aba40c~mv2.png/v1/fill/w_516,h_516,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_auto/01e97e_6ae3f6b9b8cd461b8b9f25dc14aba40c~mv2.png"
+      "Lng": -81.2016
     },
     {
       "ID": "EVT-186",
@@ -5020,6 +5020,7 @@
       "Insider_Tip": "Uniquely Florida holiday night market set inside the historic St. Augustine Alligator Farm Zoological Park—fun stop for teens and families alike.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.floridashistoriccoast.com/blog/enjoy-special-events-during-nights-lights/",
+      "Photo_URL": "https://www.alligatorfarm.com/wp-content/uploads/2024/11/Jingle-Bell-Croc-Holiday-Market.jpg",
       "Treat_Spot": "Kookaburra Coffee or Osprey Tacos (Anastasia Island)",
       "Open_Time": "5:00 PM",
       "Close_Time": "8:00 PM",
@@ -5027,8 +5028,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.8809,
-      "Lng": -81.2889,
-      "Photo_URL": "https://www.alligatorfarm.com/wp-content/uploads/2024/11/Jingle-Bell-Croc-Holiday-Market.jpg"
+      "Lng": -81.2889
     },
     {
       "ID": "EVT-193",
@@ -5072,14 +5072,14 @@
       "Insider_Tip": "Garden Club of St. Augustine celebrates its 100-Year Jubilee ('1926–2026') by opening six festive historic homes for daytime touring.",
       "Status": "Opening Soon",
       "Source_URL": "https://www.visitstaugustine.com/topics/nights-lights",
+      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/meta_16x9/public/2023-08/Nights-of-Lights-Bridge-Henry-25x15-WEB.jpg?itok=jtTe4uax",
       "Treat_Spot": "Maple Street Biscuit Company or The Kookaburra Downtown",
       "Open_Time": "11:00 AM",
       "Close_Time": "5:00 PM",
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.8925,
-      "Lng": -81.3128,
-      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/meta_16x9/public/2023-08/Nights-of-Lights-Bridge-Henry-25x15-WEB.jpg?itok=jtTe4uax"
+      "Lng": -81.3128
     },
     {
       "ID": "EVT-195",
@@ -5097,6 +5097,7 @@
       "Insider_Tip": "Intimate Broadway-musical adaptation of Dickens' classic right in Uptown St. Augustine with easy free parking outside the congested downtown core.",
       "Status": "Open Now",
       "Source_URL": "https://www.floridashistoriccoast.com/blog/enjoy-special-events-during-nights-lights/",
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/695d8c4afbbb614de7d1222d/1794582812095-7049J3080QA3AUX47KBA/Untitled+Design-11.png?format=500w",
       "Treat_Spot": "Relampago Coffee Lab or Crave (Uptown San Marco Ave)",
       "Open_Days": "Thu–Sun",
       "Open_Time": "7:30 PM",
@@ -5104,8 +5105,7 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Low",
       "Lat": 29.9041,
-      "Lng": -81.3193,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/695d8c4afbbb614de7d1222d/1794582812095-7049J3080QA3AUX47KBA/Untitled+Design-11.png?format=500w"
+      "Lng": -81.3193
     },
     {
       "ID": "EVT-196",
@@ -5123,6 +5123,7 @@
       "Insider_Tip": "Full orchestral Holiday Pops concert right in the center of St. Augustine's Nights of Lights district—step outside to millions of glowing lights right after the finale!",
       "Status": "Opening Soon",
       "Source_URL": "https://www.floridashistoriccoast.com/blog/enjoy-special-events-during-nights-lights/",
+      "Photo_URL": "https://fl-historic-coast.imgix.net/images/Events/JU-SYMPHONY-ORCHESTRA-v1618518366.jpg?auto=compress%2Cformat&fit=max&h=1080&q=80&w=1920&s=8f97d7f654ad89742d2b8f0ac78d06ef",
       "Treat_Spot": "Claude's Chocolate or Peace Pie (Downtown St. Augustine)",
       "Open_Time": "7:30 PM",
       "Close_Time": "9:30 PM",
@@ -5130,8 +5131,7 @@
       "No_Car_Needed": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.8926,
-      "Lng": -81.3145,
-      "Photo_URL": "https://fl-historic-coast.imgix.net/images/Events/JU-SYMPHONY-ORCHESTRA-v1618518366.jpg?auto=compress%2Cformat&fit=max&h=1080&q=80&w=1920&s=8f97d7f654ad89742d2b8f0ac78d06ef"
+      "Lng": -81.3145
     },
     {
       "ID": "EVT-197",
@@ -5147,8 +5147,9 @@
       "Parking_Details": "Downtown Parking Garage or Flagler College area lots (14 Granada St)",
       "Best_Time": "Fri 7 PM; Sat 1:30 & 7 PM; Sun 2 PM",
       "Insider_Tip": "18th annual production at Lewis Auditorium—pair a Saturday or Sunday matinee with an early dinner and Nights of Lights stroll.",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitstaugustine.com/event/st-augustine-ballet-performs-nutcracker-0",
+      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/meta_16x9/public/2026-10/nutcracker-25x15-WEB.jpg?itok=LoMgewtH",
       "Treat_Spot": "Kilwins St. George Street or Peace Pie",
       "Open_Days": "Fri–Sun",
       "Open_Time": "1:30 PM",
@@ -5157,8 +5158,7 @@
       "No_Car_Needed": "Yes",
       "Crowd_Level": "Med",
       "Lat": 29.8926,
-      "Lng": -81.3145,
-      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/meta_16x9/public/2026-10/nutcracker-25x15-WEB.jpg?itok=LoMgewtH"
+      "Lng": -81.3145
     },
     {
       "ID": "EVT-198",
@@ -5202,8 +5202,9 @@
       "Parking_Details": "Free shuttle from Anastasia Baptist Church (5–10 PM) to St. Johns County Ocean Pier",
       "Best_Time": "8:30 PM Fireworks over the Atlantic (350 A1A Beach Blvd)",
       "Insider_Tip": "Early 8:30 PM fireworks make this ideal for families & teens without staying up until midnight—watch from the Pier, A Street, or 10th Street and enjoy Nights of Lights on the same trip!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.visitstaugustine.com/topics/nights-lights",
+      "Photo_URL": "https://fl-historic-coast.imgix.net/images/Beach-Blast-Off-Fireworks-v1670964878.jpg?auto=compress%2Cformat&fit=max&h=1080&q=80&w=1920&s=bc19bb686afa7b13dd406c4a3db05065",
       "Treat_Spot": "Cold Cow Ice Cream or Kookaburra Beachside (A1A)",
       "Open_Time": "7:00 PM",
       "Close_Time": "9:30 PM",
@@ -5212,8 +5213,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "High",
       "Lat": 29.8562,
-      "Lng": -81.2655,
-      "Photo_URL": "https://fl-historic-coast.imgix.net/images/Beach-Blast-Off-Fireworks-v1670964878.jpg?auto=compress%2Cformat&fit=max&h=1080&q=80&w=1920&s=bc19bb686afa7b13dd406c4a3db05065"
+      "Lng": -81.2655
     },
     {
       "ID": "EVT-200",
@@ -5229,7 +5229,7 @@
       "Parking_Details": "$15 General Parking at Kennedy Space Center Visitor Complex",
       "Best_Time": "Nightly 6:50 PM Drone Show (Closed Christmas Day Dec 25)",
       "Insider_Tip": "Brand-new 2026 1,000-drone show over the Rocket Garden starring 'Starflake' with NASA icons & symphonic score, plus a Rocket Tree Trail Scavenger Hunt—unbeatable winter-break hit for teens and families!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.kennedyspacecenter.com/event/holidays-in-space-drone-show-spectacular/",
       "Photo_URL": "https://www.inparkmagazine.com/wp-content/uploads/2026/12/featured-1200x675-19-1024x576.jpg",
       "Treat_Spot": "Milky Way Ice Cream Shoppe inside KSC Visitor Complex",
@@ -5283,7 +5283,7 @@
       "Parking_Details": "Free on-site parking at Brevard Zoo (8225 N Wickham Rd)",
       "Best_Time": "10:00 AM – 3:00 PM Daily (Winter Sprinter 3K Tue Dec 22 at 5:30 PM)",
       "Insider_Tip": "Daytime winter-break zoo festivities with festive animal enrichment and holiday fun, plus an evening 3K jog through the glowing zoo lights on Dec 22!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://brevardzoo.org/event/jolly-days/",
       "Photo_URL": "https://brevardzoo.org/wp-content/uploads/2026/10/2026_BZ_JollyDays_WebsiteTile_1080x1080-1-1024x1024.png",
       "Treat_Spot": "Nourish 321 or The Avenue Viera dessert shops",
@@ -5312,6 +5312,7 @@
       "Insider_Tip": "Air-conditioned winter-break & rainy-day favorite! Stan the T-Rex and DinoDigs fossils dance to holiday music, paired with festive laser light shows, ornament making, and 4 floors of hands-on science.",
       "Status": "Open Now",
       "Source_URL": "https://orlando-parenting.com/orlandos-best-christmas-lights-events-kids/",
+      "Photo_URL": "https://visitorlando.widen.net/content/wyrm6oq0jr/jpeg/5866-DinosinLightsatOrlandoScienceCenter-2026-2.jpg?crop=true&keep=c&q=65&color=ffffffff&u=f46jg8&w=640&h=640",
       "Treat_Spot": "4Roots Cafe inside OSC or Lineage Coffee Roasting (East End Market)",
       "Open_Days": "Daily",
       "Open_Time": "10:00 AM",
@@ -5321,8 +5322,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5723,
-      "Lng": -81.3682,
-      "Photo_URL": "https://visitorlando.widen.net/content/wyrm6oq0jr/jpeg/5866-DinosinLightsatOrlandoScienceCenter-2026-2.jpg?crop=true&keep=c&q=65&color=ffffffff&u=f46jg8&w=640&h=640"
+      "Lng": -81.3682
     },
     {
       "ID": "EVT-204",
@@ -5366,6 +5366,7 @@
       "Insider_Tip": "Watch the iconic 226-foot landmark glow with synchronized holiday lights for free, or ride the elevator to the top with hot cocoa and sugar cookies for sweeping Lake County views.",
       "Status": "Open Now",
       "Source_URL": "https://orlando-parenting.com/orlandos-best-christmas-lights-events-kids/",
+      "Photo_URL": "https://sltablet.com/wp-content/uploads/2026/12/IMG_2743-2.jpg",
       "Treat_Spot": "Citrus Coffee Company right inside Citrus Tower (hot cocoa & cookies)",
       "Open_Days": "Daily",
       "Open_Time": "6:00 PM",
@@ -5374,8 +5375,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.5664,
-      "Lng": -81.7379,
-      "Photo_URL": "https://sltablet.com/wp-content/uploads/2026/12/IMG_2743-2.jpg"
+      "Lng": -81.7379
     },
     {
       "ID": "EVT-206",
@@ -5393,6 +5393,7 @@
       "Insider_Tip": "Quick, free, zero-wait animated light projection on the 1927 historic courthouse facade—just a 3-minute walk from Lake Eola's Wonderland Tree and Dr. Phillips Center!",
       "Status": "Open Now",
       "Source_URL": "https://orlandoonthecheap.com/christmas-lights-orlando/",
+      "Photo_URL": "https://static.wixstatic.com/media/2c91de_095f08512c764382a4110daa4f469d15~mv2.png/v1/fill/w_1358,h_905,al_c,q_90/2c91de_095f08512c764382a4110daa4f469d15~mv2.png",
       "Treat_Spot": "Parlor Doughnuts or Foxtail Coffee (Downtown Orlando)",
       "Open_Days": "Daily",
       "Open_Time": "5:30 PM",
@@ -5402,8 +5403,7 @@
       "Stroller_OK": "Yes",
       "Crowd_Level": "Low",
       "Lat": 28.5413,
-      "Lng": -81.3771,
-      "Photo_URL": "https://static.wixstatic.com/media/2c91de_095f08512c764382a4110daa4f469d15~mv2.png/v1/fill/w_1358,h_905,al_c,q_90/2c91de_095f08512c764382a4110daa4f469d15~mv2.png"
+      "Lng": -81.3771
     },
     {
       "ID": "EVT-207",
@@ -5419,7 +5419,7 @@
       "Parking_Details": "Downtown garages ($10–$15) or SunRail / LYMMO",
       "Best_Time": "7:00 PM on the East Lawn at Lake Eola Park",
       "Insider_Tip": "Bring blankets and lawn chairs for the final 2026 outdoor holiday movie night at Lake Eola—pair with snowfall, Merry Market, and the 72-ft synchronized tree!",
-      "Status": "Opening Soon",
+      "Status": "Upcoming",
       "Source_URL": "https://www.orlando.gov/Events/2026-City-of-Orlando-Holiday-Happenings",
       "Photo_URL": "https://www.orlando.gov/files/sharedassets/public/v/2/event-images/christmas-tree.jpg?dimension=pageimagefullwidth&w=890",
       "Treat_Spot": "Parlor Doughnuts or Benjamin French Bakery (Downtown)",
@@ -5478,6 +5478,7 @@
       "Insider_Tip": "Glide under the stars through Winter Park's lakes and Venetian canals with Christmas caroling, holiday trivia, and classic stories—join the waitlist if sold out, as day-of spots often open!",
       "Status": "Opening Soon",
       "Source_URL": "https://orlando-parenting.com/orlandos-best-christmas-lights-events-kids/",
+      "Photo_URL": "https://www.originalorlando.com/wp-content/uploads/2022/06/Christmas-Cruise-Graphic.jpg",
       "Treat_Spot": "Kilwins or Barnie's Coffee on Park Ave (3 blocks away)",
       "Open_Days": "Dec 11, 14, 16, 18",
       "Open_Time": "6:15 PM",
@@ -5486,8 +5487,7 @@
       "No_Car_Needed": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.5993,
-      "Lng": -81.3471,
-      "Photo_URL": "https://www.originalorlando.com/wp-content/uploads/2022/06/Christmas-Cruise-Graphic.jpg"
+      "Lng": -81.3471
     },
     {
       "ID": "EVT-210",
@@ -5533,6 +5533,7 @@
       "Insider_Tip": "Cozy free drive-through light display by the City of Winter Springs & local businesses—enter from Tuskawilla Rd at Winter Springs Town Center (vehicles under 11 ft).",
       "Status": "Open Now",
       "Source_URL": "https://orlandoonthecheap.com/christmas-lights-orlando/",
+      "Photo_URL": "https://www.winterspringsfl.org/ImageRepository/Document?documentID=1559",
       "Treat_Spot": "Jeremiah's Italian Ice or Dunkin' on Tuskawilla Rd",
       "Open_Days": "Daily",
       "Open_Time": "6:00 PM",
@@ -5540,8 +5541,7 @@
       "With_Friends": "Yes",
       "Crowd_Level": "Med",
       "Lat": 28.6989,
-      "Lng": -81.2698,
-      "Photo_URL": "https://www.winterspringsfl.org/ImageRepository/Document?documentID=1559"
+      "Lng": -81.2698
     }
   ],
   "lights": [
@@ -5555,7 +5555,10 @@
       "Hours": "6:00 PM – 10:00 PM (Lights on Dec 1; full show Dec 7 – Jan 1)",
       "Highlights_and_Notes": "Top-ranked East Orlando cul-de-sac near UCF with push-button snow flurries, Disney inflatables, holiday music, a Christmas countdown clock on the garage, donation box, and occasional Santa visits.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4241+N+Econlockhatchee+Trail+Orlando+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4241+N+Econlockhatchee+Trail+Orlando+FL",
+      "Lat": 28.601651,
+      "Lng": -81.261446,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-02",
@@ -5567,7 +5570,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Brightly decorated front yard and roofline display in the Conway/East Orlando corridor.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2826+Kinloch+Dr+Orlando+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2826+Kinloch+Dr+Orlando+FL",
+      "Lat": 28.585283,
+      "Lng": -81.261685,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-03",
@@ -5579,7 +5585,10 @@
       "Hours": "6:00 PM – 10:00 PM (Evenings in Dec)",
       "Highlights_and_Notes": "Relocated from 2811 Clemwood St to The Eola House at Lake Eola Park for 2026 so you can pair it with Lake Eola strolls.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512+E+Washington+St%2C+Orlando%2C+FL+32801"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512+E+Washington+St%2C+Orlando%2C+FL+32801",
+      "Lat": 28.54356,
+      "Lng": -81.370404,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-04",
@@ -5591,7 +5600,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Full-yard pixel matrix with singing light bulbs and neighborhood candy cane archway.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=10532+Oakwood+Ct%2C+Orlando%2C+FL+32832"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=10532+Oakwood+Ct%2C+Orlando%2C+FL+32832",
+      "Lat": 28.3752,
+      "Lng": -81.2784,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
     },
     {
       "Route_ID": "LGT-05",
@@ -5603,7 +5615,10 @@
       "Hours": "Dusk – 11:00 PM",
       "Highlights_and_Notes": "Music-synced holiday lights in Laureate Park (tune to 89.5 FM); park nearby to walk through and watch the show.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Laureate+Park+Lake+Nona+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Laureate+Park+Lake+Nona+FL",
+      "Lat": 28.372275,
+      "Lng": -81.277016,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
     },
     {
       "Route_ID": "LGT-06",
@@ -5615,7 +5630,10 @@
       "Hours": "6:00 PM – 10:00 PM (Thanksgiving – Jan 1)",
       "Highlights_and_Notes": "Thousands of dancing lights synced to music near Oh, What Fun!; limited parking in front—park on Old Patina Way across Caroline Park Dr and walk over.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9800+Old+Patina+Way%2C+Orlando%2C+FL+32832"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9800+Old+Patina+Way%2C+Orlando%2C+FL+32832",
+      "Lat": 28.424745,
+      "Lng": -81.238234,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
     },
     {
       "Route_ID": "LGT-07",
@@ -5627,7 +5645,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Classic Winter Park elegance meets synchronized musical arches; pair with a hot chocolate stop on Park Ave.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sylvan+Dr+Winter+Park+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sylvan+Dr+Winter+Park+FL",
+      "Lat": 28.601622,
+      "Lng": -81.333553,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-08",
@@ -5639,7 +5660,10 @@
       "Hours": "Dusk – 11:00 PM",
       "Highlights_and_Notes": "Drive slowly down Interlachen Ave to see historic lakefront mansions draped in warm white lights.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=S+Interlachen+Ave+Winter+Park+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=S+Interlachen+Ave+Winter+Park+FL",
+      "Lat": 28.594206,
+      "Lng": -81.348557,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-09",
@@ -5651,7 +5675,10 @@
       "Hours": "Dusk – 11:00 PM",
       "Highlights_and_Notes": "Walkable main street lined with decorated townhomes, giant wreaths, and Lake Baldwin waterfront lights.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4424+New+Broad+St+Orlando+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4424+New+Broad+St+Orlando+FL",
+      "Lat": 28.562062,
+      "Lng": -81.330825,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-10",
@@ -5663,7 +5690,10 @@
       "Hours": "Dusk – 10:30 PM",
       "Highlights_and_Notes": "Coordinated neighborhood lights, glowing arches, and festive front lawns near Lake Berry.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Windsong+Blvd+Winter+Park+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Windsong+Blvd+Winter+Park+FL",
+      "Lat": 28.5978,
+      "Lng": -81.351,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-11",
@@ -5675,7 +5705,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Neighbor-to-neighbor friendly competition with lit trees, giant ornaments, and classic lawn displays.",
       "Best_Order_Stop": "Stop 5",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Banchory+Rd+Winter+Park+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Banchory+Rd+Winter+Park+FL",
+      "Lat": 28.589467,
+      "Lng": -81.320933,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-12",
@@ -5687,7 +5720,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Two standout Winter Park residential displays within minutes of each other.",
       "Best_Order_Stop": "Stop 6",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3640+Oak+Vista+Ln+Winter+Park+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3640+Oak+Vista+Ln+Winter+Park+FL",
+      "Lat": 28.632497,
+      "Lng": -81.281959,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-13",
@@ -5699,7 +5735,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Multi-acre estate lighting with synchronized mega-trees visible from the road; great after Winter Garden dinner.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Park+Ridge+Gotha+Rd+Windermere+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Park+Ridge+Gotha+Rd+Windermere+FL",
+      "Lat": 28.4958,
+      "Lng": -81.5348,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-14",
@@ -5711,7 +5750,10 @@
       "Hours": "Dusk – 10:30 PM",
       "Highlights_and_Notes": "Charming front-porch displays along tree-lined streets adjacent to the West Orange Trail.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Oakland+Park+Winter+Garden+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Oakland+Park+Winter+Garden+FL",
+      "Lat": 28.554977,
+      "Lng": -81.611806,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-15",
@@ -5723,7 +5765,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Easy drive-through Windermere street packed with brightly decorated homes—great stop to stay warm in the car.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9659+Castle+Way+Dr%2C+Windermere%2C+FL+34786"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9659+Castle+Way+Dr%2C+Windermere%2C+FL+34786",
+      "Lat": 28.510208,
+      "Lng": -81.518099,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-16",
@@ -5735,7 +5780,10 @@
       "Hours": "6:00 PM – 10:30 PM",
       "Highlights_and_Notes": "Winding canopy-road neighborhoods with coordinated mailbox garlands, illuminated oaks, and yard displays.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Wekiva+Blvd+Longwood+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Wekiva+Blvd+Longwood+FL",
+      "Lat": 28.699658,
+      "Lng": -81.511661,
+      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg"
     },
     {
       "Route_ID": "LGT-17",
@@ -5747,7 +5795,10 @@
       "Hours": "6:00 PM – 10:30 PM",
       "Highlights_and_Notes": "Large multi-home displays, inflatable tunnels, and glowing cul-de-sacs in North Apopka.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Rock+Springs+Ridge+Blvd+Apopka+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Rock+Springs+Ridge+Blvd+Apopka+FL",
+      "Lat": 28.74468,
+      "Lng": -81.529737,
+      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg"
     },
     {
       "Route_ID": "LGT-18",
@@ -5759,7 +5810,10 @@
       "Hours": "Dusk – 10:00 PM",
       "Highlights_and_Notes": "Classic golf-community holiday lights with illuminated trees and festive porch displays.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Errol+Pkwy+Apopka+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Errol+Pkwy+Apopka+FL",
+      "Lat": 28.702515,
+      "Lng": -81.538,
+      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg"
     },
     {
       "Route_ID": "LGT-19",
@@ -5771,7 +5825,10 @@
       "Hours": "6:00 PM – 10:30 PM",
       "Highlights_and_Notes": "Decades-old tradition of illuminated tree canopies and synchronized yard displays right off Wekiva Springs Rd.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sabal+Palm+Dr+Longwood+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sabal+Palm+Dr+Longwood+FL",
+      "Lat": 28.672636,
+      "Lng": -81.370281,
+      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg"
     },
     {
       "Route_ID": "LGT-20",
@@ -5783,7 +5840,10 @@
       "Hours": "6:30 PM – 10:45 PM",
       "Highlights_and_Notes": "Synchronized musical light show on 91.3 FM with a video screen (Frozen/holiday mixes); park along the street without blocking driveways and check the cul-de-sac for a bonus display.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1601+N+Wind+Ct+Winter+Springs+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1601+N+Wind+Ct+Winter+Springs+FL",
+      "Lat": 28.674987,
+      "Lng": -81.235119,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-21",
@@ -5795,7 +5855,10 @@
       "Hours": "Dusk – 10:30 PM",
       "Highlights_and_Notes": "Multiple cul-de-sacs throughout Tuscawilla featuring coordinated luminaries, mega-trees, and Santa scenes.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Tuscawilla+Rd+Winter+Springs+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Tuscawilla+Rd+Winter+Springs+FL",
+      "Lat": 28.678213,
+      "Lng": -81.256687,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-22",
@@ -5807,7 +5870,10 @@
       "Hours": "6:00 PM – 10:30 PM",
       "Highlights_and_Notes": "One of Oviedo's brightest family neighborhoods with dense cul-de-sac displays and inflatable villages.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Live+Oak+Reserve+Blvd+Oviedo+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Live+Oak+Reserve+Blvd+Oviedo+FL",
+      "Lat": 28.646914,
+      "Lng": -81.152336,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-23",
@@ -5819,7 +5885,10 @@
       "Hours": "Dusk – 11:00 PM",
       "Highlights_and_Notes": "Grand entrance lights and decorated estate homes along Heathrow's main boulevards.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Blvd+Lake+Mary+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Blvd+Lake+Mary+FL",
+      "Lat": 28.766081,
+      "Lng": -81.360859,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-24",
@@ -5831,7 +5900,10 @@
       "Hours": "6:00 PM – 10:00 PM (Later Fri–Sat)",
       "Highlights_and_Notes": "Closed last year but confirmed back open for 2026! Tune your car radio to 102.3 FM for the synchronized light show.",
       "Best_Order_Stop": "Stop 5",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sultan+Cir%2C+Chuluota%2C+FL+32766"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sultan+Cir%2C+Chuluota%2C+FL+32766",
+      "Lat": 28.625976,
+      "Lng": -81.109375,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-25",
@@ -5843,7 +5915,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Over-the-top yard with a glowing Christmas light tunnel over the driveway—easy add-on right near Bivona in Winter Springs.",
       "Best_Order_Stop": "Stop 6",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=407+Eagle+Cir%2C+Casselberry%2C+FL+32707"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=407+Eagle+Cir%2C+Casselberry%2C+FL+32707",
+      "Lat": 28.659282,
+      "Lng": -81.307462,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-26",
@@ -5855,7 +5930,10 @@
       "Hours": "Dusk – 11:00 PM",
       "Highlights_and_Notes": "Grand estate homes draped in warm white lights, giant wreaths, and illuminated oak trees.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Bay+Hill+Blvd+Orlando+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Bay+Hill+Blvd+Orlando+FL",
+      "Lat": 28.46537,
+      "Lng": -81.510393,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1877_1409270950586927570-1.jpg"
     },
     {
       "Route_ID": "LGT-27",
@@ -5867,7 +5945,10 @@
       "Hours": "6:00 PM – 10:30 PM",
       "Highlights_and_Notes": "Walkable porch-heavy neighborhoods in Horizon West with synchronized musical houses and themed blocks.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=New+Independence+Pkwy+Winter+Garden+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=New+Independence+Pkwy+Winter+Garden+FL",
+      "Lat": 28.467243,
+      "Lng": -81.628534,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1877_1409270950586927570-1.jpg"
     },
     {
       "Route_ID": "LGT-28",
@@ -5879,7 +5960,10 @@
       "Hours": "Dusk – 10:30 PM",
       "Highlights_and_Notes": "Lakefront homes around Lake Gertrude lit up right next to downtown Mount Dora's 2 million lights.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Lake+Gertrude+Rd+Mount+Dora+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Lake+Gertrude+Rd+Mount+Dora+FL",
+      "Lat": 28.8025,
+      "Lng": -81.6445,
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w"
     },
     {
       "Route_ID": "LGT-29",
@@ -5891,7 +5975,10 @@
       "Hours": "6:00 PM – 10:00 PM",
       "Highlights_and_Notes": "Coordinated neighborhood displays and illuminated clubhouse avenue in South DeLand.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Victoria+Gardens+Blvd+DeLand+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Victoria+Gardens+Blvd+DeLand+FL",
+      "Lat": 29.0068,
+      "Lng": -81.2755,
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w"
     },
     {
       "Route_ID": "LGT-30",
@@ -5903,7 +5990,10 @@
       "Hours": "6:00 PM – 10:00 PM (Nov 27 – Dec 31)",
       "Highlights_and_Notes": "Replaces the retired Jeater Bend display; pair this festive Celebration Ave stretch (including Christmas Crescendo) with Celebration's nightly snowfall.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1100+Celebration+Ave%2C+Celebration%2C+FL+34747"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1100+Celebration+Ave%2C+Celebration%2C+FL+34747",
+      "Lat": 28.311967,
+      "Lng": -81.548728,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
     },
     {
       "Route_ID": "LGT-31",
@@ -5915,7 +6005,10 @@
       "Hours": "Evenings in Dec (Grinch on Christmas Eve starting 8:00 PM)",
       "Highlights_and_Notes": "Yard packed with inflatables and Christmas lights near Bivona; Grinch visits Christmas Eve starting at 8 PM for photos and candy canes.",
       "Best_Order_Stop": "Stop 7",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1209+Wolverine+Trl%2C+Winter+Springs%2C+FL+32708"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1209+Wolverine+Trl%2C+Winter+Springs%2C+FL+32708",
+      "Lat": 28.667374,
+      "Lng": -81.266637,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-32",
@@ -5927,7 +6020,10 @@
       "Hours": "Evenings in Dec",
       "Highlights_and_Notes": "Standout Winter Springs neighborhood display near Wolverine Trail and Bivona.",
       "Best_Order_Stop": "Stop 8",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=991+Sleeping+Rock+Ct%2C+Winter+Springs%2C+FL+32708"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=991+Sleeping+Rock+Ct%2C+Winter+Springs%2C+FL+32708",
+      "Lat": 28.676216,
+      "Lng": -81.235843,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
     },
     {
       "Route_ID": "LGT-33",
@@ -5939,7 +6035,10 @@
       "Hours": "Evenings in Dec",
       "Highlights_and_Notes": "High-wattage Moss Park/Lake Nona display and former Orlando Sentinel Twinkly Awards winner.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=11403+Great+Commission+Way%2C+Orlando%2C+FL+32832"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=11403+Great+Commission+Way%2C+Orlando%2C+FL+32832",
+      "Lat": 28.417606,
+      "Lng": -81.207855,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
     },
     {
       "Route_ID": "LGT-34",
@@ -5951,7 +6050,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly (December)",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Orlando Parenting & Noelly): Animated singing bulbs, pixel-art characters, and penguin show synchronized to 87.9 FM.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1424+Newbridge+Ln+Orlando+FL+32825"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1424+Newbridge+Ln+Orlando+FL+32825",
+      "Lat": 28.527346,
+      "Lng": -81.269731,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-35",
@@ -5963,7 +6065,10 @@
       "Hours": "Evenings in Dec",
       "Highlights_and_Notes": "Less crowded than heavy Conway/Johanessen spots; located just north of Georgeann Street (formerly Conway Christmas Light on Blonigen).",
       "Best_Order_Stop": "Stop 7",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=7510+Waunaqua+Dr%2C+Winter+Park%2C+FL"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=7510+Waunaqua+Dr%2C+Winter+Park%2C+FL",
+      "Lat": 28.599902,
+      "Lng": -81.285823,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-36",
@@ -5975,7 +6080,10 @@
       "Hours": "Sun–Thu 5:30 PM – 11:00 PM; Fri–Sat 5:30 PM – 12:00 AM",
       "Highlights_and_Notes": "Confirmed 2026 (Orlando Parenting & Noelly): Avalon Park favorite with music-synced dancing lights broadcasting on 89.7 FM and late weekend hours.",
       "Best_Order_Stop": "Stop 5",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2606+Topsail+Hill+St+Orlando+FL+32828"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2606+Topsail+Hill+St+Orlando+FL+32828",
+      "Lat": 28.516277,
+      "Lng": -81.150206,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-37",
@@ -5987,7 +6095,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly (Luminaries Dec 24–25)",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Noelly): Entire residential neighborhood lit from the Lake Conway Woods Blvd entrance; neighbors line Dorian, Monet & St. Moritz with glowing luminaries on Christmas Eve and Christmas night.",
       "Best_Order_Stop": "Stop 6",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4320+Meadowood+Ave+Orlando+FL+32812"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4320+Meadowood+Ave+Orlando+FL+32812",
+      "Lat": 28.489347,
+      "Lng": -81.334202,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
     },
     {
       "Route_ID": "LGT-38",
@@ -5999,7 +6110,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Orlando Parenting): Beloved classic Orlando tradition near Lee Rd known for handmade painted wooden holiday scenes and nostalgic glow.",
       "Best_Order_Stop": "Stop 8",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1901+Mosher+Dr+Orlando+FL+32810"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1901+Mosher+Dr+Orlando+FL+32810",
+      "Lat": 28.610927,
+      "Lng": -81.407742,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
     },
     {
       "Route_ID": "LGT-39",
@@ -6011,7 +6125,10 @@
       "Hours": "6:00 PM – 10:30 PM Nightly (Dec 3 – Jan 6)",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Noelly): Music-synced Winter Garden show where viewers can pick and queue the next Christmas song right from their phone!",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2121+White+Feather+Loop+Winter+Garden+FL+34787"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2121+White+Feather+Loop+Winter+Garden+FL+34787",
+      "Lat": 28.551771,
+      "Lng": -81.655181,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-40",
@@ -6023,7 +6140,10 @@
       "Hours": "6:00 PM – 10:00 PM (December)",
       "Highlights_and_Notes": "Confirmed opening Dec 2026 (Orlando Parenting): All-out residential Christmas wonderland on Oakland Ave where visitors are welcomed to park and walk through the yard.",
       "Best_Order_Stop": "Stop 5",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=15304+E+Oakland+Ave+Winter+Garden+FL+34787"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=15304+E+Oakland+Ave+Winter+Garden+FL+34787",
+      "Lat": 28.554703,
+      "Lng": -81.613484,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-41",
@@ -6035,7 +6155,10 @@
       "Hours": "5:30 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "Tune to 97.1 FM for synchronized Christmas favorites and spot the iconic 'A Christmas Story' leg lamp glowing in the window; pair with Citrus Tower lights nearby.",
       "Best_Order_Stop": "Stop 6",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1701+Bonser+Rd+Minneola+FL+34715"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1701+Bonser+Rd+Minneola+FL+34715",
+      "Lat": 28.583647,
+      "Lng": -81.733991,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-42",
@@ -6047,7 +6170,10 @@
       "Hours": "Sun–Thu 6:30–10:00 PM; Fri–Sat 6:30–10:30 PM",
       "Highlights_and_Notes": "Just around the corner from Bonser Rd: spotlights, dancing mega-tree, garage pixel show, and a weekend snow machine (6:30–9:30 PM while snow lasts).",
       "Best_Order_Stop": "Stop 7",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1362+Cavender+Creek+Rd+Minneola+FL+34715"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1362+Cavender+Creek+Rd+Minneola+FL+34715",
+      "Lat": 28.583893,
+      "Lng": -81.732981,
+      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
     },
     {
       "Route_ID": "LGT-43",
@@ -6059,7 +6185,10 @@
       "Hours": "5:30 PM – 9:30 PM Nightly (Dec 1 – Dec 31)",
       "Highlights_and_Notes": "Confirmed 2026 (WKMG & Eventbrite): Free Volusia County drive-thru show featuring nearly 10,000 synchronized LED lights repeating every 30 minutes.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1025+W+Minnesota+Ave+DeLand+FL+32720"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1025+W+Minnesota+Ave+DeLand+FL+32720",
+      "Lat": 29.035296,
+      "Lng": -81.322833,
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w"
     },
     {
       "Route_ID": "LGT-44",
@@ -6071,7 +6200,10 @@
       "Hours": "Sun–Thu 6:00–8:00 PM; Fri–Sat 6:00–9:00 PM (Dec 6 – Dec 20)",
       "Highlights_and_Notes": "Confirmed 2026 (City of DeBary): Free walk-through park display with thousands of lights, motion displays, and free hot cocoa & candy canes Fri–Sun.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=860+N+US+Hwy+17-92+DeBary+FL+32713"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=860+N+US+Hwy+17-92+DeBary+FL+32713",
+      "Lat": 28.883276,
+      "Lng": -81.308683,
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w"
     },
     {
       "Route_ID": "LGT-45",
@@ -6083,7 +6215,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Orlando Parenting & Noelly): Multi-home Kissimmee spectacle with 100,000 lights synchronized to Disney and Christmas hits, alternating two playlists nightly.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=922+Dartmouth+Ct+Kissimmee+FL+34744"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=922+Dartmouth+Ct+Kissimmee+FL+34744",
+      "Lat": 28.177417,
+      "Lng": -81.493435,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
     },
     {
       "Route_ID": "LGT-46",
@@ -6095,7 +6230,10 @@
       "Hours": "5:45 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "St. Cloud neighborhood favorite with choreographed dancing holiday lights synced to car radio music.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3501+Rhapsody+St+St+Cloud+FL+34769"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3501+Rhapsody+St+St+Cloud+FL+34769",
+      "Lat": 28.179025,
+      "Lng": -81.30062,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
     },
     {
       "Route_ID": "LGT-47",
@@ -6107,7 +6245,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly (Starts Dec 6)",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Orlando Parenting): Elaborate Polk County holiday yard display worth pairing with LEGOLAND or Bok Tower visits.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4314+Shadow+Wood+Trl+Winter+Haven+FL+33880"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4314+Shadow+Wood+Trl+Winter+Haven+FL+33880",
+      "Lat": 28.00119,
+      "Lng": -81.786331,
+      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
     },
     {
       "Route_ID": "LGT-48",
@@ -6119,7 +6260,10 @@
       "Hours": "6:00 PM – 9:00 PM Nightly (Nov 27 – Jan 4)",
       "Highlights_and_Notes": "Confirmed Dec 2026 (Daytona Beach News-Journal): Roughly 320,000 sparkling lights stretching along Downtown Daytona's Halifax River waterfront park.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=179+S+Beach+St+Daytona+Beach+FL+32114"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=179+S+Beach+St+Daytona+Beach+FL+32114",
+      "Lat": 29.210649,
+      "Lng": -81.018641,
+      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
     },
     {
       "Route_ID": "LGT-49",
@@ -6131,7 +6275,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "Beloved free Daytona-area landmark lighting up US-1 since 1980 with a glowing Christmas village, inflatables, and nostalgic charm—easy drive-by or stroll.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1125+Ridgewood+Ave+Holly+Hill+FL+32117"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1125+Ridgewood+Ave+Holly+Hill+FL+32117",
+      "Lat": 29.246317,
+      "Lng": -81.041765,
+      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
     },
     {
       "Route_ID": "LGT-50",
@@ -6143,7 +6290,10 @@
       "Hours": "6:00 PM – 10:00 PM Nightly",
       "Highlights_and_Notes": "Cluster of neighboring Light Up Port Orange contest homes along Forkmead Ln (6826, 6854, 6857) plus past Best-of-Best champion Red Pontiac Dr.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=6826+Forkmead+Ln+Port+Orange+FL+32128"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=6826+Forkmead+Ln+Port+Orange+FL+32128",
+      "Lat": 29.058439,
+      "Lng": -81.039064,
+      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
     },
     {
       "Route_ID": "LGT-51",
@@ -6155,7 +6305,10 @@
       "Hours": "6:00 PM – 9:00 PM Nightly (Through Jan 3)",
       "Highlights_and_Notes": "Confirmed Dec 5, 2026 (Daytona Beach News-Journal Lights Map): 100,000+ lights across 1.5 wheelchair-accessible acres; right down the road from NSB Sports Complex Winter Wonderland (Dec 18–21)!",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Turnbull+Bay+Rd+New+Smyrna+Beach+FL+32168"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Turnbull+Bay+Rd+New+Smyrna+Beach+FL+32168",
+      "Lat": 29.040637,
+      "Lng": -80.936558,
+      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
     },
     {
       "Route_ID": "LGT-52",
@@ -6167,7 +6320,10 @@
       "Hours": "6:30 PM – 9:30 PM (Check Ho Ho Joe's Facebook for active nights)",
       "Highlights_and_Notes": "Confirmed active 2026 (Dec 2 Flagler Lights Map): Flagler County's premier pixel show with 50,000+ LEDs, 30+ music sequences on 88.1 FM, and Toys for Tots charity donations.",
       "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=100+Belleaire+Dr+Palm+Coast+FL+32137"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=100+Belleaire+Dr+Palm+Coast+FL+32137",
+      "Lat": 29.55908,
+      "Lng": -81.230847,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg"
     },
     {
       "Route_ID": "LGT-53",
@@ -6179,7 +6335,10 @@
       "Hours": "6:30 PM – 9:30 PM Nightly",
       "Highlights_and_Notes": "Confirmed Dec 2, 2026 (Flagler County Christmas Lights Map Route B): Neighbor-nominated streets with multiple standout decorated homes right near Ho Ho Joe's.",
       "Best_Order_Stop": "Stop 2",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Berkshire+Ln+Palm+Coast+FL+32137"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Berkshire+Ln+Palm+Coast+FL+32137",
+      "Lat": 29.556944,
+      "Lng": -81.233781,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg"
     },
     {
       "Route_ID": "LGT-54",
@@ -6191,7 +6350,10 @@
       "Hours": "6:30 PM – 9:30 PM Nightly",
       "Highlights_and_Notes": "Confirmed Dec 2, 2026 (Flagler County Christmas Lights Map Route A): Four to five glowing houses in a row on Freeport Ln (including a homemade display) plus neighboring Fulton Pl.",
       "Best_Order_Stop": "Stop 3",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Freeport+Ln+Palm+Coast+FL+32137"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Freeport+Ln+Palm+Coast+FL+32137",
+      "Lat": 29.576862,
+      "Lng": -81.221234,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg"
     },
     {
       "Route_ID": "LGT-55",
@@ -6203,7 +6365,10 @@
       "Hours": "6:30 PM – 9:00 PM Nightly (Through Dec 30)",
       "Highlights_and_Notes": "Confirmed 2026: Combine Central Park's 57+ lakeside Fantasy Lights displays with nearby Sexton Pl and Flagler Beach's Avalon Ave & Osprey Dr holiday homes.",
       "Best_Order_Stop": "Stop 4",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=975+Central+Ave+Palm+Coast+FL+32164"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=975+Central+Ave+Palm+Coast+FL+32164",
+      "Lat": 29.482732,
+      "Lng": -81.205075,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg"
     },
     {
       "Route_ID": "LGT-56",
@@ -6215,8 +6380,10 @@
       "Hours": "Dusk – Late Nightly (Nov 21 – Jan 18)",
       "Highlights_and_Notes": "Confirmed 2026–27: 3+ million twinkling white lights from the Bridge of Lions past Lightner Museum, Plaza de la Constitución, and Aviles St; best driven Sun–Thu or parked via the free shuttle.",
       "Best_Order_Stop": "Stop 5",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=75+King+St+St+Augustine+FL+32084"
+      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=75+King+St+St+Augustine+FL+32084",
+      "Lat": 29.891978,
+      "Lng": -81.314529,
+      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg"
     }
-  ],
-  "updated_at": "2026-12-11T16:10:22Z"
+  ]
 }
