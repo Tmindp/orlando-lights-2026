@@ -228,6 +228,28 @@ let savedIds = store.getJSON("cfl_saved_2026", []);
 let stampedStops = store.getJSON("cfl_stamped_stops_2026", []);
 let lastFocusedEl = null;
 
+function clampNum(val, min, max, fallback) {
+  return Number.isFinite(val) ? Math.min(max, Math.max(min, val)) : fallback;
+}
+function safeJsonObj(str, fallback = {}) {
+  try {
+    const parsed = JSON.parse(str || "null");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+let planAdults = clampNum(parseInt(store.get("cfl_party_adults") || "2", 10), 0, 12, 2);
+let planKids = clampNum(parseInt(store.get("cfl_party_kids") || "2", 10), 0, 12, 2);
+if (planAdults + planKids < 1) planAdults = 1;
+let planChecks = safeJsonObj(store.get("cfl_plan_checks_v1"), {});
+let reyesKitChecks = safeJsonObj(store.get("cfl_reyes_kit_v1"), {});
+let activeReyesBakeryArea = "ALL";
+let planMap = null;
+let planMapLayer = null;
+let planMapVisible = false;
+
 const urlParams = new URLSearchParams(window.location.search);
 const isAdmin = urlParams.get("admin") === "1";
 if (isAdmin) {
@@ -470,7 +492,7 @@ function rowsToObjects(rows, requiredHeader, isEvents = false) {
   return items;
 }
 
-const DATA_CACHE_KEY = "cfl_sheet_cache_v4";
+const DATA_CACHE_KEY = "cfl_sheet_cache_v5";
 let dataSource = "baked";       // "live" | "cache" | "baked"
 let dataTimestamp = BAKED_TIMESTAMP;
 let firstLoadDone = false;
@@ -1166,6 +1188,182 @@ function renderSeasonSubBar() {
   }).join("");
 }
 
+const REYES_BAKERIES = [
+  {
+    name: "FL Bakery & Restaurant",
+    area: "Kissimmee",
+    address: "3425 W Vine St, Kissimmee, FL 34741",
+    hours: "Mon–Sat 6 AM–10 PM • Sun 7 AM–9 PM",
+    url: "https://flbakery.com/en/",
+    tags: ["Pan Sobao", "Quesitos", "Pastelillos", "Tembleque"]
+  },
+  {
+    name: "Taíno's Puerto Rican Flavors (Lake Underhill)",
+    area: "Orlando",
+    address: "5806 Lake Underhill Rd, Orlando, FL 32807",
+    hours: "Daily 7 AM–5 PM",
+    url: "https://wearetainos.com/",
+    tags: ["Quesitos", "Mallorcas", "Tripleta", "Café con Leche"]
+  },
+  {
+    name: "Taíno's Puerto Rican Flavors (BVL)",
+    area: "Kissimmee",
+    address: "137 Buenaventura Blvd, Kissimmee, FL 34743",
+    hours: "Daily 7 AM–5 PM",
+    url: "https://wearetainos.com/",
+    tags: ["Quesitos", "Pastelitos", "Sorullitos"]
+  },
+  {
+    name: "Sol de Borinquen Bakery",
+    area: "Kissimmee",
+    address: "2510-C Michigan Ave, Kissimmee, FL 34744",
+    hours: "Mon–Sat 6 AM–6 PM • Sun 7 AM–4 PM",
+    url: "https://soldeborinquenbakery.com/",
+    tags: ["Quesitos", "Flancocho", "Polvorones", "Tembleque"]
+  },
+  {
+    name: "Melao Bakery",
+    area: "Kissimmee",
+    address: "1912 Fortune Rd, Kissimmee, FL 34744",
+    hours: "Daily 6 AM–8:45 PM",
+    url: "",
+    tags: ["Quesitos", "Bizcochos PR", "Jugo de Parcha"]
+  },
+  {
+    name: "Panadería El Cafetal",
+    area: "Kissimmee",
+    address: "7424 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34747",
+    hours: "Daily 5 AM–9 PM",
+    url: "",
+    tags: ["Pan Sobao", "Quesitos", "Flan", "Hwy 192"]
+  },
+  {
+    name: "El Coquí Bakery",
+    area: "Sanford",
+    address: "512 S Sanford Ave, Sanford, FL 32771",
+    hours: "Tue–Fri 6 AM–2 PM • Sat–Sun 8 AM–2 PM",
+    url: "https://www.elcoqui-bakery.com/",
+    tags: ["Pan Sobao", "Quesitos", "Pastelillos"]
+  },
+  {
+    name: "Panadería y Tortillería Las Delicias",
+    area: "Winter Garden",
+    address: "640 S Dillard St, Winter Garden, FL 34787",
+    hours: "Mon–Fri 5:30 AM–8 PM • Sat–Sun 8 AM–8 PM",
+    url: "",
+    tags: ["Rosca de Reyes", "Tres Leches", "Tamales"]
+  },
+  {
+    name: "Mecatos Bakery & Café (Lake Underhill)",
+    area: "Orlando",
+    address: "7790 Lake Underhill Rd Unit 101, Orlando, FL 32822",
+    hours: "Mon–Sat 6 AM–9 PM • Sun 8 AM–8 PM",
+    url: "https://mecatoscafe.com/",
+    tags: ["Buñuelos", "Pandebono", "Guava & Cheese", "Café"]
+  }
+];
+
+const REYES_KIT_KEYS = [
+  { key: "shoebox", icon: "📦", textKey: "reyes.kitStep1" },
+  { key: "grass", icon: "🌿", textKey: "reyes.kitStep2" },
+  { key: "underbed", icon: "🛏️", textKey: "reyes.kitStep3" },
+  { key: "bakery", icon: "🥐", textKey: "reyes.kitStep4" },
+  { key: "parranda", icon: "🥁", textKey: "reyes.kitStep5" },
+  { key: "festival", icon: "👑", textKey: "reyes.kitStep6" }
+];
+
+function openReyesKitModal(triggerEl = null) {
+  renderReyesKitModal();
+  openModal("reyesKitModal", triggerEl);
+}
+
+function toggleReyesKitCheck(key) {
+  if (!key) return;
+  reyesKitChecks[key] = !reyesKitChecks[key];
+  store.set("cfl_reyes_kit_v1", JSON.stringify(reyesKitChecks));
+  const btn = document.querySelector(`.checklist-item[data-reyes-check="${CSS.escape(key)}"]`);
+  if (btn) {
+    const isChecked = !!reyesKitChecks[key];
+    btn.classList.toggle("checked", isChecked);
+    btn.setAttribute("aria-pressed", String(isChecked));
+    const box = btn.querySelector(".checklist-box");
+    if (box) box.textContent = isChecked ? "✓" : "";
+  }
+  const prog = document.getElementById("reyesKitProgress");
+  if (prog) {
+    const done = REYES_KIT_KEYS.filter(it => !!reyesKitChecks[it.key]).length;
+    prog.textContent = t("plan.checklistProgress", { done, total: REYES_KIT_KEYS.length });
+  }
+}
+
+function setReyesBakeryArea(area) {
+  activeReyesBakeryArea = area || "ALL";
+  renderReyesKitModal();
+}
+
+function renderReyesKitModal() {
+  const body = document.getElementById("reyesKitBody");
+  if (!body) return;
+  const doneCount = REYES_KIT_KEYS.filter(it => !!reyesKitChecks[it.key]).length;
+  const checkRows = REYES_KIT_KEYS.map(it => {
+    const checked = !!reyesKitChecks[it.key];
+    return `
+      <button type="button" class="checklist-item ${checked ? "checked" : ""}" data-reyes-check="${esc(it.key)}" aria-pressed="${checked}" onclick="toggleReyesKitCheck('${jsArg(it.key)}')">
+        <span class="checklist-box" aria-hidden="true">${checked ? "✓" : ""}</span>
+        <span class="checklist-icon" aria-hidden="true">${it.icon}</span>
+        <span class="checklist-text">${esc(t(it.textKey))}</span>
+      </button>`;
+  }).join("");
+
+  const areas = ["ALL", "Kissimmee", "Orlando", "Sanford", "Winter Garden"];
+  const areaBtns = areas.map(a => {
+    const isAct = activeReyesBakeryArea === a;
+    const label = a === "ALL" ? t("reyes.bakeryAreaAll") : a;
+    const count = a === "ALL" ? REYES_BAKERIES.length : REYES_BAKERIES.filter(b => b.area === a).length;
+    return `<button type="button" class="season-sub-chip ${isAct ? "active" : ""}" data-reyes-area="${esc(a)}" aria-pressed="${isAct}" onclick="setReyesBakeryArea('${jsArg(a)}')">${esc(label)} <span class="sub-cnt">${count}</span></button>`;
+  }).join("");
+
+  const list = activeReyesBakeryArea === "ALL"
+    ? REYES_BAKERIES
+    : REYES_BAKERIES.filter(b => b.area === activeReyesBakeryArea);
+
+  const bakeryCards = list.map(b => {
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + " " + b.address)}`;
+    const tagsHtml = b.tags.map(tg => `<span class="reyes-bakery-tag">${esc(tg)}</span>`).join("");
+    const webBtn = b.url
+      ? `<a class="btn btn-link" href="${safeUrl(b.url)}" target="_blank" rel="noopener">${esc(t("reyes.bakerySite"))}</a>`
+      : "";
+    return `
+      <div class="reyes-bakery-card" data-bakery-area="${esc(b.area)}">
+        <div class="reyes-bakery-title">${esc(b.name)}</div>
+        <div class="reyes-bakery-meta">📍 ${esc(b.address)}<br>🕒 ${esc(b.hours)}</div>
+        <div class="reyes-bakery-tags">${tagsHtml}</div>
+        <div class="reyes-bakery-actions">
+          <a class="btn btn-gold" href="${mapsUrl}" target="_blank" rel="noopener">${esc(t("reyes.bakeryDirections"))}</a>
+          ${webBtn}
+        </div>
+      </div>`;
+  }).join("");
+
+  body.innerHTML = `
+    <div class="reyes-kit-section">
+      <div class="reyes-kit-head">
+        <h4>🌿 ${esc(t("reyes.kitChecklistTitle"))}</h4>
+        <span class="checklist-progress" id="reyesKitProgress">${esc(t("plan.checklistProgress", { done: doneCount, total: REYES_KIT_KEYS.length }))}</span>
+      </div>
+      <div class="checklist-list">${checkRows}</div>
+    </div>
+    <div class="reyes-kit-section">
+      <div class="reyes-kit-head">
+        <h4>🥐 ${esc(t("reyes.bakeryTrailTitle"))}</h4>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">${esc(t("reyes.bakeryTrailSub"))}</p>
+      <div class="reyes-area-pills" role="group" aria-label="${esc(t("reyes.bakeryAreaAria"))}">${areaBtns}</div>
+      <div class="reyes-bakery-grid">${bakeryCards}</div>
+    </div>
+  `;
+}
+
 function renderReyesTraditionBanner() {
   const wrap = document.getElementById("reyesTraditionBanner");
   if (!wrap) return;
@@ -1196,7 +1394,8 @@ function renderReyesTraditionBanner() {
             <p>${esc(t("reyes.octavitasDesc"))}</p>
           </div>
         </div>
-        <div class="reyes-tradition-actions">
+        <div class="reyes-tradition-actions" style="gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-link" onclick="openReyesKitModal(this)">🥐 ${esc(t("reyes.openKitBtn"))}</button>
           <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('reyes-boricua-weekend'); switchView('plan', document.getElementById('dock-plan'));">👑 ${esc(t("reyes.loadPlanBtn"))}</button>
         </div>
       </div>
@@ -2211,9 +2410,10 @@ function renderEventsMap(filteredEvents) {
     const badgeInfo = getPriceBadge(ev);
     const badge = badgeInfo.text;
     const isSaved = savedIds.includes(ev.ID);
+    const seasonEmoji = /Three Kings/i.test(ev.Holiday_Season || "") ? "👑 " : /NYE/i.test(ev.Holiday_Season || "") ? "🎆 " : "🎄 ";
     const popup = `
       <div style="min-width:190px;">
-        <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(ev.Title)}</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${seasonEmoji}${esc(ev.Title)}</div>
         <div style="font-size:11px; color:#4B5751; margin-bottom:4px;">${esc(ev.City)} • ${esc(badge)} • ${esc(formatFriendlyDateRange(ev.Start_Date, ev.End_Date))}</div>
         <div style="font-size:11px; margin-bottom:7px;">☕ ${esc(getTreatSpot(ev))}</div>
         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -3542,16 +3742,382 @@ function moveSavedEvent(id, delta) {
   renderPlan();
 }
 
+function adjustPlanParty(type, delta) {
+  if (type === "adults") {
+    const next = clampNum(planAdults + delta, 0, 12, planAdults);
+    if (next + planKids < 1) return;
+    planAdults = next;
+    store.set("cfl_party_adults", String(planAdults));
+  } else {
+    const next = clampNum(planKids + delta, 0, 12, planKids);
+    if (planAdults + next < 1) return;
+    planKids = next;
+    store.set("cfl_party_kids", String(planKids));
+  }
+  renderPlan();
+}
+
+function parseDollarRange(str) {
+  const s = String(str || "");
+  const rangeMatch = s.match(/\$(\d+(?:\.\d+)?)\s*(?:[–\-]|to)\s*\$?(\d+(?:\.\d+)?)(\+)?/i);
+  if (rangeMatch) {
+    return {
+      min: Math.round(parseFloat(rangeMatch[1])),
+      max: Math.round(parseFloat(rangeMatch[2])),
+      plus: !!rangeMatch[3]
+    };
+  }
+  const singleMatch = s.match(/\$(\d+(?:\.\d+)?)(\+)?/);
+  if (singleMatch) {
+    const val = Math.round(parseFloat(singleMatch[1]));
+    return { min: val, max: val, plus: !!singleMatch[2] };
+  }
+  return null;
+}
+
+function parseEventAdmissionEstimate(ev, adults, kids) {
+  if (getPriceBadge(ev).isFree) {
+    return { min: 0, max: 0, plus: false, unknown: false, isFree: true };
+  }
+  const raw = String(ev.Admission_Cost || "");
+  const party = Math.max(1, adults + kids);
+
+  if (/per\s+car|carload|per\s+vehicle/i.test(raw)) {
+    const r = parseDollarRange(raw);
+    if (r) return { ...r, unknown: false, isFree: false };
+  }
+
+  const kidsFree = /kids?\s+(?:run\s+|are\s+)?free|under\s+\d+\s+free/i.test(raw);
+  if (/(?:adult|adults)/i.test(raw) && /(?:child|children|kid|kids)/i.test(raw)) {
+    const slashParts = raw.split("/");
+    const adultSeg = slashParts.find(p => /adult/i.test(p)) || raw;
+    const childSeg = slashParts.find(p => /child|kid/i.test(p)) || "";
+    const ar = parseDollarRange(adultSeg) || parseDollarRange(raw);
+    const cr = kidsFree ? { min: 0, max: 0, plus: false } : (parseDollarRange(childSeg) || ar);
+    if (ar) {
+      return {
+        min: ar.min * adults + (cr ? cr.min : ar.min) * kids,
+        max: ar.max * adults + (cr ? cr.max : ar.max) * kids,
+        plus: ar.plus || (cr ? cr.plus : false),
+        unknown: false,
+        isFree: false
+      };
+    }
+  }
+
+  if (kidsFree) {
+    const r = parseDollarRange(raw);
+    if (r) {
+      return {
+        min: r.min * Math.max(1, adults),
+        max: r.max * Math.max(1, adults),
+        plus: r.plus,
+        unknown: false,
+        isFree: false
+      };
+    }
+  }
+
+  const baseRange = parseDollarRange(raw);
+  if (baseRange) {
+    let minPer = baseRange.min;
+    let maxPer = baseRange.max;
+    let plus = baseRange.plus;
+    const slashNums = raw.split("/").map(p => parseDollarRange(p)).filter(Boolean);
+    if (slashNums.length >= 2) {
+      minPer = Math.min(...slashNums.map(x => x.min));
+      maxPer = Math.max(...slashNums.map(x => x.max));
+      plus = slashNums.some(x => x.plus);
+    }
+    return {
+      min: minPer * party,
+      max: maxPer * party,
+      plus,
+      unknown: false,
+      isFree: false
+    };
+  }
+
+  if (/\$\$\$/.test(raw)) return { min: 45 * party, max: 85 * party, plus: true, unknown: false, isFree: false };
+  if (/\$\$/.test(raw)) return { min: 20 * party, max: 40 * party, plus: false, unknown: false, isFree: false };
+  if (/\$/.test(raw)) return { min: 10 * party, max: 20 * party, plus: false, unknown: false, isFree: false };
+  return { min: 0, max: 0, plus: true, unknown: true, isFree: false };
+}
+
+function parseEventParkingEstimate(ev) {
+  const raw = String(ev.Parking_Details || "").trim();
+  if (!raw || /^free\b/i.test(raw)) {
+    return { min: 0, max: 0, plus: false };
+  }
+  const r = parseDollarRange(raw);
+  return r || { min: 0, max: 0, plus: false };
+}
+
+function formatCostRange(min, max, plus) {
+  if (min <= 0 && max <= 0) return "$0";
+  if (min === max) return `~$${min}${plus ? "+" : ""}`;
+  return `~$${min}–$${max}${plus ? "+" : ""}`;
+}
+
+function renderPlanBudgetCard(chosen) {
+  let ticketMin = 0, ticketMax = 0, ticketPlus = false;
+  let parkMin = 0, parkMax = 0, parkPlus = false;
+  let freeStops = 0, unknownStops = 0;
+
+  chosen.forEach(ev => {
+    const adm = parseEventAdmissionEstimate(ev, planAdults, planKids);
+    const prk = parseEventParkingEstimate(ev);
+    ticketMin += adm.min;
+    ticketMax += adm.max;
+    if (adm.plus) ticketPlus = true;
+    if (adm.isFree) freeStops += 1;
+    if (adm.unknown) unknownStops += 1;
+    parkMin += prk.min;
+    parkMax += prk.max;
+    if (prk.plus) parkPlus = true;
+  });
+
+  const totMin = ticketMin + parkMin;
+  const totMax = ticketMax + parkMax;
+  const totPlus = ticketPlus || parkPlus;
+  const totalDisplay = totMax === 0 && !totPlus
+    ? t("plan.budgetFreeTotal")
+    : formatCostRange(totMin, totMax, totPlus);
+
+  const ticketsStr = formatCostRange(ticketMin, ticketMax, ticketPlus);
+  const parkingStr = formatCostRange(parkMin, parkMax, parkPlus);
+
+  return `
+    <div class="plan-budget-card">
+      <div class="budget-top-row">
+        <div class="budget-total-group">
+          <div class="budget-kicker">💵 ${esc(t("plan.budgetKicker"))}</div>
+          <div class="budget-total" id="planBudgetTotal">${esc(totalDisplay)}</div>
+        </div>
+        <div class="party-steppers" role="group" aria-label="${esc(t("plan.partySizeAria"))}">
+          <div class="party-stepper">
+            <span class="party-label">${esc(t("plan.adultsLabel"))}</span>
+            <button type="button" class="stepper-btn" aria-label="${esc(t("plan.decAdults"))}" onclick="adjustPlanParty('adults', -1)" ${(planAdults <= 0 || planAdults + planKids <= 1) ? "disabled" : ""}>−</button>
+            <span class="stepper-val" id="planAdultsVal">${planAdults}</span>
+            <button type="button" class="stepper-btn" aria-label="${esc(t("plan.incAdults"))}" onclick="adjustPlanParty('adults', 1)" ${planAdults >= 12 ? "disabled" : ""}>+</button>
+          </div>
+          <div class="party-stepper">
+            <span class="party-label">${esc(t("plan.kidsLabel"))}</span>
+            <button type="button" class="stepper-btn" aria-label="${esc(t("plan.decKids"))}" onclick="adjustPlanParty('kids', -1)" ${(planKids <= 0 || planAdults + planKids <= 1) ? "disabled" : ""}>−</button>
+            <span class="stepper-val" id="planKidsVal">${planKids}</span>
+            <button type="button" class="stepper-btn" aria-label="${esc(t("plan.incKids"))}" onclick="adjustPlanParty('kids', 1)" ${planKids >= 12 ? "disabled" : ""}>+</button>
+          </div>
+        </div>
+      </div>
+      <div class="budget-breakdown">
+        <span class="budget-pill">🎟️ ${esc(t("plan.budgetTickets", { val: ticketsStr }))}</span>
+        <span class="budget-pill">🅿️ ${esc(t("plan.budgetParking", { val: parkingStr }))}</span>
+        <span class="budget-pill">✨ ${esc(t("plan.budgetFreeCount", { free: freeStops, total: chosen.length }))}</span>
+      </div>
+      <div class="budget-note">${esc(unknownStops > 0 ? t("plan.budgetNoteUnknown") : t("plan.budgetNote"))}</div>
+    </div>
+  `;
+}
+
+function buildPlanChecklistItems(chosen, nearCluster) {
+  const items = [];
+  const paidParkStops = chosen.filter(e => parseEventParkingEstimate(e).max > 0);
+  if (paidParkStops.length) {
+    items.push({
+      key: "paid-parking",
+      icon: "🅿️",
+      text: t("plan.checkPaidParking", { names: paidParkStops.slice(0, 2).map(s => s.Title).join(", ") })
+    });
+  }
+  const prebookStops = chosen.filter(e => /timed entry|rsvp|registration|reserve|reservation|ticketed/i.test(`${e.Admission_Cost} ${e.Best_Time} ${e.Insider_Tip}`));
+  if (prebookStops.length) {
+    items.push({
+      key: "prebook",
+      icon: "🎟️",
+      text: t("plan.checkPrebook", { names: prebookStops.slice(0, 2).map(s => s.Title).join(", ") })
+    });
+  }
+  const noStrollerStops = chosen.filter(e => String(e.Stroller_OK || "").trim().toLowerCase() === "no");
+  if (noStrollerStops.length) {
+    items.push({
+      key: "stroller-warn",
+      icon: "⚠️",
+      text: t("plan.checkStrollerNo", { names: noStrollerStops.slice(0, 2).map(s => s.Title).join(", ") })
+    });
+  } else if (planKids > 0) {
+    items.push({
+      key: "stroller-ok",
+      icon: "🚼",
+      text: t("plan.checkStrollerYes")
+    });
+  }
+  if (chosen.some(e => /Three Kings/i.test(e.Holiday_Season || "") || /Reyes|Cajita|Parranda|Cabalgata|Vispera/i.test(e.Cultural_Tags || ""))) {
+    items.push({
+      key: "reyes-vispera",
+      icon: "👑",
+      text: t("plan.checkReyes")
+    });
+  }
+  if (chosen.some(e => /NYE/i.test(e.Holiday_Season || ""))) {
+    items.push({
+      key: "nye-crowd",
+      icon: "🎆",
+      text: t("plan.checkNye")
+    });
+  }
+  if (nearCluster && nearCluster.fmCount > 0) {
+    items.push({
+      key: "fm-radio",
+      icon: "📻",
+      text: t("plan.checkFmRadio", { count: nearCluster.fmCount, cluster: nearCluster.cluster })
+    });
+  }
+  items.push({
+    key: "comfort-kit",
+    icon: "🧥",
+    text: t("plan.checkComfort")
+  });
+  return items;
+}
+
+function togglePlanCheck(key) {
+  if (!key) return;
+  planChecks[key] = !planChecks[key];
+  store.set("cfl_plan_checks_v1", JSON.stringify(planChecks));
+  const btn = document.querySelector(`.checklist-item[data-plan-check="${CSS.escape(key)}"]`);
+  if (btn) {
+    const isChecked = !!planChecks[key];
+    btn.classList.toggle("checked", isChecked);
+    btn.setAttribute("aria-pressed", String(isChecked));
+    const box = btn.querySelector(".checklist-box");
+    if (box) box.textContent = isChecked ? "✓" : "";
+  }
+  const prog = document.getElementById("planChecklistProgress");
+  if (prog) {
+    const total = document.querySelectorAll(".checklist-item[data-plan-check]").length;
+    const done = document.querySelectorAll(".checklist-item[data-plan-check].checked").length;
+    prog.textContent = t("plan.checklistProgress", { done, total });
+  }
+}
+
+function renderPlanChecklist(chosen, nearCluster) {
+  const items = buildPlanChecklistItems(chosen, nearCluster);
+  if (!items.length) return "";
+  const doneCount = items.filter(it => !!planChecks[it.key]).length;
+  const rowsHtml = items.map(it => {
+    const checked = !!planChecks[it.key];
+    return `
+      <button type="button" class="checklist-item ${checked ? "checked" : ""}" data-plan-check="${esc(it.key)}" aria-pressed="${checked}" onclick="togglePlanCheck('${jsArg(it.key)}')">
+        <span class="checklist-box" aria-hidden="true">${checked ? "✓" : ""}</span>
+        <span class="checklist-icon" aria-hidden="true">${it.icon}</span>
+        <span class="checklist-text">${esc(it.text)}</span>
+      </button>`;
+  }).join("");
+  return `
+    <details class="plan-checklist-card" open>
+      <summary>
+        <span>🎒 ${esc(t("plan.checklistTitle"))}</span>
+        <span class="checklist-progress" id="planChecklistProgress">${esc(t("plan.checklistProgress", { done: doneCount, total: items.length }))}</span>
+      </summary>
+      <div class="checklist-list">${rowsHtml}</div>
+    </details>
+  `;
+}
+
+async function togglePlanMap() {
+  const chosen = getSavedEvents();
+  if (!chosen.length) {
+    planMapVisible = false;
+    return;
+  }
+  planMapVisible = !planMapVisible;
+  const btn = document.getElementById("planMapBtn");
+  const wrap = document.getElementById("planMapWrap");
+  if (btn) {
+    btn.classList.toggle("active", planMapVisible);
+    btn.setAttribute("aria-pressed", String(planMapVisible));
+  }
+  if (wrap) wrap.classList.toggle("hidden", !planMapVisible);
+  if (planMapVisible) {
+    await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection")));
+    renderPlanMap(chosen);
+  }
+}
+
+function renderPlanMap(chosen) {
+  if (typeof L === "undefined" || !chosen || !chosen.length) return;
+  const wrap = document.getElementById("planMapWrap");
+  if (!wrap || wrap.classList.contains("hidden")) return;
+  if (!planMap) {
+    planMap = L.map("planMapWrap").setView([28.5383, -81.3792], 10);
+    L.tileLayer(getTileUrl(), { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 }).addTo(planMap);
+    planMapLayer = L.layerGroup().addTo(planMap);
+  }
+  setTimeout(() => planMap.invalidateSize(), 60);
+  planMapLayer.clearLayers();
+
+  const pts = [];
+  const seenCoords = {};
+  chosen.forEach((ev, idx) => {
+    const [baseLat, baseLon] = getEventCoords(ev);
+    const coordKey = `${baseLat.toFixed(4)},${baseLon.toFixed(4)}`;
+    const dup = seenCoords[coordKey] || 0;
+    seenCoords[coordKey] = dup + 1;
+    const lat = baseLat + (dup ? Math.sin(dup * 2.1) * 0.00045 : 0);
+    const lon = baseLon + (dup ? Math.cos(dup * 2.1) * 0.00045 : 0);
+    pts.push([lat, lon]);
+
+    const mapsQuery = encodeURIComponent(`${ev.Title} ${ev.City} FL`);
+    const badge = getPriceBadge(ev);
+    const icon = L.divIcon({
+      className: "plan-map-pin-wrap",
+      html: `<div class="plan-map-pin">${idx + 1}</div>`,
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+      popupAnchor: [0, -14]
+    });
+    const popup = `
+      <div style="min-width:190px;">
+        <div style="font-size:10px; font-weight:800; color:#D97706; text-transform:uppercase; margin-bottom:2px;">${esc(t("card.stopNum", { n: idx + 1 }))} • ${esc(badge.text)}</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(ev.Title)}</div>
+        <div style="font-size:11px; color:#4B5751; margin-bottom:5px;">📍 ${esc(ev.City)} • ${esc(ev.Best_Time)}</div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">${esc(t("card.openInGoogleMaps"))}</a>
+      </div>`;
+    L.marker([lat, lon], { icon }).bindPopup(popup).addTo(planMapLayer);
+  });
+
+  if (pts.length >= 2) {
+    L.polyline(pts, {
+      color: "#F59E0B",
+      weight: 3.5,
+      opacity: 0.85,
+      dashArray: "7 7"
+    }).addTo(planMapLayer);
+    planMap.fitBounds(pts, { padding: [34, 34], maxZoom: 13 });
+  } else if (pts.length === 1) {
+    planMap.setView(pts[0], 13);
+  }
+}
+
 function renderPlan() {
   const container = document.getElementById("planContainer");
   const actionsEl = document.getElementById("planActions");
   const routeLink = document.getElementById("planRouteLink");
   const optBtn = document.getElementById("planOptimizeBtn");
+  const mapBtn = document.getElementById("planMapBtn");
+  const mapWrap = document.getElementById("planMapWrap");
   const chosen = getSavedEvents();
   if (actionsEl) actionsEl.classList.toggle("hidden", !chosen.length);
   if (optBtn) optBtn.classList.toggle("hidden", chosen.length < 3);
+  if (mapBtn) mapBtn.classList.toggle("hidden", !chosen.length);
 
   if (!chosen.length) {
+    planMapVisible = false;
+    if (mapBtn) {
+      mapBtn.classList.remove("active");
+      mapBtn.setAttribute("aria-pressed", "false");
+    }
+    if (mapWrap) mapWrap.classList.add("hidden");
     if (routeLink) routeLink.classList.add("hidden");
     container.innerHTML = `
       <div class="route-card" style="text-align:center; padding:26px 16px;">
@@ -3566,6 +4132,12 @@ function renderPlan() {
       </div>`;
     return;
   }
+
+  if (mapBtn) {
+    mapBtn.classList.toggle("active", planMapVisible);
+    mapBtn.setAttribute("aria-pressed", String(planMapVisible));
+  }
+  if (mapWrap) mapWrap.classList.toggle("hidden", !planMapVisible);
 
   if (routeLink) {
     if (chosen.length >= 2) {
@@ -3589,6 +4161,8 @@ function renderPlan() {
       </div>
     </div>
   ` : "";
+
+  const budgetHtml = renderPlanBudgetCard(chosen);
 
   const stopsHtml = chosen.map((e, i) => {
     const mapsQuery = encodeURIComponent(`${e.Title} ${e.City} FL`);
@@ -3642,6 +4216,8 @@ function renderPlan() {
     </div>
   ` : "";
 
+  const checklistHtml = renderPlanChecklist(chosen, nearCluster);
+
   const curatedLauncherHtml = `
     <details class="curated-launcher">
       <summary><span>${esc(t("plan.curatedLauncher"))}</span><span>▾</span></summary>
@@ -3649,7 +4225,10 @@ function renderPlan() {
     </details>
   `;
 
-  container.innerHTML = summaryHtml + stopsHtml + lightPairingHtml + curatedLauncherHtml;
+  container.innerHTML = summaryHtml + budgetHtml + checklistHtml + stopsHtml + lightPairingHtml + curatedLauncherHtml;
+  if (planMapVisible) {
+    ensureLeaflet().then(() => renderPlanMap(chosen)).catch(() => {});
+  }
 }
 
 function toggleSave(id, btnEl = null) {
@@ -3721,11 +4300,22 @@ function canShareStoryFile(file) {
 }
 
 function buildShareUrl(params) {
+  const obj = params || {};
+  const lang = typeof I18N !== "undefined" ? I18N.getLanguage() : "en";
+  if (obj.event && !obj.lineup) {
+    const id = encodeURIComponent(String(obj.event).trim());
+    return `${APP_URL}s/e/${id}${lang && lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : ""}`;
+  }
+  if (obj.lineup) {
+    const sp = new URLSearchParams();
+    sp.set("lineup", String(obj.lineup));
+    if (lang && lang !== "en") sp.set("lang", lang);
+    return `${APP_URL}s/plan?${sp.toString()}`;
+  }
   const sp = new URLSearchParams();
-  Object.entries(params || {}).forEach(([k, v]) => {
+  Object.entries(obj).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") sp.set(k, String(v));
   });
-  const lang = typeof I18N !== "undefined" ? I18N.getLanguage() : "en";
   if (lang && lang !== "en") sp.set("lang", lang);
   const qs = sp.toString();
   return qs ? `${APP_URL}?${qs}` : APP_URL;
@@ -4516,6 +5106,8 @@ function refreshLocalizedUI() {
   if (weatherModal && weatherModal.classList.contains("open")) renderWeatherModalBody();
   const storyModal = document.getElementById("storyModal");
   if (storyModal && storyModal.classList.contains("open")) renderStoryCardCanvas();
+  const reyesKitModal = document.getElementById("reyesKitModal");
+  if (reyesKitModal && reyesKitModal.classList.contains("open")) renderReyesKitModal();
 }
 
 if (typeof I18N !== "undefined") {

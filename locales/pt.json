@@ -385,7 +385,33 @@
         "badge": "Dia de Reis • 2–10 jan",
         "title": "Tour Cultural Dia de Reis em Orlando"
       }
-    }
+    },
+    "plotMap": "🗺️ Ver Mapa",
+    "mapAria": "Mapa da rota do Meu Roteiro",
+    "budgetKicker": "Orçamento Estimado do Passeio",
+    "budgetFreeTotal": "🎉 $0 — Tudo Grátis!",
+    "partySizeAria": "Ajustar tamanho do grupo",
+    "adultsLabel": "Adultos",
+    "kidsLabel": "Crianças / Jovens",
+    "decAdults": "Diminuir adultos",
+    "incAdults": "Aumentar adultos",
+    "decKids": "Diminuir crianças ou jovens",
+    "incKids": "Aumentar crianças ou jovens",
+    "budgetTickets": "Ingressos: {val}",
+    "budgetParking": "Estacionamento: {val}",
+    "budgetFreeCount": "{free} de {total} grátis",
+    "budgetNote": "Estimativas baseadas em ingressos e estacionamento listados; não inclui lanches ou extras.",
+    "budgetNoteUnknown": "Algumas paradas pedem para conferir o site — confirme os valores antes de ir.",
+    "checklistTitle": "Checklist Antes de Sair",
+    "checklistProgress": "{done}/{total} prontos",
+    "checkPaidParking": "Separe orçamento para estacionamento ou garagem antecipada em {names}.",
+    "checkPrebook": "Reserve ingressos ou horário marcado com antecedência para {names}.",
+    "checkStrollerNo": "Deixe carrinhos grandes no carro (teatros/tours internos) em {names}.",
+    "checkStrollerYes": "Todas as paradas aceitam carrinho — leve um agasalho leve para a noite.",
+    "checkReyes": "Passe na padaria para buscar quesitos ou Rosca de Reyes e prepare a caixinha de grama em 5/jan!",
+    "checkNye": "No Réveillon, chegue 45–60 min antes para estacionar e ver os fogos.",
+    "checkFmRadio": "Sintonize o rádio FM do carro nas {count} casas sincronizadas em {cluster}.",
+    "checkComfort": "Leve casaco leve, tênis confortável, água e carregador portátil."
   },
   "support": {
     "aria": "Apoiar este projeto",
@@ -618,6 +644,22 @@
     "parrandaDesc": "Serenatas alegres com cuatro, güiro, panderetas (plena) e música latina que seguem pelas Octavitas na Flórida Central.",
     "octavitasTitle": "Festivais, Presentes & Doces",
     "octavitasDesc": "Eventos gratuitos em Old Town Kissimmee, Engelwood, SeaWorld e Bartow com Melchor, Gaspar e Baltasar, brinquedos grátis e pratos típicos.",
-    "loadPlanBtn": "Carregar Roteiro de Reis →"
+    "loadPlanBtn": "Carregar Roteiro de Reis →",
+    "openKitBtn": "🥐 Rota de Padarias e Véspera",
+    "kitModalTitle": "👑 Kit Dia de Reis e Rota de Padarias",
+    "kitIntro": "Celebre o 6 de janeiro no estilo porto-riquenho: prepare sua caixinha de grama em 5/jan e garanta quesitos quentinhos, pan sobao ou Rosca de Reyes.",
+    "kitChecklistTitle": "Preparativos da Véspera de Reis (Noite de 5/Jan)",
+    "kitStep1": "Decore uma caixa de sapatos (la cajita) para cada criança.",
+    "kitStep2": "Junte grama fresca e água para os camelos dos Três Reis Magos.",
+    "kitStep3": "Coloque a caixinha embaixo da cama antes de dormir na noite de 5 de janeiro.",
+    "kitStep4": "Garanta quesitos, pan sobao ou Rosca de Reyes em uma padaria porto-riquenha ou latina.",
+    "kitStep5": "Coloque músicas típicas de parranda e aguinaldos para tocar no carro.",
+    "kitStep6": "Salve um festival de Reis (SeaWorld, Old Town Kissimmee, Engelwood ou Bartow).",
+    "bakeryTrailTitle": "Rota de Padarias Porto-Riquenhas e Latinas",
+    "bakeryTrailSub": "Padarias verificadas para quesitos, pan sobao, tembleque e Rosca de Reyes:",
+    "bakeryAreaAria": "Filtrar padarias por região",
+    "bakeryAreaAll": "Todas as Regiões",
+    "bakeryDirections": "🗺️ Rotas ↗",
+    "bakerySite": "🌐 Site ↗"
   }
 }

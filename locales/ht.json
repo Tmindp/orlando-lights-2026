@@ -385,7 +385,33 @@
         "badge": "Jou Wa yo • 2–10 jan",
         "title": "Toune Jou Wa yo ak Kilti Boricua"
       }
-    }
+    },
+    "plotMap": "🗺️ Wè Wout la",
+    "mapAria": "Kat wout pwogram mwen an",
+    "budgetKicker": "Bidjè Estime pou Sòti a",
+    "budgetFreeTotal": "🎉 $0 — Tout Gratis!",
+    "partySizeAria": "Ajiste kantite moun",
+    "adultsLabel": "Granmoun",
+    "kidsLabel": "Timoun / Jèn",
+    "decAdults": "Diminye granmoun",
+    "incAdults": "Ogmante granmoun",
+    "decKids": "Diminye timoun oswa jèn",
+    "incKids": "Ogmante timoun oswa jèn",
+    "budgetTickets": "Tikè: {val}",
+    "budgetParking": "Pakin: {val}",
+    "budgetFreeCount": "{free} sou {total} gratis",
+    "budgetNote": "Estimasyon sa yo baze sou pri antre ak pakin ki afiche; manje ak sipleman pa enkli.",
+    "budgetNoteUnknown": "Kèk arè mande pou verifye sit entènèt la — konfime pri yo anvan ou pati.",
+    "checklistTitle": "Lis Preparasyon Anvan ou Pati",
+    "checklistProgress": "{done}/{total} pare",
+    "checkPaidParking": "Prepare kòb pou pakin oswa rezève garaj davans pou {names}.",
+    "checkPrebook": "Rezève tikè oswa plas davans pou {names}.",
+    "checkStrollerNo": "Kite gwo pousèt nan machin nan (andwa chita/vizit) pou {names}.",
+    "checkStrollerYes": "Tout arè yo bon pou pousèt — pote yon ti dra pou lè solèy kouche.",
+    "checkReyes": "Achte quesitos oswa Rosca de Reyes epi prepare bwat zèb la pou lannwit 5 janvye!",
+    "checkNye": "Pou lannwit Nouvèl Ane, rive 45–60 minit bonè pou pakin ak fedatifis.",
+    "checkFmRadio": "Mete radyo FM machin nan sou {count} kay ki gen mizik nan {cluster}.",
+    "checkComfort": "Pote ti jakèt, soulye konfòtab, dlo ak batri pòtab pou telefòn."
   },
   "support": {
     "aria": "Sipòte pwojè sa a",
@@ -618,6 +644,22 @@
     "parrandaDesc": "Gwoup mizik tradisyonèl ak cuatro, güiro ak panderetas (plena) k ap kontinye pandan tout sezon Octavitas la.",
     "octavitasTitle": "Festival, Kado Jwèt & Dous",
     "octavitasDesc": "Gwo fèt gratis nan Old Town Kissimmee, Engelwood, SeaWorld ak Bartow ak Melchor, Gaspar, Baltasar, jwèt pou timoun ak manje latin.",
-    "loadPlanBtn": "Chaje Wout Fèt Wa yo →"
+    "loadPlanBtn": "Chaje Wout Fèt Wa yo →",
+    "openKitBtn": "🥐 Boulanjri ak Twous Jou Wa yo",
+    "kitModalTitle": "👑 Twous Vèy Wa yo ak Wout Boulanjri",
+    "kitIntro": "Selebre 6 janvye nan tradisyon Pòtoriken: prepare ti bwat zèb 5 janvye a epi pran quesitos cho, pan sobao oswa Rosca de Reyes toupre.",
+    "kitChecklistTitle": "Preparasyon Vèy Wa yo (Lannwit 5 Janvye)",
+    "kitStep1": "Prepare oswa dekore yon bwat soulye (la cajita) pou chak timoun.",
+    "kitStep2": "Ranmase zèb fre ak yon ti dlo pou chamo Twa Wa yo.",
+    "kitStep3": "Mete bwat la anba kabann nan anvan timoun yo dòmi lannwit 5 janvye a.",
+    "kitStep4": "Achte quesitos, pan sobao oswa Rosca de Reyes nan yon boulanjri lokal.",
+    "kitStep5": "Mete mizik aguinaldos ak parranda nan machin nan pandan w ap kondui.",
+    "kitStep6": "Sove yon festival 6–10 janvye (SeaWorld, Old Town Kissimmee, Engelwood oswa Bartow).",
+    "bakeryTrailTitle": "Wout Boulanjri Pòtoriken ak Laten nan Sant Florid",
+    "bakeryTrailSub": "Boulanjri verifye pou quesitos, pan sobao, coquito ak Rosca de Reyes:",
+    "bakeryAreaAria": "Filtre boulanjri yo pa zòn",
+    "bakeryAreaAll": "Tout Zòn yo",
+    "bakeryDirections": "🗺️ Direksyon ↗",
+    "bakerySite": "🌐 Sitwèb ↗"
   }
 }

@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.6" />
+  <link rel="stylesheet" href="/styles.css?v=9.7" />
 </head>
 <body>
 
@@ -228,6 +228,7 @@
         <p style="font-size:0.84rem; color:var(--muted);" data-i18n="plan.subtitle">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
       </div>
       <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-link hidden" id="planMapBtn" aria-pressed="false" onclick="togglePlanMap()" data-i18n="plan.plotMap">🗺️ Plot Route</button>
         <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
         <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
         <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
@@ -238,6 +239,7 @@
         <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
       </div>
     </div>
+    <div id="planMapWrap" class="map-box plan-map-box hidden" data-i18n-aria="plan.mapAria" aria-label="My Lineup route map"></div>
     <div id="planContainer"></div>
   </section>
 </main>
@@ -729,6 +731,21 @@
   </div>
 </div>
 
+<!-- DIALOG: Three Kings Víspera Kit & Panadería Trail -->
+<div class="modal-bg" id="reyesKitModal" role="dialog" aria-modal="true" aria-labelledby="reyesKitModalTitle">
+  <div class="modal-box reyes-kit-box">
+    <div class="modal-head">
+      <h3 id="reyesKitModalTitle" style="font-family:'Fraunces',serif; font-size:1.22rem;" data-i18n="reyes.kitModalTitle">👑 Día de los Reyes Kit &amp; Panadería Trail</h3>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('reyesKitModal')">&times;</button>
+    </div>
+    <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;" data-i18n="reyes.kitIntro">Celebrate the 12th day of Christmas like in Puerto Rico: prep your Jan 5 shoebox ritual and grab warm quesitos, pan sobao, or Rosca de Reyes nearby.</p>
+    <div id="reyesKitBody"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+      <button type="button" class="btn btn-gold" onclick="closeModal('reyesKitModal')" data-i18n="modals.done">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING LANGUAGE MENU (Outside .hero overflow:hidden so it never clips) -->
 <div class="lang-menu hidden" id="langMenu" role="menu" aria-labelledby="langMenuTitle">
   <div class="lang-menu-head" id="langMenuTitle" data-i18n="lang.menuTitle">Choose Language</div>
@@ -752,8 +769,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=9.6"></script>
-<script src="/i18n.js?v=9.6"></script>
-<script src="/app.js?v=9.6"></script>
+<script src="/data/baked-data.js?v=9.7"></script>
+<script src="/i18n.js?v=9.7"></script>
+<script src="/app.js?v=9.7"></script>
 </body>
 </html>

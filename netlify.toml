@@ -4,6 +4,9 @@
   # external event photos from the same origin, eliminating 403 hotlink / CORS errors.
   remote_images = ['https://.*']
 
+[functions]
+  included_files = ["data/holiday-data.json"]
+
 [[headers]]
   for = "/icons/*"
   [headers.values]

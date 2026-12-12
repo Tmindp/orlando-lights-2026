@@ -385,7 +385,33 @@
         "badge": "Día de los Reyes • Jan 2–10",
         "title": "Three Kings Day Boricua Heritage Tour"
       }
-    }
+    },
+    "plotMap": "🗺️ Plot Route",
+    "mapAria": "My Lineup route map",
+    "budgetKicker": "Estimated Evening Outing Budget",
+    "budgetFreeTotal": "🎉 $0 — All Free!",
+    "partySizeAria": "Adjust party size",
+    "adultsLabel": "Adults",
+    "kidsLabel": "Kids / Teens",
+    "decAdults": "Decrease adults",
+    "incAdults": "Increase adults",
+    "decKids": "Decrease kids or teens",
+    "incKids": "Increase kids or teens",
+    "budgetTickets": "Tickets: {val}",
+    "budgetParking": "Parking: {val}",
+    "budgetFreeCount": "{free} of {total} free",
+    "budgetNote": "Estimates reflect listed admission + parking for your group size and exclude snacks or rentals.",
+    "budgetNoteUnknown": "Some stops say Check Website or Sold Out — confirm prices directly before booking.",
+    "checklistTitle": "Pre-Trip Parent & Squad Checklist",
+    "checklistProgress": "{done}/{total} ready",
+    "checkPaidParking": "Budget for paid parking or pre-book garage at {names}.",
+    "checkPrebook": "Reserve tickets or timed entry ahead for {names}.",
+    "checkStrollerNo": "Leave large strollers in the car (indoor seating/tours) for {names}.",
+    "checkStrollerYes": "All stops look stroller-friendly — pack a cozy blanket for after sunset.",
+    "checkReyes": "Pick up warm quesitos or Rosca de Reyes & prep a shoebox (cajita de yerba) for Jan 5!",
+    "checkNye": "For NYE stops, arrive 45–60 min early for parking and fireworks sightlines.",
+    "checkFmRadio": "Tune car stereo to FM stations across {count} synced houses in {cluster}.",
+    "checkComfort": "Pack light jackets, comfy walking shoes, water & a phone power bank."
   },
   "support": {
     "aria": "Support this project",
@@ -618,6 +644,22 @@
     "parrandaDesc": "Musical surprise gatherings with cuatro, güiro, panderetas (plena) & holiday aguinaldos—continuing through Las Octavitas in January!",
     "octavitasTitle": "Cabalgatas, Toy Giveaways & Pastries",
     "octavitasDesc": "Free Central Florida festivals at Old Town Kissimmee, Engelwood, SeaWorld & Bartow bring Melchor, Gaspar & Baltasar, toys, coquito & quesitos.",
-    "loadPlanBtn": "Load Three Kings Tour →"
+    "loadPlanBtn": "Load Three Kings Tour →",
+    "openKitBtn": "🥐 Panadería Trail & Víspera Kit",
+    "kitModalTitle": "👑 Día de los Reyes Kit & Panadería Trail",
+    "kitIntro": "Celebrate the 12th day of Christmas Puerto Rican style: check off your Jan 5 Cajita de Yerba ritual and grab warm quesitos, pan sobao, or Rosca de Reyes nearby.",
+    "kitChecklistTitle": "Víspera de Reyes Family Prep (Jan 5 Night)",
+    "kitStep1": "Wrap or decorate a shoebox (la cajita) for each kid's gift surprise.",
+    "kitStep2": "Gather fresh grass & set a little water bowl alongside for the Three Kings' camels.",
+    "kitStep3": "Place the cajita under the bed or beside a window before bedtime on Jan 5.",
+    "kitStep4": "Grab warm quesitos, pastelillos de guayaba, pan sobao, or Rosca de Reyes from a local panadería.",
+    "kitStep5": "Queue classic Boricua aguinaldos, plena & parranda songs on your drive.",
+    "kitStep6": "Save a Jan 6–10 festival (SeaWorld, Old Town Kissimmee, Engelwood, or Bartow).",
+    "bakeryTrailTitle": "Central Florida Boricua & Latin Panadería Trail",
+    "bakeryTrailSub": "Verified family bakeries for quesitos, pan sobao, coquito & Rosca de Reyes:",
+    "bakeryAreaAria": "Filter bakeries by area",
+    "bakeryAreaAll": "All Areas",
+    "bakeryDirections": "🗺️ Directions ↗",
+    "bakerySite": "🌐 Menu / Site ↗"
   }
 }

@@ -385,7 +385,33 @@
         "badge": "Jour des Rois • 2–10 jan",
         "title": "Circuit Jour des Rois & Culture Boricua"
       }
-    }
+    },
+    "plotMap": "🗺️ Voir la Carte",
+    "mapAria": "Carte de mon itinéraire",
+    "budgetKicker": "Budget Estimé de la Sortie",
+    "budgetFreeTotal": "🎉 0 $ — Tout Gratuit !",
+    "partySizeAria": "Ajuster la taille du groupe",
+    "adultsLabel": "Adultes",
+    "kidsLabel": "Enfants / Ados",
+    "decAdults": "Diminuer les adultes",
+    "incAdults": "Augmenter les adultes",
+    "decKids": "Diminuer les enfants ou ados",
+    "incKids": "Augmenter les enfants ou ados",
+    "budgetTickets": "Billets : {val}",
+    "budgetParking": "Parking : {val}",
+    "budgetFreeCount": "{free} sur {total} gratuits",
+    "budgetNote": "Estimation basée sur l'entrée et le parking indiqués, hors collations ou locations.",
+    "budgetNoteUnknown": "Certains arrêts demandent de vérifier le site — confirmez les tarifs avant de partir.",
+    "checklistTitle": "Check-list Avant le Départ",
+    "checklistProgress": "{done}/{total} prêts",
+    "checkPaidParking": "Prévoyez le parking payant ou réservez un garage pour {names}.",
+    "checkPrebook": "Réservez vos billets ou créneaux à l'avance pour {names}.",
+    "checkStrollerNo": "Laissez la poussette dans la voiture (salles/visites) pour {names}.",
+    "checkStrollerYes": "Tous vos arrêts acceptent la poussette — emportez une petite couverture le soir.",
+    "checkReyes": "Passez chercher une Rosca de Reyes ou des quesitos et préparez la boîte d'herbe du 5 janv. !",
+    "checkNye": "Pour le Réveillon, arrivez 45 à 60 min en avance pour le parking et les feux d'artifice.",
+    "checkFmRadio": "Réglez la radio FM de la voiture sur {count} maisons synchronisées ({cluster}).",
+    "checkComfort": "Prévoyez vestes légères, bonnes chaussures, eau et batterie externe."
   },
   "support": {
     "aria": "Soutenir ce projet",
@@ -618,6 +644,22 @@
     "parrandaDesc": "Chants festifs portoricains au cuatro, güiro et panderetas (plena) qui se prolongent pendant les Octavitas en janvier.",
     "octavitasTitle": "Fêtes, Jouets & Pâtisseries",
     "octavitasDesc": "Festivals gratuits à Old Town Kissimmee, Engelwood, SeaWorld et Bartow avec les Trois Rois Mages, distribution de jouets, coquito et douceurs.",
-    "loadPlanBtn": "Charger l'itinéraire des Rois →"
+    "loadPlanBtn": "Charger l'itinéraire des Rois →",
+    "openKitBtn": "🥐 Boulangeries & Kit Rois Mages",
+    "kitModalTitle": "👑 Kit Veille des Rois & Boulangeries",
+    "kitIntro": "Célébrez le 6 janvier dans la tradition portoricaine : préparez votre boîte d'herbe le 5 au soir et dégustez quesitos, pan sobao ou Rosca de Reyes.",
+    "kitChecklistTitle": "Préparatifs de la Veille des Rois (5 janvier au soir)",
+    "kitStep1": "Décorez une boîte à chaussures (la cajita) pour chaque enfant.",
+    "kitStep2": "Récoltez de l'herbe fraîche et de l'eau pour les chameaux des Rois mages.",
+    "kitStep3": "Placez la boîte sous le lit le soir du 5 janvier avant le coucher.",
+    "kitStep4": "Passez chercher quesitos, pan sobao ou Rosca de Reyes dans une boulangerie locale.",
+    "kitStep5": "Écoutez des chants festifs (aguinaldos & parranda) en voiture.",
+    "kitStep6": "Ajoutez un festival du 6–10 janv. (SeaWorld, Old Town Kissimmee, Engelwood ou Bartow).",
+    "bakeryTrailTitle": "Circuit des Boulangeries Portoricaines & Latines",
+    "bakeryTrailSub": "Adresses vérifiées pour quesitos, pan sobao, coquito et Rosca de Reyes :",
+    "bakeryAreaAria": "Filtrer les boulangeries par zone",
+    "bakeryAreaAll": "Toutes les zones",
+    "bakeryDirections": "🗺️ Itinéraire ↗",
+    "bakerySite": "🌐 Site web ↗"
   }
 }

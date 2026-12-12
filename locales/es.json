@@ -385,7 +385,33 @@
         "badge": "Día de los Reyes • 2–10 ene",
         "title": "Tour Boricua del Día de los Reyes"
       }
-    }
+    },
+    "plotMap": "🗺️ Ver Mapa",
+    "mapAria": "Mapa de ruta de Mi Plan",
+    "budgetKicker": "Presupuesto Estimado de la Salida",
+    "budgetFreeTotal": "🎉 $0 — ¡Todo Gratis!",
+    "partySizeAria": "Ajustar tamaño del grupo",
+    "adultsLabel": "Adultos",
+    "kidsLabel": "Niños / Jóvenes",
+    "decAdults": "Reducir adultos",
+    "incAdults": "Aumentar adultos",
+    "decKids": "Reducir niños o jóvenes",
+    "incKids": "Aumentar niños o jóvenes",
+    "budgetTickets": "Entradas: {val}",
+    "budgetParking": "Estacionamiento: {val}",
+    "budgetFreeCount": "{free} de {total} gratis",
+    "budgetNote": "Estimado según entradas y estacionamiento publicados; no incluye comida ni extras.",
+    "budgetNoteUnknown": "Algunas paradas piden revisar su sitio o están agotadas — confirma precios antes de ir.",
+    "checklistTitle": "Lista Rápida Antes de Salir",
+    "checklistProgress": "{done}/{total} listos",
+    "checkPaidParking": "Lleva presupuesto para estacionamiento o reserva garaje en {names}.",
+    "checkPrebook": "Reserva boletos o entrada con horario previo para {names}.",
+    "checkStrollerNo": "Deja el coche grande en el auto (asientos/tours cerrados) en {names}.",
+    "checkStrollerYes": "Todas las paradas son aptas para cochecito — lleva abrigo ligero al caer la noche.",
+    "checkReyes": "¡Busca quesitos o Rosca de Reyes y prepara tu cajita de yerba para la Víspera (5 de enero)!",
+    "checkNye": "Para Fin de Año, llega 45–60 min antes por tráfico y mejores vistas de fuegos artificiales.",
+    "checkFmRadio": "Sintoniza la radio del auto en {count} casas con música FM en {cluster}.",
+    "checkComfort": "Empaca chaqueta ligera, tenis cómodos, agua y batería portátil para el celular."
   },
   "support": {
     "aria": "Apoyar este proyecto",
@@ -618,6 +644,22 @@
     "parrandaDesc": "Asaltos navideños con cuatro puertorriqueño, güiro, panderetas y aguinaldos que continúan en Florida Central durante las Octavitas.",
     "octavitasTitle": "Cabalgatas, Regalos y Panaderías",
     "octavitasDesc": "Festivales gratuitos en Old Town Kissimmee, Engelwood, SeaWorld y Bartow con los Tres Reyes Magos, juguetes gratis, coquito y quesitos.",
-    "loadPlanBtn": "Cargar Ruta de Reyes →"
+    "loadPlanBtn": "Cargar Ruta de Reyes →",
+    "openKitBtn": "🥐 Ruta de Panaderías y Víspera",
+    "kitModalTitle": "👑 Kit de Víspera de Reyes y Panaderías",
+    "kitIntro": "Celebra el 6 de enero al estilo boricua: prepara tu cajita de yerba el 5 de enero y pasa por quesitos calientitos, pan sobao o Rosca de Reyes.",
+    "kitChecklistTitle": "Preparativos de Víspera de Reyes (Noche del 5 de Ene.)",
+    "kitStep1": "Prepara y decora una cajita de zapatos para cada niño de la casa.",
+    "kitStep2": "Recoge yerba fresca y pon un poco de agua para los camellos de Melchor, Gaspar y Baltasar.",
+    "kitStep3": "Coloca la cajita debajo de la cama o junto a la ventana antes de dormir el 5 de enero.",
+    "kitStep4": "Busca quesitos, pastelillos de guayaba, pan sobao o Rosca de Reyes en tu panadería favorita.",
+    "kitStep5": "Pon música típica navideña — aguinaldos, plena y parrandas — en el camino.",
+    "kitStep6": "Guarda un festival de Reyes (SeaWorld, Old Town Kissimmee, Engelwood o Bartow).",
+    "bakeryTrailTitle": "Ruta de Panaderías Boricuas y Latinas en Florida Central",
+    "bakeryTrailSub": "Panaderías verificadas para quesitos, pan sobao, tembleque y Rosca de Reyes:",
+    "bakeryAreaAria": "Filtrar panaderías por área",
+    "bakeryAreaAll": "Todas las áreas",
+    "bakeryDirections": "🗺️ Direcciones ↗",
+    "bakerySite": "🌐 Menú / Sitio ↗"
   }
 }

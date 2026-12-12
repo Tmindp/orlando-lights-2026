@@ -23,6 +23,9 @@ jobs:
       - name: Sync snapshots from Master Google Sheet
         run: node scripts/sync-sheet.mjs
 
+      - name: Validate synced snapshot integrity
+        run: node scripts/health-check.mjs
+
       - name: Commit updated data snapshots if changed
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then

@@ -1,0 +1,45 @@
+name: Holiday Hub Health Check & Link Monitor
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  integrity-and-i18n:
+    name: Syntax, 5-Locale Parity & Data Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run integrity & i18n health check
+        run: node scripts/health-check.mjs
+
+  weekly-link-audit:
+    name: Weekly Live Photo & Event URL Monitor
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check all unique Photo_URL & Source_URL targets
+        run: node scripts/health-check.mjs --check-urls

@@ -3106,4 +3106,310 @@ body.day-mode .pill-cajita { background: #ECFDF5; color: #065F46; border-color: 
   }
 }
 
+/* v9.7: Family Budget Estimator, Context-Aware Checklist, Plot My Plan Map & Reyes Kit */
+.plan-budget-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(19, 36, 29, 0.96) 72%);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+body.day-mode .plan-budget-card {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 75%);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+.budget-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+}
+.budget-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pine);
+  margin-bottom: 2px;
+}
+.budget-total {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.party-steppers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.party-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stepper-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+.stepper-btn:hover:not(:disabled) {
+  border-color: var(--gold-accent);
+  color: var(--amber-text);
+}
+.stepper-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.stepper-val {
+  min-width: 16px;
+  text-align: center;
+  font-weight: 800;
+}
+.budget-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.budget-pill {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.budget-note {
+  margin-top: 6px;
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.plan-checklist-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.plan-checklist-card summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.plan-checklist-card summary::-webkit-details-marker { display: none; }
+.checklist-progress {
+  background: var(--gold-soft);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--amber-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.checklist-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 11px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+}
+.checklist-item:hover {
+  border-color: var(--gold-accent);
+}
+.checklist-box {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  margin-top: 1px;
+  background: var(--surface);
+  color: #FFFFFF;
+}
+.checklist-item.checked .checklist-box {
+  background: #10B981;
+  border-color: #10B981;
+  color: #06281E;
+}
+.checklist-item.checked .checklist-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.checklist-icon {
+  flex: 0 0 auto;
+}
+
+.plan-map-box {
+  margin-bottom: 14px;
+  height: 310px;
+}
+.plan-map-pin-wrap {
+  background: transparent;
+  border: none;
+}
+.plan-map-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+  color: #0F172A;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reyes-kit-box {
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.reyes-kit-section {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.reyes-kit-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.reyes-kit-head h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.reyes-area-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.reyes-bakery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 10px;
+}
+.reyes-bakery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.reyes-bakery-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.reyes-bakery-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+.reyes-bakery-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.reyes-bakery-tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--amber-text);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.reyes-bakery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .budget-top-row {
+    align-items: flex-start;
+  }
+  .party-steppers {
+    width: 100%;
+  }
+  .party-stepper {
+    flex: 1 1 0;
+    justify-content: space-between;
+  }
+  .plan-map-box {
+    height: 260px;
+  }
+}
+
 .hidden { display: none !important; }
