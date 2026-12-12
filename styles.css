@@ -2656,4 +2656,201 @@ footer {
   margin-top: 16px;
 }
 
+/* v9.5: Prominent Header Language Switcher & Multi-Language Overflow Safeguards */
+.hero-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+.lang-switcher-btn {
+  flex: 0 1 auto;
+  min-height: 44px;
+  max-width: 100%;
+  background: rgba(252, 211, 77, 0.16);
+  border: 1px solid rgba(252, 211, 77, 0.52);
+  color: #FEF3C7;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.lang-switcher-btn:active { transform: scale(0.97); }
+.lang-switcher-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lang-switcher-btn:hover {
+    background: rgba(252, 211, 77, 0.28);
+    border-color: rgba(252, 211, 77, 0.8);
+  }
+}
+.lang-globe-icon, .lang-chevron-icon {
+  flex: 0 0 auto;
+}
+.lang-switcher-btn[aria-expanded="true"] .lang-chevron-icon {
+  transform: rotate(180deg);
+}
+.lang-chevron-icon {
+  transition: transform 0.16s ease;
+}
+.lang-current-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.lang-menu {
+  position: fixed;
+  z-index: 1200;
+  width: 220px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(252, 211, 77, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.lang-menu-head {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 6px 10px 4px;
+}
+.lang-option-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.lang-option-btn:hover,
+.lang-option-btn:focus-visible {
+  background: var(--surface-soft);
+  outline: none;
+}
+.lang-option-btn.active {
+  background: var(--gold-soft);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: var(--amber-text);
+}
+.lang-check {
+  opacity: 0;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+.lang-option-btn.active .lang-check {
+  opacity: 1;
+}
+
+/* Multi-language text wrapping & overflow safeguards (French, Portuguese, Haitian Creole) */
+.btn,
+.vibe-chip,
+.sheet-chip,
+.mini-toggle,
+.hero-guide-btn,
+.filters-open-btn,
+.surprise-toolbar-btn,
+.guide-jump-btn,
+.af-pill,
+.util-btn {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.card-actions {
+  flex-wrap: wrap;
+}
+.card-actions .btn {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.sheet-chip {
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+.feed-head-controls {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.sort-select {
+  max-width: 100%;
+}
+.toolbar-actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.countdown-pill,
+.weather-pill {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+
+@media (max-width: 520px) {
+  .hero-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .lang-switcher-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .lang-current-label {
+    max-width: 125px;
+  }
+  .dock-btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+    font-size: 0.72rem;
+    padding: 8px 4px;
+    gap: 3px;
+  }
+  .support-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .hidden { display: none !important; }

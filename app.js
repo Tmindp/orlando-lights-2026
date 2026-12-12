@@ -63,26 +63,26 @@ function safePhotoUrl(url) {
 function getBannerMeta(ev) {
   const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
   if (blob.includes("santa photo") || blob.includes("santa's wonderland") || blob.includes("santa workshop") || blob.includes("santa's marketplace") || blob.includes("santa at the eola") || blob.includes("gator claus") || blob.includes("cookies with santa")) {
-    return { cls: "theme-santa", icon: "🎅", label: "Photos with Santa" };
+    return { cls: "theme-santa", icon: "🎅", label: t("card.bannerSanta") };
   }
-  if (isConcertEvent(ev)) return { cls: "theme-concert", icon: "🎵", label: "Christmas Concert" };
-  if (blob.includes("boat")) return { cls: "theme-boat", icon: "⛵", label: "Lighted Boat Parade" };
+  if (isConcertEvent(ev)) return { cls: "theme-concert", icon: "🎵", label: t("card.bannerConcert") };
+  if (blob.includes("boat")) return { cls: "theme-boat", icon: "⛵", label: t("card.bannerBoat") };
   if (blob.includes("movie") || blob.includes("stage") || blob.includes("shakes") || blob.includes("ballet")) {
-    return { cls: "theme-movie", icon: "🎬", label: "Holiday Show & Movie" };
+    return { cls: "theme-movie", icon: "🎬", label: t("card.bannerMovie") };
   }
   if (blob.includes("farm") || blob.includes("mansion") || blob.includes("bok tower") || blob.includes("forest")) {
-    return { cls: "theme-farm", icon: "🏡", label: "Historic & Farm Holiday" };
+    return { cls: "theme-farm", icon: "🏡", label: t("card.bannerFarm") };
   }
   if (blob.includes("market") || blob.includes("walk") || blob.includes("gingerbread") || blob.includes("resort")) {
-    return { cls: "theme-market", icon: "🎁", label: "Holiday Market & Displays" };
+    return { cls: "theme-market", icon: "🎁", label: t("card.bannerMarket") };
   }
   if (blob.includes("snow") || blob.includes("ice!")) {
-    return { cls: "theme-snow", icon: "❄️", label: "Snow & Winter Fun" };
+    return { cls: "theme-snow", icon: "❄️", label: t("card.bannerSnow") };
   }
   if (blob.includes("theme park") || blob.includes("busch gardens") || blob.includes("seaworld") || blob.includes("legoland") || blob.includes("universal") || blob.includes("epcot")) {
-    return { cls: "theme-park", icon: "🎢", label: "Theme Park Holidays" };
+    return { cls: "theme-park", icon: "🎢", label: t("card.bannerPark") };
   }
-  return { cls: "theme-lights", icon: "🎄", label: "Holiday Lights & Trees" };
+  return { cls: "theme-lights", icon: "🎄", label: t("card.bannerLights") };
 }
 
 function openPhotoLightbox(url, title, caption) {
@@ -225,28 +225,30 @@ if (isAdmin) {
   document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("hidden"));
 }
 
-(function initCountdown() {
+function updateCountdown() {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   let xmas = new Date(now.getFullYear(), 11, 25);
   if (today > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
   const diffDays = Math.round((xmas - today) / (1000 * 60 * 60 * 24));
   const pill = document.getElementById("countdownPill");
+  if (!pill) return;
   const m = now.getMonth(), d = now.getDate();
   if (m === 11 && d >= 26) {
     const nye = new Date(now.getFullYear(), 11, 31);
     const toNye = Math.round((nye - today) / (1000 * 60 * 60 * 24));
-    pill.textContent = toNye === 0 ? "🎆 Happy New Year's Eve! Lights on through Jan 3" : `🎆 ${toNye} days to NYE • Lights on through Jan 3`;
+    pill.textContent = toNye === 0 ? t("hero.countdownNyeToday") : t("hero.countdownToNye", { days: toNye });
   } else if (m === 0 && d <= 3) {
-    pill.textContent = "✨ Final nights! Holiday lights on through Jan 3";
+    pill.textContent = t("hero.countdownFinalNights");
   } else if (diffDays === 0) {
-    pill.textContent = "🎄 Merry Christmas!";
+    pill.textContent = t("hero.countdownMerry");
   } else if (diffDays === 1) {
-    pill.textContent = "🎅 1 day to Christmas!";
+    pill.textContent = t("hero.countdownOneDay");
   } else {
-    pill.textContent = `🎅 ${diffDays} days to Christmas`;
+    pill.textContent = t("hero.countdownDays", { days: diffDays });
   }
-})();
+}
+updateCountdown();
 
 // --- Theme: bright Day mode while the sun is up (readable outdoors), glowing Night mode after sunset.
 // A manual choice from the header button always wins and is remembered.
@@ -256,7 +258,7 @@ let themeChosenManually = !!store.get("cfl_theme");
 function applyTheme(isDay) {
   document.body.classList.toggle("day-mode", isDay);
   const btn = document.getElementById("themeToggle");
-  const label = isDay ? "Switch to night mode" : "Switch to day mode";
+  const label = isDay ? t("hero.themeToNight") : t("hero.themeToDay");
   btn.textContent = isDay ? "🌙" : "☀️";
   btn.setAttribute("aria-label", label);
   btn.title = label;
@@ -465,14 +467,14 @@ function readDataCache() {
   return null;
 }
 
-function timeAgo(t) {
-  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-  if (mins < 2) return "just now";
-  if (mins < 60) return `${mins} min ago`;
+function timeAgo(tMs) {
+  const mins = Math.max(0, Math.round((Date.now() - tMs) / 60000));
+  if (mins < 2) return t("dates.justNow");
+  if (mins < 60) return t("dates.minAgo", { n: mins });
   const hrs = Math.round(mins / 60);
-  if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
+  if (hrs < 24) return hrs === 1 ? t("dates.hrAgo", { n: hrs }) : t("dates.hrsAgo", { n: hrs });
   const days = Math.round(hrs / 24);
-  return `${days} day${days === 1 ? "" : "s"} ago`;
+  return days === 1 ? t("dates.dayAgo", { n: days }) : t("dates.daysAgo", { n: days });
 }
 
 function updateSyncStatus() {
@@ -483,17 +485,17 @@ function updateSyncStatus() {
   syncDot.classList.remove("warn");
   banner.classList.add("hidden");
   if (dataSource === "live") {
-    syncText.textContent = `Live • ${allEvents.length} events & ${allLights.length} light stops`;
+    syncText.textContent = t("hero.syncLive", { events: allEvents.length, lights: allLights.length });
   } else if (dataSource === "cache") {
-    syncText.textContent = `Synced ${timeAgo(dataTimestamp)} • ${allEvents.length} events & ${allLights.length} stops`;
+    syncText.textContent = t("hero.syncCache", { ago: timeAgo(dataTimestamp), events: allEvents.length, lights: allLights.length });
   } else {
-    syncText.textContent = `Verified 2026 • ${allEvents.length} events & ${allLights.length} light stops`;
+    syncText.textContent = t("hero.syncBaked", { events: allEvents.length, lights: allLights.length });
   }
 }
 
 function isValidCsvText(text) {
-  const t = String(text || "").trim();
-  return t.length > 40 && !t.startsWith("<");
+  const txt = String(text || "").trim();
+  return txt.length > 40 && !txt.startsWith("<");
 }
 
 async function fetchCsv(url, signal) {
@@ -548,7 +550,7 @@ function handleIncomingLinks() {
       savedIds = Array.from(new Set([...incoming, ...savedIds]));
       store.set("cfl_saved_2026", JSON.stringify(savedIds));
       switchView("plan", document.getElementById("dock-plan"));
-      showToast(`🎄 Loaded ${incoming.length} shared stop(s) into My Lineup!`);
+      showToast(t("toasts.loadedSharedStops", { count: incoming.length }));
     }
   }
   if (eventParam) {
@@ -560,7 +562,7 @@ function handleIncomingLinks() {
   }
 
   if (!resolvedSomething) {
-    showToast("That shared link points to events that are no longer listed.");
+    showToast(t("toasts.sharedLinkExpired"));
   }
   incomingLinkHandled = true;
   cleanSharedParamsFromUrl();
@@ -590,7 +592,7 @@ function focusSharedEvent() {
   if (card) {
     card.classList.add("shared-highlight");
     setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
-    showToast(`🎄 A friend shared ${ev.Title} — tap + Save to add it.`);
+    showToast(t("toasts.friendSharedEvent", { title: ev.Title }));
   }
 }
 
@@ -661,11 +663,11 @@ async function fetchSheetData(manual = false) {
 
   // Skip network calls completely when opened as a local file://
   if (window.location.protocol === "file:") {
-    if (manual) showToast(`✓ Showing all ${allEvents.length} verified 2026 events.`);
+    if (manual) showToast(t("toasts.localVerified", { count: allEvents.length }));
     return;
   }
 
-  if (manual) syncText.textContent = "Checking for updates...";
+  if (manual) syncText.textContent = t("hero.checkingUpdates");
 
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timeoutId = controller ? setTimeout(() => controller.abort(), manual ? 20000 : 12000) : null;
@@ -739,16 +741,26 @@ async function fetchSheetData(manual = false) {
       lights: nextLights
     }));
     applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs);
-    if (manual) showToast(`✓ Updated! ${nextEvents.length} events & ${nextLights.length} light stops.`);
+    if (manual) showToast(t("toasts.updatedLive", { events: nextEvents.length, lights: nextLights.length }));
   } else {
     updateSyncStatus();
-    if (manual) showToast(`✓ All ${allEvents.length} verified events are up to date.`);
+    if (manual) showToast(t("toasts.upToDate", { count: allEvents.length }));
   }
 }
 
+function getLocalizedMonthsShort() {
+  const m = t("dates.monthsShort");
+  return Array.isArray(m) && m.length === 12 ? m : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+}
+
+function getLocalizedWeekdaysShort() {
+  const w = t("dates.weekdaysShort");
+  return Array.isArray(w) && w.length === 7 ? w : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+}
+
 function formatFriendlyDateRange(startStr, endStr) {
-  if (!startStr) return "2026 Holiday Season";
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  if (!startStr) return t("dates.seasonFallback");
+  const months = getLocalizedMonthsShort();
   const parsePart = (s) => {
     const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
@@ -832,27 +844,27 @@ function compareEventsSmart(a, b) {
 }
 
 function formatStatusLabel(ev) {
-  if (isCanceledEvent(ev)) return { label: "🚫 " + (ev.Status || "CANCELED"), cls: "pill-canceled" };
-  if (isPausedEvent(ev)) return { label: "⚠️ " + (ev.Status || "PAUSED"), cls: "pill-paused" };
-  if (isPastEvent(ev)) return { label: "Ended", cls: "pill-closed" };
+  if (isCanceledEvent(ev)) return { label: "🚫 " + t("card.statusCanceled"), cls: "pill-canceled", code: "canceled" };
+  if (isPausedEvent(ev)) return { label: "⚠️ " + t("card.statusPaused"), cls: "pill-paused", code: "paused" };
+  if (isPastEvent(ev)) return { label: t("card.statusEnded"), cls: "pill-closed", code: "ended" };
   if (isHappeningTonight(ev) && getEventDurationDays(ev) <= 4) {
-    return { label: "🔥 Happening today", cls: "pill-season" };
+    return { label: t("card.statusHappeningToday"), cls: "pill-season", code: "today" };
   }
   const st = (ev.Status || "").toLowerCase();
-  if (st.includes("fast") || st.includes("sold")) return { label: "🎟️ Tickets selling fast", cls: "pill-fast" };
+  if (st.includes("fast") || st.includes("sold")) return { label: t("card.statusTicketsFast"), cls: "pill-fast", code: "fast" };
   if (isHappeningTonight(ev) || st.includes("open now") || st.includes("running")) {
-    return { label: "Running this season", cls: "pill-season" };
+    return { label: t("card.statusRunningSeason"), cls: "pill-season", code: "season" };
   }
-  if (st.includes("soon")) return { label: "Opening soon", cls: "pill-soon" };
-  return { label: ev.Status || "Upcoming", cls: "pill-upcoming" };
+  if (st.includes("soon")) return { label: t("card.statusOpeningSoon"), cls: "pill-soon", code: "soon" };
+  return { label: t("card.statusUpcoming"), cls: "pill-upcoming", code: "upcoming" };
 }
 
 function getPriceBadge(ev) {
   const tier = (ev.Price_Tier || "").toLowerCase();
-  if (tier === "free" || (ev.Admission_Cost || "").includes("$0")) return { text: "FREE", cls: "price-free" };
-  if (tier.includes("$$$")) return { text: "$$$", cls: "price-paid" };
-  if (tier.includes("$$")) return { text: "$$", cls: "price-paid" };
-  return { text: "$", cls: "price-paid" };
+  if (tier === "free" || (ev.Admission_Cost || "").includes("$0")) return { text: t("card.priceFree"), cls: "price-free", isFree: true };
+  if (tier.includes("$$$")) return { text: "$$$", cls: "price-paid", isFree: false };
+  if (tier.includes("$$")) return { text: "$$", cls: "price-paid", isFree: false };
+  return { text: "$", cls: "price-paid", isFree: false };
 }
 
 function isIndoorFriendly(ev) {
@@ -888,10 +900,10 @@ function getSponsorLabel(ev) {
 function getGiveBackNote(ev) {
   const blob = `${ev.Title || ""} ${ev.Insider_Tip || ""}`.toLowerCase();
   if (blob.includes("drive out hunger") || blob.includes("second harvest")) {
-    return "Bring canned goods or non-perishable food for the Holiday Drive Out Hunger Bus (Second Harvest Food Bank).";
+    return t("card.giveBackHunger");
   }
   if (blob.includes("toys for tots") || blob.includes("pediatric cancer")) {
-    return "Supports AdventHealth for Children's pediatric cancer program and Toys for Tots.";
+    return t("card.giveBackToys");
   }
   return "";
 }
@@ -920,7 +932,9 @@ function toLocalIsoDate(d) {
 function formatShortDateLabel(iso) {
   const d = parseLocalDate(iso);
   if (!d) return iso;
-  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const weekdays = getLocalizedWeekdaysShort();
+  const months = getLocalizedMonthsShort();
+  return `${weekdays[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
 }
 
 function syncFiltersToUrl() {
@@ -953,7 +967,7 @@ function syncFilterControlsUI() {
   document.querySelectorAll("[data-near-btn]").forEach(btn => {
     btn.classList.toggle("active", nearMeActive);
     btn.setAttribute("aria-pressed", String(nearMeActive));
-    btn.textContent = nearMeActive && userAreaLabel ? `📍 ${userAreaLabel}` : "📍 Near me";
+    btn.textContent = nearMeActive && userAreaLabel ? `📍 ${userAreaLabel}` : `📍 ${t("filters.nearMe")}`;
   });
   const dateInput = document.getElementById("dateFilter");
   if (dateInput && dateInput.value !== selectedDate) dateInput.value = selectedDate;
@@ -970,13 +984,13 @@ function syncFilterControlsUI() {
   if (pastBtn) {
     pastBtn.classList.toggle("active", showPast);
     pastBtn.setAttribute("aria-pressed", String(showPast));
-    pastBtn.textContent = showPast ? "Include past events ✓" : "Include past events";
+    pastBtn.textContent = showPast ? t("filters.includePastChecked") : t("filters.includePast");
   }
   const canceledBtn = document.getElementById("canceledToggle");
   if (canceledBtn) {
     canceledBtn.classList.toggle("active", showCanceled);
     canceledBtn.setAttribute("aria-pressed", String(showCanceled));
-    canceledBtn.textContent = showCanceled ? "Include canceled ✓" : "Include canceled";
+    canceledBtn.textContent = showCanceled ? t("filters.includeCanceledChecked") : t("filters.includeCanceled");
   }
   const zoneEl = document.getElementById("zoneFilter");
   const zone = zoneEl ? zoneEl.value : "ALL";
@@ -1003,6 +1017,7 @@ function renderDatePresets() {
   const now = new Date();
   const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const addDays = n => new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+  const weekdays = getLocalizedWeekdaysShort();
   const presets = [];
   const seen = new Set();
   const pushPreset = (label, d) => {
@@ -1011,15 +1026,13 @@ function renderDatePresets() {
     seen.add(iso);
     presets.push({ label, iso });
   };
-  pushPreset("Today", base);
-  pushPreset("Tomorrow", addDays(1));
+  pushPreset(t("dates.today"), base);
+  pushPreset(t("dates.tomorrow"), addDays(1));
   // Add upcoming Fri, Sat, Sun
   for (let i = 0; i <= 7; i++) {
     const d = addDays(i);
     const dow = d.getDay();
-    if (dow === 5) pushPreset(`Fri ${d.getMonth() + 1}/${d.getDate()}`, d);
-    if (dow === 6) pushPreset(`Sat ${d.getMonth() + 1}/${d.getDate()}`, d);
-    if (dow === 0) pushPreset(`Sun ${d.getMonth() + 1}/${d.getDate()}`, d);
+    if (dow === 5 || dow === 6 || dow === 0) pushPreset(`${weekdays[dow]} ${d.getMonth() + 1}/${d.getDate()}`, d);
     if (presets.length >= 5) break;
   }
   row.innerHTML = presets.map(p => {
@@ -1194,8 +1207,8 @@ function isNoCarNeeded(ev) {
 function getCrowdBadge(ev) {
   const c = (ev.Crowd_Level || "").trim().toLowerCase();
   if (!c) return null;
-  if (c.startsWith("low")) return { text: "👥 Chill crowd", cls: "pill-crowd-low" };
-  if (c.startsWith("high")) return { text: "🔥 Busy wknds", cls: "pill-crowd-high" };
+  if (c.startsWith("low")) return { text: t("card.crowdLow"), cls: "pill-crowd-low" };
+  if (c.startsWith("high")) return { text: t("card.crowdHigh"), cls: "pill-crowd-high" };
   return null;
 }
 
@@ -1245,14 +1258,15 @@ function getLiveTimeBadge(ev) {
   const start = parseLocalDate(ev.Start_Date);
   const endDay = parseLocalDate(ev.End_Date || ev.Start_Date);
   const duration = getEventDurationDays(ev);
+  const weekdays = getLocalizedWeekdaysShort();
 
   // 1. Upcoming events starting within the next 1–3 days get an accurate countdown pill
   if (start && start > todayStart) {
     const daysUntil = Math.round((start - todayStart) / (1000 * 60 * 60 * 24));
-    if (daysUntil === 1) return { text: "⏰ Tomorrow!", cls: "pill-soon" };
+    if (daysUntil === 1) return { text: t("card.liveTomorrow"), cls: "pill-soon" };
     if (daysUntil >= 2 && daysUntil <= 3) {
-      const dayName = start.toLocaleDateString("en-US", { weekday: "short" });
-      return { text: `🗓️ This ${dayName}`, cls: "pill-soon" };
+      const dayName = weekdays[start.getDay()];
+      return { text: `🗓️ ${t("dates.thisDay", { day: dayName })}`, cls: "pill-soon" };
     }
     return null;
   }
@@ -1263,18 +1277,18 @@ function getLiveTimeBadge(ev) {
     const openM = parseTimeMinutes(ev.Open_Time);
     const closeM = parseTimeMinutes(ev.Close_Time);
     if (openM !== null && closeM !== null && nowMins >= openM && nowMins < closeM) {
-      if (closeM - nowMins <= 60) return { text: `⏰ Closes in ${closeM - nowMins}m`, cls: "pill-closing-soon" };
-      return { text: "🟢 Open now", cls: "pill-open-now" };
+      if (closeM - nowMins <= 60) return { text: t("card.liveClosesIn", { mins: closeM - nowMins }), cls: "pill-closing-soon" };
+      return { text: t("card.liveOpenNow"), cls: "pill-open-now" };
     }
   }
 
   // 3. Multi-week seasonal runs (5+ days) that have already started and are in their final 3 days
   if (duration >= 5 && endDay && endDay >= todayStart) {
     const daysLeft = Math.round((endDay - todayStart) / (1000 * 60 * 60 * 24));
-    if (daysLeft === 0) return { text: "⏳ Final night!", cls: "pill-last-wknd" };
+    if (daysLeft === 0) return { text: t("card.liveFinalNight"), cls: "pill-last-wknd" };
     if (daysLeft >= 1 && daysLeft <= 3) {
-      const endWeekday = endDay.toLocaleDateString("en-US", { weekday: "short" });
-      return { text: `⏳ Ends ${endWeekday} (${daysLeft}d left)`, cls: "pill-last-wknd" };
+      const endWeekday = weekdays[endDay.getDay()];
+      return { text: t("card.liveEndsDay", { day: endWeekday, days: daysLeft }), cls: "pill-last-wknd" };
     }
   }
 
@@ -1473,17 +1487,37 @@ function getTreatSpot(ev) {
   if (blob.includes("sebring") || blob.includes("avon park") || blob.includes("lake placid")) return "Sebring Soda & Ice Cream Works (Circle Park)";
   if (blob.includes("ocala")) return "Symmetry Coffee Company or Downtown Ocala Ice Cream";
   if (blob.includes("st. cloud")) return "Cupcake Cottage or Sip & Dip Donuts (St. Cloud)";
-  return "Grab hot cocoa at a nearby local coffee shop on the way!";
+  return t("card.treatFallback");
 }
 
 // --- Real-Time Live + Evening Weather (Open-Meteo, keyless) ---
 let tonightRainChance = 0;
 let isRainingNow = false;
+let weatherLoadFailed = false;
 
 const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
 
-async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orlando") {
+function updateWeatherPill() {
   const pill = document.getElementById("weatherPill");
+  if (!pill) return;
+  if (weatherLoadFailed) {
+    pill.textContent = t("hero.weatherFallback");
+    return;
+  }
+  const snap = window._weatherSnapshot;
+  if (!snap) {
+    pill.textContent = t("hero.weatherLoading");
+    return;
+  }
+  if (isRainingNow) {
+    pill.textContent = t("hero.weatherRaining", { temp: snap.temp });
+  } else {
+    const icon = tonightRainChance >= 40 ? "☔" : snap.temp <= 58 ? "🧥" : "🌡️";
+    pill.textContent = t("hero.weatherForecast", { icon, temp: snap.temp, rain: tonightRainChance });
+  }
+}
+
+async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orlando") {
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&daily=sunset&timezone=America%2FNew_York&forecast_days=1`;
     const res = await fetch(url, { cache: "no-store" });
@@ -1514,19 +1548,15 @@ async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orland
       if (probs[h] > peakRain) peakRain = probs[h];
     }
     tonightRainChance = Math.round(peakRain);
-
-    if (isRainingNow) {
-      pill.textContent = `🌧️ ${temp}°F • Raining now`;
-    } else {
-      const icon = tonightRainChance >= 40 ? "☔" : temp <= 58 ? "🧥" : "🌡️";
-      pill.textContent = `${icon} ${temp}°F • ${tonightRainChance}% rain tonight`;
-    }
+    weatherLoadFailed = false;
+    updateWeatherPill();
   } catch (e) {
-    pill.textContent = "🌙 Orlando Evening Guide";
+    weatherLoadFailed = true;
+    updateWeatherPill();
   }
 }
 
-function onWeatherClick() {
+function renderWeatherModalBody() {
   const snap = window._weatherSnapshot || { temp: 68, temp8pm: 65, sunsetIso: "", label: "Orlando" };
   let sunsetFriendly = "5:32 PM";
   const sm = String(snap.sunsetIso || "").match(/T(\d{2}):(\d{2})/);
@@ -1534,25 +1564,29 @@ function onWeatherClick() {
     const hr = (+sm[1] % 12) || 12;
     sunsetFriendly = `${hr}:${sm[2]} PM`;
   }
-  const jacketCue = snap.temp8pm <= 58 ? "🧥 Bring a warm jacket — chilly after dark."
-    : snap.temp8pm <= 68 ? "🧥 Light jacket or hoodie recommended for 8 PM."
-    : "🦟 Mild Florida evening — bring bug spray for park walks.";
-  const rainCue = isRainingNow ? "🌧️ Raining right now — tap below for indoor holiday picks."
-    : tonightRainChance >= 40 ? `☔ ${tonightRainChance}% chance of rain tonight — indoor picks recommended.`
-    : `✨ Clear skies (${tonightRainChance}% rain) — lights look best after sunset (${sunsetFriendly}).`;
+  const jacketCue = snap.temp8pm <= 58 ? t("modals.weather.jacketCold")
+    : snap.temp8pm <= 68 ? t("modals.weather.jacketMild")
+    : t("modals.weather.jacketWarm");
+  const rainCue = isRainingNow ? t("modals.weather.rainNow")
+    : tonightRainChance >= 40 ? t("modals.weather.rainLikely", { pct: tonightRainChance })
+    : t("modals.weather.rainClear", { pct: tonightRainChance, time: sunsetFriendly });
 
   document.getElementById("weatherModalBody").innerHTML = `
     <div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px; display:grid; gap:6px;">
-      <div><strong>Now:</strong> ${snap.temp}°F • <strong>At 8:00 PM:</strong> ${snap.temp8pm}°F</div>
-      <div><strong>Sunset:</strong> ${sunsetFriendly} (best light viewing starts ~20 min after)</div>
+      <div>${t("modals.weather.nowAt8", { temp: snap.temp, temp8pm: snap.temp8pm })}</div>
+      <div>${t("modals.weather.sunset", { time: sunsetFriendly })}</div>
       <div>${rainCue}</div>
       <div>${jacketCue}</div>
     </div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
-      <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">☔ Show Indoor Picks</button>
-      <button class="btn btn-gold" onclick="closeModal('weatherModal')">Got it</button>
+      <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">${esc(t("modals.weather.showIndoor"))}</button>
+      <button class="btn btn-gold" onclick="closeModal('weatherModal')">${esc(t("modals.gotIt"))}</button>
     </div>
   `;
+}
+
+function onWeatherClick() {
+  renderWeatherModalBody();
   openModal("weatherModal");
 }
 
@@ -1574,7 +1608,7 @@ function applyNearLocation(lat, lon, areaLabel = "") {
 function selectManualArea(label, lat, lon) {
   closeModal("locationModal");
   applyNearLocation(lat, lon, label);
-  showToast(`📍 Sorting events near ${label}!`);
+  showToast(t("toasts.sortingNearArea", { area: label }));
 }
 
 function openManualLocationFallback(reasonMsg) {
@@ -1595,20 +1629,20 @@ function toggleNearMe() {
     return;
   }
   if (!navigator.geolocation || !window.isSecureContext) {
-    openManualLocationFallback("Location services aren't available here — pick the area closest to you:");
+    openManualLocationFallback(t("modals.location.unavailableMsg"));
     return;
   }
-  document.querySelectorAll("[data-near-btn]").forEach(b => { b.textContent = "📍 Locating..."; });
+  document.querySelectorAll("[data-near-btn]").forEach(b => { b.textContent = `📍 ${t("filters.locating")}`; });
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       applyNearLocation(pos.coords.latitude, pos.coords.longitude, "");
-      showToast("📍 Sorting events & weather for your location!");
+      showToast(t("toasts.sortingNearYou"));
     },
     (err) => {
       syncFilterControlsUI();
       const reason = (err && err.code === 1)
-        ? "Location access is off — pick your area below to sort by distance:"
-        : "Couldn't get a GPS lock right now — pick your area below:";
+        ? t("modals.location.deniedMsg")
+        : t("modals.location.timeoutMsg");
       openManualLocationFallback(reason);
     },
     { timeout: 7000, maximumAge: 300000 }
@@ -1632,12 +1666,12 @@ function openCalendarPicker(id) {
   document.getElementById("calModalBody").innerHTML = `
     <p style="font-weight:700; margin-bottom:8px;">${esc(ev.Title)}</p>
     <div class="form-row">
-      <label for="calDatePick">${isMultiDay ? "Which night are you going?" : "Event date"}</label>
+      <label for="calDatePick">${esc(isMultiDay ? t("modals.calendar.whichNight") : t("modals.calendar.eventDate"))}</label>
       <input type="date" class="field" id="calDatePick" value="${esc(defaultDate)}" />
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-      <button class="btn btn-gold" onclick="openGoogleCal('${jsArg(ev.ID)}')">📅 Google Calendar ↗</button>
-      <button class="btn btn-link" onclick="downloadEventIcs('${jsArg(ev.ID)}', document.getElementById('calDatePick').value); closeModal('calModal');">⬇️ Apple / Outlook (.ics)</button>
+      <button class="btn btn-gold" onclick="openGoogleCal('${jsArg(ev.ID)}')">${esc(t("modals.calendar.googleCal"))}</button>
+      <button class="btn btn-link" onclick="downloadEventIcs('${jsArg(ev.ID)}', document.getElementById('calDatePick').value); closeModal('calModal');">${esc(t("modals.calendar.appleOutlook"))}</button>
     </div>
   `;
   openModal("calModal");
@@ -1685,7 +1719,7 @@ function downloadEventIcs(id, pickedDate = "") {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast("📅 Calendar invite downloaded!");
+  showToast(t("toasts.calendarDownloaded"));
   return;
 }
 
@@ -1721,7 +1755,7 @@ function _unused_old_ics(id) {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast("📅 Calendar invite downloaded!");
+  showToast(t("toasts.calendarDownloaded"));
 }
 
 // --- Interactive Leaflet Maps (Explore & Light Drives) ---
@@ -1785,7 +1819,7 @@ async function setEventsViewMode(mode) {
   const loadMore = document.getElementById("loadMoreWrap");
   if (loadMore && mode === "map") loadMore.classList.add("hidden");
   if (mode === "map") {
-    await ensureLeaflet().catch(() => showToast("Map needs a connection to load."));
+    await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection")));
     renderEvents(true);
   } else {
     renderEvents(true);
@@ -1803,7 +1837,7 @@ async function setLightsViewMode(mode) {
   document.getElementById("lightsMapLegend").classList.toggle("hidden", mode !== "map");
   document.getElementById("lightsMapWrap").classList.toggle("hidden", mode !== "map");
   document.getElementById("lightsContainer").classList.toggle("hidden", mode === "map");
-  if (mode === "map") { await ensureLeaflet().catch(() => showToast("Map needs a connection to load.")); renderLightsMap(); }
+  if (mode === "map") { await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection"))); renderLightsMap(); }
 }
 
 function renderEventsMap(filteredEvents) {
@@ -1836,21 +1870,22 @@ function renderEventsMap(filteredEvents) {
     const [baseLat, baseLon] = getEventCoords(ev);
     const jitterLat = baseLat + ((idx % 7) - 3) * 0.0028;
     const jitterLon = baseLon + ((Math.floor(idx / 7) % 7) - 3) * 0.0028;
-    const badge = getPriceBadge(ev).text;
+    const badgeInfo = getPriceBadge(ev);
+    const badge = badgeInfo.text;
     const isSaved = savedIds.includes(ev.ID);
     const popup = `
       <div style="min-width:190px;">
         <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(ev.Title)}</div>
-        <div style="font-size:11px; color:#4B5751; margin-bottom:4px;">${esc(ev.City)} • ${badge} • ${esc(formatFriendlyDateRange(ev.Start_Date, ev.End_Date))}</div>
+        <div style="font-size:11px; color:#4B5751; margin-bottom:4px;">${esc(ev.City)} • ${esc(badge)} • ${esc(formatFriendlyDateRange(ev.Start_Date, ev.End_Date))}</div>
         <div style="font-size:11px; margin-bottom:7px;">☕ ${esc(getTreatSpot(ev))}</div>
         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-          <a href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Official Info ↗</a>
-          <button type="button" class="map-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">${isSaved ? '✓ Saved' : '+ Save'}</button>
+          <a href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">${esc(t("card.officialInfo"))}</a>
+          <button type="button" class="map-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">${esc(isSaved ? t("card.saved") : t("card.save"))}</button>
         </div>
       </div>`;
     L.circleMarker([jitterLat, jitterLon], {
       radius: 8,
-      fillColor: badge === "FREE" ? "#10B981" : "#F59E0B",
+      fillColor: badgeInfo.isFree ? "#10B981" : "#F59E0B",
       color: "#FFFFFF",
       weight: 2,
       fillOpacity: 0.92
@@ -1897,7 +1932,7 @@ function renderLightsMap() {
   if (legendEl) {
     const shortRouteLabel = name => name.replace(/^Route\s+([A-Z]):\s*/i, "$1: ").replace(/\s*\(.*$/, "").split(",")[0].trim();
     legendEl.innerHTML =
-      `<button type="button" class="route-legend-btn ${activeLightMapCluster === 'ALL' ? 'active' : ''}" data-cluster="ALL" aria-pressed="${activeLightMapCluster === 'ALL'}" onclick="focusLightRouteOnMap('ALL')">All Routes</button>` +
+      `<button type="button" class="route-legend-btn ${activeLightMapCluster === 'ALL' ? 'active' : ''}" data-cluster="ALL" aria-pressed="${activeLightMapCluster === 'ALL'}" onclick="focusLightRouteOnMap('ALL')">${esc(t("lights.allRoutes"))}</button>` +
       clusterEntries.map(([cluster], cIdx) => {
         const color = ROUTE_COLORS[cIdx % ROUTE_COLORS.length];
         const isAct = activeLightMapCluster === cluster;
@@ -1934,11 +1969,11 @@ function renderLightsMap() {
       const popup = `
         <div style="min-width:190px;">
           ${popupThumbHtml}
-          <div style="font-size:10px; font-weight:800; color:${color}; text-transform:uppercase; margin-bottom:2px;">${esc(cluster)} • Stop #${idx + 1}</div>
+          <div style="font-size:10px; font-weight:800; color:${color}; text-transform:uppercase; margin-bottom:2px;">${esc(cluster)} • ${esc(t("card.stopNum", { n: idx + 1 }))}</div>
           <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
           <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
           <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
-          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">Open in Google Maps ↗</a>
+          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">${esc(t("card.openInGoogleMaps"))}</a>
         </div>`;
       L.circleMarker([pinLat, pinLon], {
         radius: 8,
@@ -2056,44 +2091,44 @@ function buildEventCardHtml(ev) {
 
   const canceled = isCanceledEvent(ev);
   const paused = isPausedEvent(ev);
-  const isLiveGlow = !canceled && !paused && ((liveBadge && (liveBadge.cls === "pill-open-now" || liveBadge.cls === "pill-closing-soon")) || statusInfo.label === "🔥 Happening today");
+  const isLiveGlow = !canceled && !paused && ((liveBadge && (liveBadge.cls === "pill-open-now" || liveBadge.cls === "pill-closing-soon")) || statusInfo.code === "today");
   const cardStateCls = canceled ? "is-canceled-card" : paused ? "is-paused-card" : isLiveGlow ? "is-live-card" : "";
   const statusNoticeHtml = canceled
-    ? `<div class="cancel-alert-banner" role="alert">🚫 <strong>EVENT CANCELED:</strong> ${esc(ev.Insider_Tip)}</div>`
+    ? `<div class="cancel-alert-banner" role="alert">🚫 <strong>${esc(t("card.canceledBanner"))}</strong> ${esc(ev.Insider_Tip)}</div>`
     : paused
-    ? `<div class="pause-alert-banner" role="status">⚠️ <strong>TEMPORARILY PAUSED:</strong> ${esc(ev.Insider_Tip)}</div>`
+    ? `<div class="pause-alert-banner" role="status">⚠️ <strong>${esc(t("card.pausedBanner"))}</strong> ${esc(ev.Insider_Tip)}</div>`
     : "";
 
   // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
   const mediaPills = [];
   if (sponsorLabel) mediaPills.push(`<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>`);
-  if (santa) mediaPills.push('<span class="pill pill-santa">🎅 Santa</span>');
-  if (parade) mediaPills.push(boatParade ? '<span class="pill pill-parade">⛵ Boat Parade</span>' : '<span class="pill pill-parade">🎺 Parade</span>');
-  if (concert) mediaPills.push('<span class="pill pill-concert">🎵 Concert</span>');
-  if (faith) mediaPills.push('<span class="pill pill-faith">✝️ Faith &amp; Nativity</span>');
-  if (photoSpot) mediaPills.push('<span class="pill pill-photo">📸 Photo spot</span>');
-  if (indoor) mediaPills.push('<span class="pill pill-indoor">☔ Indoor</span>');
+  if (santa) mediaPills.push(`<span class="pill pill-santa">${esc(t("card.pillSanta"))}</span>`);
+  if (parade) mediaPills.push(boatParade ? `<span class="pill pill-parade">${esc(t("card.pillBoatParade"))}</span>` : `<span class="pill pill-parade">${esc(t("card.pillParade"))}</span>`);
+  if (concert) mediaPills.push(`<span class="pill pill-concert">${esc(t("card.pillConcert"))}</span>`);
+  if (faith) mediaPills.push(`<span class="pill pill-faith">${esc(t("card.pillFaith"))}</span>`);
+  if (photoSpot) mediaPills.push(`<span class="pill pill-photo">${esc(t("card.pillPhoto"))}</span>`);
+  if (indoor) mediaPills.push(`<span class="pill pill-indoor">${esc(t("card.pillIndoor"))}</span>`);
   const visibleMediaPills = mediaPills.slice(0, 2);
   const overflowPills = mediaPills.slice(2);
 
   const metaPills = [];
-  if (!canceled && !paused && liveBadge) metaPills.push(`<span class="pill ${liveBadge.cls}">${liveBadge.text}</span>`);
-  if (isOpenLate(ev)) metaPills.push('<span class="pill pill-late">🌃 Open late</span>');
-  else if (isBedtimeFriendly(ev)) metaPills.push('<span class="parking-mini">🌙 Bedtime-friendly</span>');
-  if (isFreeTreatsEvent(ev)) metaPills.push('<span class="pill pill-treats">🍪 Free treats</span>');
+  if (!canceled && !paused && liveBadge) metaPills.push(`<span class="pill ${liveBadge.cls}">${esc(liveBadge.text)}</span>`);
+  if (isOpenLate(ev)) metaPills.push(`<span class="pill pill-late">${esc(t("card.pillOpenLate"))}</span>`);
+  else if (isBedtimeFriendly(ev)) metaPills.push(`<span class="parking-mini">${esc(t("card.pillBedtime"))}</span>`);
+  if (isFreeTreatsEvent(ev)) metaPills.push(`<span class="pill pill-treats">${esc(t("card.pillFreeTreats"))}</span>`);
   const crowdBadge = getCrowdBadge(ev);
-  if (crowdBadge) metaPills.push(`<span class="pill ${crowdBadge.cls}">${crowdBadge.text}</span>`);
-  if (freeParking) metaPills.push('<span class="parking-mini">🅿️ Free parking</span>');
-  if (isNoCarNeeded(ev)) metaPills.push('<span class="pill pill-nocar">🚆 No car</span>');
-  if (isSchoolBreakEvent(ev)) metaPills.push('<span class="pill pill-break">🎒 School break</span>');
-  if (sensory) metaPills.push('<span class="pill pill-sensory">🧩 Sensory</span>');
+  if (crowdBadge) metaPills.push(`<span class="pill ${crowdBadge.cls}">${esc(crowdBadge.text)}</span>`);
+  if (freeParking) metaPills.push(`<span class="parking-mini">${esc(t("card.pillFreeParking"))}</span>`);
+  if (isNoCarNeeded(ev)) metaPills.push(`<span class="pill pill-nocar">${esc(t("card.pillNoCar"))}</span>`);
+  if (isSchoolBreakEvent(ev)) metaPills.push(`<span class="pill pill-break">${esc(t("card.pillSchoolBreak"))}</span>`);
+  if (sensory) metaPills.push(`<span class="pill pill-sensory">${esc(t("card.pillSensory"))}</span>`);
   const visibleMetaPills = metaPills.slice(0, 3);
   overflowPills.push(...metaPills.slice(3));
   const nearLight = findNearestLightStop(ev, 20);
   const nearLightHtml = nearLight ? `
     <div class="light-pair-box">
-      <span>🚗 <strong>Pair with Light Drive:</strong> ${esc(nearLight.stop.Display_Name)} <span class="light-pair-dist">(~${nearLight.miles.toFixed(1)} mi • ~${nearLight.mins} min)</span></span>
-      <button type="button" class="light-pair-btn" onclick="jumpToLightCluster('${jsArg(nearLight.cluster)}')">View route →</button>
+      <span>🚗 <strong>${esc(t("card.pairLightDrive"))}</strong> ${esc(nearLight.stop.Display_Name)} <span class="light-pair-dist">(~${nearLight.miles.toFixed(1)} mi • ~${nearLight.mins} min)</span></span>
+      <button type="button" class="light-pair-btn" onclick="jumpToLightCluster('${jsArg(nearLight.cluster)}')">${esc(t("card.viewRoute"))}</button>
     </div>
   ` : "";
 
@@ -2105,18 +2140,18 @@ function buildEventCardHtml(ev) {
         <div class="card-media-scrim"></div>
         <div class="media-overlay-top">
           <div class="media-overlay-left">
-            <span class="price-badge ${priceBadge.cls}">${priceBadge.text}</span>
-            ${!(liveBadge && statusInfo.label === "Opening soon") ? `<span class="pill ${statusInfo.cls}">${esc(statusInfo.label)}</span>` : ''}
+            <span class="price-badge ${priceBadge.cls}">${esc(priceBadge.text)}</span>
+            ${!(liveBadge && statusInfo.code === "soon") ? `<span class="pill ${statusInfo.cls}">${esc(statusInfo.label)}</span>` : ''}
           </div>
           <div class="media-overlay-right">
-            ${distMi !== null ? `<span class="dist-badge">~${Math.round(distMi)} mi</span>` : ''}
+            ${distMi !== null ? `<span class="dist-badge">${esc(t("card.distMi", { mi: Math.round(distMi) }))}</span>` : ''}
           </div>
         </div>
         <div class="media-overlay-bottom">
           <div class="media-overlay-left">
             ${visibleMediaPills.join("")}
           </div>
-          ${validPhoto ? '<span class="zoom-hint">🔍 Tap photo</span>' : ''}
+          ${validPhoto ? `<span class="zoom-hint">${esc(t("card.zoomHint"))}</span>` : ''}
         </div>
       </div>
       </${validPhoto ? 'button' : 'div'}>
@@ -2127,42 +2162,42 @@ function buildEventCardHtml(ev) {
         ${statusNoticeHtml}
 
         <div class="price-hours-box">
-          <div class="ph-line"><strong>Price:</strong> <span>${esc(ev.Admission_Cost)}</span></div>
-          <div class="ph-line"><strong>Hours / Best:</strong> <span>${esc(ev.Best_Time)}</span></div>
+          <div class="ph-line"><strong>${esc(t("card.priceLabel"))}</strong> <span>${esc(ev.Admission_Cost)}</span></div>
+          <div class="ph-line"><strong>${esc(t("card.hoursBestLabel"))}</strong> <span>${esc(ev.Best_Time)}</span></div>
         </div>
 
         <details class="insider-drawer">
-          <summary><span>🅿️ Parking, directions &amp; tips</span><span>▾</span></summary>
+          <summary><span>${esc(t("card.drawerSummary"))}</span><span>▾</span></summary>
           <div class="drawer-body">
             ${overflowPills.length ? `<div class="extra-tags-line">${overflowPills.join("")}</div>` : ''}
-            <div><strong>Parking:</strong> ${esc(ev.Parking_Details)}</div>
-            <div><strong>Tip:</strong> ${esc(ev.Insider_Tip)}</div>
-            <div class="treat-line"><strong>☕ Cocoa &amp; Treat nearby:</strong> ${esc(treatSpot)}</div>
-            ${giveBackNote ? `<div class="giveback-line"><strong>🎁 Community Give-Back:</strong> ${esc(giveBackNote)}</div>` : ''}
+            <div><strong>${esc(t("card.parkingLabel"))}</strong> ${esc(ev.Parking_Details)}</div>
+            <div><strong>${esc(t("card.tipLabel"))}</strong> ${esc(ev.Insider_Tip)}</div>
+            <div class="treat-line"><strong>${esc(t("card.treatLabel"))}</strong> ${esc(treatSpot)}</div>
+            ${giveBackNote ? `<div class="giveback-line"><strong>${esc(t("card.giveBackLabel"))}</strong> ${esc(giveBackNote)}</div>` : ''}
             ${nearLightHtml}
             <div class="ride-links">
-              <a class="ride-chip" href="${mapsDirUrl}" target="_blank" rel="noopener">🗺️ Directions ↗</a>
+              <a class="ride-chip" href="${mapsDirUrl}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
               <a class="ride-chip" href="${uberUrl}" target="_blank" rel="noopener">🚗 Uber ↗</a>
               <a class="ride-chip" href="${lyftUrl}" target="_blank" rel="noopener">🚘 Lyft ↗</a>
             </div>
           </div>
         </details>
 
-        <div class="card-vibe-row" aria-label="Preview real videos on social media">
-          <span class="card-vibe-label">👀 Vibe check:</span>
+        <div class="card-vibe-row" aria-label="${esc(t("card.vibeCheckAria"))}">
+          <span class="card-vibe-label">${esc(t("card.vibeCheck"))}</span>
           <a class="vibe-pill-btn tiktok" href="${tiktokUrl}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
           <a class="vibe-pill-btn ig" href="${igUrl}" target="_blank" rel="noopener">📸 IG Reels ↗</a>
         </div>
 
         <div class="card-actions">
           <button class="btn btn-save ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">
-            ${isSaved ? '✓ Saved' : '+ Save'}
+            ${esc(isSaved ? t("card.saved") : t("card.save"))}
           </button>
-          <button class="btn btn-link" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="Add to calendar" title="Add to Calendar">📅 Cal</button>
-          <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="Share event" title="Share event">
+          <button class="btn btn-link" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="${esc(t("card.addToCalAria"))}" title="${esc(t("card.addToCalAria"))}">${esc(t("card.calShort"))}</button>
+          <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="${esc(t("card.shareAria"))}" title="${esc(t("card.shareAria"))}">
             <svg class="share-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           </button>
-          <a class="btn btn-link" href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener">Info ↗</a>
+          <a class="btn btn-link" href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener">${esc(t("card.info"))}</a>
         </div>
       </div>
     </article>
@@ -2185,48 +2220,51 @@ function showAllEvents() {
   renderEvents(true);
 }
 
-const CAT_LABELS = {
-  PARADES: "🎺 Parades",
-  FAITH: "✝️ Faith & Nativity",
-  CONCERTS: "🎵 Concerts",
-  SANTA: "🎅 Santa",
-  SNOW: "❄️ Snow",
-  FRIENDS: "👯 With friends",
-  PICS: "📸 Pics",
-  DATE: "💕 Date night",
-  SENSORY: "🧩 Sensory",
-  ADVENTHEALTH: "💙 AdventHealth"
-};
+function getCatLabel(vibe) {
+  const map = {
+    PARADES: `🎺 ${t("filters.parades")}`,
+    FAITH: `✝️ ${t("filters.faith")}`,
+    CONCERTS: `🎵 ${t("filters.concerts")}`,
+    SANTA: `🎅 ${t("filters.santa")}`,
+    SNOW: `❄️ ${t("filters.snow")}`,
+    FRIENDS: `👯 ${t("filters.friends")}`,
+    PICS: `📸 ${t("filters.pics")}`,
+    DATE: `💕 ${t("filters.date")}`,
+    SENSORY: `🧩 ${t("filters.sensory")}`,
+    ADVENTHEALTH: `💙 ${t("filters.adventhealth")}`
+  };
+  return map[vibe] || "";
+}
 
 function renderActiveFiltersStrip(q, zone) {
   const strip = document.getElementById("activeFiltersStrip");
   if (!strip) return;
   const pills = [];
-  if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 Tonight <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.weekend) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('weekend')">🗓️ This Weekend <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 ${esc(t("filters.tonight"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.weekend) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('weekend')">🗓️ ${esc(t("filters.weekend"))} <span aria-hidden="true">×</span></button>`);
   if (selectedDate) pills.push(`<button class="af-pill" onclick="onDateFilterChange('')">📅 ${esc(formatShortDateLabel(selectedDate))} <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.free) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('free')">💸 Free <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.treats) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('treats')">🍪 Free treats <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 School break <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 Under $15 <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 Open late <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 No car <span aria-hidden="true">×</span></button>`);
-  if (nearMeActive) pills.push(`<button class="af-pill" onclick="toggleNearMe()">📍 ${esc(userAreaLabel || 'Near me')} <span aria-hidden="true">×</span></button>`);
-  if (filterFlags.indoor) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('indoor')">☔ Rainy day <span aria-hidden="true">×</span></button>`);
-  if (activeVibe !== "ALL" && CAT_LABELS[activeVibe]) {
-    pills.push(`<button class="af-pill" onclick="setVibe('ALL')">${CAT_LABELS[activeVibe]} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.free) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('free')">💸 ${esc(t("filters.free"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.treats) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('treats')">🍪 ${esc(t("filters.treats"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 ${esc(t("filters.schoolbreak"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 ${esc(t("filters.under15"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 ${esc(t("filters.late"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 ${esc(t("filters.nocar"))} <span aria-hidden="true">×</span></button>`);
+  if (nearMeActive) pills.push(`<button class="af-pill" onclick="toggleNearMe()">📍 ${esc(userAreaLabel || t("filters.nearMe"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.indoor) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('indoor')">☔ ${esc(t("filters.indoor"))} <span aria-hidden="true">×</span></button>`);
+  if (activeVibe !== "ALL" && getCatLabel(activeVibe)) {
+    pills.push(`<button class="af-pill" onclick="setVibe('ALL')">${esc(getCatLabel(activeVibe))} <span aria-hidden="true">×</span></button>`);
   }
   if (zone !== "ALL") {
-    pills.push(`<button class="af-pill" onclick="document.getElementById('zoneFilter').value='ALL'; renderEvents();">🚗 ${esc(zone)} mins <span aria-hidden="true">×</span></button>`);
+    pills.push(`<button class="af-pill" onclick="document.getElementById('zoneFilter').value='ALL'; renderEvents();">🚗 ${esc(t("filters.minsRange", { zone }))} <span aria-hidden="true">×</span></button>`);
   }
   if (q) {
     pills.push(`<button class="af-pill" onclick="document.getElementById('searchInput').value=''; syncFiltersToUrl(); renderEvents();">🔍 "${esc(q)}" <span aria-hidden="true">×</span></button>`);
   }
   if (showPast) {
-    pills.push(`<button class="af-pill" onclick="toggleShowPast()">Including past <span aria-hidden="true">×</span></button>`);
+    pills.push(`<button class="af-pill" onclick="toggleShowPast()">${esc(t("filters.includingPast"))} <span aria-hidden="true">×</span></button>`);
   }
   if (showCanceled) {
-    pills.push(`<button class="af-pill" onclick="toggleShowCanceled()">Including canceled <span aria-hidden="true">×</span></button>`);
+    pills.push(`<button class="af-pill" onclick="toggleShowCanceled()">${esc(t("filters.includingCanceled"))} <span aria-hidden="true">×</span></button>`);
   }
 
   if (!pills.length) {
@@ -2235,7 +2273,7 @@ function renderActiveFiltersStrip(q, zone) {
     return;
   }
   strip.classList.remove("hidden");
-  strip.innerHTML = `<span class="af-label">Showing:</span>${pills.join("")}<button class="af-clear" onclick="clearAllFilters()">Clear all</button>`;
+  strip.innerHTML = `<span class="af-label">${esc(t("explore.showingPrefix"))}</span>${pills.join("")}<button class="af-clear" onclick="clearAllFilters()">${esc(t("explore.clearAll"))}</button>`;
 }
 
 function renderEvents(preserveLimit = false) {
@@ -2286,56 +2324,56 @@ function renderEvents(preserveLimit = false) {
   });
 
   const freeCount = filtered.filter(e => (e.Price_Tier || "").toLowerCase() === "free").length;
-  const noun = filtered.length === 1 ? "event" : "events";
-  document.getElementById("resultCount").textContent = `${filtered.length} ${noun} shown`;
-  document.getElementById("freeCounter").textContent = `${freeCount} free`;
+  const noun = filtered.length === 1 ? t("explore.eventSingular") : t("explore.eventPlural");
+  document.getElementById("resultCount").textContent = t("explore.resultsShown", { count: filtered.length, noun });
+  document.getElementById("freeCounter").textContent = t("explore.freeCount", { count: freeCount });
   const canceledNoteEl = document.getElementById("canceledHiddenNote");
   if (canceledNoteEl) {
     if (!showCanceled && hiddenCanceledCount > 0) {
       canceledNoteEl.classList.remove("hidden");
-      canceledNoteEl.innerHTML = `• ${hiddenCanceledCount} canceled hidden (<button type="button" class="canceled-reveal-btn" onclick="toggleShowCanceled()">Show</button>)`;
+      canceledNoteEl.innerHTML = t("explore.canceledHidden", { count: hiddenCanceledCount });
     } else {
       canceledNoteEl.classList.add("hidden");
       canceledNoteEl.innerHTML = "";
     }
   }
   const applyBtn = document.getElementById("filtersApplyBtn");
-  if (applyBtn) applyBtn.textContent = `Show ${filtered.length} ${noun}`;
+  if (applyBtn) applyBtn.textContent = t("filters.showCountEvents", { count: filtered.length, noun });
   const filtersEl = document.getElementById("filtersModal");
   if (filtersEl && filtersEl.classList.contains("open")) updateFilterSheetCounts();
 
   const activeToggleCount = ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0) + (selectedDate ? 1 : 0);
   const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
   document.getElementById("mainFeedHeading").textContent =
-    stacked ? "Matching events" :
-    selectedDate ? `📅 Events on ${formatShortDateLabel(selectedDate)}` :
-    filterFlags.weekend ? "🗓️ Happening this weekend" :
-    activeVibe === "ADVENTHEALTH" ? "💙 AdventHealth-Sponsored Holiday Events" :
-    activeVibe === "SANTA" ? "🎅 Photos with Santa" :
-    activeVibe === "PARADES" ? "🎺 Holiday Parades & Boat Parades" :
-    activeVibe === "FAITH" ? "✝️ Faith, Church & Nativity Events" :
-    activeVibe === "CONCERTS" ? "🎵 Christmas Concerts" :
-    activeVibe === "SENSORY" ? "🧩 Sensory-Friendly Holiday Events" :
-    activeVibe === "FRIENDS" ? "👯 Squad & Friends Hangouts" :
-    activeVibe === "SNOW" ? "❄️ Snow & Winter Fun" :
-    filterFlags.tonight ? "🌙 Happening tonight" :
-    filterFlags.free ? "💸 Free Holiday Events" :
-    filterFlags.treats ? "🍪 Free Treats, Cocoa & Food Events" :
-    filterFlags.schoolbreak ? "🎒 School Break Picks (Dec 19 – Jan 5)" :
-    filterFlags.under15 ? "💵 Budget Picks (Under $15)" :
-    filterFlags.late ? "🌃 Open Late (9 PM+)" :
-    filterFlags.nocar ? "🚆 No Car Needed (Transit & Walkable)" :
-    filterFlags.indoor ? "☔ Indoor & Rainy-Day Picks" :
-    hasActiveFilter ? "Matching events" : "All seasonal & upcoming events";
+    stacked ? t("explore.headingMatching") :
+    selectedDate ? t("explore.headingOnDate", { date: formatShortDateLabel(selectedDate) }) :
+    filterFlags.weekend ? t("explore.headingWeekend") :
+    activeVibe === "ADVENTHEALTH" ? t("explore.headingAdventHealth") :
+    activeVibe === "SANTA" ? t("explore.headingSanta") :
+    activeVibe === "PARADES" ? t("explore.headingParades") :
+    activeVibe === "FAITH" ? t("explore.headingFaith") :
+    activeVibe === "CONCERTS" ? t("explore.headingConcerts") :
+    activeVibe === "SENSORY" ? t("explore.headingSensory") :
+    activeVibe === "FRIENDS" ? t("explore.headingFriends") :
+    activeVibe === "SNOW" ? t("explore.headingSnow") :
+    filterFlags.tonight ? t("explore.headingTonight") :
+    filterFlags.free ? t("explore.headingFree") :
+    filterFlags.treats ? t("explore.headingTreats") :
+    filterFlags.schoolbreak ? t("explore.headingSchoolBreak") :
+    filterFlags.under15 ? t("explore.headingUnder15") :
+    filterFlags.late ? t("explore.headingLate") :
+    filterFlags.nocar ? t("explore.headingNoCar") :
+    filterFlags.indoor ? t("explore.headingIndoor") :
+    hasActiveFilter ? t("explore.headingMatching") : t("explore.headingDefault");
 
   const grid = document.getElementById("eventsGrid");
   const loadMore = document.getElementById("loadMoreWrap");
   if (!filtered.length) {
     grid.innerHTML = `
       <div style="grid-column:1/-1; text-align:center; padding:32px 16px; background:var(--surface); border:1px solid var(--border); border-radius:18px;">
-        <p style="font-weight:700; margin-bottom:6px;">No events match those filters</p>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Reset your search and filters to see everything happening in Central Florida.</p>
-        <button class="btn btn-gold" onclick="clearAllFilters()">Clear all filters</button>
+        <p style="font-weight:700; margin-bottom:6px;">${esc(t("explore.emptyTitle"))}</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${esc(t("explore.emptyDesc"))}</p>
+        <button class="btn btn-gold" onclick="clearAllFilters()">${esc(t("explore.emptyClearBtn"))}</button>
       </div>`;
     if (loadMore) { loadMore.classList.add("hidden"); loadMore.innerHTML = ""; }
     if (eventsViewMode === "map") renderEventsMap([]);
@@ -2377,10 +2415,10 @@ function renderEvents(preserveLimit = false) {
       const nextBatch = Math.min(EVENTS_PAGE_SIZE, remaining);
       loadMore.classList.remove("hidden");
       loadMore.innerHTML = `
-        <span class="load-more-meta">Showing ${slice.length} of ${filtered.length} ${noun}</span>
+        <span class="load-more-meta">${esc(t("explore.showingOf", { shown: slice.length, total: filtered.length, noun }))}</span>
         <div class="load-more-actions">
-          <button type="button" class="btn btn-gold" onclick="showMoreEvents()">Show ${nextBatch} more</button>
-          <button type="button" class="btn btn-link" onclick="showAllEvents()">Show all (${filtered.length})</button>
+          <button type="button" class="btn btn-gold" onclick="showMoreEvents()">${esc(t("explore.showMore", { count: nextBatch }))}</button>
+          <button type="button" class="btn btn-link" onclick="showAllEvents()">${esc(t("explore.showAll", { count: filtered.length }))}</button>
         </div>
       `;
     } else {
@@ -2415,29 +2453,29 @@ function surpriseMe(keepOpen = false) {
   };
 
   let pool = upcoming;
-  let title = "🎲 Vibe Spinner";
+  let title = t("modals.surprise.title");
   let tagText = "";
 
   if (activeSpinMode === "SQUAD") {
     pool = preferIndoor(upcoming.filter(isWithFriendsEvent));
-    title = "👯 Squad Night Pick";
-    tagText = "SQUAD VIBE";
+    title = t("modals.surprise.pickSquad");
+    tagText = t("modals.surprise.tagSquad");
   } else if (activeSpinMode === "DATE") {
     pool = preferIndoor(upcoming.filter(e => `${e.Audience_Vibe} ${e.Title} ${e.Category}`.toLowerCase().includes("date night")));
-    title = "💕 Cute Date Pick";
-    tagText = "DATE NIGHT";
+    title = t("modals.surprise.pickDate");
+    tagText = t("modals.surprise.tagDate");
   } else if (activeSpinMode === "BROKE") {
     pool = preferIndoor(upcoming.filter(isFree));
-    title = "💸 Broke & Free Pick";
+    title = t("modals.surprise.pickBroke");
     tagText = "";
   } else if (activeSpinMode === "LATE") {
     pool = preferIndoor(upcoming.filter(isOpenLate));
-    title = "🌃 Open Late Pick";
-    tagText = "OPEN LATE (9 PM+)";
+    title = t("modals.surprise.pickLate");
+    tagText = t("modals.surprise.tagLate");
   } else {
     pool = preferIndoor(upcoming.filter(e => isFree(e) && isHappeningTonight(e)));
-    title = wetNight ? "☔ Tonight's Free Rainy-Day Pick" : "🎲 Tonight's Surprise Pick";
-    tagText = "TONIGHT";
+    title = wetNight ? t("modals.surprise.pickRainy") : t("modals.surprise.pickTonight");
+    tagText = t("modals.surprise.tagTonight");
     if (!pool.length) {
       pool = preferIndoor(upcoming.filter(isFree));
       tagText = "";
@@ -2449,7 +2487,7 @@ function surpriseMe(keepOpen = false) {
     tagText = "";
   }
   if (!pool.length) {
-    showToast("No upcoming events to pick from right now.");
+    showToast(t("toasts.noUpcomingToPick"));
     return;
   }
 
@@ -2470,26 +2508,26 @@ function surpriseMe(keepOpen = false) {
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
           <span class="price-badge ${priceBadge.cls}">${esc(priceBadge.text)}</span>
           ${tagText ? `<span class="pill pill-season">${esc(tagText)}</span>` : ''}
-          ${isOpenLate(pick) ? '<span class="pill pill-late">🌃 Open late</span>' : ''}
-          ${isNoCarNeeded(pick) ? '<span class="pill pill-nocar">🚆 No car</span>' : ''}
+          ${isOpenLate(pick) ? `<span class="pill pill-late">${esc(t("card.pillOpenLate"))}</span>` : ''}
+          ${isNoCarNeeded(pick) ? `<span class="pill pill-nocar">${esc(t("card.pillNoCar"))}</span>` : ''}
         </div>
         <h4 style="font-family:'Fraunces',serif; font-size:1.3rem; margin-bottom:4px;">${esc(pick.Title)}</h4>
         <div style="font-size:0.84rem; color:var(--pine); font-weight:700; margin-bottom:8px;">📍 ${esc(pick.City)} • ${esc(formatFriendlyDateRange(pick.Start_Date, pick.End_Date))}</div>
         <div style="font-size:0.83rem; background:var(--surface-soft); padding:10px 12px; border-radius:12px; margin-bottom:10px; display:grid; gap:4px;">
-          <div><strong>Price:</strong> ${esc(pick.Admission_Cost)}</div>
-          <div><strong>Hours / Best:</strong> ${esc(pick.Best_Time)}</div>
-          <div><strong>Parking:</strong> ${esc(pick.Parking_Details)}</div>
-          <div style="color:var(--amber-text);"><strong>Tip:</strong> ${esc(pick.Insider_Tip)}</div>
+          <div><strong>${esc(t("card.priceLabel"))}</strong> ${esc(pick.Admission_Cost)}</div>
+          <div><strong>${esc(t("card.hoursBestLabel"))}</strong> ${esc(pick.Best_Time)}</div>
+          <div><strong>${esc(t("card.parkingLabel"))}</strong> ${esc(pick.Parking_Details)}</div>
+          <div style="color:var(--amber-text);"><strong>${esc(t("card.tipLabel"))}</strong> ${esc(pick.Insider_Tip)}</div>
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         ${isSaved
-          ? `<button class="btn btn-save saved" onclick="closeModal('surpriseModal')">✓ Already in Lineup</button>`
-          : `<button class="btn btn-save" onclick="toggleSave('${jsArg(pick.ID)}', this); closeModal('surpriseModal');">+ Save</button>`}
+          ? `<button class="btn btn-save saved" onclick="closeModal('surpriseModal')">${esc(t("modals.surprise.alreadyInLineup"))}</button>`
+          : `<button class="btn btn-save" onclick="toggleSave('${jsArg(pick.ID)}', this); closeModal('surpriseModal');">${esc(t("card.save"))}</button>`}
         <a class="vibe-pill-btn tiktok" href="https://www.tiktok.com/search?q=${vibeSearchQuery}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
         <a class="vibe-pill-btn ig" href="https://www.instagram.com/explore/search/keyword/?q=${vibeSearchQuery}" target="_blank" rel="noopener">📸 IG ↗</a>
-        <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">🗺️ Go ↗</a>
-        <button class="btn btn-gold" onclick="surpriseMe(true)">🎲 Spin Again</button>
+        <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">${esc(t("plan.go"))}</a>
+        <button class="btn btn-gold" onclick="surpriseMe(true)">${esc(t("modals.surprise.spinAgain"))}</button>
       </div>
     </div>
   `;
@@ -2575,7 +2613,7 @@ function toggleStamp(routeId, clusterName, btnEl = null) {
   const afterComplete = getCompletedClusters().includes(clusterName);
   if (!beforeComplete && afterComplete) {
     fireConfetti(null, null, 56);
-    showToast(`🏆 Route Complete: ${clusterName}! Badge unlocked for your Story Card.`);
+    showToast(t("toasts.routeComplete", { cluster: clusterName }));
   } else if (!already) {
     fireConfetti(cx, cy, 22);
   }
@@ -2620,7 +2658,7 @@ function toggleFavLight(routeId) {
   triggerHaptic(12);
   renderLights();
   if (lightsViewMode === "map") renderLightsMap();
-  if (!already) showToast("⭐ Saved to favorite displays for next year!");
+  if (!already) showToast(t("toasts.savedFavoriteLight"));
 }
 
 function getFilteredLights() {
@@ -2643,17 +2681,18 @@ function renderLightsSummary() {
 
   const favBtn = document.getElementById("toggle-FAVLIGHTS");
   if (favBtn) {
-    favBtn.innerHTML = `<span aria-hidden="true">⭐</span> Favorites${favCount ? ` (${favCount})` : ""}`;
+    favBtn.innerHTML = `<span aria-hidden="true">⭐</span> ${esc(t("lights.favorites"))}${favCount ? ` (${favCount})` : ""}`;
   }
 
+  const favNoun = favCount === 1 ? t("lights.favoriteSingular") : t("lights.favoritePlural");
   banner.innerHTML = `
     <div class="lights-summary-top">
       <div class="lights-summary-stats">
-        <span>🎄 <span class="stat-accent">${totalStamped}/${totalStops}</span> displays stamped</span>
-        <span>🏆 <span class="stat-accent">${completedRoutes}/${totalRoutes}</span> routes complete</span>
-        <span>⭐ <span class="stat-accent">${favCount}</span> favorite${favCount === 1 ? "" : "s"}</span>
+        <span>🎄 <span class="stat-accent">${totalStamped}/${totalStops}</span> ${esc(t("lights.displaysStamped"))}</span>
+        <span>🏆 <span class="stat-accent">${completedRoutes}/${totalRoutes}</span> ${esc(t("lights.routesComplete"))}</span>
+        <span>⭐ <span class="stat-accent">${favCount}</span> ${esc(favNoun)}</span>
       </div>
-      <span style="font-size:0.76rem; font-weight:800; color:var(--amber-text);">${pct}% season progress</span>
+      <span style="font-size:0.76rem; font-weight:800; color:var(--amber-text);">${esc(t("lights.seasonProgress", { pct }))}</span>
     </div>
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
   `;
@@ -2754,9 +2793,9 @@ function renderLights() {
   if (!filtered.length) {
     container.innerHTML = `
       <div class="route-card" style="text-align:center; padding:28px 16px;">
-        <p style="font-weight:700; margin-bottom:6px;">${favLightsOnlyActive ? "No favorite displays starred yet" : "No displays match those filters"}</p>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${favLightsOnlyActive ? "Tap the ☆ star on any house you love to save it for next year's route." : "Turn off the active filter to view all neighborhood light routes."}</p>
-        <button class="btn btn-gold" onclick="if(fmOnlyActive) toggleFmOnly(); if(favLightsOnlyActive) toggleFavLightsOnly();">Show all displays</button>
+        <p style="font-weight:700; margin-bottom:6px;">${esc(favLightsOnlyActive ? t("lights.emptyFavTitle") : t("lights.emptyFilterTitle"))}</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${esc(favLightsOnlyActive ? t("lights.emptyFavDesc") : t("lights.emptyFilterDesc"))}</p>
+        <button class="btn btn-gold" onclick="if(fmOnlyActive) toggleFmOnly(); if(favLightsOnlyActive) toggleFavLightsOnly();">${esc(t("lights.showAllDisplays"))}</button>
       </div>`;
     return;
   }
@@ -2772,14 +2811,15 @@ function renderLights() {
     const stops = sortStops(unsortedStops);
     const legs = buildClusterRouteLegs(stops);
     const routeButtons = legs.length === 1
-      ? `<a class="btn btn-route" href="${esc(legs[0].url)}" target="_blank" rel="noopener">🗺️ Start ${stops.length}-Stop Route ↗</a>`
-      : legs.map((leg, i) => `<a class="btn btn-route" href="${esc(leg.url)}" target="_blank" rel="noopener">🗺️ ${i === 0 ? "Start" : "Then"} stops ${leg.from}–${leg.to} ↗</a>`).join("");
+      ? `<a class="btn btn-route" href="${esc(legs[0].url)}" target="_blank" rel="noopener">${esc(t("lights.startRoute", { count: stops.length }))}</a>`
+      : legs.map((leg, i) => `<a class="btn btn-route" href="${esc(leg.url)}" target="_blank" rel="noopener">${esc(i === 0 ? t("lights.legStart", { from: leg.from, to: leg.to }) : t("lights.legThen", { from: leg.from, to: leg.to }))}</a>`).join("");
     const visitedCount = stops.filter(s => stampedStops.includes(s.Route_ID)).length;
     const pct = stops.length ? Math.round((visitedCount / stops.length) * 100) : 0;
     const isComplete = stops.length > 0 && visitedCount === stops.length;
     const fmCount = stops.filter(isFmSyncedLight).length;
     const clusterPhoto = (stops.find(s => safePhotoUrl(s.Photo_URL)) || {}).Photo_URL || "";
     const safeClusterPhoto = safePhotoUrl(clusterPhoto);
+    const stopNoun = stops.length === 1 ? t("lights.stopSingular") : t("lights.stopPlural");
 
     const nextStopIdx = stops.findIndex(s => !stampedStops.includes(s.Route_ID));
     const nextStop = nextStopIdx >= 0 ? stops[nextStopIdx] : null;
@@ -2787,7 +2827,7 @@ function renderLights() {
       ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routableAddress(nextStop.Street_Address) || nextStop.Display_Name)}&travelmode=driving`
       : "";
     const nextStopBtn = nextStop
-      ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="Navigate to ${esc(nextStop.Display_Name)}">🧭 Next Stop (#${nextStopIdx + 1}) ↗</a>`
+      ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="${esc(t("lights.nextStopTitle", { name: nextStop.Display_Name }))}">${esc(t("lights.nextStop", { n: nextStopIdx + 1 }))}</a>`
       : "";
 
     const stopsHtml = stops.map((s, idx) => {
@@ -2805,13 +2845,13 @@ function renderLights() {
             <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
           </div>
           <div class="stop-actions" style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="fav-light-btn ${fav ? 'favorited' : ''}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from favorites' : 'Star favorite display'}" title="${fav ? 'Remove favorite' : 'Favorite for next year'}" onclick="toggleFavLight('${jsArg(s.Route_ID)}')">
+            <button type="button" class="fav-light-btn ${fav ? 'favorited' : ''}" aria-pressed="${fav}" aria-label="${esc(fav ? t("lights.favRemoveAria") : t("lights.favAddAria"))}" title="${esc(fav ? t("lights.favRemoveTitle") : t("lights.favAddTitle"))}" onclick="toggleFavLight('${jsArg(s.Route_ID)}')">
               ${fav ? '★' : '☆'}
             </button>
             <button class="stamp-btn ${stamped ? 'stamped' : ''}" aria-pressed="${stamped}" onclick="toggleStamp('${jsArg(s.Route_ID)}', '${jsArg(cluster)}', this)">
-              ${stamped ? '✓ I was here 🎄' : 'Stamp visit'}
+              ${esc(stamped ? t("lights.stamped") : t("lights.stampVisit"))}
             </button>
-            <a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''))}" target="_blank" rel="noopener">Map ↗</a>
+            <a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''))}" target="_blank" rel="noopener">${esc(t("lights.mapLink"))}</a>
           </div>
         </div>
       `;
@@ -2826,8 +2866,8 @@ function renderLights() {
             <div class="route-hero-content">
               <div class="route-title">${esc(cluster)} ${isComplete ? '🏆' : ''}</div>
               <div class="route-hero-badges">
-                <span class="route-hero-pill">${stops.length} stop${stops.length === 1 ? '' : 's'}</span>
-                ${fmCount > 0 ? `<span class="route-hero-pill fm">📻 ${fmCount} FM synced</span>` : ''}
+                <span class="route-hero-pill">${stops.length} ${esc(stopNoun)}</span>
+                ${fmCount > 0 ? `<span class="route-hero-pill fm">${esc(t("lights.fmCountBadge", { count: fmCount }))}</span>` : ''}
               </div>
             </div>
           </div>
@@ -2835,7 +2875,7 @@ function renderLights() {
             <div class="route-action-bar">${nextStopBtn}${routeButtons}</div>
             <div class="progress-wrap">
               <div class="progress-meta">
-                <span>${isComplete ? '🏆 Route Complete!' : `${visitedCount}/${stops.length} stops visited 🎄`}</span>
+                <span>${esc(isComplete ? t("lights.routeComplete") : t("lights.stopsVisited", { visited: visitedCount, total: stops.length }))}</span>
                 <span>${pct}%</span>
               </div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
@@ -2851,13 +2891,13 @@ function renderLights() {
         <div class="route-head">
           <div>
             <div class="route-title">${esc(cluster)} ${isComplete ? '🏆' : ''}</div>
-            <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${stops.length} stop${stops.length === 1 ? '' : 's'} in loop</span>
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${esc(t("lights.stopsInLoop", { count: stops.length, noun: stopNoun }))}</span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">${nextStopBtn}${routeButtons}</div>
         </div>
         <div class="progress-wrap">
           <div class="progress-meta">
-            <span>${isComplete ? '🏆 Route Complete!' : `${visitedCount}/${stops.length} stops visited 🎄`}</span>
+            <span>${esc(isComplete ? t("lights.routeComplete") : t("lights.stopsVisited", { visited: visitedCount, total: stops.length }))}</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
@@ -2907,15 +2947,17 @@ function renderCuratedItinerariesGrid() {
     <div class="curated-grid">
       ${CURATED_ITINERARIES.map(plan => {
         const stops = plan.eventIds.map(id => byId.get(id)).filter(Boolean);
-        const stopNames = stops.map(s => esc(s.Title.replace(/\s*\(.*?\)\s*/g, " ").trim())).join(" → ");
+        const stopNames = stops.map(s => s.Title.replace(/\s*\(.*?\)\s*/g, " ").trim()).join(" → ");
+        const badge = t(`plan.itineraries.${plan.id}.badge`) || plan.badge;
+        const title = t(`plan.itineraries.${plan.id}.title`) || plan.title;
         return `
           <div class="curated-card">
             <div>
-              <span class="curated-badge">${esc(plan.badge)}</span>
-              <div class="curated-title">${esc(plan.title)}</div>
-              <div class="curated-stops">${stops.length} stops: ${stopNames || "Curated 2026 evening route"}</div>
+              <span class="curated-badge">${esc(badge)}</span>
+              <div class="curated-title">${esc(title)}</div>
+              <div class="curated-stops">${esc(t("plan.curatedStopsLabel", { count: stops.length, names: stopNames || t("plan.curatedFallback") }))}</div>
             </div>
-            <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('${jsArg(plan.id)}')">✨ Load Night Plan →</button>
+            <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('${jsArg(plan.id)}')">${esc(t("plan.loadNightPlan"))}</button>
           </div>
         `;
       }).join("")}
@@ -2929,7 +2971,7 @@ function loadCuratedItinerary(planId) {
   const validSet = new Set(allEvents.map(e => e.ID));
   const nextIds = plan.eventIds.filter(id => validSet.has(id));
   if (!nextIds.length) {
-    showToast("Events are still syncing — try again in a second.");
+    showToast(t("toasts.eventsStillSyncing"));
     return;
   }
   savedIds = nextIds;
@@ -2939,7 +2981,8 @@ function loadCuratedItinerary(planId) {
   updateBadges(true);
   renderEvents(true);
   renderPlan();
-  showToast(`✨ Loaded "${plan.title}" (${nextIds.length} stops)!`);
+  const title = t(`plan.itineraries.${plan.id}.title`) || plan.title;
+  showToast(t("toasts.loadedPlan", { title, count: nextIds.length }));
 }
 
 function computeLineupLegMetrics(eventsList) {
@@ -2998,16 +3041,16 @@ function optimizeLineupOrder() {
   triggerHaptic(15);
   renderPlan();
   if (savedMiles >= 0.4) {
-    showToast(`✨ Route optimized! Saves ~${savedMiles.toFixed(1)} mi of driving.`);
+    showToast(t("toasts.routeOptimized", { mi: savedMiles.toFixed(1) }));
   } else {
-    showToast("✓ Your lineup is already in efficient drive order!");
+    showToast(t("toasts.routeAlreadyOptimal"));
   }
 }
 
 function downloadLineupIcs() {
   const chosen = getSavedEvents();
   if (!chosen.length) {
-    showToast("Save at least one event to My Lineup first!");
+    showToast(t("toasts.saveOneFirst"));
     return;
   }
   const todayIso = toLocalIsoDate(new Date());
@@ -3061,7 +3104,7 @@ function downloadLineupIcs() {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(`📅 Exported ${chosen.length}-stop itinerary to .ics!`);
+  showToast(t("toasts.exportedIcs", { count: chosen.length }));
 }
 
 function getSavedEvents() {
@@ -3092,12 +3135,12 @@ function renderPlan() {
     if (routeLink) routeLink.classList.add("hidden");
     container.innerHTML = `
       <div class="route-card" style="text-align:center; padding:26px 16px;">
-        <p style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">My Lineup is empty</p>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Tap <strong>+ Save</strong> on any event in Explore, or start with one of our ready-made 2026 night plans below:</p>
-        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">Browse All Events</button>
+        <p style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">${esc(t("plan.emptyTitle"))}</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${t("plan.emptyDesc")}</p>
+        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">${esc(t("plan.browseEvents"))}</button>
         <div class="curated-section-head">
-          <h3>✨ One-Tap Local Night Plans</h3>
-          <p>Pre-built around Central Florida neighborhoods and active holiday dates.</p>
+          <h3>${esc(t("plan.curatedHead"))}</h3>
+          <p>${esc(t("plan.curatedSub"))}</p>
         </div>
         ${renderCuratedItinerariesGrid()}
       </div>`;
@@ -3119,10 +3162,10 @@ function renderPlan() {
   const metrics = computeLineupLegMetrics(chosen);
   const summaryHtml = chosen.length >= 2 ? `
     <div class="plan-route-summary">
-      <span>🎄 ${chosen.length} stops in your evening lineup</span>
+      <span>${esc(t("plan.summaryStops", { count: chosen.length }))}</span>
       <div class="plan-route-stats">
-        <span>🛣️ ~${metrics.totalMiles.toFixed(1)} mi total</span>
-        <span>⏱️ ~${metrics.totalMins} min driving</span>
+        <span>${esc(t("plan.summaryMiles", { mi: metrics.totalMiles.toFixed(1) }))}</span>
+        <span>${esc(t("plan.summaryMins", { mins: metrics.totalMins }))}</span>
       </div>
     </div>
   ` : "";
@@ -3130,27 +3173,28 @@ function renderPlan() {
   const stopsHtml = chosen.map((e, i) => {
     const mapsQuery = encodeURIComponent(`${e.Title} ${e.City} FL`);
     const reorderHtml = chosen.length > 1 ? `
-      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', -1)" aria-label="Move stop up" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
-      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', 1)" aria-label="Move stop down" title="Move down" ${i === chosen.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', -1)" aria-label="${esc(t("plan.moveUp"))}" title="${esc(t("plan.moveUp"))}" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="btn btn-link plan-reorder-btn" onclick="moveSavedEvent('${jsArg(e.ID)}', 1)" aria-label="${esc(t("plan.moveDown"))}" title="${esc(t("plan.moveDown"))}" ${i === chosen.length - 1 ? 'disabled' : ''}>↓</button>
     ` : "";
     const legHtml = (i < chosen.length - 1 && metrics.legs[i]) ? `
-      <div class="plan-leg-connector">🚗 ~${metrics.legs[i].miles.toFixed(1)} mi • ~${metrics.legs[i].mins} min drive to Stop #${i + 2}</div>
+      <div class="plan-leg-connector">${esc(t("plan.legDrive", { mi: metrics.legs[i].miles.toFixed(1), mins: metrics.legs[i].mins, n: i + 2 }))}</div>
     ` : "";
+    const badge = getPriceBadge(e);
     return `
       <div class="route-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div style="flex:1; min-width:210px;">
-          <span class="price-badge ${getPriceBadge(e).cls}" style="margin-bottom:6px; display:inline-block;">Stop #${i + 1} • ${getPriceBadge(e).text}</span>
+          <span class="price-badge ${badge.cls}" style="margin-bottom:6px; display:inline-block;">${esc(t("card.stopNum", { n: i + 1 }))} • ${esc(badge.text)}</span>
           <h3 style="font-family:'Fraunces',serif; font-size:1.12rem;">${esc(e.Title)}</h3>
           <div style="font-size:0.82rem; color:var(--pine); font-weight:700;">📍 ${esc(e.City)} • ${esc(formatFriendlyDateRange(e.Start_Date, e.End_Date))}</div>
-          <div style="font-size:0.8rem; margin-top:4px;"><strong>Price:</strong> ${esc(e.Admission_Cost)} • <strong>Hours:</strong> ${esc(e.Best_Time)}</div>
-          <div style="font-size:0.8rem; margin-top:2px; color:var(--muted);"><strong>Parking:</strong> ${esc(e.Parking_Details)}</div>
+          <div style="font-size:0.8rem; margin-top:4px;"><strong>${esc(t("card.priceLabel"))}</strong> ${esc(e.Admission_Cost)} • <strong>${esc(t("card.hoursLabel"))}</strong> ${esc(e.Best_Time)}</div>
+          <div style="font-size:0.8rem; margin-top:2px; color:var(--muted);"><strong>${esc(t("card.parkingLabel"))}</strong> ${esc(e.Parking_Details)}</div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           ${reorderHtml}
           <a class="vibe-pill-btn tiktok" href="https://www.tiktok.com/search?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">🎬 TikTok ↗</a>
           <a class="vibe-pill-btn ig" href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent((e.Title + ' ' + e.City).trim())}" target="_blank" rel="noopener">📸 IG ↗</a>
-          <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">🗺️ Go ↗</a>
-          <button class="btn btn-link" onclick="toggleSave('${jsArg(e.ID)}'); renderPlan();">Remove</button>
+          <a class="btn btn-link" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}" target="_blank" rel="noopener">${esc(t("plan.go"))}</a>
+          <button class="btn btn-link" onclick="toggleSave('${jsArg(e.ID)}'); renderPlan();">${esc(t("plan.remove"))}</button>
         </div>
       </div>
       ${legHtml}
@@ -3160,26 +3204,27 @@ function renderPlan() {
   const lastStop = chosen[chosen.length - 1];
   const [lastLat, lastLon] = getEventCoords(lastStop);
   const nearCluster = findNearestLightClusterForCoords(lastLat, lastLon, 35);
+  const fmSuffix = nearCluster && nearCluster.fmCount ? ` • ${esc(t("lights.fmCountBadge", { count: nearCluster.fmCount }))}` : "";
   const lightPairingHtml = nearCluster ? `
     <div class="lineup-light-pairing">
       ${nearCluster.photoUrl ? `<img class="lineup-light-thumb" src="${safePhotoUrl(nearCluster.photoUrl)}" alt="${esc(nearCluster.cluster)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();" />` : ""}
       <div class="lineup-light-info">
-        <div class="lineup-light-kicker">🚗 Finish the Night: Nearby Light Drive</div>
+        <div class="lineup-light-kicker">${esc(t("plan.finishNightKicker"))}</div>
         <div style="font-family:'Fraunces',serif; font-size:1.05rem; margin-bottom:2px;">${esc(nearCluster.cluster)}</div>
         <div style="font-size:0.79rem; color:var(--muted);">
-          Starts near <strong>${esc(nearCluster.leadStop.Display_Name)}</strong> (~${nearCluster.miles.toFixed(1)} mi / ~${nearCluster.mins} min from Stop #${chosen.length}) • ${nearCluster.stops.length} stops${nearCluster.fmCount ? ` • 📻 ${nearCluster.fmCount} FM synced` : ""}
+          ${t("plan.startsNear", { name: esc(nearCluster.leadStop.Display_Name), mi: nearCluster.miles.toFixed(1), mins: nearCluster.mins, stop: chosen.length, count: nearCluster.stops.length, fm: fmSuffix })}
         </div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-gold" onclick="jumpToLightCluster('${jsArg(nearCluster.cluster)}')">🎄 View Light Route</button>
-        <a class="btn btn-route" href="${esc(nearCluster.mapsUrl)}" target="_blank" rel="noopener">🗺️ Go ↗</a>
+        <button type="button" class="btn btn-gold" onclick="jumpToLightCluster('${jsArg(nearCluster.cluster)}')">${esc(t("plan.viewLightRoute"))}</button>
+        <a class="btn btn-route" href="${esc(nearCluster.mapsUrl)}" target="_blank" rel="noopener">${esc(t("plan.go"))}</a>
       </div>
     </div>
   ` : "";
 
   const curatedLauncherHtml = `
     <details class="curated-launcher">
-      <summary><span>✨ Want a fresh idea? Load a ready-made night plan</span><span>▾</span></summary>
+      <summary><span>${esc(t("plan.curatedLauncher"))}</span><span>▾</span></summary>
       ${renderCuratedItinerariesGrid()}
     </details>
   `;
@@ -3203,9 +3248,9 @@ function toggleSave(id, btnEl = null) {
     }
     fireConfetti(cx, cy, wasEmpty ? 46 : 26);
     if (wasEmpty) {
-      showToast("🎄 Saved to My Lineup! Tap Lineup below to share.");
+      showToast(t("toasts.savedFirst"));
     } else {
-      showToast(`🎄 Saved! (${savedIds.length} in My Lineup)`);
+      showToast(t("toasts.savedCount", { count: savedIds.length }));
     }
   }
   updateBadges(adding);
@@ -3218,7 +3263,7 @@ function syncSaveButtons(id, isSaved) {
     if (b.dataset.saveId !== id) return;
     b.classList.toggle("saved", isSaved);
     b.setAttribute("aria-pressed", String(isSaved));
-    b.textContent = isSaved ? "✓ Saved" : "+ Save";
+    b.textContent = isSaved ? t("card.saved") : t("card.save");
     if (isSaved) {
       b.classList.remove("just-saved");
       void b.offsetWidth;
@@ -3255,11 +3300,22 @@ function canShareStoryFile(file) {
   }
 }
 
+function buildShareUrl(params) {
+  const sp = new URLSearchParams();
+  Object.entries(params || {}).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== "") sp.set(k, String(v));
+  });
+  const lang = typeof I18N !== "undefined" ? I18N.getLanguage() : "en";
+  if (lang && lang !== "en") sp.set("lang", lang);
+  const qs = sp.toString();
+  return qs ? `${APP_URL}?${qs}` : APP_URL;
+}
+
 async function shareEvent(id) {
   const ev = allEvents.find(e => e.ID === id);
   if (!ev) return;
-  const shareUrl = `${APP_URL}?event=${encodeURIComponent(ev.ID)}`;
-  const shareText = `🎄 Check out ${ev.Title} in ${ev.City} (${formatFriendlyDateRange(ev.Start_Date, ev.End_Date)}) — ${ev.Admission_Cost}!`;
+  const shareUrl = buildShareUrl({ event: ev.ID });
+  const shareText = t("toasts.shareEventText", { title: ev.Title, city: ev.City, dates: formatFriendlyDateRange(ev.Start_Date, ev.End_Date), cost: ev.Admission_Cost });
   if (canUseNativeShare()) {
     try {
       await navigator.share({ title: ev.Title, text: shareText, url: shareUrl });
@@ -3269,68 +3325,68 @@ async function shareEvent(id) {
     }
   }
   const ok = await copyText(`${shareText} ${shareUrl}`);
-  showToast(ok ? "📤 Event link copied to share!" : "Copy the link from your browser address bar.");
+  showToast(ok ? t("toasts.eventLinkCopied") : t("toasts.copyFromAddressBar"));
 }
 
 async function shareLineupLink() {
   const chosen = getSavedEvents();
   if (!chosen.length) {
-    showToast("Save at least one event to My Lineup first!");
+    showToast(t("toasts.saveOneFirst"));
     return;
   }
-  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
-  const text = `🎄 Here's my Central Florida Holiday Lineup (${chosen.length} stops) — tap to open:`;
+  const link = buildShareUrl({ lineup: chosen.map(e => e.ID).join(",") });
+  const text = t("toasts.shareLineupText", { count: chosen.length });
   if (canUseNativeShare()) {
     try {
-      await navigator.share({ title: "My Holiday Lineup", text, url: link });
+      await navigator.share({ title: t("plan.title"), text, url: link });
       return;
     } catch (e) {
       if (e && e.name === "AbortError") return;
     }
   }
   const ok = await copyText(`${text} ${link}`);
-  showToast(ok ? "🔗 Preloaded lineup link copied! Send it to friends." : "Couldn't copy link automatically.");
+  showToast(ok ? t("toasts.lineupLinkCopied") : t("toasts.couldNotCopyLink"));
 }
 
 async function copyGroupChatPoll() {
   const chosen = getSavedEvents();
   if (!chosen.length) {
-    showToast("Save at least one event to My Lineup first!");
+    showToast(t("toasts.saveOneFirst"));
     return;
   }
   const nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"];
-  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
+  const link = buildShareUrl({ lineup: chosen.map(e => e.ID).join(",") });
   const lines = chosen.slice(0, 10).map((e, i) => {
     const badge = getPriceBadge(e).text;
     return `${nums[i] || (i + 1) + "."} ${e.Title} — ${e.City} (${formatFriendlyDateRange(e.Start_Date, e.End_Date)} • ${badge})`;
   });
-  const text = `🎄 Holiday move? React or reply to vote:\n\n${lines.join("\n")}\n\nTap to see full details & directions:\n${link}`;
+  const text = `${t("toasts.pollHeader")}\n\n${lines.join("\n")}\n\n${t("toasts.pollFooter")}\n${link}`;
   if (await copyText(text)) {
-    showToast("🗳️ Group chat poll copied! Drop it in iMessage, Snap, or Discord.");
+    showToast(t("toasts.pollCopied"));
   } else if (canUseNativeShare()) {
-    try { await navigator.share({ title: "Vote on our Holiday Lineup", text }); } catch (e) {}
+    try { await navigator.share({ title: t("plan.title"), text }); } catch (e) {}
   } else {
-    showToast("Couldn't copy automatically — try again.");
+    showToast(t("toasts.couldNotCopyRetry"));
   }
 }
 
 async function copyPlanText() {
   const chosen = getSavedEvents();
   if (!chosen.length) {
-    showToast("Save at least one event to My Lineup first!");
+    showToast(t("toasts.saveOneFirst"));
     return;
   }
-  const link = `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`;
-  const text = "🎄 My Central Florida Holiday Lineup (2026):\n\n" + chosen.map((e, i) =>
-    `${i + 1}. ${e.Title} (${e.City} • ${formatFriendlyDateRange(e.Start_Date, e.End_Date)})\n   • Price: ${e.Admission_Cost}\n   • Hours: ${e.Best_Time}\n   • Parking: ${e.Parking_Details}`
-  ).join("\n\n") + `\n\nOpen this lineup: ${link}`;
+  const link = buildShareUrl({ lineup: chosen.map(e => e.ID).join(",") });
+  const text = `${t("toasts.copyPlanHeader")}\n\n` + chosen.map((e, i) =>
+    `${i + 1}. ${e.Title} (${e.City} • ${formatFriendlyDateRange(e.Start_Date, e.End_Date)})\n   • ${t("card.priceLabel")} ${e.Admission_Cost}\n   • ${t("card.hoursLabel")} ${e.Best_Time}\n   • ${t("card.parkingLabel")} ${e.Parking_Details}`
+  ).join("\n\n") + `\n\n${t("toasts.copyPlanFooter")} ${link}`;
 
   if (await copyText(text)) {
-    showToast("📋 Lineup copied! Paste it into your group chat.");
+    showToast(t("toasts.lineupTextCopied"));
   } else if (canUseNativeShare()) {
-    try { await navigator.share({ title: "My Holiday Lineup", text }); } catch (e) {}
+    try { await navigator.share({ title: t("plan.title"), text }); } catch (e) {}
   } else {
-    showToast("Couldn't copy automatically — try again.");
+    showToast(t("toasts.couldNotCopyRetry"));
   }
 }
 
@@ -3416,8 +3472,12 @@ async function openStoryCardStudio() {
   const chosen = getSavedEvents();
   const completedRoutes = getCompletedClusters();
   if (!chosen.length && !completedRoutes.length) {
-    showToast("Save at least one event or complete a Light Drive first!");
+    showToast(t("toasts.storyNeedsStop"));
     return;
+  }
+  const titleInp = document.getElementById("storyTitleInput");
+  if (titleInp && (!titleInp.value.trim() || titleInp.dataset.autoDefault !== "0")) {
+    titleInp.value = t("modals.story.defaultHeadline");
   }
   openModal("storyModal");
   await ensureQrLib().catch(() => {});
@@ -3479,7 +3539,8 @@ async function renderStoryCardCanvas() {
   const chosen = getSavedEvents();
   const completedRoutes = getCompletedClusters();
   const th = STORY_THEMES[storyTheme] || STORY_THEMES.pine;
-  const customTitle = ((document.getElementById("storyTitleInput") && document.getElementById("storyTitleInput").value) || "My Holiday Lineup").trim() || "My Holiday Lineup";
+  const fallbackHeadline = t("modals.story.defaultHeadline");
+  const customTitle = ((document.getElementById("storyTitleInput") && document.getElementById("storyTitleInput").value) || fallbackHeadline).trim() || fallbackHeadline;
 
   const canvas = document.getElementById("storyCanvas");
   const ctx = canvas.getContext("2d");
@@ -3533,7 +3594,7 @@ async function renderStoryCardCanvas() {
     const badge = getPriceBadge(ev).text;
     ctx.fillStyle = th.meta;
     ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(`STOP #${idx + 1}  •  ${badge}  •  ${ev.City.toUpperCase()}`, 132, y + 52);
+    ctx.fillText(`${t("card.stopNum", { n: idx + 1 }).toUpperCase()}  •  ${badge}  •  ${ev.City.toUpperCase()}`, 132, y + 52);
 
     ctx.fillStyle = th.evTitle;
     ctx.font = "700 38px 'Fraunces', Georgia, serif";
@@ -3552,7 +3613,7 @@ async function renderStoryCardCanvas() {
   if (extraCount > 0) {
     ctx.fillStyle = th.kicker;
     ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(`+ ${extraCount} more stop${extraCount === 1 ? "" : "s"} in this lineup ✨`, 96, y + 36);
+    ctx.fillText(t("modals.story.canvasMoreStops", { count: extraCount }), 96, y + 36);
     y += 66;
   }
 
@@ -3563,7 +3624,7 @@ async function renderStoryCardCanvas() {
     ctx.fill();
     ctx.fillStyle = th.kicker;
     ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(`🏆 LIGHT DRIVE BADGES UNLOCKED (${completedRoutes.length})`, 132, y + 56);
+    ctx.fillText(t("modals.story.canvasBadges", { count: completedRoutes.length }), 132, y + 56);
     ctx.fillStyle = th.evTitle;
     ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
     const rLines = wrapCanvasText(ctx, completedRoutes.slice(0, 2).join(" • "), 816, 1);
@@ -3571,9 +3632,9 @@ async function renderStoryCardCanvas() {
   }
 
   // Footer + Scannable QR Code to this exact lineup
-  const shareLink = chosen.length
-    ? `${APP_URL}?lineup=${chosen.map(e => encodeURIComponent(e.ID)).join(",")}`
-    : APP_URL;
+  const shareLink = buildShareUrl(
+    chosen.length ? { lineup: chosen.map(e => e.ID).join(",") } : {}
+  );
 
   let drewQr = false;
   if (typeof window.qrcode === "function") {
@@ -3605,7 +3666,7 @@ async function renderStoryCardCanvas() {
 
   ctx.fillStyle = th.kicker;
   ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(drewQr ? "SCAN TO STEAL THIS LINEUP →" : "BUILD YOURS FREE", 96, 1742);
+  ctx.fillText(drewQr ? t("modals.story.canvasScan") : t("modals.story.canvasBuildFree"), 96, 1742);
   ctx.fillStyle = th.footer;
   ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText("orlando-lights-2026.netlify.app", 96, 1794);
@@ -3625,14 +3686,14 @@ async function renderStoryCardCanvas() {
 
   const shareBtn = document.getElementById("storyShareBtn");
   if (shareBtn) {
-    shareBtn.textContent = canShareStoryFile(lastStoryFile) ? "📤 Share Story" : "⬇️ Save Story Card";
+    shareBtn.textContent = canShareStoryFile(lastStoryFile) ? t("modals.story.shareStory") : t("modals.story.saveStory");
   }
 }
 
 async function shareStoryImage() {
   if (canShareStoryFile(lastStoryFile)) {
     try {
-      await navigator.share({ files: [lastStoryFile], title: "My Orlando Holiday Lineup" });
+      await navigator.share({ files: [lastStoryFile], title: t("modals.story.defaultHeadline") });
       return;
     } catch (e) {
       if (e && e.name === "AbortError") return;
@@ -3641,7 +3702,7 @@ async function shareStoryImage() {
   const a = document.getElementById("storyDownloadLink");
   if (a && lastStoryDataUrl) {
     a.click();
-    showToast("🖼️ Story Card saved! Press & hold image on mobile if needed.");
+    showToast(t("toasts.storySaved"));
   }
 }
 
@@ -3655,7 +3716,7 @@ function clearSaved() {
   renderEvents();
   renderPlan();
   const el = document.getElementById("toast");
-  el.innerHTML = 'My Lineup cleared. <button class="toast-undo-btn" onclick="undoClearSaved()">Undo</button>';
+  el.innerHTML = t("toasts.lineupCleared");
   el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), 5000);
@@ -3668,7 +3729,7 @@ function undoClearSaved() {
   updateBadges();
   renderEvents();
   renderPlan();
-  showToast("🎄 Lineup restored!");
+  showToast(t("toasts.lineupRestored"));
 }
 
 let modalScrollY = 0;
@@ -3842,9 +3903,9 @@ function openCommunityModal(mode = "display", triggerEl = null) {
     statusEl.innerHTML = "";
   }
   if (titleEl && mode === "update" && !titleEl.value) {
-    titleEl.placeholder = "e.g., Sanford Parade or Cross Christmas";
+    titleEl.placeholder = t("modals.community.titlePhUpdate");
   } else if (titleEl) {
-    titleEl.placeholder = mode === "event" ? "e.g., Winter Garden Tree Lighting" : "e.g., Smith Family Pixel Light Show";
+    titleEl.placeholder = mode === "event" ? t("modals.community.titlePhEvent") : t("modals.community.titlePhDisplay");
   }
   openModal("communityModal", triggerEl);
 }
@@ -3852,7 +3913,7 @@ function openCommunityModal(mode = "display", triggerEl = null) {
 async function copyCommunityFallback() {
   if (!lastCommunitySummary) return;
   const ok = await copyText(lastCommunitySummary);
-  showToast(ok ? "📋 Details copied!" : "Select and copy from the form fields.");
+  showToast(ok ? t("toasts.detailsCopied") : t("toasts.copyManually"));
 }
 
 async function submitCommunityForm(e) {
@@ -3865,7 +3926,7 @@ async function submitCommunityForm(e) {
   const title = (document.getElementById("commTitle").value || "").trim();
   const location = (document.getElementById("commLocation").value || "").trim();
   if (!title || !location) {
-    showToast("Please enter both a name and a street/city location.");
+    showToast(t("toasts.communityRequired"));
     return;
   }
 
@@ -3884,7 +3945,7 @@ async function submitCommunityForm(e) {
   const body = new URLSearchParams(new FormData(form)).toString();
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
+    submitBtn.textContent = t("modals.community.sending");
   }
 
   try {
@@ -3896,20 +3957,20 @@ async function submitCommunityForm(e) {
     if (res.ok) {
       form.reset();
       statusEl.className = "form-status-box status-ok";
-      statusEl.innerHTML = "✅ <strong>Thanks!</strong> Your tip is in our curator queue and will be verified before publishing to the live map.";
-      showToast("✅ Submission received! Thank you for helping Central Florida.");
+      statusEl.innerHTML = t("modals.community.statusThanks");
+      showToast(t("toasts.communitySuccess"));
     } else {
       throw new Error(`HTTP ${res.status}`);
     }
   } catch (err) {
     statusEl.className = "form-status-box status-info";
     statusEl.innerHTML = isNetlifyHost()
-      ? `Couldn't send automatically right now. <button type="button" class="canceled-reveal-btn" onclick="copyCommunityFallback()">📋 Copy your note</button> so nothing is lost.`
-      : `Preview mode (local server): Netlify Forms activates automatically when deployed. <button type="button" class="canceled-reveal-btn" onclick="copyCommunityFallback()">📋 Copy submission text</button>`;
+      ? t("modals.community.statusNetFail")
+      : t("modals.community.statusLocal");
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Tip";
+      submitBtn.textContent = t("modals.community.submitBtn");
     }
   }
 }
@@ -3946,7 +4007,7 @@ window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
   const box = document.getElementById("nativeInstallBox");
   if (box) box.classList.add("hidden");
-  showToast("📲 App installed! Ready for offline light drives.");
+  showToast(t("toasts.appInstalled"));
 });
 
 async function triggerNativeInstall() {
@@ -3969,7 +4030,33 @@ if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol))
   });
 }
 
-restoreFiltersFromUrl();
-updateBadges();
-loadEveningWeather();
-fetchSheetData();
+function refreshLocalizedUI() {
+  updateCountdown();
+  updateWeatherPill();
+  applyTheme(document.body.classList.contains("day-mode"));
+  updateSyncStatus();
+  renderDatePresets();
+  syncFilterControlsUI();
+  if (allEvents.length || allLights.length) {
+    renderAll();
+    if (lightsViewMode === "map") renderLightsMap();
+  }
+  const weatherModal = document.getElementById("weatherModal");
+  if (weatherModal && weatherModal.classList.contains("open")) renderWeatherModalBody();
+  const storyModal = document.getElementById("storyModal");
+  if (storyModal && storyModal.classList.contains("open")) renderStoryCardCanvas();
+}
+
+if (typeof I18N !== "undefined") {
+  I18N.onChange(() => refreshLocalizedUI());
+}
+
+(async function bootApp() {
+  if (typeof I18N !== "undefined") {
+    await I18N.init();
+  }
+  restoreFiltersFromUrl();
+  updateBadges();
+  loadEveningWeather();
+  fetchSheetData();
+})();

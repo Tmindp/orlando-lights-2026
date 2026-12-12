@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.4" />
+  <link rel="stylesheet" href="/styles.css?v=9.5" />
 </head>
 <body>
 
@@ -48,24 +48,35 @@
   </div>
   <div class="container">
     <div class="hero-top-pills">
-      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-        <div class="countdown-pill" id="countdownPill">🎅 Counting down to Christmas...</div>
-        <button class="weather-pill" id="weatherPill" onclick="onWeatherClick()" title="Orlando tonight forecast">🌡️ Orlando tonight...</button>
+      <div class="hero-status-pills">
+        <div class="countdown-pill" id="countdownPill" data-i18n="hero.countdownLoading">🎅 Counting down to Christmas...</div>
+        <button class="weather-pill" id="weatherPill" onclick="onWeatherClick()" data-i18n="hero.weatherLoading" data-i18n-title="hero.weatherTitle" title="Orlando tonight forecast">🌡️ Orlando tonight...</button>
       </div>
       <div class="hero-actions">
+        <button type="button" class="lang-switcher-btn" id="langSwitcherBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Change language: English" onclick="toggleLangMenu(event)">
+          <svg class="lang-globe-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span class="lang-current-label" id="langCurrentLabel">English</span>
+          <svg class="lang-chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
         <button class="theme-btn" id="themeToggle" onclick="toggleThemeMode()" aria-label="Switch to day mode" title="Switch to day mode">☀️</button>
         <button class="menu-btn" id="utilityToggle" aria-expanded="false" aria-controls="utilityDrawer" onclick="toggleUtilityDrawer()">
-          ⚙️ Options
+          <span aria-hidden="true">⚙️</span> <span data-i18n="hero.options">Options</span>
         </button>
       </div>
     </div>
     <div class="hero-row">
       <div>
-        <h1>Orlando Lights &amp; Holiday Hub</h1>
-        <p class="hero-sub">Your free local guide to magical Central Florida holiday nights — glowing lights, snow shows, concerts &amp; neighborhood drives.</p>
+        <h1 data-i18n="hero.title">Orlando Lights &amp; Holiday Hub</h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">Your free local guide to magical Central Florida holiday nights — glowing lights, snow shows, concerts &amp; neighborhood drives.</p>
         <div class="hero-cta-row">
           <button type="button" class="hero-guide-btn" id="openGuideBtn" onclick="openModal('guideModal', this)" aria-haspopup="dialog" aria-controls="guideModal">
-            ✨ See everything you can do <span aria-hidden="true">→</span>
+            <span data-i18n="hero.guideCta">✨ See everything you can do</span> <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -74,14 +85,14 @@
     <div class="utility-drawer hidden" id="utilityDrawer">
       <div class="live-status">
         <span class="dot" id="syncDot"></span>
-        <span id="syncText">Syncing 2026 events...</span>
+        <span id="syncText" data-i18n="hero.syncing">Syncing 2026 events...</span>
       </div>
       <div class="utility-actions">
-        <button class="util-btn" onclick="openModal('guideModal', this)">✨ Feature Guide</button>
-        <button class="util-btn" onclick="openCommunityModal('event', this)">📬 Suggest / Report</button>
-        <button class="util-btn" onclick="openModal('installModal', this)">📲 Save App</button>
-        <button class="util-btn" onclick="refreshAll()">↻ Refresh</button>
-        <a class="util-btn util-btn-support" href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">☕ Support ↗</a>
+        <button class="util-btn" onclick="openModal('guideModal', this)" data-i18n="hero.utilGuide">✨ Feature Guide</button>
+        <button class="util-btn" onclick="openCommunityModal('event', this)" data-i18n="hero.utilSuggest">📬 Suggest / Report</button>
+        <button class="util-btn" onclick="openModal('installModal', this)" data-i18n="hero.utilInstall">📲 Save App</button>
+        <button class="util-btn" onclick="refreshAll()" data-i18n="hero.utilRefresh">↻ Refresh</button>
+        <a class="util-btn util-btn-support" href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer" data-i18n="hero.utilSupport">☕ Support ↗</a>
       </div>
     </div>
   </div>
@@ -90,69 +101,69 @@
 <main>
   <!-- VIEW 1: EXPLORE -->
   <div class="offline-banner hidden" id="offlineBanner" role="status">
-    <span id="offlineBannerText">No signal right now — showing your saved copy.</span>
-    <button onclick="refreshAll()">↻ Try again</button>
+    <span id="offlineBannerText" data-i18n="offline.banner">No signal right now — showing your saved copy.</span>
+    <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
-  <section id="view-events" aria-label="Explore Holiday Events">
+  <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
     <!-- Compact Search + Filters + Surprise Toolbar -->
     <div class="explore-toolbar">
       <form class="search-form" onsubmit="event.preventDefault(); document.getElementById('searchInput').blur(); renderEvents();">
         <span class="search-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input type="search" class="field" id="searchInput" aria-label="Search events, concerts, or cities" placeholder="Search events, concerts, cities..." oninput="debouncedRenderEvents()" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <input type="search" class="field" id="searchInput" data-i18n-aria="explore.searchAria" data-i18n-placeholder="explore.searchPlaceholder" aria-label="Search events, concerts, or cities" placeholder="Search events, concerts, cities..." oninput="debouncedRenderEvents()" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
       </form>
       <div class="toolbar-actions">
         <button type="button" class="filters-open-btn" id="openFiltersBtn" onclick="openFiltersSheet(this)" aria-haspopup="dialog" aria-controls="filtersModal">
-          <span aria-hidden="true">🎛️</span> Filters <span class="filters-badge hidden" id="filtersCountBadge">0</span>
+          <span aria-hidden="true">🎛️</span> <span data-i18n="explore.filtersBtn">Filters</span> <span class="filters-badge hidden" id="filtersCountBadge">0</span>
         </button>
         <button type="button" class="surprise-toolbar-btn" onclick="surpriseMe()">
-          <span aria-hidden="true">🎲</span> Surprise
+          <span aria-hidden="true">🎲</span> <span data-i18n="explore.surpriseBtn">Surprise</span>
         </button>
       </div>
     </div>
 
     <!-- Curated Quick Chips (Full filter set lives in Filters Sheet) -->
     <div class="quick-chips-wrap">
-      <div class="chip-scroller" role="group" aria-label="Quick holiday filters">
-        <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> Tonight</button>
-        <button type="button" class="vibe-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> This Weekend</button>
-        <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> Free</button>
-        <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> Near me</button>
-        <button type="button" class="vibe-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> Santa</button>
-        <button type="button" class="vibe-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> Concerts</button>
-        <button type="button" class="vibe-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span aria-hidden="true">❄️</span> Snow</button>
+      <div class="chip-scroller" role="group" data-i18n-aria="explore.quickFiltersAria" aria-label="Quick holiday filters">
+        <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
+        <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
+        <button type="button" class="vibe-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> <span data-i18n="filters.santa">Santa</span></button>
+        <button type="button" class="vibe-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> <span data-i18n="filters.concerts">Concerts</span></button>
+        <button type="button" class="vibe-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span aria-hidden="true">❄️</span> <span data-i18n="filters.snow">Snow</span></button>
       </div>
     </div>
 
-    <div class="active-filters-strip hidden" id="activeFiltersStrip" aria-label="Active filters"></div>
+    <div class="active-filters-strip hidden" id="activeFiltersStrip" data-i18n-aria="explore.activeFiltersAria" aria-label="Active filters"></div>
 
     <div class="section-head feed-head-bar">
       <div class="feed-header-left">
-        <h2 class="section-title" id="mainFeedHeading">Seasonal &amp; upcoming events</h2>
+        <h2 class="section-title" id="mainFeedHeading" data-i18n="explore.headingDefault">Seasonal &amp; upcoming events</h2>
         <div class="feed-meta-line">
-          <span id="resultCount" aria-live="polite">Loading...</span> •
+          <span id="resultCount" aria-live="polite" data-i18n="explore.loading">Loading...</span> •
           <span class="free-highlight" id="freeCounter"></span>
           <span id="canceledHiddenNote" class="canceled-hidden-note hidden"></span>
         </div>
       </div>
       <div class="feed-head-controls">
-        <select id="sortSelect" class="sort-select" aria-label="Sort events" onchange="onSortChange(this.value)">
-          <option value="smart">Sort: Soonest</option>
-          <option value="distance">Sort: Closest</option>
-          <option value="free">Sort: Free first</option>
-          <option value="late">Sort: Open late</option>
+        <select id="sortSelect" class="sort-select" data-i18n-aria="explore.sortAria" aria-label="Sort events" onchange="onSortChange(this.value)">
+          <option value="smart" data-i18n="explore.sortSmart">Sort: Soonest</option>
+          <option value="distance" data-i18n="explore.sortDistance">Sort: Closest</option>
+          <option value="free" data-i18n="explore.sortFree">Sort: Free first</option>
+          <option value="late" data-i18n="explore.sortLate">Sort: Open late</option>
         </select>
-        <div class="view-toggle-group" role="group" aria-label="Events view mode">
-          <button class="view-toggle-btn active" id="evListBtn" aria-pressed="true" onclick="setEventsViewMode('list')">📋 List</button>
-          <button class="view-toggle-btn" id="evMapBtn" aria-pressed="false" onclick="setEventsViewMode('map')">🗺️ Map</button>
+        <div class="view-toggle-group" role="group" data-i18n-aria="explore.viewModeAria" aria-label="Events view mode">
+          <button class="view-toggle-btn active" id="evListBtn" aria-pressed="true" onclick="setEventsViewMode('list')" data-i18n="explore.list">📋 List</button>
+          <button class="view-toggle-btn" id="evMapBtn" aria-pressed="false" onclick="setEventsViewMode('map')" data-i18n="explore.map">🗺️ Map</button>
         </div>
       </div>
     </div>
     <div id="eventsMapLegend" class="map-legend hidden">
-      <span><span class="legend-dot" style="background:#10B981;"></span>Free</span>
-      <span><span class="legend-dot" style="background:#F59E0B;"></span>Paid / Ticketed</span>
-      <span>• Tap clusters to zoom in &amp; save stops</span>
+      <span><span class="legend-dot" style="background:#10B981;"></span><span data-i18n="explore.legendFree">Free</span></span>
+      <span><span class="legend-dot" style="background:#F59E0B;"></span><span data-i18n="explore.legendPaid">Paid / Ticketed</span></span>
+      <span data-i18n="explore.legendHint">• Tap clusters to zoom in &amp; save stops</span>
     </div>
     <div id="eventsMapWrap" class="map-box hidden"></div>
     <div class="cards-grid" id="eventsGrid"></div>
@@ -160,30 +171,30 @@
   </section>
 
   <!-- VIEW 2: GAMIFIED LIGHT DRIVES -->
-  <section id="view-lights" class="hidden" aria-label="Neighborhood Light Drives">
+  <section id="view-lights" class="hidden" data-i18n-aria="lights.sectionAria" aria-label="Neighborhood Light Drives">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 12px;">
       <div>
-        <h2 class="section-title" style="font-size:1.35rem;">Neighborhood Light Drives</h2>
-        <p style="font-size:0.84rem; color:var(--muted);">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
+        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="lights.title">Neighborhood Light Drives</h2>
+        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="lights.subtitle">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> FM Synced</button>
-        <button class="vibe-chip toggle-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> Favorites</button>
-        <div class="view-toggle-group" role="group" aria-label="Light drives view mode">
-          <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')">📋 List</button>
-          <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')">🗺️ Map</button>
+        <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> <span data-i18n="lights.fmSynced">FM Synced</span></button>
+        <button class="vibe-chip toggle-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> <span data-i18n="lights.favorites">Favorites</span></button>
+        <div class="view-toggle-group" role="group" data-i18n-aria="lights.viewModeAria" aria-label="Light drives view mode">
+          <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')" data-i18n="explore.list">📋 List</button>
+          <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')" data-i18n="explore.map">🗺️ Map</button>
         </div>
-        <button type="button" class="btn btn-link" onclick="openCommunityModal('display', this)">✨ Suggest Display</button>
+        <button type="button" class="btn btn-link" onclick="openCommunityModal('display', this)" data-i18n="lights.suggestDisplay">✨ Suggest Display</button>
         <button class="btn btn-gold admin-only hidden" onclick="openModal('submitModal', this)">+ Copy a display for the sheet</button>
       </div>
     </div>
     <div id="lightsSummaryBanner" class="lights-summary-banner"></div>
     <div class="carpool-banner">
       <div>
-        <div style="font-weight:800; font-size:0.9rem;">🎧 Holiday Carpool Soundtrack</div>
-        <div style="font-size:0.78rem; color:var(--muted);">Queue festive tunes between FM-synced houses on your light drive.</div>
+        <div style="font-weight:800; font-size:0.9rem;" data-i18n="lights.carpoolTitle">🎧 Holiday Carpool Soundtrack</div>
+        <div style="font-size:0.78rem; color:var(--muted);" data-i18n="lights.carpoolSub">Queue festive tunes between FM-synced houses on your light drive.</div>
       </div>
-      <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener">🎵 Open Spotify Playlists ↗</a>
+      <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener" data-i18n="lights.carpoolBtn">🎵 Open Spotify Playlists ↗</a>
     </div>
     <div id="lightsMapLegend" class="map-legend hidden" role="group" aria-label="Jump to light drive route on map"></div>
     <div id="lightsMapWrap" class="map-box hidden"></div>
@@ -191,125 +202,125 @@
   </section>
 
   <!-- VIEW 3: MY LINEUP -->
-  <section id="view-plan" class="hidden" aria-label="My Lineup">
+  <section id="view-plan" class="hidden" data-i18n-aria="plan.sectionAria" aria-label="My Lineup">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 14px;">
       <div>
-        <h2 class="section-title" style="font-size:1.35rem;">My Lineup</h2>
-        <p style="font-size:0.84rem; color:var(--muted);">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
+        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="plan.title">My Lineup</h2>
+        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="plan.subtitle">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
       </div>
       <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()">✨ Optimize Route</button>
-        <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener">🗺️ Route Lineup ↗</a>
-        <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()">📅 Export .ics</button>
-        <button class="btn btn-gold" onclick="shareLineupLink()">🔗 Send Link</button>
-        <button class="btn btn-link" onclick="copyGroupChatPoll()">🗳️ Copy GC Poll</button>
-        <button class="btn btn-link" onclick="openStoryCardStudio()">🖼️ Story Card</button>
-        <button class="btn btn-link" onclick="copyPlanText()">📋 Copy Text</button>
-        <button class="btn btn-link" onclick="clearSaved()">Clear</button>
+        <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
+        <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
+        <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
+        <button class="btn btn-gold" onclick="shareLineupLink()" data-i18n="plan.sendLink">🔗 Send Link</button>
+        <button class="btn btn-link" onclick="copyGroupChatPoll()" data-i18n="plan.copyPoll">🗳️ Copy GC Poll</button>
+        <button class="btn btn-link" onclick="openStoryCardStudio()" data-i18n="plan.storyCard">🖼️ Story Card</button>
+        <button class="btn btn-link" onclick="copyPlanText()" data-i18n="plan.copyText">📋 Copy Text</button>
+        <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
       </div>
     </div>
     <div id="planContainer"></div>
   </section>
 </main>
 
-<aside class="support-wrap" aria-label="Support this project">
+<aside class="support-wrap" data-i18n-aria="support.aria" aria-label="Support this project">
   <div class="support-card">
     <div class="support-copy">
-      <div class="support-title">Built for Central Florida—kept free &amp; ad-free.</div>
-      <p class="support-text">This is a solo holiday project with no ads or paywalls. Hosting and dev/AI tools add up a bit behind the scenes, so if this helped plan your night and you'd like to chip in, a coffee is hugely appreciated (never expected!).</p>
+      <div class="support-title" data-i18n="support.title">Built for Central Florida—kept free &amp; ad-free.</div>
+      <p class="support-text" data-i18n="support.text">This is a solo holiday project with no ads or paywalls. Hosting and dev/AI tools add up a bit behind the scenes, so if this helped plan your night and you'd like to chip in, a coffee is hugely appreciated (never expected!).</p>
     </div>
-    <a class="btn btn-gold support-btn" href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee ↗</a>
+    <a class="btn btn-gold support-btn" href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer" data-i18n="support.cta">☕ Buy me a coffee ↗</a>
   </div>
 </aside>
 
 <footer>
-  <span>Orlando Lights &amp; Holiday Hub • 2026</span>
+  <span data-i18n="support.footerBrand">Orlando Lights &amp; Holiday Hub • 2026</span>
   <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <button type="button" class="footer-suggest-btn" onclick="openCommunityModal('update', this)">📬 Suggest a Display or Report Update</button>
+    <button type="button" class="footer-suggest-btn" onclick="openCommunityModal('update', this)" data-i18n="support.footerSuggest">📬 Suggest a Display or Report Update</button>
     <button class="admin-link admin-only hidden" onclick="openModal('adminModal', this)">⚙️ Sheet &amp; Auto-Sync Setup</button>
   </div>
 </footer>
 
-<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" data-i18n="nav.backToTop" data-i18n-aria="nav.backToTopAria" data-i18n-title="nav.backToTopAria" aria-label="Scroll back to top" title="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Top</button>
 
-<nav class="bottom-dock" aria-label="Primary navigation">
-  <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> Explore</button>
-  <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> Light Drives</button>
-  <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> Lineup <span class="badge-count" id="savedBadge">0</span></button>
+<nav class="bottom-dock" data-i18n-aria="nav.primaryAria" aria-label="Primary navigation">
+  <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> <span data-i18n="nav.explore">Explore</span></button>
+  <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> <span data-i18n="nav.lights">Light Drives</span></button>
+  <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> <span data-i18n="nav.lineup">Lineup</span> <span class="badge-count" id="savedBadge">0</span></button>
 </nav>
 
 <!-- DIALOG: Structured Filter Sheet -->
 <div class="modal-bg sheet-modal" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersModalTitle">
   <div class="modal-box filter-sheet-box">
     <div class="filter-sheet-head">
-      <h3 id="filtersModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🎛️ Filter Holiday Events</h3>
-      <button class="close-modal-btn" aria-label="Close filters" onclick="closeModal('filtersModal')">&times;</button>
+      <h3 id="filtersModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="filters.modalTitle">🎛️ Filter Holiday Events</h3>
+      <button class="close-modal-btn" data-i18n-aria="filters.closeAria" aria-label="Close filters" onclick="closeModal('filtersModal')">&times;</button>
     </div>
     <div class="filter-sheet-body">
       <div class="sheet-section">
-        <div class="sheet-section-title">When Are You Going?</div>
+        <div class="sheet-section-title" data-i18n="filters.whenTitle">When Are You Going?</div>
         <div class="sheet-chip-grid" role="group" aria-label="Date shortcuts">
-          <button type="button" class="sheet-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span>🌙 Tonight</span><span class="chip-count" data-count-flag="tonight"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span>🗓️ This Weekend</span><span class="chip-count" data-count-flag="weekend"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="schoolbreak" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span>🎒 School break</span><span class="chip-count" data-count-flag="schoolbreak"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span>🌙 <span data-i18n="filters.tonight">Tonight</span></span><span class="chip-count" data-count-flag="tonight"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span>🗓️ <span data-i18n="filters.weekend">This Weekend</span></span><span class="chip-count" data-count-flag="weekend"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="schoolbreak" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span>🎒 <span data-i18n="filters.schoolbreak">School break</span></span><span class="chip-count" data-count-flag="schoolbreak"></span></button>
         </div>
         <div class="date-pick-row">
-          <label class="field-label" for="dateFilter" style="min-width:92px;">Pick a specific night:</label>
+          <label class="field-label" for="dateFilter" style="min-width:92px;" data-i18n="filters.pickDateLabel">Pick a specific night:</label>
           <input type="date" class="field date-input" id="dateFilter" min="2026-11-01" max="2027-01-10" onchange="onDateFilterChange(this.value)" />
-          <button type="button" class="mini-toggle hidden" id="clearDateBtn" onclick="onDateFilterChange('')">Clear</button>
+          <button type="button" class="mini-toggle hidden" id="clearDateBtn" onclick="onDateFilterChange('')" data-i18n="filters.clearDate">Clear</button>
         </div>
         <div class="sheet-chip-grid" id="datePresetRow" role="group" aria-label="Quick night presets"></div>
       </div>
 
       <div class="sheet-section">
-        <div class="sheet-section-title">Quick Toggles (Combine any)</div>
+        <div class="sheet-section-title" data-i18n="filters.quickTogglesTitle">Quick Toggles (Combine any)</div>
         <div class="sheet-chip-grid" role="group" aria-label="Combinable filter toggles">
-          <button type="button" class="sheet-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span>💸 Free</span><span class="chip-count" data-count-flag="free"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="under15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span>💵 Under $15</span><span class="chip-count" data-count-flag="under15"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="treats" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span>🍪 Free treats</span><span class="chip-count" data-count-flag="treats"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="late" aria-pressed="false" onclick="toggleFilterFlag('late')"><span>🌃 Open late</span><span class="chip-count" data-count-flag="late"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="nocar" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span>🚆 No car</span><span class="chip-count" data-count-flag="nocar"></span></button>
-          <button type="button" class="sheet-chip toggle-chip" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span>☔ Rainy day</span><span class="chip-count" data-count-flag="indoor"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span>💸 <span data-i18n="filters.free">Free</span></span><span class="chip-count" data-count-flag="free"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="under15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span>💵 <span data-i18n="filters.under15">Under $15</span></span><span class="chip-count" data-count-flag="under15"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="treats" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span>🍪 <span data-i18n="filters.treats">Free treats</span></span><span class="chip-count" data-count-flag="treats"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="late" aria-pressed="false" onclick="toggleFilterFlag('late')"><span>🌃 <span data-i18n="filters.late">Open late</span></span><span class="chip-count" data-count-flag="late"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="nocar" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span>🚆 <span data-i18n="filters.nocar">No car</span></span><span class="chip-count" data-count-flag="nocar"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span>☔ <span data-i18n="filters.indoor">Rainy day</span></span><span class="chip-count" data-count-flag="indoor"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()">📍 Near me</button>
         </div>
       </div>
 
       <div class="sheet-section">
-        <div class="sheet-section-title">Category &amp; Vibe</div>
+        <div class="sheet-section-title" data-i18n="filters.categoryTitle">Category &amp; Vibe</div>
         <div class="sheet-chip-grid" role="group" aria-label="Event category and vibe">
-          <button type="button" class="sheet-chip" data-vibe="PARADES" aria-pressed="false" onclick="setVibe('PARADES')"><span>🎺 Parades</span><span class="chip-count" data-count-vibe="PARADES"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span>🎵 Concerts</span><span class="chip-count" data-count-vibe="CONCERTS"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span>🎅 Santa</span><span class="chip-count" data-count-vibe="SANTA"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span>❄️ Snow</span><span class="chip-count" data-count-vibe="SNOW"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span>👯 With friends</span><span class="chip-count" data-count-vibe="FRIENDS"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="PICS" aria-pressed="false" onclick="setVibe('PICS')"><span>📸 Pics</span><span class="chip-count" data-count-vibe="PICS"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="DATE" aria-pressed="false" onclick="setVibe('DATE')"><span>💕 Date night</span><span class="chip-count" data-count-vibe="DATE"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="FAITH" aria-pressed="false" onclick="setVibe('FAITH')"><span>✝️ Faith &amp; Nativity</span><span class="chip-count" data-count-vibe="FAITH"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="SENSORY" aria-pressed="false" onclick="setVibe('SENSORY')"><span>🧩 Sensory</span><span class="chip-count" data-count-vibe="SENSORY"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="ADVENTHEALTH" aria-pressed="false" onclick="setVibe('ADVENTHEALTH')"><span>💙 AdventHealth</span><span class="chip-count" data-count-vibe="ADVENTHEALTH"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="PARADES" aria-pressed="false" onclick="setVibe('PARADES')"><span>🎺 <span data-i18n="filters.parades">Parades</span></span><span class="chip-count" data-count-vibe="PARADES"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span>🎵 <span data-i18n="filters.concerts">Concerts</span></span><span class="chip-count" data-count-vibe="CONCERTS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span>🎅 <span data-i18n="filters.santa">Santa</span></span><span class="chip-count" data-count-vibe="SANTA"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span>❄️ <span data-i18n="filters.snow">Snow</span></span><span class="chip-count" data-count-vibe="SNOW"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span>👯 <span data-i18n="filters.friends">With friends</span></span><span class="chip-count" data-count-vibe="FRIENDS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="PICS" aria-pressed="false" onclick="setVibe('PICS')"><span>📸 <span data-i18n="filters.pics">Pics</span></span><span class="chip-count" data-count-vibe="PICS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="DATE" aria-pressed="false" onclick="setVibe('DATE')"><span>💕 <span data-i18n="filters.date">Date night</span></span><span class="chip-count" data-count-vibe="DATE"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="FAITH" aria-pressed="false" onclick="setVibe('FAITH')"><span>✝️ <span data-i18n="filters.faith">Faith &amp; Nativity</span></span><span class="chip-count" data-count-vibe="FAITH"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="SENSORY" aria-pressed="false" onclick="setVibe('SENSORY')"><span>🧩 <span data-i18n="filters.sensory">Sensory</span></span><span class="chip-count" data-count-vibe="SENSORY"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="ADVENTHEALTH" aria-pressed="false" onclick="setVibe('ADVENTHEALTH')"><span>💙 <span data-i18n="filters.adventhealth">AdventHealth</span></span><span class="chip-count" data-count-vibe="ADVENTHEALTH"></span></button>
         </div>
       </div>
 
       <div class="sheet-section">
-        <div class="sheet-section-title">Drive Distance &amp; Archive</div>
+        <div class="sheet-section-title" data-i18n="filters.distanceTitle">Drive Distance &amp; Archive</div>
         <div class="field-group">
-          <label class="field-label" for="zoneFilter">Drive time from downtown Orlando</label>
+          <label class="field-label" for="zoneFilter" data-i18n="filters.driveTimeLabel">Drive time from downtown Orlando</label>
           <select class="field" id="zoneFilter" onchange="renderEvents()">
-            <option value="ALL">All distances (up to 80 miles)</option>
-            <option value="0-25">0–25 mins (Orlando, Winter Park, Winter Garden, Ocoee)</option>
-            <option value="25-50">25–50 mins (Disney, Celebration, Mount Dora, DeLand)</option>
-            <option value="50-90">50–90 mins (Daytona, Tampa, Bok Tower, St. Augustine)</option>
+            <option value="ALL" data-i18n="filters.zoneAll">All distances (up to 80 miles)</option>
+            <option value="0-25" data-i18n="filters.zone025">0–25 mins (Orlando, Winter Park, Winter Garden, Ocoee)</option>
+            <option value="25-50" data-i18n="filters.zone2550">25–50 mins (Disney, Celebration, Mount Dora, DeLand)</option>
+            <option value="50-90" data-i18n="filters.zone5090">50–90 mins (Daytona, Tampa, Bok Tower, St. Augustine)</option>
           </select>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()">Include past events</button>
-          <button type="button" class="mini-toggle" id="canceledToggle" aria-pressed="false" onclick="toggleShowCanceled()">Include canceled</button>
+          <button type="button" class="mini-toggle" id="pastToggle" aria-pressed="false" onclick="toggleShowPast()" data-i18n="filters.includePast">Include past events</button>
+          <button type="button" class="mini-toggle" id="canceledToggle" aria-pressed="false" onclick="toggleShowCanceled()" data-i18n="filters.includeCanceled">Include canceled</button>
         </div>
       </div>
     </div>
     <div class="filter-sheet-foot">
-      <button type="button" class="btn btn-link" onclick="clearAllFilters()">Reset all</button>
-      <button type="button" class="btn btn-gold" id="filtersApplyBtn" onclick="closeModal('filtersModal')">Show events</button>
+      <button type="button" class="btn btn-link" onclick="clearAllFilters()" data-i18n="filters.resetAll">Reset all</button>
+      <button type="button" class="btn btn-gold" id="filtersApplyBtn" onclick="closeModal('filtersModal')" data-i18n="filters.showEvents">Show events</button>
     </div>
   </div>
 </div>
@@ -318,15 +329,15 @@
 <div class="modal-bg" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="surpriseModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🎲 Vibe Spinner</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('surpriseModal')">&times;</button>
+      <h3 id="surpriseModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.surprise.title">🎲 Vibe Spinner</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('surpriseModal')">&times;</button>
     </div>
     <div class="spinner-modes" role="group" aria-label="Spinner vibe mode">
-      <button type="button" class="spin-mode-btn active" id="spinMode-ANY" aria-pressed="true" onclick="setSpinMode('ANY')">🎲 Any</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-SQUAD" aria-pressed="false" onclick="setSpinMode('SQUAD')">👯 Squad Night</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-DATE" aria-pressed="false" onclick="setSpinMode('DATE')">💕 Cute Date</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-BROKE" aria-pressed="false" onclick="setSpinMode('BROKE')">💸 Broke &amp; Free</button>
-      <button type="button" class="spin-mode-btn" id="spinMode-LATE" aria-pressed="false" onclick="setSpinMode('LATE')">🌃 Open Late</button>
+      <button type="button" class="spin-mode-btn active" id="spinMode-ANY" aria-pressed="true" onclick="setSpinMode('ANY')" data-i18n="modals.surprise.modeAny">🎲 Any</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-SQUAD" aria-pressed="false" onclick="setSpinMode('SQUAD')" data-i18n="modals.surprise.modeSquad">👯 Squad Night</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-DATE" aria-pressed="false" onclick="setSpinMode('DATE')" data-i18n="modals.surprise.modeDate">💕 Cute Date</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-BROKE" aria-pressed="false" onclick="setSpinMode('BROKE')" data-i18n="modals.surprise.modeBroke">💸 Broke &amp; Free</button>
+      <button type="button" class="spin-mode-btn" id="spinMode-LATE" aria-pressed="false" onclick="setSpinMode('LATE')" data-i18n="modals.surprise.modeLate">🌃 Open Late</button>
     </div>
     <div id="surpriseContent"></div>
   </div>
@@ -336,24 +347,24 @@
 <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="installModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">📲 Save as a Phone App</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('installModal')">&times;</button>
+      <h3 id="installModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.install.title">📲 Save as a Phone App</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('installModal')">&times;</button>
     </div>
     <div id="nativeInstallBox" class="hidden" style="background:var(--gold-soft); border:1px solid rgba(251,191,36,0.45); border-radius:14px; padding:12px 14px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-      <div style="font-size:0.83rem; font-weight:700; color:var(--amber-text);">One-tap install available on this device (works offline!).</div>
-      <button type="button" class="btn btn-gold" id="nativeInstallBtn" onclick="triggerNativeInstall()">📲 Install App Now</button>
+      <div style="font-size:0.83rem; font-weight:700; color:var(--amber-text);" data-i18n="modals.install.nativeReady">One-tap install available on this device (works offline!).</div>
+      <button type="button" class="btn btn-gold" id="nativeInstallBtn" onclick="triggerNativeInstall()" data-i18n="modals.install.nativeBtn">📲 Install App Now</button>
     </div>
-    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Install Orlando Lights &amp; Holiday Hub on your home screen for offline light drives:</p>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;" data-i18n="modals.install.intro">Install Orlando Lights &amp; Holiday Hub on your home screen for offline light drives:</p>
     <div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px; font-size:0.83rem; display:grid; gap:8px; margin-bottom:14px;">
-      <div><strong>iPhone (Safari):</strong> Tap <strong>Share (□↑)</strong> (or <strong>•••</strong> &rarr; Share) &rarr; <strong>Add to Home Screen</strong>.</div>
-      <div><strong>iPhone (Edge):</strong> Tap <strong>Menu (☰ / •••)</strong> &rarr; <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div>
-      <div><strong>Android (Chrome):</strong> Tap <strong>Menu (⋮)</strong> &rarr; <strong>Add to Home screen</strong> / <strong>Install app</strong>.</div>
-      <div><strong>Android (Edge):</strong> Tap <strong>Menu (•••)</strong> &rarr; <strong>Add to phone</strong>.</div>
+      <div data-i18n-html="modals.install.iosSafari"><strong>iPhone (Safari):</strong> Tap <strong>Share (□↑)</strong> (or <strong>•••</strong> &rarr; Share) &rarr; <strong>Add to Home Screen</strong>.</div>
+      <div data-i18n-html="modals.install.iosEdge"><strong>iPhone (Edge):</strong> Tap <strong>Menu (☰ / •••)</strong> &rarr; <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div>
+      <div data-i18n-html="modals.install.androidChrome"><strong>Android (Chrome):</strong> Tap <strong>Menu (⋮)</strong> &rarr; <strong>Add to Home screen</strong> / <strong>Install app</strong>.</div>
+      <div data-i18n-html="modals.install.androidEdge"><strong>Android (Edge):</strong> Tap <strong>Menu (•••)</strong> &rarr; <strong>Add to phone</strong>.</div>
     </div>
     <div style="display:flex; justify-content:flex-end;">
-      <button class="btn btn-gold" onclick="closeModal('installModal')">Done</button>
+      <button class="btn btn-gold" onclick="closeModal('installModal')" data-i18n="modals.done">Done</button>
     </div>
-    <p class="modal-support-note">Enjoying the ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</p>
+    <p class="modal-support-note" data-i18n-html="support.modalNote">Enjoying the ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</p>
   </div>
 </div>
 
@@ -361,27 +372,27 @@
 <div class="modal-bg" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
   <div class="modal-box story-modal-box">
     <div class="modal-head">
-      <h3 id="storyModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🖼️ Story Card Studio</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('storyModal')">&times;</button>
+      <h3 id="storyModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.story.title">🖼️ Story Card Studio</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('storyModal')">&times;</button>
     </div>
     <div class="story-layout">
       <div class="story-controls">
         <div class="field-group">
-          <label class="field-label" for="storyTitleInput">Card headline</label>
-          <input type="text" class="field" id="storyTitleInput" value="My Holiday Lineup" maxlength="32" oninput="debouncedStoryRender()" placeholder="e.g., Finals Week Escape" />
+          <label class="field-label" for="storyTitleInput" data-i18n="modals.story.headlineLabel">Card headline</label>
+          <input type="text" class="field" id="storyTitleInput" value="My Holiday Lineup" maxlength="32" oninput="debouncedStoryRender()" data-i18n-placeholder="modals.story.headlinePlaceholder" placeholder="e.g., Finals Week Escape" />
         </div>
         <div class="story-preset-row" aria-label="Quick headline presets">
-          <button type="button" class="story-pill-btn" onclick="setStoryTitle('My Holiday Lineup')">Holiday Lineup</button>
-          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Orlando Lights Crawl')">Lights Crawl</button>
-          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Finals Week Escape')">Finals Escape</button>
-          <button type="button" class="story-pill-btn" onclick="setStoryTitle('Squad Holiday Night')">Squad Night</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset1'))" data-i18n="modals.story.preset1">Holiday Lineup</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset2'))" data-i18n="modals.story.preset2">Lights Crawl</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset3'))" data-i18n="modals.story.preset3">Finals Escape</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset4'))" data-i18n="modals.story.preset4">Squad Night</button>
         </div>
         <div class="story-theme-row" role="group" aria-label="Story card theme">
-          <button type="button" class="story-pill-btn active" id="stTheme-pine" aria-pressed="true" onclick="setStoryTheme('pine')">🎄 Pine Glow</button>
-          <button type="button" class="story-pill-btn" id="stTheme-film" aria-pressed="false" onclick="setStoryTheme('film')">📸 Film Strip</button>
-          <button type="button" class="story-pill-btn" id="stTheme-neon" aria-pressed="false" onclick="setStoryTheme('neon')">🌆 Midnight Neon</button>
+          <button type="button" class="story-pill-btn active" id="stTheme-pine" aria-pressed="true" onclick="setStoryTheme('pine')" data-i18n="modals.story.themePine">🎄 Pine Glow</button>
+          <button type="button" class="story-pill-btn" id="stTheme-film" aria-pressed="false" onclick="setStoryTheme('film')" data-i18n="modals.story.themeFilm">📸 Film Strip</button>
+          <button type="button" class="story-pill-btn" id="stTheme-neon" aria-pressed="false" onclick="setStoryTheme('neon')" data-i18n="modals.story.themeNeon">🌆 Midnight Neon</button>
         </div>
-        <p style="font-size:0.78rem; color:var(--muted); line-height:1.4;">
+        <p style="font-size:0.78rem; color:var(--muted); line-height:1.4;" data-i18n-html="modals.story.hint">
           Includes a scannable QR code to your lineup. On a phone, tap <strong>Share Story</strong> or <strong>press &amp; hold</strong> the preview to save.
         </p>
       </div>
@@ -390,11 +401,11 @@
       </div>
     </div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
-      <button class="btn btn-gold" id="storyShareBtn" onclick="shareStoryImage()">📤 Share Story</button>
-      <a class="btn btn-link" id="storyDownloadLink" download="Orlando-Lights-Lineup-2026.png">⬇️ Download</a>
-      <button class="btn btn-link" onclick="closeModal('storyModal')">Done</button>
+      <button class="btn btn-gold" id="storyShareBtn" onclick="shareStoryImage()" data-i18n="modals.story.shareStory">📤 Share Story</button>
+      <a class="btn btn-link" id="storyDownloadLink" download="Orlando-Lights-Lineup-2026.png" data-i18n="modals.story.download">⬇️ Download</a>
+      <button class="btn btn-link" onclick="closeModal('storyModal')" data-i18n="modals.done">Done</button>
     </div>
-    <p class="modal-support-note">Enjoying the ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</p>
+    <p class="modal-support-note" data-i18n-html="support.modalNote">Enjoying the ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</p>
   </div>
 </div>
 
@@ -503,8 +514,8 @@
 <div class="modal-bg" id="weatherModal" role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="weatherModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">🌤️ Tonight's Holiday Forecast</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('weatherModal')">&times;</button>
+      <h3 id="weatherModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.weather.title">🌤️ Tonight's Holiday Forecast</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('weatherModal')">&times;</button>
     </div>
     <div id="weatherModalBody" style="display:grid; gap:10px; font-size:0.88rem;"></div>
   </div>
@@ -514,8 +525,8 @@
 <div class="modal-bg" id="calModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="calModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">📅 Add to Calendar</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('calModal')">&times;</button>
+      <h3 id="calModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.calendar.title">📅 Add to Calendar</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('calModal')">&times;</button>
     </div>
     <div id="calModalBody"></div>
   </div>
@@ -525,8 +536,8 @@
 <div class="modal-bg" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
   <div class="modal-box" style="max-width:640px;">
     <div class="modal-head">
-      <h3 id="photoModalTitle" style="font-family:'Fraunces',serif; font-size:1.15rem;">Event Photo</h3>
-      <button class="close-modal-btn" aria-label="Close photo preview" onclick="closeModal('photoModal')">&times;</button>
+      <h3 id="photoModalTitle" style="font-family:'Fraunces',serif; font-size:1.15rem;" data-i18n="modals.photo.title">Event Photo</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.photo.closeAria" aria-label="Close photo preview" onclick="closeModal('photoModal')">&times;</button>
     </div>
     <img id="lightboxImg" class="lightbox-img" alt="Event photo preview" referrerpolicy="no-referrer" />
     <div id="lightboxCaption" style="font-size:0.82rem; color:var(--muted); text-align:center;"></div>
@@ -537,10 +548,10 @@
 <div class="modal-bg" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="locationModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">📍 Pick Your Area</h3>
-      <button class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('locationModal')">&times;</button>
+      <h3 id="locationModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.location.title">📍 Pick Your Area</h3>
+      <button class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('locationModal')">&times;</button>
     </div>
-    <p id="locationModalMsg" style="font-size:0.84rem; color:var(--muted);">
+    <p id="locationModalMsg" style="font-size:0.84rem; color:var(--muted);" data-i18n="modals.location.defaultMsg">
       GPS is off or unavailable — pick the area closest to you to sort events by distance &amp; local weather:
     </p>
     <div class="area-grid" role="group" aria-label="Central Florida areas">
@@ -556,7 +567,7 @@
       <button type="button" class="area-pick-btn" onclick="selectManualArea('Lakeland / Tampa', 28.0395, -81.9498)">⚡ Lakeland / Tampa</button>
     </div>
     <div style="display:flex; justify-content:flex-end;">
-      <button class="btn btn-link" onclick="closeModal('locationModal')">Cancel</button>
+      <button class="btn btn-link" onclick="closeModal('locationModal')" data-i18n="modals.cancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -565,79 +576,79 @@
 <div class="modal-bg sheet-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
   <div class="modal-box filter-sheet-box guide-sheet-box">
     <div class="filter-sheet-head">
-      <h3 id="guideModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">✨ Welcome to Orlando Lights 2026</h3>
-      <button type="button" class="close-modal-btn" aria-label="Close feature guide" onclick="closeModal('guideModal')">&times;</button>
+      <h3 id="guideModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.guide.title">✨ Welcome to Orlando Lights 2026</h3>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.guide.closeAria" aria-label="Close feature guide" onclick="closeModal('guideModal')">&times;</button>
     </div>
     <div class="filter-sheet-body">
-      <p class="guide-intro">
+      <p class="guide-intro" data-i18n="modals.guide.intro">
         Plan unforgettable Central Florida holiday nights within 80 miles of Orlando — 210+ verified events and 56 glowing neighborhood displays, completely free with no account needed.
       </p>
       <div class="guide-grid">
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">🎄 Smart Filters &amp; Night Picker</div>
-            <div class="guide-card-desc">Filter 210+ verified events by Tonight, This Weekend, any calendar date, Free, Under $15, Santa, Snow, Concerts, Rainy Day, Sensory, or Near Me.</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card1Title">🎄 Smart Filters &amp; Night Picker</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card1Desc">Filter 210+ verified events by Tonight, This Weekend, any calendar date, Free, Under $15, Santa, Snow, Concerts, Rainy Day, Sensory, or Near Me.</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('filters')">Open Filters →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('filters')" data-i18n="modals.guide.card1Btn">Open Filters →</button>
           </div>
         </div>
 
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">🎲 Vibe Spinner ("Surprise Me")</div>
-            <div class="guide-card-desc">Not sure where to go? Spin for an instant pick matched to your mood — Squad Night, Cute Date, Broke &amp; Free, or Open Late.</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card2Title">🎲 Vibe Spinner ("Surprise Me")</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card2Desc">Not sure where to go? Spin for an instant pick matched to your mood — Squad Night, Cute Date, Broke &amp; Free, or Open Late.</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('surprise')">Spin a Pick →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('surprise')" data-i18n="modals.guide.card2Btn">Spin a Pick →</button>
           </div>
         </div>
 
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">🚗 11 Neighborhood Light Drives</div>
-            <div class="guide-card-desc">Cruise 56 glowing residential displays with photo route previews, FM radio stations, exact map pins, visit stamps, favorites &amp; Next Stop GPS.</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card3Title">🚗 11 Neighborhood Light Drives</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card3Desc">Cruise 56 glowing residential displays with photo route previews, FM radio stations, exact map pins, visit stamps, favorites &amp; Next Stop GPS.</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('lights')">Explore Light Drives →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('lights')" data-i18n="modals.guide.card3Btn">Explore Light Drives →</button>
           </div>
         </div>
 
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">📌 Smart Lineup &amp; 1-Tap Night Plans</div>
-            <div class="guide-card-desc">Start with 5 local itineraries or build your own — auto-optimize drive order, view drive times, pair a nearby light drive &amp; export to your calendar (.ics).</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card4Title">📌 Smart Lineup &amp; 1-Tap Night Plans</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card4Desc">Start with 5 local itineraries or build your own — auto-optimize drive order, view drive times, pair a nearby light drive &amp; export to your calendar (.ics).</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')">Open My Lineup →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')" data-i18n="modals.guide.card4Btn">Open My Lineup →</button>
           </div>
         </div>
 
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">🖼️ Share Links, Polls &amp; Story Cards</div>
-            <div class="guide-card-desc">Text friends a preloaded lineup link, copy a group-chat vote poll, or download a custom QR Story Card for Instagram &amp; Snapchat.</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card5Title">🖼️ Share Links, Polls &amp; Story Cards</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card5Desc">Text friends a preloaded lineup link, copy a group-chat vote poll, or download a custom QR Story Card for Instagram &amp; Snapchat.</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')">Try Lineup Tools →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('plan')" data-i18n="modals.guide.card5Btn">Try Lineup Tools →</button>
           </div>
         </div>
 
         <div class="guide-card">
           <div>
-            <div class="guide-card-title">🗺️ Maps, Weather, Offline &amp; Local Tips</div>
-            <div class="guide-card-desc">Switch any tab to Map view, tap the weather pill for tonight's forecast, install to your home screen for offline drives, or submit a glowing house.</div>
+            <div class="guide-card-title" data-i18n="modals.guide.card6Title">🗺️ Maps, Weather, Offline &amp; Local Tips</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card6Desc">Switch any tab to Map view, tap the weather pill for tonight's forecast, install to your home screen for offline drives, or submit a glowing house.</div>
           </div>
           <div class="guide-card-actions">
-            <button type="button" class="guide-jump-btn" onclick="guideJump('install')">Save App</button>
-            <button type="button" class="guide-jump-btn" onclick="guideJump('community')">Suggest a Tip</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('install')" data-i18n="modals.guide.card6Btn1">Save App</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('community')" data-i18n="modals.guide.card6Btn2">Suggest a Tip</button>
           </div>
         </div>
       </div>
     </div>
     <div class="filter-sheet-foot">
-      <span style="font-size:0.76rem; color:var(--muted);">Updated nightly from our curated 2026 sheet</span>
-      <button type="button" class="btn btn-gold" onclick="closeModal('guideModal')">Start Exploring</button>
+      <span style="font-size:0.76rem; color:var(--muted);" data-i18n="modals.guide.footNote">Updated nightly from our curated 2026 sheet</span>
+      <button type="button" class="btn btn-gold" onclick="closeModal('guideModal')" data-i18n="modals.guide.startExploring">Start Exploring</button>
     </div>
   </div>
 </div>
@@ -646,56 +657,77 @@
 <div class="modal-bg" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="communityModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;">📬 Suggest a Display or Report Update</h3>
-      <button type="button" class="close-modal-btn" aria-label="Close dialog" onclick="closeModal('communityModal')">&times;</button>
+      <h3 id="communityModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="modals.community.title">📬 Suggest a Display or Report Update</h3>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('communityModal')">&times;</button>
     </div>
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;" data-i18n="modals.community.intro">
       Know a glowing neighborhood house we missed, a 2026 event change, or a weather cancellation? Send a quick tip for our nightly map update.
     </p>
     <form id="communityForm" name="community-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitCommunityForm(event)">
       <input type="hidden" name="form-name" value="community-submission" />
       <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
       <div class="form-row">
-        <label for="commType">What would you like to share?</label>
+        <label for="commType" data-i18n="modals.community.typeLabel">What would you like to share?</label>
         <select class="field" id="commType" name="submission_type">
-          <option value="Suggest a Light Display">Suggest a Light Display</option>
-          <option value="Suggest a Holiday Event">Suggest a Holiday Event</option>
-          <option value="Report Canceled / Changed Info">Report Canceled / Changed Info</option>
+          <option value="Suggest a Light Display" data-i18n="modals.community.typeDisplay">Suggest a Light Display</option>
+          <option value="Suggest a Holiday Event" data-i18n="modals.community.typeEvent">Suggest a Holiday Event</option>
+          <option value="Report Canceled / Changed Info" data-i18n="modals.community.typeUpdate">Report Canceled / Changed Info</option>
         </select>
       </div>
       <div class="form-row">
-        <label for="commTitle">Display or event name *</label>
-        <input type="text" class="field" id="commTitle" name="title" required maxlength="100" placeholder="e.g., Smith Family Pixel Light Show" />
+        <label for="commTitle" data-i18n="modals.community.titleLabel">Display or event name *</label>
+        <input type="text" class="field" id="commTitle" name="title" required maxlength="100" data-i18n-placeholder="modals.community.titlePhDisplay" placeholder="e.g., Smith Family Pixel Light Show" />
       </div>
       <div class="form-row">
-        <label for="commLocation">Street address or city *</label>
-        <input type="text" class="field" id="commLocation" name="location" required maxlength="140" placeholder="e.g., 1420 Oakwood Ln, Oviedo, FL" />
+        <label for="commLocation" data-i18n="modals.community.locationLabel">Street address or city *</label>
+        <input type="text" class="field" id="commLocation" name="location" required maxlength="140" data-i18n-placeholder="modals.community.locationPh" placeholder="e.g., 1420 Oakwood Ln, Oviedo, FL" />
       </div>
       <div class="form-row">
-        <label for="commExtra">FM radio station, route cluster, or hours</label>
-        <input type="text" class="field" id="commExtra" name="cluster_or_fm" maxlength="100" placeholder="e.g., 98.5 FM • 6–10 PM nightly" />
+        <label for="commExtra" data-i18n="modals.community.extraLabel">FM radio station, route cluster, or hours</label>
+        <input type="text" class="field" id="commExtra" name="cluster_or_fm" maxlength="100" data-i18n-placeholder="modals.community.extraPh" placeholder="e.g., 98.5 FM • 6–10 PM nightly" />
       </div>
       <div class="form-row">
-        <label for="commUrl">Official website, Facebook, or TikTok link (optional)</label>
+        <label for="commUrl" data-i18n="modals.community.urlLabel">Official website, Facebook, or TikTok link (optional)</label>
         <input type="url" class="field" id="commUrl" name="source_url" maxlength="240" placeholder="https://..." />
       </div>
       <div class="form-row">
-        <label for="commNotes">Notes, parking tips, or what changed</label>
-        <textarea class="field" id="commNotes" name="notes" rows="3" maxlength="500" placeholder="Synced LEDs, snow machine nights, or updated schedule details..."></textarea>
+        <label for="commNotes" data-i18n="modals.community.notesLabel">Notes, parking tips, or what changed</label>
+        <textarea class="field" id="commNotes" name="notes" rows="3" maxlength="500" data-i18n-placeholder="modals.community.notesPh" placeholder="Synced LEDs, snow machine nights, or updated schedule details..."></textarea>
       </div>
       <div id="communityFormStatus" class="form-status-box hidden" role="status"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
-        <button type="button" class="btn btn-link" onclick="closeModal('communityModal')">Cancel</button>
-        <button type="submit" class="btn btn-gold" id="commSubmitBtn">Submit Tip</button>
+        <button type="button" class="btn btn-link" onclick="closeModal('communityModal')" data-i18n="modals.cancel">Cancel</button>
+        <button type="submit" class="btn btn-gold" id="commSubmitBtn" data-i18n="modals.community.submitBtn">Submit Tip</button>
       </div>
     </form>
   </div>
 </div>
 
+<!-- FLOATING LANGUAGE MENU (Outside .hero overflow:hidden so it never clips) -->
+<div class="lang-menu hidden" id="langMenu" role="menu" aria-labelledby="langMenuTitle">
+  <div class="lang-menu-head" id="langMenuTitle" data-i18n="lang.menuTitle">Choose Language</div>
+  <button type="button" class="lang-option-btn active" role="menuitemradio" aria-checked="true" data-lang="en" onclick="setAppLanguage('en')">
+    <span>English</span><span class="lang-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="lang-option-btn" role="menuitemradio" aria-checked="false" data-lang="es" onclick="setAppLanguage('es')">
+    <span>Español</span><span class="lang-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="lang-option-btn" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="setAppLanguage('fr')">
+    <span>Français</span><span class="lang-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="lang-option-btn" role="menuitemradio" aria-checked="false" data-lang="ht" onclick="setAppLanguage('ht')">
+    <span>Kreyòl Ayisyen</span><span class="lang-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="lang-option-btn" role="menuitemradio" aria-checked="false" data-lang="pt" onclick="setAppLanguage('pt')">
+    <span>Português</span><span class="lang-check" aria-hidden="true">✓</span>
+  </button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=9.4"></script>
-<script src="/app.js?v=9.4"></script>
+<script src="/data/baked-data.js?v=9.5"></script>
+<script src="/i18n.js?v=9.5"></script>
+<script src="/app.js?v=9.5"></script>
 </body>
 </html>
