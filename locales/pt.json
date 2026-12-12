@@ -7,8 +7,29 @@
     "menuTitle": "Escolha o idioma"
   },
   "dates": {
-    "monthsShort": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
-    "weekdaysShort": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "monthsShort": [
+      "Jan",
+      "Fev",
+      "Mar",
+      "Abr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Set",
+      "Out",
+      "Nov",
+      "Dez"
+    ],
+    "weekdaysShort": [
+      "Dom",
+      "Seg",
+      "Ter",
+      "Qua",
+      "Qui",
+      "Sex",
+      "Sáb"
+    ],
     "seasonFallback": "Temporada de Festas 2026",
     "today": "Hoje",
     "tomorrow": "Amanhã",
@@ -18,18 +39,21 @@
     "hrAgo": "há {n} h",
     "hrsAgo": "há {n} h",
     "dayAgo": "há {n} dia",
-    "daysAgo": "há {n} dias"
+    "daysAgo": "há {n} dias",
+    "presetNye": "Réveillon (31 dez)",
+    "presetVispera": "Véspera de Reis (5 jan)",
+    "presetReyes": "Dia de Reis (6 jan)"
   },
   "hero": {
     "title": "Orlando Lights & Holiday Hub",
-    "subtitle": "Seu guia local gratuito para noites mágicas na Flórida Central — luzes brilhantes, shows de neve, concertos e rotas iluminadas.",
+    "subtitle": "Seu guia gratuito na Flórida Central: das luzes de Natal ao Réveillon e Dia de Reis (Día de los Reyes).",
     "guideCta": "✨ Veja tudo o que você pode fazer",
     "options": "Opções",
     "themeToDay": "Mudar para modo dia",
     "themeToNight": "Mudar para modo noite",
     "countdownLoading": "🎅 Contagem regressiva para o Natal...",
-    "countdownNyeToday": "🎆 Feliz Réveillon! Luzes acesas até 3 de jan",
-    "countdownToNye": "🎆 {days} dias para o Ano Novo • Luzes até 3 de jan",
+    "countdownNyeToday": "🎆 Feliz Réveillon! Dia de Reis em 6 dias",
+    "countdownToNye": "🎆 {days}d para o Réveillon • {reyesDays}d para Reis",
     "countdownFinalNights": "✨ Últimas noites! Luzes de Natal até 3 de jan",
     "countdownMerry": "🎄 Feliz Natal!",
     "countdownOneDay": "🎅 Falta 1 dia para o Natal!",
@@ -48,7 +72,11 @@
     "utilSuggest": "📬 Sugerir / Avisar",
     "utilInstall": "📲 Salvar App",
     "utilRefresh": "↻ Atualizar",
-    "utilSupport": "☕ Apoiar ↗"
+    "utilSupport": "☕ Apoiar ↗",
+    "countdownToReyes": "👑 Faltam {days} dias para o Dia de Reis",
+    "countdownVispera": "🌿 Hoje é Víspera de Reyes! Prepare o capim pros camelos",
+    "countdownReyesToday": "👑 Feliz Dia de Reis! Festivais e músicas hoje",
+    "countdownOctavitas": "✨ Octavitas! Luzes acesas até 18 de janeiro"
   },
   "offline": {
     "banner": "Sem sinal agora — mostrando sua cópia salva.",
@@ -114,7 +142,16 @@
     "headingUnder15": "💵 Econômicos (Até $15)",
     "headingLate": "🌃 Aberto tarde (21h+)",
     "headingNoCar": "🚆 Sem carro (Transporte e a pé)",
-    "headingIndoor": "☔ Local fechado / Dia de chuva"
+    "headingIndoor": "☔ Local fechado / Dia de chuva",
+    "headingNye": "🎆 Festas de Réveillon & Luzes Noturnas",
+    "headingNyeNoon": "🎈 Contagens ao Meio-Dia e em Família",
+    "headingNyeMidnight": "⚡ Virada da Meia-Noite para Jovens e Famílias",
+    "headingReyes": "👑 Dia de Reis (Día de los Reyes) & Octavitas",
+    "headingTeensMode": "⚡ Rolês para Jovens e Galera (13–18)",
+    "headingFamilyMode": "👨‍👩‍👧 Eventos para Toda a Família",
+    "headingStroller": "🚼 Bom para Carrinho de Bebê",
+    "headingBedtime": "🌙 Cedo / Hora de Dormir (Até 20h30)",
+    "headingLowCrowd": "😌 Eventos Mais Tranquilos"
   },
   "filters": {
     "tonight": "Hoje à noite",
@@ -132,7 +169,7 @@
     "nocar": "Sem carro",
     "indoor": "Dia de chuva",
     "parades": "Desfiles",
-    "friends": "Com amigos",
+    "friends": "Jovens & Galera",
     "pics": "Fotos",
     "date": "A dois",
     "faith": "Fé e Presépio",
@@ -160,7 +197,10 @@
     "includeCanceledChecked": "Cancelados incluídos ✓",
     "resetAll": "Limpar tudo",
     "showEvents": "Ver eventos",
-    "showCountEvents": "Ver {count} {noun}"
+    "showCountEvents": "Ver {count} {noun}",
+    "stroller": "Carrinho OK",
+    "bedtime": "Cedo / Dormir",
+    "lowcrowd": "Menos lotado"
   },
   "card": {
     "bannerSanta": "Fotos com Papai Noel",
@@ -230,7 +270,18 @@
     "info": "Info ↗",
     "officialInfo": "Info oficial ↗",
     "openInGoogleMaps": "Abrir no Google Maps ↗",
-    "stopNum": "Parada #{n}"
+    "stopNum": "Parada #{n}",
+    "bannerNye": "Festa de Réveillon",
+    "bannerReyes": "Dia de Reis (Día de los Reyes)",
+    "ageKids": "🧸 Crianças pequenas",
+    "ageTeens": "⚡ Jovens & Galera",
+    "ageFamily": "👨‍👩‍👧 Todas as idades",
+    "ageAdults": "🔞 18+ / 21+",
+    "pillNye": "🎆 Ano Novo",
+    "pillReyes": "👑 Dia de Reis",
+    "pillParranda": "🥁 Parranda",
+    "pillCajita": "🌿 Cajita de Yerba",
+    "pillStroller": "🚼 Carrinho OK"
   },
   "lights": {
     "sectionAria": "Rotas de Luzes nos Bairros",
@@ -325,6 +376,14 @@
       "st-augustine": {
         "badge": "Bate-volta clássico (80 mi)",
         "title": "Passeio Nights of Lights em St. Augustine"
+      },
+      "nye-family-kissimmee": {
+        "badge": "31 dez • Kissimmee",
+        "title": "Roteiro Réveillon em Kissimmee (Meio-Dia à Meia-Noite)"
+      },
+      "reyes-boricua-weekend": {
+        "badge": "Dia de Reis • 2–10 jan",
+        "title": "Tour Cultural Dia de Reis em Orlando"
       }
     }
   },
@@ -392,7 +451,13 @@
       "canvasMoreStops": "+ {count} parada(s) extra(s) neste roteiro ✨",
       "canvasBadges": "🏆 ROTAS DE LUZES CONCLUÍDAS ({count})",
       "canvasScan": "ESCANEIE PARA ABRIR ESTE ROTEIRO →",
-      "canvasBuildFree": "MONTE O SEU GRÁTIS"
+      "canvasBuildFree": "MONTE O SEU GRÁTIS",
+      "preset5": "Réveillon 2027",
+      "preset6": "Dia de Reis",
+      "themeNye": "🎆 Meia-Noite 2027",
+      "themeReyes": "👑 Ouro dos Reis",
+      "kickerNye": "ORLANDO RÉVEILLON 2026 → 2027",
+      "kickerReyes": "FELIZ DIA DE REIS! • 2027"
     },
     "weather": {
       "title": "🌤️ Previsão de Hoje à Noite",
@@ -427,9 +492,9 @@
     "guide": {
       "title": "✨ Bem-vindo ao Orlando Lights 2026",
       "closeAria": "Fechar guia",
-      "intro": "Planeje noites natalinas inesquecíveis em um raio de 80 milhas de Orlando — mais de 210 eventos verificados e 56 casas iluminadas, totalmente grátis e sem cadastro.",
+      "intro": "Planeje noites incríveis na Flórida Central do Natal ao Réveillon e Dia de Reis em até 80 milhas de Orlando — 225+ eventos verificados e 56 casas iluminadas.",
       "card1Title": "🎄 Filtros inteligentes e calendário",
-      "card1Desc": "Filtre mais de 210 eventos por Hoje à noite, Fim de semana, qualquer data, Grátis, Até $15, Papai Noel, Neve, Concertos, Dia de chuva, Sensorial ou Perto de mim.",
+      "card1Desc": "Alterne entre Natal, Réveillon e Dia de Reis, use o modo Família ou Jovens e filtre por Grátis, Carrinho OK, Cedo, Papai Noel, Concertos e Perto de mim.",
       "card1Btn": "Abrir filtros →",
       "card2Title": "🎲 Roleta de Natal (\"Surpresa\")",
       "card2Desc": "Na dúvida de onde ir? Gire a roleta para uma sugestão na hora: Com amigos, A dois, Grátis ou Aberto tarde.",
@@ -438,7 +503,7 @@
       "card3Desc": "Explore 56 casas decoradas com fotos, estações de rádio FM, pinos no mapa, carimbos de visita, favoritas e GPS.",
       "card3Btn": "Ver rotas de luzes →",
       "card4Title": "📌 Meu Roteiro e planos em 1 toque",
-      "card4Desc": "Comece com 5 roteiros prontos ou monte o seu — otimize o trajeto, veja o tempo de carro e exporte para a agenda (.ics).",
+      "card4Desc": "Comece com 7 roteiros prontos (incluindo Réveillon Kissimmee e Tour Dia de Reis) ou monte o seu — otimize a rota, veja os tempos e exporte (.ics).",
       "card4Btn": "Abrir Meu Roteiro →",
       "card5Title": "🖼️ Links, enquetes e Cartões Story",
       "card5Desc": "Envie seu roteiro pronto por mensagem, copie uma enquete para o grupo da família ou baixe um Cartão Story com QR Code.",
@@ -518,6 +583,41 @@
     "pollHeader": "🎄 Qual passeio de Natal vamos fazer? Reaja ou responda para votar:",
     "pollFooter": "Toque para ver detalhes e como chegar:",
     "copyPlanHeader": "🎄 Meu Roteiro de Natal na Flórida Central (2026):",
-    "copyPlanFooter": "Abrir este roteiro:"
+    "copyPlanFooter": "Abrir este roteiro:",
+    "shareEventTeen": "⚡ Bora pro {title} em {city} ({dates})? ({cost})"
+  },
+  "season": {
+    "switcherAria": "Temporada festiva",
+    "all": "Toda a época",
+    "christmas": "Natal",
+    "nye": "Réveillon",
+    "reyes": "Dia de Reis",
+    "subAllNye": "Tudo de Ano Novo",
+    "subNoon": "Ao Meio-Dia / Cedo",
+    "subMidnight": "Jovens & Meia-Noite",
+    "subFireworks": "Fogos & Contagens",
+    "subFreeNye": "Grátis no Réveillon",
+    "subAllReyes": "Tudo de Reis",
+    "subFestivals": "Festivais & Brinquedos",
+    "subParranda": "Parrandas & Música",
+    "subTradition": "Cajita de Yerba & Véspera",
+    "subOctavitas": "Luzes de Octavitas"
+  },
+  "audience": {
+    "groupAria": "Modo de público",
+    "all": "✨ Todos",
+    "family": "👨‍👩‍👧 Família",
+    "teens": "⚡ Jovens"
+  },
+  "reyes": {
+    "guideSummary": "Tradições Porto-Riquenhas do Dia de Reis (Día de los Reyes • 6 jan)",
+    "guideBadge": "Guia Cultural",
+    "visperaTitle": "Véspera de Reis & Cajita de Yerba",
+    "visperaDesc": "Em 5 de janeiro, as crianças juntam capim fresco numa caixa de sapato embaixo da cama para os camelos dos Três Reis Magos antes dos presentes de 6 de jan.",
+    "parrandaTitle": "Parrandas & Aguinaldos",
+    "parrandaDesc": "Serenatas alegres com cuatro, güiro, panderetas (plena) e música latina que seguem pelas Octavitas na Flórida Central.",
+    "octavitasTitle": "Festivais, Presentes & Doces",
+    "octavitasDesc": "Eventos gratuitos em Old Town Kissimmee, Engelwood, SeaWorld e Bartow com Melchor, Gaspar e Baltasar, brinquedos grátis e pratos típicos.",
+    "loadPlanBtn": "Carregar Roteiro de Reis →"
   }
 }

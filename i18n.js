@@ -3,7 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "cfl_lang_2026";
-  const LOCALE_VERSION = "9.5";
+  const LOCALE_VERSION = "9.6";
 
   const LANGUAGES = [
     { code: "en", nativeName: "English", shortLabel: "EN", bcp47: "en-US" },

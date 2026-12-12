@@ -7,8 +7,29 @@
     "menuTitle": "Choose Language"
   },
   "dates": {
-    "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "weekdaysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "weekdaysShort": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
     "seasonFallback": "2026 Holiday Season",
     "today": "Today",
     "tomorrow": "Tomorrow",
@@ -18,18 +39,21 @@
     "hrAgo": "{n} hr ago",
     "hrsAgo": "{n} hrs ago",
     "dayAgo": "{n} day ago",
-    "daysAgo": "{n} days ago"
+    "daysAgo": "{n} days ago",
+    "presetNye": "NYE (Dec 31)",
+    "presetVispera": "Víspera (Jan 5)",
+    "presetReyes": "Three Kings (Jan 6)"
   },
   "hero": {
     "title": "Orlando Lights & Holiday Hub",
-    "subtitle": "Your free local guide to magical Central Florida holiday nights — glowing lights, snow shows, concerts & neighborhood drives.",
+    "subtitle": "Your free Central Florida guide from Christmas lights & snow shows to New Year's Eve & Three Kings Day (Día de los Reyes).",
     "guideCta": "✨ See everything you can do",
     "options": "Options",
     "themeToDay": "Switch to day mode",
     "themeToNight": "Switch to night mode",
     "countdownLoading": "🎅 Counting down to Christmas...",
-    "countdownNyeToday": "🎆 Happy New Year's Eve! Lights on through Jan 3",
-    "countdownToNye": "🎆 {days} days to NYE • Lights on through Jan 3",
+    "countdownNyeToday": "🎆 Happy New Year's Eve! Three Kings Day in 6 days",
+    "countdownToNye": "🎆 {days}d to NYE • {reyesDays}d to Three Kings Day",
     "countdownFinalNights": "✨ Final nights! Holiday lights on through Jan 3",
     "countdownMerry": "🎄 Merry Christmas!",
     "countdownOneDay": "🎅 1 day to Christmas!",
@@ -48,7 +72,11 @@
     "utilSuggest": "📬 Suggest / Report",
     "utilInstall": "📲 Save App",
     "utilRefresh": "↻ Refresh",
-    "utilSupport": "☕ Support ↗"
+    "utilSupport": "☕ Support ↗",
+    "countdownToReyes": "👑 {days} days to Three Kings Day (Día de los Reyes)",
+    "countdownVispera": "🌿 Tonight is Víspera de Reyes! Cut grass for the camels",
+    "countdownReyesToday": "👑 ¡Feliz Día de los Reyes! Three Kings Day festivals today",
+    "countdownOctavitas": "✨ ¡Que vivan las Octavitas! Extended lights through Jan 18"
   },
   "offline": {
     "banner": "No signal right now — showing your saved copy.",
@@ -114,7 +142,16 @@
     "headingUnder15": "💵 Budget Picks (Under $15)",
     "headingLate": "🌃 Open Late (9 PM+)",
     "headingNoCar": "🚆 No Car Needed (Transit & Walkable)",
-    "headingIndoor": "☔ Indoor & Rainy-Day Picks"
+    "headingIndoor": "☔ Indoor & Rainy-Day Picks",
+    "headingNye": "🎆 New Year's Eve Celebrations & Night Lights",
+    "headingNyeNoon": "🎈 Noon Year's Eve & Early Family Countdowns",
+    "headingNyeMidnight": "⚡ Teen & All-Ages Midnight NYE Countdowns",
+    "headingReyes": "👑 Three Kings Day (Día de los Reyes) & Octavitas",
+    "headingTeensMode": "⚡ Teen & Squad Hangouts (13–18 Safe)",
+    "headingFamilyMode": "👨‍👩‍👧 Family-Friendly Events",
+    "headingStroller": "🚼 Stroller-Friendly Picks",
+    "headingBedtime": "🌙 Early / Bedtime-Friendly Picks (Ends by 8:30 PM)",
+    "headingLowCrowd": "😌 Chill Crowd Picks"
   },
   "filters": {
     "tonight": "Tonight",
@@ -132,7 +169,7 @@
     "nocar": "No car",
     "indoor": "Rainy day",
     "parades": "Parades",
-    "friends": "With friends",
+    "friends": "Teens & Squad",
     "pics": "Pics",
     "date": "Date night",
     "faith": "Faith & Nativity",
@@ -160,7 +197,10 @@
     "includeCanceledChecked": "Include canceled ✓",
     "resetAll": "Reset all",
     "showEvents": "Show events",
-    "showCountEvents": "Show {count} {noun}"
+    "showCountEvents": "Show {count} {noun}",
+    "stroller": "Stroller OK",
+    "bedtime": "Early / Bedtime",
+    "lowcrowd": "Chill crowds"
   },
   "card": {
     "bannerSanta": "Photos with Santa",
@@ -230,7 +270,18 @@
     "info": "Info ↗",
     "officialInfo": "Official Info ↗",
     "openInGoogleMaps": "Open in Google Maps ↗",
-    "stopNum": "Stop #{n}"
+    "stopNum": "Stop #{n}",
+    "bannerNye": "New Year's Eve Celebration",
+    "bannerReyes": "Three Kings Day (Día de los Reyes)",
+    "ageKids": "🧸 Little Kids",
+    "ageTeens": "⚡ Teen & Squad",
+    "ageFamily": "👨‍👩‍👧 All Ages",
+    "ageAdults": "🔞 18+ / 21+",
+    "pillNye": "🎆 NYE",
+    "pillReyes": "👑 Día de los Reyes",
+    "pillParranda": "🥁 Parranda",
+    "pillCajita": "🌿 Cajita de Yerba",
+    "pillStroller": "🚼 Stroller OK"
   },
   "lights": {
     "sectionAria": "Neighborhood Light Drives",
@@ -325,6 +376,14 @@
       "st-augustine": {
         "badge": "Iconic 80-Mi Road Trip",
         "title": "St. Augustine Nights of Lights Day Trip"
+      },
+      "nye-family-kissimmee": {
+        "badge": "NYE Dec 31 • Kissimmee",
+        "title": "Kissimmee Noon-to-Midnight NYE Loop"
+      },
+      "reyes-boricua-weekend": {
+        "badge": "Día de los Reyes • Jan 2–10",
+        "title": "Three Kings Day Boricua Heritage Tour"
       }
     }
   },
@@ -392,7 +451,13 @@
       "canvasMoreStops": "+ {count} more stop(s) in this lineup ✨",
       "canvasBadges": "🏆 LIGHT DRIVE BADGES UNLOCKED ({count})",
       "canvasScan": "SCAN TO STEAL THIS LINEUP →",
-      "canvasBuildFree": "BUILD YOURS FREE"
+      "canvasBuildFree": "BUILD YOURS FREE",
+      "preset5": "NYE 2027",
+      "preset6": "Día de los Reyes",
+      "themeNye": "🎆 NYE Midnight",
+      "themeReyes": "👑 Reyes Gold",
+      "kickerNye": "ORLANDO NYE 2026 → 2027",
+      "kickerReyes": "¡FELIZ DÍA DE LOS REYES! • 2027"
     },
     "weather": {
       "title": "🌤️ Tonight's Holiday Forecast",
@@ -427,9 +492,9 @@
     "guide": {
       "title": "✨ Welcome to Orlando Lights 2026",
       "closeAria": "Close feature guide",
-      "intro": "Plan unforgettable Central Florida holiday nights within 80 miles of Orlando — 210+ verified events and 56 glowing neighborhood displays, completely free with no account needed.",
+      "intro": "Plan unforgettable Central Florida nights through Christmas, New Year's Eve & Three Kings Day within 80 miles of Orlando — 225+ verified events and 56 glowing neighborhood displays, completely free.",
       "card1Title": "🎄 Smart Filters & Night Picker",
-      "card1Desc": "Filter 210+ verified events by Tonight, This Weekend, any calendar date, Free, Under $15, Santa, Snow, Concerts, Rainy Day, Sensory, or Near Me.",
+      "card1Desc": "Switch between Christmas, NYE (Noon Year's & Midnight), and Three Kings Day, toggle Family or Teen mode, or filter by Free, Stroller OK, Bedtime, Santa, Concerts & Near Me.",
       "card1Btn": "Open Filters →",
       "card2Title": "🎲 Vibe Spinner (\"Surprise Me\")",
       "card2Desc": "Not sure where to go? Spin for an instant pick matched to your mood — Squad Night, Cute Date, Broke & Free, or Open Late.",
@@ -438,7 +503,7 @@
       "card3Desc": "Cruise 56 glowing residential displays with photo route previews, FM radio stations, exact map pins, visit stamps, favorites & Next Stop GPS.",
       "card3Btn": "Explore Light Drives →",
       "card4Title": "📌 Smart Lineup & 1-Tap Night Plans",
-      "card4Desc": "Start with 5 local itineraries or build your own — auto-optimize drive order, view drive times, pair a nearby light drive & export to your calendar (.ics).",
+      "card4Desc": "Start with 7 local itineraries (including NYE Kissimmee & Three Kings Day Tour) or build your own — auto-optimize drive order, view drive times & export (.ics).",
       "card4Btn": "Open My Lineup →",
       "card5Title": "🖼️ Share Links, Polls & Story Cards",
       "card5Desc": "Text friends a preloaded lineup link, copy a group-chat vote poll, or download a custom QR Story Card for Instagram & Snapchat.",
@@ -518,6 +583,41 @@
     "pollHeader": "🎄 Holiday move? React or reply to vote:",
     "pollFooter": "Tap to see full details & directions:",
     "copyPlanHeader": "🎄 My Central Florida Holiday Lineup (2026):",
-    "copyPlanFooter": "Open this lineup:"
+    "copyPlanFooter": "Open this lineup:",
+    "shareEventTeen": "⚡ Who's down for {title} in {city} ({dates})? ({cost})"
+  },
+  "season": {
+    "switcherAria": "Holiday season filter",
+    "all": "All Season",
+    "christmas": "Christmas",
+    "nye": "New Year's Eve",
+    "reyes": "Three Kings",
+    "subAllNye": "All NYE",
+    "subNoon": "Noon Year's & Early",
+    "subMidnight": "Teen & Midnight",
+    "subFireworks": "Fireworks & Drops",
+    "subFreeNye": "Free NYE",
+    "subAllReyes": "All Three Kings",
+    "subFestivals": "Festivals & Toy Giveaways",
+    "subParranda": "Parrandas & Aguinaldos",
+    "subTradition": "Cajita de Yerba & Víspera",
+    "subOctavitas": "Octavitas Lights"
+  },
+  "audience": {
+    "groupAria": "Audience mode",
+    "all": "✨ All",
+    "family": "👨‍👩‍👧 Family",
+    "teens": "⚡ Teens"
+  },
+  "reyes": {
+    "guideSummary": "Puerto Rican Three Kings Traditions (Día de los Reyes • Jan 6)",
+    "guideBadge": "Traditions Guide",
+    "visperaTitle": "Víspera de Reyes & Cajita de Yerba",
+    "visperaDesc": "On Jan 5 (Víspera), kids gather fresh grass & water in a shoebox under the bed for the Three Kings' camels before waking up to gifts on Jan 6.",
+    "parrandaTitle": "Parrandas & Aguinaldos",
+    "parrandaDesc": "Musical surprise gatherings with cuatro, güiro, panderetas (plena) & holiday aguinaldos—continuing through Las Octavitas in January!",
+    "octavitasTitle": "Cabalgatas, Toy Giveaways & Pastries",
+    "octavitasDesc": "Free Central Florida festivals at Old Town Kissimmee, Engelwood, SeaWorld & Bartow bring Melchor, Gaspar & Baltasar, toys, coquito & quesitos.",
+    "loadPlanBtn": "Load Three Kings Tour →"
   }
 }

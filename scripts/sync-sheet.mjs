@@ -135,6 +135,8 @@ function normalizeEventRow(rawObj, rowIndex) {
     ["Stroller_OK", lookup.stroller_ok || ""],
     ["Crowd_Level", lookup.crowd_level || ""],
     ["Faith_Based", lookup.faith_based || lookup.christian || lookup.religious || ""],
+    ["Holiday_Season", lookup.holiday_season || lookup.season || ""],
+    ["Cultural_Tags", lookup.cultural_tags || lookup.tags || ""],
   ];
   for (const [k, v] of optStrings) {
     if (v) out[k] = v;

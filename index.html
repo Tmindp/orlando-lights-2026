@@ -10,11 +10,11 @@
   <meta name="apple-mobile-web-app-title" content="CFL Holidays" />
   <meta name="theme-color" content="#0B1612" />
   <title>Orlando Lights &amp; Holiday Hub 2026</title>
-  <meta name="description" content="Plan your Central Florida holiday nights: tree lightings, Christmas concerts, snow shows, Santa visits and FM light drives within 80 miles of Orlando. Save, share and go." />
+  <meta name="description" content="Plan your Central Florida holiday nights: Christmas lights, snow shows, New Year's Eve fireworks, Three Kings Day (Día de los Reyes) festivals &amp; FM light drives within 80 miles of Orlando." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Orlando Lights &amp; Holiday Hub" />
   <meta property="og:title" content="Orlando Lights &amp; Holiday Hub 2026" />
-  <meta property="og:description" content="Tree lightings, Christmas concerts, snow, Santa &amp; FM light drives around Orlando. Build a lineup and send it to your crew." />
+  <meta property="og:description" content="Christmas lights, New Year's Eve countdowns, Three Kings Day festivals &amp; FM light drives around Orlando. Build a lineup and send it to your crew." />
   <meta property="og:url" content="https://orlando-lights-2026.netlify.app/" />
   <meta property="og:image" content="https://orlando-lights-2026.netlify.app/icons/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Orlando Lights &amp; Holiday Hub — a glowing Christmas tree on a pine-green background" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Orlando Lights &amp; Holiday Hub 2026" />
-  <meta name="twitter:description" content="Tree lightings, concerts, snow, Santa &amp; FM light drives around Orlando." />
+  <meta name="twitter:description" content="Christmas lights, New Year's Eve, Three Kings Day &amp; FM light drives around Orlando." />
   <meta name="twitter:image" content="https://orlando-lights-2026.netlify.app/icons/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.5" />
+  <link rel="stylesheet" href="/styles.css?v=9.6" />
 </head>
 <body>
 
@@ -73,7 +73,7 @@
     <div class="hero-row">
       <div>
         <h1 data-i18n="hero.title">Orlando Lights &amp; Holiday Hub</h1>
-        <p class="hero-sub" data-i18n="hero.subtitle">Your free local guide to magical Central Florida holiday nights — glowing lights, snow shows, concerts &amp; neighborhood drives.</p>
+        <p class="hero-sub" data-i18n="hero.subtitle">Your free Central Florida guide from Christmas lights &amp; snow shows to New Year's Eve &amp; Three Kings Day (Día de los Reyes).</p>
         <div class="hero-cta-row">
           <button type="button" class="hero-guide-btn" id="openGuideBtn" onclick="openModal('guideModal', this)" aria-haspopup="dialog" aria-controls="guideModal">
             <span data-i18n="hero.guideCta">✨ See everything you can do</span> <span aria-hidden="true">→</span>
@@ -105,6 +105,23 @@
     <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
   <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
+    <!-- Season Switcher + Dual-Audience Toggle -->
+    <div class="season-audience-bar">
+      <div class="season-switcher" id="seasonSwitcher" role="tablist" data-i18n-aria="season.switcherAria" aria-label="Holiday season">
+        <button type="button" class="season-tab active" role="tab" aria-selected="true" data-season="ALL" onclick="setSeason('ALL')"><span aria-hidden="true">✨</span> <span data-i18n="season.all">All Season</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="CHRISTMAS" onclick="setSeason('CHRISTMAS')"><span aria-hidden="true">🎄</span> <span data-i18n="season.christmas">Christmas</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="NYE" onclick="setSeason('NYE')"><span aria-hidden="true">🎆</span> <span data-i18n="season.nye">New Year's Eve</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="REYES" onclick="setSeason('REYES')"><span aria-hidden="true">👑</span> <span data-i18n="season.reyes">Three Kings</span></button>
+      </div>
+      <div class="audience-mode-group" id="audienceModeGroup" role="group" data-i18n-aria="audience.groupAria" aria-label="Audience mode">
+        <button type="button" class="aud-btn active" data-audience="ALL" aria-pressed="true" onclick="setAudienceMode('ALL')" data-i18n="audience.all">✨ All</button>
+        <button type="button" class="aud-btn" data-audience="FAMILY" aria-pressed="false" onclick="setAudienceMode('FAMILY')" data-i18n="audience.family">👨‍👩‍👧 Family</button>
+        <button type="button" class="aud-btn" data-audience="TEENS" aria-pressed="false" onclick="setAudienceMode('TEENS')" data-i18n="audience.teens">⚡ Teens</button>
+      </div>
+    </div>
+    <div class="season-sub-bar hidden" id="seasonSubBar" role="group" aria-label="Season sub-filters"></div>
+    <div class="reyes-tradition-wrap hidden" id="reyesTraditionBanner"></div>
+
     <!-- Compact Search + Filters + Surprise Toolbar -->
     <div class="explore-toolbar">
       <form class="search-form" onsubmit="event.preventDefault(); document.getElementById('searchInput').blur(); renderEvents();">
@@ -129,6 +146,8 @@
         <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
+        <button type="button" class="vibe-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span aria-hidden="true">👯</span> <span data-i18n="filters.friends">Teens &amp; Squad</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-flag="stroller" aria-pressed="false" onclick="toggleFilterFlag('stroller')"><span aria-hidden="true">🚼</span> <span data-i18n="filters.stroller">Stroller OK</span></button>
         <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
         <button type="button" class="vibe-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> <span data-i18n="filters.santa">Santa</span></button>
         <button type="button" class="vibe-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> <span data-i18n="filters.concerts">Concerts</span></button>
@@ -266,7 +285,7 @@
         </div>
         <div class="date-pick-row">
           <label class="field-label" for="dateFilter" style="min-width:92px;" data-i18n="filters.pickDateLabel">Pick a specific night:</label>
-          <input type="date" class="field date-input" id="dateFilter" min="2026-11-01" max="2027-01-10" onchange="onDateFilterChange(this.value)" />
+          <input type="date" class="field date-input" id="dateFilter" min="2026-11-01" max="2027-01-18" onchange="onDateFilterChange(this.value)" />
           <button type="button" class="mini-toggle hidden" id="clearDateBtn" onclick="onDateFilterChange('')" data-i18n="filters.clearDate">Clear</button>
         </div>
         <div class="sheet-chip-grid" id="datePresetRow" role="group" aria-label="Quick night presets"></div>
@@ -278,6 +297,9 @@
           <button type="button" class="sheet-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span>💸 <span data-i18n="filters.free">Free</span></span><span class="chip-count" data-count-flag="free"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="under15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span>💵 <span data-i18n="filters.under15">Under $15</span></span><span class="chip-count" data-count-flag="under15"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="treats" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span>🍪 <span data-i18n="filters.treats">Free treats</span></span><span class="chip-count" data-count-flag="treats"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="stroller" aria-pressed="false" onclick="toggleFilterFlag('stroller')"><span>🚼 <span data-i18n="filters.stroller">Stroller OK</span></span><span class="chip-count" data-count-flag="stroller"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="bedtime" aria-pressed="false" onclick="toggleFilterFlag('bedtime')"><span>🌙 <span data-i18n="filters.bedtime">Early / Bedtime</span></span><span class="chip-count" data-count-flag="bedtime"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="lowcrowd" aria-pressed="false" onclick="toggleFilterFlag('lowcrowd')"><span>😌 <span data-i18n="filters.lowcrowd">Chill crowds</span></span><span class="chip-count" data-count-flag="lowcrowd"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="late" aria-pressed="false" onclick="toggleFilterFlag('late')"><span>🌃 <span data-i18n="filters.late">Open late</span></span><span class="chip-count" data-count-flag="late"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="nocar" aria-pressed="false" onclick="toggleFilterFlag('nocar')"><span>🚆 <span data-i18n="filters.nocar">No car</span></span><span class="chip-count" data-count-flag="nocar"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span>☔ <span data-i18n="filters.indoor">Rainy day</span></span><span class="chip-count" data-count-flag="indoor"></span></button>
@@ -292,7 +314,7 @@
           <button type="button" class="sheet-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span>🎵 <span data-i18n="filters.concerts">Concerts</span></span><span class="chip-count" data-count-vibe="CONCERTS"></span></button>
           <button type="button" class="sheet-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span>🎅 <span data-i18n="filters.santa">Santa</span></span><span class="chip-count" data-count-vibe="SANTA"></span></button>
           <button type="button" class="sheet-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span>❄️ <span data-i18n="filters.snow">Snow</span></span><span class="chip-count" data-count-vibe="SNOW"></span></button>
-          <button type="button" class="sheet-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span>👯 <span data-i18n="filters.friends">With friends</span></span><span class="chip-count" data-count-vibe="FRIENDS"></span></button>
+          <button type="button" class="sheet-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span>👯 <span data-i18n="filters.friends">Teens &amp; Squad</span></span><span class="chip-count" data-count-vibe="FRIENDS"></span></button>
           <button type="button" class="sheet-chip" data-vibe="PICS" aria-pressed="false" onclick="setVibe('PICS')"><span>📸 <span data-i18n="filters.pics">Pics</span></span><span class="chip-count" data-count-vibe="PICS"></span></button>
           <button type="button" class="sheet-chip" data-vibe="DATE" aria-pressed="false" onclick="setVibe('DATE')"><span>💕 <span data-i18n="filters.date">Date night</span></span><span class="chip-count" data-count-vibe="DATE"></span></button>
           <button type="button" class="sheet-chip" data-vibe="FAITH" aria-pressed="false" onclick="setVibe('FAITH')"><span>✝️ <span data-i18n="filters.faith">Faith &amp; Nativity</span></span><span class="chip-count" data-count-vibe="FAITH"></span></button>
@@ -386,11 +408,15 @@
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset2'))" data-i18n="modals.story.preset2">Lights Crawl</button>
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset3'))" data-i18n="modals.story.preset3">Finals Escape</button>
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset4'))" data-i18n="modals.story.preset4">Squad Night</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset5'))" data-i18n="modals.story.preset5">NYE 2027</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset6'))" data-i18n="modals.story.preset6">Día de los Reyes</button>
         </div>
         <div class="story-theme-row" role="group" aria-label="Story card theme">
           <button type="button" class="story-pill-btn active" id="stTheme-pine" aria-pressed="true" onclick="setStoryTheme('pine')" data-i18n="modals.story.themePine">🎄 Pine Glow</button>
           <button type="button" class="story-pill-btn" id="stTheme-film" aria-pressed="false" onclick="setStoryTheme('film')" data-i18n="modals.story.themeFilm">📸 Film Strip</button>
           <button type="button" class="story-pill-btn" id="stTheme-neon" aria-pressed="false" onclick="setStoryTheme('neon')" data-i18n="modals.story.themeNeon">🌆 Midnight Neon</button>
+          <button type="button" class="story-pill-btn" id="stTheme-nye" aria-pressed="false" onclick="setStoryTheme('nye')" data-i18n="modals.story.themeNye">🎆 NYE Midnight</button>
+          <button type="button" class="story-pill-btn" id="stTheme-reyes" aria-pressed="false" onclick="setStoryTheme('reyes')" data-i18n="modals.story.themeReyes">👑 Reyes Gold</button>
         </div>
         <p style="font-size:0.78rem; color:var(--muted); line-height:1.4;" data-i18n-html="modals.story.hint">
           Includes a scannable QR code to your lineup. On a phone, tap <strong>Share Story</strong> or <strong>press &amp; hold</strong> the preview to save.
@@ -581,13 +607,13 @@
     </div>
     <div class="filter-sheet-body">
       <p class="guide-intro" data-i18n="modals.guide.intro">
-        Plan unforgettable Central Florida holiday nights within 80 miles of Orlando — 210+ verified events and 56 glowing neighborhood displays, completely free with no account needed.
+        Plan unforgettable Central Florida nights through Christmas, New Year's Eve &amp; Three Kings Day within 80 miles of Orlando — 225+ verified events and 56 glowing neighborhood displays, completely free.
       </p>
       <div class="guide-grid">
         <div class="guide-card">
           <div>
             <div class="guide-card-title" data-i18n="modals.guide.card1Title">🎄 Smart Filters &amp; Night Picker</div>
-            <div class="guide-card-desc" data-i18n="modals.guide.card1Desc">Filter 210+ verified events by Tonight, This Weekend, any calendar date, Free, Under $15, Santa, Snow, Concerts, Rainy Day, Sensory, or Near Me.</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card1Desc">Switch between Christmas, NYE (Noon Year's &amp; Midnight), and Three Kings Day, toggle Family or Teen mode, or filter by Free, Stroller OK, Bedtime, Santa, Concerts &amp; Near Me.</div>
           </div>
           <div class="guide-card-actions">
             <button type="button" class="guide-jump-btn" onclick="guideJump('filters')" data-i18n="modals.guide.card1Btn">Open Filters →</button>
@@ -617,7 +643,7 @@
         <div class="guide-card">
           <div>
             <div class="guide-card-title" data-i18n="modals.guide.card4Title">📌 Smart Lineup &amp; 1-Tap Night Plans</div>
-            <div class="guide-card-desc" data-i18n="modals.guide.card4Desc">Start with 5 local itineraries or build your own — auto-optimize drive order, view drive times, pair a nearby light drive &amp; export to your calendar (.ics).</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card4Desc">Start with 7 local itineraries (including NYE Kissimmee &amp; Three Kings Day Tour) or build your own — auto-optimize drive order, view drive times &amp; export (.ics).</div>
           </div>
           <div class="guide-card-actions">
             <button type="button" class="guide-jump-btn" onclick="guideJump('plan')" data-i18n="modals.guide.card4Btn">Open My Lineup →</button>
@@ -726,8 +752,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=9.5"></script>
-<script src="/i18n.js?v=9.5.1"></script>
-<script src="/app.js?v=9.5"></script>
+<script src="/data/baked-data.js?v=9.6"></script>
+<script src="/i18n.js?v=9.6"></script>
+<script src="/app.js?v=9.6"></script>
 </body>
 </html>

@@ -7,8 +7,29 @@
     "menuTitle": "Chwazi lang ou"
   },
   "dates": {
-    "monthsShort": ["Jan", "Fev", "Mas", "Avr", "Me", "Jen", "Jiy", "Out", "Sep", "Okt", "Nov", "Des"],
-    "weekdaysShort": ["Dim", "Len", "Mad", "Mèk", "Jed", "Van", "Sam"],
+    "monthsShort": [
+      "Jan",
+      "Fev",
+      "Mas",
+      "Avr",
+      "Me",
+      "Jen",
+      "Jiy",
+      "Out",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Des"
+    ],
+    "weekdaysShort": [
+      "Dim",
+      "Len",
+      "Mad",
+      "Mèk",
+      "Jed",
+      "Van",
+      "Sam"
+    ],
     "seasonFallback": "Sezon Fèt 2026",
     "today": "Jodi a",
     "tomorrow": "Demen",
@@ -18,18 +39,21 @@
     "hrAgo": "gen {n} èdtan",
     "hrsAgo": "gen {n} èdtan",
     "dayAgo": "gen {n} jou",
-    "daysAgo": "gen {n} jou"
+    "daysAgo": "gen {n} jou",
+    "presetNye": "Reveyon (31 des)",
+    "presetVispera": "Lavèy Wa yo (5 jan)",
+    "presetReyes": "Fèt Wa yo (6 jan)"
   },
   "hero": {
     "title": "Orlando Lights & Holiday Hub",
-    "subtitle": "Gid lokal gratis ou pou bèl sware fèt nan Sant Florid — bèl limyè Nwèl, spektak nèj, konsè ak wout kay limyè ak fanmi ou.",
+    "subtitle": "Gid gratis ou nan Sant Florid soti nan limyè Nwèl rive nan Reveyon Nouvèl An ak Jou Wa yo (Día de los Reyes).",
     "guideCta": "✨ Gade tout sa ou ka fè",
     "options": "Opsyon",
     "themeToDay": "Chanje an mòd lajounen",
     "themeToNight": "Chanje an mòd lannuit",
     "countdownLoading": "🎅 Konte jou anvan Nwèl...",
-    "countdownNyeToday": "🎆 Bòn Fèt Fen Ane! Limyè yo rete jis 3 janvye",
-    "countdownToNye": "🎆 Rete {days} jou anvan Nouvèl An • Limyè jis 3 jan",
+    "countdownNyeToday": "🎆 Bòn Fèt Fen Ane! Fèt Wa yo nan 6 jou",
+    "countdownToNye": "🎆 Rete {days}j pou Nouvèl An • {reyesDays}j pou Fèt Wa yo",
     "countdownFinalNights": "✨ Dènye sware yo! Limyè Nwèl yo rete jis 3 jan",
     "countdownMerry": "🎄 Jwaye Nwèl!",
     "countdownOneDay": "🎅 Rete 1 jou anvan Nwèl!",
@@ -48,7 +72,11 @@
     "utilSuggest": "📬 Sijere / Siyale",
     "utilInstall": "📲 Anrejistre App la",
     "utilRefresh": "↻ Rafrechi",
-    "utilSupport": "☕ Sipòte ↗"
+    "utilSupport": "☕ Sipòte ↗",
+    "countdownToReyes": "👑 Rete {days} jou anvan Fèt Wa yo (Día de los Reyes)",
+    "countdownVispera": "🌿 Aswè a se Víspera de Reyes! Koupe zèb pou chamo yo",
+    "countdownReyesToday": "👑 Jwaye Jou Wa yo! Fèt ak aktivite jodi a",
+    "countdownOctavitas": "✨ Octavitas! Limyè yo rete limen jis 18 janvye"
   },
   "offline": {
     "banner": "Pa gen siyal kounye a — n ap montre kopi ou te anrejistre a.",
@@ -114,7 +142,16 @@
     "headingUnder15": "💵 Ti pri (Mwens pase $15)",
     "headingLate": "🌃 Louvri ta (9 PM+)",
     "headingNoCar": "🚆 San machin (Transpò ak apye)",
-    "headingIndoor": "☔ Andedan / Jou lapli"
+    "headingIndoor": "☔ Andedan / Jou lapli",
+    "headingNye": "🎆 Sware Reveyon Nouvèl An ak Limyè",
+    "headingNyeNoon": "🎈 Konte Midi ak Sware Bonè pou Fanmi",
+    "headingNyeMidnight": "⚡ Fèt Minwi pou Jèn ak Fanmi",
+    "headingReyes": "👑 Jou Wa yo (Día de los Reyes) ak Octavitas",
+    "headingTeensMode": "⚡ Sòti pou Jèn (13–18 an)",
+    "headingFamilyMode": "👨‍👩‍👧 Evènman pou Tout Fanmi an",
+    "headingStroller": "🚼 Bon ak Pousèt Timoun",
+    "headingBedtime": "🌙 Bonè / Anvan Dòmi (Fini ≤ 8:30 PM)",
+    "headingLowCrowd": "😌 Kote Kalm (Pa twò plen moun)"
   },
   "filters": {
     "tonight": "Aswè a",
@@ -132,7 +169,7 @@
     "nocar": "San machin",
     "indoor": "Jou lapli",
     "parades": "Parad",
-    "friends": "Ak zanmi",
+    "friends": "Jèn & Zanmi",
     "pics": "Foto",
     "date": "Sware amoure",
     "faith": "Legliz ak Krèch",
@@ -160,7 +197,10 @@
     "includeCanceledChecked": "Sa ki anile yo enkli ✓",
     "resetAll": "Efase tout",
     "showEvents": "Wè evènman yo",
-    "showCountEvents": "Wè {count} {noun}"
+    "showCountEvents": "Wè {count} {noun}",
+    "stroller": "Pousèt OK",
+    "bedtime": "Bonè / Dòmi",
+    "lowcrowd": "Mwens moun"
   },
   "card": {
     "bannerSanta": "Foto ak Tonton Nwèl",
@@ -230,7 +270,18 @@
     "info": "Enfo ↗",
     "officialInfo": "Enfo ofisyèl ↗",
     "openInGoogleMaps": "Louvri nan Google Maps ↗",
-    "stopNum": "Arè #{n}"
+    "stopNum": "Arè #{n}",
+    "bannerNye": "Sware Nouvèl An",
+    "bannerReyes": "Jou Wa yo (Día de los Reyes)",
+    "ageKids": "🧸 Timoun piti",
+    "ageTeens": "⚡ Jèn & Zanmi",
+    "ageFamily": "👨‍👩‍👧 Tout laj",
+    "ageAdults": "🔞 18+ / 21+",
+    "pillNye": "🎆 Nouvèl An",
+    "pillReyes": "👑 Jou Wa yo",
+    "pillParranda": "🥁 Parranda",
+    "pillCajita": "🌿 Bwat Zèb",
+    "pillStroller": "🚼 Pousèt OK"
   },
   "lights": {
     "sectionAria": "Wout Limyè nan Katye yo",
@@ -325,6 +376,14 @@
       "st-augustine": {
         "badge": "Bèl vwayaj (80 mil)",
         "title": "Vwayaj Nights of Lights nan St. Augustine"
+      },
+      "nye-family-kissimmee": {
+        "badge": "31 des • Kissimmee",
+        "title": "Bouk Nouvèl An Kissimmee (Midi rive Minwi)"
+      },
+      "reyes-boricua-weekend": {
+        "badge": "Jou Wa yo • 2–10 jan",
+        "title": "Toune Jou Wa yo ak Kilti Boricua"
       }
     }
   },
@@ -392,7 +451,13 @@
       "canvasMoreStops": "+ {count} lòt arè nan lis sa a ✨",
       "canvasBadges": "🏆 WOUT LIMYÈ OU FINI ({count})",
       "canvasScan": "SKANE POU WÈ LIS SA A →",
-      "canvasBuildFree": "FÈ PA W LA GRATIS"
+      "canvasBuildFree": "FÈ PA W LA GRATIS",
+      "preset5": "Nouvèl An 2027",
+      "preset6": "Jou Wa yo",
+      "themeNye": "🎆 Minwi 2027",
+      "themeReyes": "👑 Lò Wa yo",
+      "kickerNye": "ORLANDO NOUVÈL AN 2026 → 2027",
+      "kickerReyes": "BÒN FÈT WA YO! • 2027"
     },
     "weather": {
       "title": "🌤️ Tan pou Aswè a",
@@ -427,9 +492,9 @@
     "guide": {
       "title": "✨ Byenvini nan Orlando Lights 2026",
       "closeAria": "Fèmen gid la",
-      "intro": "Prepare bèl sware Nwèl ak fanmi ou nan yon reyon 80 mil alantou Orlando — plis pase 210 evènman verifye ak 56 kay dekore ak limyè, tout gratis epi san kont.",
+      "intro": "Planifye bèl sware nan Sant Florid soti Nwèl rive Nouvèl An ak Fèt Wa yo nan zòn Orlando — plis pase 225 evènman verifye ak 56 kay ki gen limyè, tout gratis.",
       "card1Title": "🎄 Filtre rapid ak chwa dat",
-      "card1Desc": "Filtre plis pase 210 evènman selon Aswè a, Wikenn sa a, nenpòt dat, Gratis, Mwens pase $15, Tonton Nwèl, Nèj, Konsè, Jou lapli oswa Toupre m.",
+      "card1Desc": "Chanje ant Nwèl, Nouvèl An ak Jou Wa yo, chwazi mòd Fanmi oswa Jèn, epi filtre pa Gratis, Pousèt OK, Bonè, Tonton Nwèl, Konsè oswa Tou pre w.",
       "card1Btn": "Louvri filtre yo →",
       "card2Title": "🎲 Wou Sipriz",
       "card2Desc": "Ou pa konn ki kote pou ale? Vire wou a pou yon bèl ide touswit: Ak zanmi, Sware amoure, Gratis oswa Louvri ta.",
@@ -438,7 +503,7 @@
       "card3Desc": "Vizite 56 kay ki byen klere ak foto, estasyon radyo FM, kat entèaktif, mak vizit, favori ak GPS.",
       "card3Btn": "Wè wout limyè yo →",
       "card4Title": "📌 Lis Mwen ak plan tou pare",
-      "card4Desc": "Kòmanse ak 5 wout lokal oswa fè pa w la — ranje wout la, wè tan sou wout la epi mete l nan kalandriye ou (.ics).",
+      "card4Desc": "Kòmanse ak 7 plan tou pare (tankou Nouvèl An Kissimmee ak Toune Jou Wa yo) oswa bati pa w — optimize wout la epi voye l nan kalandriye w (.ics).",
       "card4Btn": "Louvri Lis Mwen →",
       "card5Title": "🖼️ Pataje lyen, sondaj ak Kat Story",
       "card5Desc": "Voye lis ou bay fanmi ak zanmi, kopye yon sondaj pou gwoup la oswa telechaje yon Kat Story ak kòd QR.",
@@ -518,6 +583,41 @@
     "pollHeader": "🎄 Ki kote n ap ale pou fèt yo? Reponn pou vote:",
     "pollFooter": "Peze pou wè detay ak direksyon:",
     "copyPlanHeader": "🎄 Lis Fèt Mwen nan Sant Florid (2026):",
-    "copyPlanFooter": "Louvri lis sa a:"
+    "copyPlanFooter": "Louvri lis sa a:",
+    "shareEventTeen": "⚡ Kiyès ki vle ale nan {title} nan {city} ({dates})? ({cost})"
+  },
+  "season": {
+    "switcherAria": "Sezon fèt yo",
+    "all": "Tout Sezon an",
+    "christmas": "Nwèl",
+    "nye": "Nouvèl An",
+    "reyes": "Jou Wa yo",
+    "subAllNye": "Tout Nouvèl An",
+    "subNoon": "Midi / Bonè",
+    "subMidnight": "Jèn & Minwi",
+    "subFireworks": "Fedatifis",
+    "subFreeNye": "Gratis",
+    "subAllReyes": "Tout Jou Wa yo",
+    "subFestivals": "Festival & Jwèt Gratis",
+    "subParranda": "Parrandas & Mizik",
+    "subTradition": "Cajita de Yerba & Lavèy",
+    "subOctavitas": "Limyè Octavitas"
+  },
+  "audience": {
+    "groupAria": "Mòd odyans",
+    "all": "✨ Tout",
+    "family": "👨‍👩‍👧 Fanmi",
+    "teens": "⚡ Jèn"
+  },
+  "reyes": {
+    "guideSummary": "Tradisyon Pòtoriken Fèt Wa yo (Día de los Reyes • 6 jan)",
+    "guideBadge": "Gid Kiltirèl",
+    "visperaTitle": "Víspera de Reyes & Bwat Zèb",
+    "visperaDesc": "Jou 5 janvye (lavèy), timoun yo mete zèb fre nan yon bwat soulye anba kabann pou chamo Twa Wa yo anvan yo jwenn kado jou 6 janvye.",
+    "parrandaTitle": "Parrandas & Aguinaldos",
+    "parrandaDesc": "Gwoup mizik tradisyonèl ak cuatro, güiro ak panderetas (plena) k ap kontinye pandan tout sezon Octavitas la.",
+    "octavitasTitle": "Festival, Kado Jwèt & Dous",
+    "octavitasDesc": "Gwo fèt gratis nan Old Town Kissimmee, Engelwood, SeaWorld ak Bartow ak Melchor, Gaspar, Baltasar, jwèt pou timoun ak manje latin.",
+    "loadPlanBtn": "Chaje Wout Fèt Wa yo →"
   }
 }

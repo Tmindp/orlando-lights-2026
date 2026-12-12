@@ -2853,4 +2853,257 @@ footer {
   }
 }
 
+/* v9.6: Season Switcher (Christmas / NYE / Three Kings), Audience Mode & Age Pills */
+body.season-nye .hero {
+  background: radial-gradient(circle at top right, #312E81 0%, #1E1B4B 58%, #0F172A 100%);
+  border-bottom-color: #FCD34D;
+}
+body.season-reyes .hero {
+  background: radial-gradient(circle at top right, #6B21A8 0%, #3B0764 58%, #1E1033 100%);
+  border-bottom-color: #F59E0B;
+}
+
+.season-audience-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  max-width: 100%;
+}
+.season-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  max-width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.season-switcher::-webkit-scrollbar { display: none; }
+.season-tab {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.season-tab:active { transform: scale(0.97); }
+.season-tab.active {
+  background: var(--pine);
+  color: var(--btn-save-active-ink);
+}
+.season-tab[data-season="NYE"].active {
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  color: #FFFFFF;
+}
+.season-tab[data-season="REYES"].active {
+  background: linear-gradient(135deg, #9333EA 0%, #D97706 100%);
+  color: #FFFFFF;
+}
+
+.audience-mode-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+  max-width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.aud-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.aud-btn.active {
+  background: var(--gold-soft);
+  color: var(--amber-text);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+.aud-btn[data-audience="TEENS"].active {
+  background: var(--purple-soft);
+  color: var(--purple-ink);
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.season-sub-bar {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2px 10px;
+  margin-bottom: 4px;
+  max-width: 100%;
+}
+.season-sub-bar::-webkit-scrollbar { display: none; }
+.season-sub-chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.season-sub-chip .sub-cnt {
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.season-sub-chip.active {
+  background: var(--gold-bright);
+  color: #111A16;
+  border-color: var(--gold-bright);
+}
+.season-sub-chip.active .sub-cnt {
+  background: rgba(17, 26, 22, 0.16);
+  color: #111A16;
+}
+
+.reyes-tradition-wrap {
+  margin-bottom: 12px;
+}
+.reyes-tradition-card {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.16) 0%, rgba(245, 158, 11, 0.11) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  border-radius: 16px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+body.day-mode .reyes-tradition-card {
+  background: linear-gradient(135deg, #FAF5FF 0%, #FFFBEB 100%);
+  border-color: rgba(147, 51, 234, 0.28);
+}
+.reyes-tradition-card summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.reyes-tradition-card summary::-webkit-details-marker { display: none; }
+.reyes-tradition-pill {
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: var(--amber-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.reyes-tradition-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(251, 191, 36, 0.35);
+}
+.reyes-tradition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.reyes-fact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.reyes-fact-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--amber-text);
+  margin-bottom: 3px;
+}
+.reyes-fact p {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+.reyes-tradition-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Age-Band & Cultural Pills (Night + Day Modes) */
+.pill-age-kids { background: rgba(56, 189, 248, 0.20); color: #BAE6FD; border: 1px solid rgba(56, 189, 248, 0.42); }
+body.day-mode .pill-age-kids { background: #E0F2FE; color: #075985; border-color: rgba(2, 132, 199, 0.28); }
+.pill-age-teens { background: rgba(192, 132, 252, 0.22); color: #E9D5FF; border: 1px solid rgba(192, 132, 252, 0.45); }
+body.day-mode .pill-age-teens { background: #F3E8FF; color: #6B21A8; border-color: rgba(126, 34, 206, 0.28); }
+.pill-age-family { background: rgba(52, 211, 153, 0.16); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.35); }
+body.day-mode .pill-age-family { background: #ECFDF5; color: #065F46; border-color: rgba(16, 185, 129, 0.28); }
+.pill-age-adults { background: rgba(248, 113, 113, 0.22); color: #FECACA; border: 1px solid rgba(248, 113, 113, 0.48); }
+body.day-mode .pill-age-adults { background: #FEE2E2; color: #991B1B; border-color: rgba(220, 38, 38, 0.3); }
+
+.pill-nye { background: rgba(79, 70, 229, 0.88); color: #E0E7FF; border: 1px solid rgba(252, 211, 77, 0.55); }
+.pill-reyes { background: rgba(107, 33, 168, 0.90); color: #FEF3C7; border: 1px solid rgba(251, 191, 36, 0.6); }
+.pill-parranda { background: rgba(251, 191, 36, 0.20); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
+body.day-mode .pill-parranda { background: #FEF3C7; color: #92400E; border-color: rgba(217, 119, 6, 0.32); }
+.pill-cajita { background: rgba(16, 185, 129, 0.20); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.42); }
+body.day-mode .pill-cajita { background: #ECFDF5; color: #065F46; border-color: rgba(5, 150, 105, 0.28); }
+
+.theme-nye { background: radial-gradient(circle at 65% 22%, #4F46E5 0%, #1E1B4B 58%, #090D26 100%); }
+.theme-reyes { background: radial-gradient(circle at 65% 22%, #7E22CE 0%, #4C1D95 58%, #1E1033 100%); }
+
+@media (max-width: 560px) {
+  .season-audience-bar {
+    gap: 6px;
+  }
+  .season-switcher {
+    width: 100%;
+  }
+  .audience-mode-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .aud-btn {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 5px 6px;
+  }
+}
+
 .hidden { display: none !important; }

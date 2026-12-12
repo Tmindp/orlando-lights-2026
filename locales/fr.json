@@ -7,8 +7,29 @@
     "menuTitle": "Choisir la langue"
   },
   "dates": {
-    "monthsShort": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"],
-    "weekdaysShort": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+    "monthsShort": [
+      "Jan",
+      "Fév",
+      "Mar",
+      "Avr",
+      "Mai",
+      "Juin",
+      "Juil",
+      "Août",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Déc"
+    ],
+    "weekdaysShort": [
+      "Dim",
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam"
+    ],
     "seasonFallback": "Saison des Fêtes 2026",
     "today": "Aujourd'hui",
     "tomorrow": "Demain",
@@ -18,18 +39,21 @@
     "hrAgo": "il y a {n} h",
     "hrsAgo": "il y a {n} h",
     "dayAgo": "il y a {n} j",
-    "daysAgo": "il y a {n} j"
+    "daysAgo": "il y a {n} j",
+    "presetNye": "Réveillon (31 déc)",
+    "presetVispera": "Veille des Rois (5 jan)",
+    "presetReyes": "Épiphanie / Rois (6 jan)"
   },
   "hero": {
     "title": "Orlando Lights & Holiday Hub",
-    "subtitle": "Votre guide local gratuit pour des soirées magiques en Floride centrale : illuminations, spectacles de neige, concerts et parcours lumineux.",
+    "subtitle": "Votre guide gratuit en Floride centrale, des illuminations de Noël au Réveillon du Nouvel An et au Jour des Rois (Día de los Reyes).",
     "guideCta": "✨ Voir tout ce qu'il y a à faire",
     "options": "Options",
     "themeToDay": "Passer en mode jour",
     "themeToNight": "Passer en mode nuit",
     "countdownLoading": "🎅 Compte à rebours avant Noël...",
-    "countdownNyeToday": "🎆 Bon Réveillon ! Lumières jusqu'au 3 jan",
-    "countdownToNye": "🎆 {days} jours avant le Nouvel An • Lumières jusqu'au 3 jan",
+    "countdownNyeToday": "🎆 Joyeux Réveillon ! Jour des Rois dans 6 jours",
+    "countdownToNye": "🎆 {days}j avant le Nouvel An • {reyesDays}j avant les Rois",
     "countdownFinalNights": "✨ Dernières soirées ! Illuminations jusqu'au 3 jan",
     "countdownMerry": "🎄 Joyeux Noël !",
     "countdownOneDay": "🎅 Plus qu'un jour avant Noël !",
@@ -48,7 +72,11 @@
     "utilSuggest": "📬 Suggérer / Signaler",
     "utilInstall": "📲 Installer l'app",
     "utilRefresh": "↻ Actualiser",
-    "utilSupport": "☕ Soutenir ↗"
+    "utilSupport": "☕ Soutenir ↗",
+    "countdownToReyes": "👑 {days} jours avant le Jour des Rois",
+    "countdownVispera": "🌿 C'est la Veille des Rois ! Préparez l'herbe pour les chameaux",
+    "countdownReyesToday": "👑 Joyeux Jour des Rois ! Fêtes et parades aujourd'hui",
+    "countdownOctavitas": "✨ Octavitas ! Illuminations prolongées jusqu'au 18 jan"
   },
   "offline": {
     "banner": "Pas de réseau pour le moment — affichage de votre copie enregistrée.",
@@ -114,7 +142,16 @@
     "headingUnder15": "💵 Petit budget (Moins de 15 $)",
     "headingLate": "🌃 Ouvert tard (21h+)",
     "headingNoCar": "🚆 Sans voiture (Transports et à pied)",
-    "headingIndoor": "☔ À l'abri / Jour de pluie"
+    "headingIndoor": "☔ À l'abri / Jour de pluie",
+    "headingNye": "🎆 Réveillon du Nouvel An & Illuminations",
+    "headingNyeNoon": "🎈 Décomptes du Midi & Soirées Famille Tôt",
+    "headingNyeMidnight": "⚡ Soirées de Minuit pour Ados & Familles",
+    "headingReyes": "👑 Jour des Rois (Día de los Reyes) & Octavitas",
+    "headingTeensMode": "⚡ Sorties Ados & Amis (13–18 ans)",
+    "headingFamilyMode": "👨‍👩‍👧 Événements Familiaux",
+    "headingStroller": "🚼 Accessible aux Poussettes",
+    "headingBedtime": "🌙 Tôt / Avant le coucher (Fin ≤ 20h30)",
+    "headingLowCrowd": "😌 Ambiance Calme"
   },
   "filters": {
     "tonight": "Ce soir",
@@ -132,7 +169,7 @@
     "nocar": "Sans voiture",
     "indoor": "Jour de pluie",
     "parades": "Parades",
-    "friends": "Entre amis",
+    "friends": "Ados & Amis",
     "pics": "Photos",
     "date": "En duo",
     "faith": "Foi & Crèches",
@@ -160,7 +197,10 @@
     "includeCanceledChecked": "Annulés inclus ✓",
     "resetAll": "Réinitialiser",
     "showEvents": "Voir les événements",
-    "showCountEvents": "Voir {count} {noun}"
+    "showCountEvents": "Voir {count} {noun}",
+    "stroller": "Poussette OK",
+    "bedtime": "Tôt / Coucher",
+    "lowcrowd": "Calme / Peu de monde"
   },
   "card": {
     "bannerSanta": "Photos avec le Père Noël",
@@ -230,7 +270,18 @@
     "info": "Infos ↗",
     "officialInfo": "Infos officielles ↗",
     "openInGoogleMaps": "Ouvrir dans Google Maps ↗",
-    "stopNum": "Arrêt n°{n}"
+    "stopNum": "Arrêt n°{n}",
+    "bannerNye": "Réveillon du Nouvel An",
+    "bannerReyes": "Jour des Rois Mages",
+    "ageKids": "🧸 Jeunes enfants",
+    "ageTeens": "⚡ Ados & Amis",
+    "ageFamily": "👨‍👩‍👧 Tous âges",
+    "ageAdults": "🔞 18+ / 21+",
+    "pillNye": "🎆 Nouvel An",
+    "pillReyes": "👑 Jour des Rois",
+    "pillParranda": "🥁 Parranda",
+    "pillCajita": "🌿 Boîte d'herbe",
+    "pillStroller": "🚼 Poussette OK"
   },
   "lights": {
     "sectionAria": "Parcours Lumineux de Quartier",
@@ -325,6 +376,14 @@
       "st-augustine": {
         "badge": "Excursion mythique (80 mi)",
         "title": "Escapade Nights of Lights à St. Augustine"
+      },
+      "nye-family-kissimmee": {
+        "badge": "31 déc • Kissimmee",
+        "title": "Boucle Nouvel An Kissimmee (Midi à Minuit)"
+      },
+      "reyes-boricua-weekend": {
+        "badge": "Jour des Rois • 2–10 jan",
+        "title": "Circuit Jour des Rois & Culture Boricua"
       }
     }
   },
@@ -392,7 +451,13 @@
       "canvasMoreStops": "+ {count} autre(s) arrêt(s) dans ce plan ✨",
       "canvasBadges": "🏆 PARCOURS LUMINEUX TERMINÉS ({count})",
       "canvasScan": "SCANNEZ POUR OUVRIR CE PLAN →",
-      "canvasBuildFree": "CRÉEZ LE VÔTRE GRATUITEMENT"
+      "canvasBuildFree": "CRÉEZ LE VÔTRE GRATUITEMENT",
+      "preset5": "Nouvel An 2027",
+      "preset6": "Jour des Rois",
+      "themeNye": "🎆 Minuit 2027",
+      "themeReyes": "👑 Or des Rois",
+      "kickerNye": "ORLANDO RÉVEILLON 2026 → 2027",
+      "kickerReyes": "JOYEUX JOUR DES ROIS • 2027"
     },
     "weather": {
       "title": "🌤️ Météo de Ce Soir",
@@ -427,9 +492,9 @@
     "guide": {
       "title": "✨ Bienvenue sur Orlando Lights 2026",
       "closeAria": "Fermer le guide",
-      "intro": "Préparez des soirées de Noël inoubliables dans un rayon de 80 miles autour d'Orlando : plus de 210 événements vérifiés et 56 maisons illuminées, gratuitement et sans compte.",
+      "intro": "Planifiez des soirées magiques en Floride centrale de Noël au Nouvel An et au Jour des Rois à moins de 80 miles d'Orlando — 225+ événements vérifiés et 56 maisons illuminées.",
       "card1Title": "🎄 Filtres malins & choix de date",
-      "card1Desc": "Filtrez plus de 210 événements par Ce soir, Ce week-end, une date précise, Gratuit, Moins de 15 $, Père Noël, Neige, Concerts, Pluie, Sensoriel ou Près de moi.",
+      "card1Desc": "Passez de Noël au Nouvel An ou au Jour des Rois, activez le mode Famille ou Ados, et filtrez par Gratuit, Poussette OK, Tôt, Père Noël, Concerts ou Près de moi.",
       "card1Btn": "Ouvrir les filtres →",
       "card2Title": "🎲 Roue des Idées (« Surprise »)",
       "card2Desc": "Vous hésitez ? Lancez la roue pour une idée instantanée selon votre envie : Entre amis, En duo, Gratuit ou Ouvert tard.",
@@ -438,7 +503,7 @@
       "card3Desc": "Découvrez 56 maisons décorées avec aperçus photo, fréquences radio FM, carte interactive, tampons de visite, favoris et GPS.",
       "card3Btn": "Voir les parcours →",
       "card4Title": "📌 Mon Plan & soirées prêtes en 1 clic",
-      "card4Desc": "Choisissez parmi 5 itinéraires locaux ou créez le vôtre : optimisez le trajet, consultez les temps de route et exportez vers votre agenda (.ics).",
+      "card4Desc": "Partez avec 7 itinéraires locaux (dont Kissimmee Nouvel An et Circuit des Rois) ou créez le vôtre — optimisez l'ordre, voyez les trajets et exportez (.ics).",
       "card4Btn": "Ouvrir Mon Plan →",
       "card5Title": "🖼️ Liens, sondages & cartes Story",
       "card5Desc": "Partagez votre plan en un lien, copiez un sondage pour la famille ou téléchargez une carte Story avec QR code.",
@@ -518,6 +583,41 @@
     "pollHeader": "🎄 On sort où pour les Fêtes ? Réagis ou réponds pour voter :",
     "pollFooter": "Touche pour voir les détails et l'itinéraire :",
     "copyPlanHeader": "🎄 Mon Plan des Fêtes en Floride centrale (2026) :",
-    "copyPlanFooter": "Ouvrir ce plan :"
+    "copyPlanFooter": "Ouvrir ce plan :",
+    "shareEventTeen": "⚡ Qui est chaud pour {title} à {city} ({dates}) ? ({cost})"
+  },
+  "season": {
+    "switcherAria": "Saison festive",
+    "all": "Toute la saison",
+    "christmas": "Noël",
+    "nye": "Nouvel An",
+    "reyes": "Jour des Rois",
+    "subAllNye": "Tout Nouvel An",
+    "subNoon": "Noon Year's / Tôt",
+    "subMidnight": "Ados & Minuit",
+    "subFireworks": "Feux d'artifice",
+    "subFreeNye": "Gratuit Nouvel An",
+    "subAllReyes": "Tout Rois Mages",
+    "subFestivals": "Fêtes & Jouets gratuits",
+    "subParranda": "Parrandas & Musique",
+    "subTradition": "Cajita de Yerba & Veille",
+    "subOctavitas": "Lumières d'Octavitas"
+  },
+  "audience": {
+    "groupAria": "Mode public",
+    "all": "✨ Tous",
+    "family": "👨‍👩‍👧 Famille",
+    "teens": "⚡ Ados"
+  },
+  "reyes": {
+    "guideSummary": "Traditions portoricaines des Rois Mages (Día de los Reyes • 6 jan)",
+    "guideBadge": "Guide culturel",
+    "visperaTitle": "Veille des Rois & Cajita de Yerba",
+    "visperaDesc": "Le 5 janvier au soir, les enfants cueillent de l'herbe fraîche dans une boîte sous le lit pour les chameaux des Rois avant les cadeaux du matin.",
+    "parrandaTitle": "Parrandas & Aguinaldos",
+    "parrandaDesc": "Chants festifs portoricains au cuatro, güiro et panderetas (plena) qui se prolongent pendant les Octavitas en janvier.",
+    "octavitasTitle": "Fêtes, Jouets & Pâtisseries",
+    "octavitasDesc": "Festivals gratuits à Old Town Kissimmee, Engelwood, SeaWorld et Bartow avec les Trois Rois Mages, distribution de jouets, coquito et douceurs.",
+    "loadPlanBtn": "Charger l'itinéraire des Rois →"
   }
 }

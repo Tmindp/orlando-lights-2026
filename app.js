@@ -61,7 +61,13 @@ function safePhotoUrl(url) {
 }
 
 function getBannerMeta(ev) {
-  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
+  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip} ${ev.Cultural_Tags || ""}`.toLowerCase();
+  if (isDedicatedReyesEvent(ev)) {
+    return { cls: "theme-reyes", icon: "👑", label: t("card.bannerReyes") };
+  }
+  if (isDedicatedNyeEvent(ev)) {
+    return { cls: "theme-nye", icon: "🎆", label: t("card.bannerNye") };
+  }
   if (blob.includes("santa photo") || blob.includes("santa's wonderland") || blob.includes("santa workshop") || blob.includes("santa's marketplace") || blob.includes("santa at the eola") || blob.includes("gator claus") || blob.includes("cookies with santa")) {
     return { cls: "theme-santa", icon: "🎅", label: t("card.bannerSanta") };
   }
@@ -213,6 +219,9 @@ function fireConfetti(originX = null, originY = null, count = 36) {
 let allEvents = [];
 let allLights = [];
 let activeVibe = "ALL";
+let activeSeason = "ALL";
+let activeSeasonSub = "ALL";
+let activeAudience = "ALL";
 let showPast = false;
 let showCanceled = false;
 let savedIds = store.getJSON("cfl_saved_2026", []);
@@ -236,10 +245,18 @@ function updateCountdown() {
   const m = now.getMonth(), d = now.getDate();
   if (m === 11 && d >= 26) {
     const nye = new Date(now.getFullYear(), 11, 31);
+    const reyes = new Date(now.getFullYear() + 1, 0, 6);
     const toNye = Math.round((nye - today) / (1000 * 60 * 60 * 24));
-    pill.textContent = toNye === 0 ? t("hero.countdownNyeToday") : t("hero.countdownToNye", { days: toNye });
-  } else if (m === 0 && d <= 3) {
-    pill.textContent = t("hero.countdownFinalNights");
+    const toReyes = Math.round((reyes - today) / (1000 * 60 * 60 * 24));
+    pill.textContent = toNye === 0 ? t("hero.countdownNyeToday") : t("hero.countdownToNye", { days: toNye, reyesDays: toReyes });
+  } else if (m === 0 && d >= 1 && d <= 4) {
+    pill.textContent = t("hero.countdownToReyes", { days: 6 - d });
+  } else if (m === 0 && d === 5) {
+    pill.textContent = t("hero.countdownVispera");
+  } else if (m === 0 && d === 6) {
+    pill.textContent = t("hero.countdownReyesToday");
+  } else if (m === 0 && d >= 7 && d <= 18) {
+    pill.textContent = t("hero.countdownOctavitas");
   } else if (diffDays === 0) {
     pill.textContent = t("hero.countdownMerry");
   } else if (diffDays === 1) {
@@ -263,7 +280,11 @@ function applyTheme(isDay) {
   btn.setAttribute("aria-label", label);
   btn.title = label;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", isDay ? "#123124" : "#0B1612");
+  if (meta) {
+    if (activeSeason === "NYE") meta.setAttribute("content", "#1E1B4B");
+    else if (activeSeason === "REYES") meta.setAttribute("content", "#3B0764");
+    else meta.setAttribute("content", isDay ? "#123124" : "#0B1612");
+  }
 }
 
 function isDaylightNow(sunsetHour = DEFAULT_SUNSET_HOUR) {
@@ -413,7 +434,9 @@ function normalizeEventRow(rawObj, rowIndex) {
     Crowd_Level: lookup.crowd_level || "",
     Lat: lookup.lat ? parseFloat(lookup.lat) : null,
     Lng: lookup.lng ? parseFloat(lookup.lng) : null,
-    Faith_Based: lookup.faith_based || lookup.christian || lookup.religious || ""
+    Faith_Based: lookup.faith_based || lookup.christian || lookup.religious || "",
+    Holiday_Season: lookup.holiday_season || lookup.season || "",
+    Cultural_Tags: lookup.cultural_tags || lookup.tags || ""
   };
 }
 
@@ -447,7 +470,7 @@ function rowsToObjects(rows, requiredHeader, isEvents = false) {
   return items;
 }
 
-const DATA_CACHE_KEY = "cfl_sheet_cache_v3";
+const DATA_CACHE_KEY = "cfl_sheet_cache_v4";
 let dataSource = "baked";       // "live" | "cache" | "baked"
 let dataTimestamp = BAKED_TIMESTAMP;
 let firstLoadDone = false;
@@ -574,6 +597,9 @@ function focusSharedEvent() {
   pendingFocusEventId = null;
   if (!ev) return;
   activeVibe = "ALL";
+  activeSeason = "ALL";
+  activeSeasonSub = "ALL";
+  activeAudience = "ALL";
   Object.keys(filterFlags).forEach(k => { filterFlags[k] = false; });
   if (nearMeActive) {
     nearMeActive = false;
@@ -584,6 +610,9 @@ function focusSharedEvent() {
   visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
   if (isCanceledEvent(ev) && !showCanceled) showCanceled = true;
   if (isPastEvent(ev) && !showPast) showPast = true;
+  applySeasonHeroClass();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
   syncFilterControlsUI();
   renderEvents(true);
   if (eventsViewMode !== "list") setEventsViewMode("list");
@@ -598,6 +627,8 @@ function focusSharedEvent() {
 
 function renderAll() {
   updateBadges();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
   renderEvents();
   renderLights();
   renderPlan();
@@ -921,7 +952,20 @@ function isPhotoSpot(ev) {
          blob.includes("tiffany") || blob.includes("projection");
 }
 
-const filterFlags = { tonight: false, weekend: false, free: false, treats: false, schoolbreak: false, under15: false, late: false, nocar: false, indoor: false };
+const filterFlags = {
+  tonight: false,
+  weekend: false,
+  free: false,
+  treats: false,
+  schoolbreak: false,
+  under15: false,
+  late: false,
+  nocar: false,
+  indoor: false,
+  stroller: false,
+  bedtime: false,
+  lowcrowd: false
+};
 let selectedDate = "";
 let activeSort = "smart";
 
@@ -937,11 +981,265 @@ function formatShortDateLabel(iso) {
   return `${weekdays[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
 }
 
+function getEventSeasons(ev) {
+  const raw = (ev.Holiday_Season || "").toLowerCase();
+  const out = [];
+  if (raw) {
+    if (raw.includes("christmas") || raw.includes("navidad")) out.push("christmas");
+    if (raw.includes("nye") || raw.includes("new year")) out.push("nye");
+    if (raw.includes("three kings") || raw.includes("reyes")) out.push("reyes");
+    if (out.length) return out;
+  }
+  const blob = `${ev.Title || ""} ${ev.Category || ""} ${ev.Cultural_Tags || ""}`.toLowerCase();
+  const isReyes = blob.includes("three kings") || blob.includes("reyes") || blob.includes("parranda") || blob.includes("aguinaldo");
+  const isNye = blob.includes("new year") || blob.includes("noon year");
+  if (!isReyes && !isNye) out.push("christmas");
+  if (isNye || (ev.End_Date && ev.End_Date >= "2026-12-31")) out.push("nye");
+  if (isReyes || (ev.End_Date && ev.End_Date >= "2027-01-05")) out.push("reyes");
+  return out.length ? out : ["christmas"];
+}
+
+function isNyeEvent(ev) {
+  return getEventSeasons(ev).includes("nye");
+}
+
+function isDedicatedNyeEvent(ev) {
+  return (ev.Start_Date === "2026-12-31" && ev.End_Date === "2026-12-31") ||
+         /\b(new year|noon year)/i.test(ev.Title || "");
+}
+
+function isThreeKingsEvent(ev) {
+  return getEventSeasons(ev).includes("reyes");
+}
+
+function isDedicatedReyesEvent(ev) {
+  return /\b(three kings|reyes|parranda|aguinaldo|cajita)\b/i.test(`${ev.Title || ""} ${ev.Category || ""} ${ev.Cultural_Tags || ""}`);
+}
+
+function matchesSeason(ev) {
+  if (activeSeason === "ALL") return true;
+  const s = getEventSeasons(ev);
+  if (activeSeason === "CHRISTMAS") return s.includes("christmas");
+  if (activeSeason === "NYE") return s.includes("nye");
+  if (activeSeason === "REYES") return s.includes("reyes");
+  return true;
+}
+
+function matchesSeasonSub(ev, subOverride = null) {
+  const sub = subOverride !== null ? subOverride : activeSeasonSub;
+  if (sub === "ALL" || activeSeason === "ALL" || activeSeason === "CHRISTMAS") return true;
+  const tags = (ev.Cultural_Tags || "").toLowerCase();
+  const blob = `${ev.Title || ""} ${ev.Category || ""} ${ev.Best_Time || ""} ${ev.Insider_Tip || ""} ${tags}`.toLowerCase();
+
+  if (activeSeason === "NYE") {
+    if (sub === "NOON") {
+      return tags.includes("noon years") || tags.includes("early countdown") ||
+             /noon year|happy noon|kids' new year|7:00 pm ball drop/i.test(blob) ||
+             (isDedicatedNyeEvent(ev) && isBedtimeFriendly(ev));
+    }
+    if (sub === "MIDNIGHT") {
+      const onlyNoon = tags.includes("noon years") && !tags.includes("teen midnight") && !isOpenLate(ev);
+      if (onlyNoon) return false;
+      return tags.includes("teen midnight") || (isDedicatedNyeEvent(ev) && isOpenLate(ev));
+    }
+    if (sub === "FIREWORKS") {
+      return blob.includes("firework") || blob.includes("ball drop") || blob.includes("brick drop") || blob.includes("drone");
+    }
+    if (sub === "FREE") {
+      return (ev.Price_Tier || "").toLowerCase() === "free";
+    }
+  }
+
+  if (activeSeason === "REYES") {
+    if (sub === "FESTIVALS") {
+      return isDedicatedReyesEvent(ev) && (tags.includes("toy giveaway") || tags.includes("cabalgata") || tags.includes("reyes magos") || blob.includes("festival"));
+    }
+    if (sub === "PARRANDA") {
+      return tags.includes("parranda") || tags.includes("aguinaldo") || tags.includes("plena") || blob.includes("parranda") || blob.includes("latin band") || blob.includes("aguinaldo");
+    }
+    if (sub === "TRADITION") {
+      return tags.includes("cajita") || tags.includes("vispera") || blob.includes("cajita") || blob.includes("shoe box") || blob.includes("tale of three kings") || blob.includes("rosca");
+    }
+    if (sub === "LIGHTS") {
+      return tags.includes("reyes lights") || (!isDedicatedReyesEvent(ev) && ev.End_Date && ev.End_Date >= "2027-01-05");
+    }
+  }
+  return true;
+}
+
+function isAdultsOnlyEvent(ev) {
+  const blob = `${ev.Title || ""} ${ev.Audience_Vibe || ""} ${ev.Category || ""} ${ev.Admission_Cost || ""} ${ev.Cultural_Tags || ""}`;
+  return /(?:^|\W)(18\+|21\+)(?:\W|$)|\badults?\s*only\b|\bpub\s*crawl\b|\bbar\s*crawl\b|\bnightclub\b|\bburlesque\b/i.test(blob);
+}
+
+function isKidOnlyEvent(ev) {
+  const blob = `${ev.Title || ""} ${ev.Category || ""} ${ev.Audience_Vibe || ""} ${ev.Insider_Tip || ""} ${ev.Cultural_Tags || ""}`.toLowerCase();
+  return blob.includes("breakfast with santa") || blob.includes("cookies with santa") ||
+         blob.includes("storytime") || blob.includes("toddler") || blob.includes("preschool") ||
+         blob.includes("low-sensory") || blob.includes("breakfast with the grinch") ||
+         blob.includes("santa photo") || blob.includes("santa at the eola") ||
+         blob.includes("happy noon year") || blob.includes("kids' new year") ||
+         (blob.includes("noon year's eve") && !blob.includes("midnight fireworks"));
+}
+
+function isStrollerOk(ev) {
+  return (ev.Stroller_OK || "").trim().toLowerCase() === "yes";
+}
+
+function isLowCrowd(ev) {
+  return (ev.Crowd_Level || "").trim().toLowerCase().startsWith("low");
+}
+
+function getAgeBand(ev) {
+  if (isAdultsOnlyEvent(ev)) return { text: t("card.ageAdults"), cls: "pill-age-adults" };
+  if (isKidOnlyEvent(ev)) return { text: t("card.ageKids"), cls: "pill-age-kids" };
+  if (isWithFriendsEvent(ev)) return { text: t("card.ageTeens"), cls: "pill-age-teens" };
+  return { text: t("card.ageFamily"), cls: "pill-age-family" };
+}
+
+function matchesAudience(ev) {
+  if (activeAudience === "ALL") return true;
+  if (activeAudience === "FAMILY") {
+    return !isAdultsOnlyEvent(ev) &&
+           !(ev.Audience_Vibe || "").toLowerCase().startsWith("date night & formal") &&
+           (ev.Stroller_OK || "").trim().toLowerCase() !== "no";
+  }
+  if (activeAudience === "TEENS") {
+    return !isAdultsOnlyEvent(ev) && !isKidOnlyEvent(ev) && isWithFriendsEvent(ev);
+  }
+  return true;
+}
+
+function getSeasonSubLabel(season, sub) {
+  if (season === "NYE") {
+    const map = { ALL: "season.subAllNye", NOON: "season.subNoon", MIDNIGHT: "season.subMidnight", FIREWORKS: "season.subFireworks", FREE: "season.subFreeNye" };
+    return map[sub] ? t(map[sub]) : sub;
+  }
+  if (season === "REYES") {
+    const map = { ALL: "season.subAllReyes", FESTIVALS: "season.subFestivals", PARRANDA: "season.subParranda", TRADITION: "season.subTradition", LIGHTS: "season.subOctavitas" };
+    return map[sub] ? t(map[sub]) : sub;
+  }
+  return sub;
+}
+
+function applySeasonHeroClass() {
+  document.body.classList.toggle("season-nye", activeSeason === "NYE");
+  document.body.classList.toggle("season-reyes", activeSeason === "REYES");
+  const isDay = document.body.classList.contains("day-mode");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    if (activeSeason === "NYE") meta.setAttribute("content", "#1E1B4B");
+    else if (activeSeason === "REYES") meta.setAttribute("content", "#3B0764");
+    else meta.setAttribute("content", isDay ? "#123124" : "#0B1612");
+  }
+}
+
+function renderSeasonSubBar() {
+  const bar = document.getElementById("seasonSubBar");
+  if (!bar) return;
+  if (activeSeason !== "NYE" && activeSeason !== "REYES") {
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    return;
+  }
+  const base = allEvents.filter(ev => (showPast || !isPastEvent(ev)) && (showCanceled || !isCanceledEvent(ev)) && matchesSeason(ev) && matchesAudience(ev));
+  const defs = activeSeason === "NYE"
+    ? [
+        { id: "ALL", icon: "✨", label: t("season.subAllNye") },
+        { id: "NOON", icon: "🎈", label: t("season.subNoon") },
+        { id: "MIDNIGHT", icon: "⚡", label: t("season.subMidnight") },
+        { id: "FIREWORKS", icon: "🎆", label: t("season.subFireworks") },
+        { id: "FREE", icon: "💸", label: t("season.subFreeNye") }
+      ]
+    : [
+        { id: "ALL", icon: "✨", label: t("season.subAllReyes") },
+        { id: "FESTIVALS", icon: "👑", label: t("season.subFestivals") },
+        { id: "PARRANDA", icon: "🥁", label: t("season.subParranda") },
+        { id: "TRADITION", icon: "🌿", label: t("season.subTradition") },
+        { id: "LIGHTS", icon: "✨", label: t("season.subOctavitas") }
+      ];
+  bar.classList.remove("hidden");
+  bar.innerHTML = defs.map(d => {
+    const cnt = d.id === "ALL" ? base.length : base.filter(e => matchesSeasonSub(e, d.id)).length;
+    const isAct = activeSeasonSub === d.id;
+    return `<button type="button" class="season-sub-chip ${isAct ? 'active' : ''}" data-season-sub="${d.id}" aria-pressed="${isAct}" onclick="setSeasonSub('${d.id}')"><span>${d.icon} ${esc(d.label)}</span> <span class="sub-cnt">${cnt}</span></button>`;
+  }).join("");
+}
+
+function renderReyesTraditionBanner() {
+  const wrap = document.getElementById("reyesTraditionBanner");
+  if (!wrap) return;
+  if (activeSeason !== "REYES") {
+    wrap.classList.add("hidden");
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.classList.remove("hidden");
+  wrap.innerHTML = `
+    <details class="reyes-tradition-card">
+      <summary>
+        <span>👑 <strong>${esc(t("reyes.guideSummary"))}</strong></span>
+        <span class="reyes-tradition-pill">${esc(t("reyes.guideBadge"))} ▾</span>
+      </summary>
+      <div class="reyes-tradition-body">
+        <div class="reyes-tradition-grid">
+          <div class="reyes-fact">
+            <div class="reyes-fact-title">🌿 ${esc(t("reyes.visperaTitle"))}</div>
+            <p>${esc(t("reyes.visperaDesc"))}</p>
+          </div>
+          <div class="reyes-fact">
+            <div class="reyes-fact-title">🥁 ${esc(t("reyes.parrandaTitle"))}</div>
+            <p>${esc(t("reyes.parrandaDesc"))}</p>
+          </div>
+          <div class="reyes-fact">
+            <div class="reyes-fact-title">🥐 ${esc(t("reyes.octavitasTitle"))}</div>
+            <p>${esc(t("reyes.octavitasDesc"))}</p>
+          </div>
+        </div>
+        <div class="reyes-tradition-actions">
+          <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('reyes-boricua-weekend'); switchView('plan', document.getElementById('dock-plan'));">👑 ${esc(t("reyes.loadPlanBtn"))}</button>
+        </div>
+      </div>
+    </details>
+  `;
+}
+
+function setSeason(season) {
+  const next = ["ALL", "CHRISTMAS", "NYE", "REYES"].includes(season) ? season : "ALL";
+  activeSeason = next;
+  activeSeasonSub = "ALL";
+  applySeasonHeroClass();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function setSeasonSub(sub) {
+  activeSeasonSub = (sub !== "ALL" && activeSeasonSub === sub) ? "ALL" : sub;
+  renderSeasonSubBar();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function setAudienceMode(mode) {
+  const next = ["ALL", "FAMILY", "TEENS"].includes(mode) ? mode : "ALL";
+  activeAudience = (next !== "ALL" && activeAudience === next) ? "ALL" : next;
+  renderSeasonSubBar();
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
 function syncFiltersToUrl() {
   try {
     const p = new URLSearchParams(window.location.search);
+    if (activeSeason && activeSeason !== "ALL") p.set("season", activeSeason.toLowerCase()); else p.delete("season");
+    if (activeSeasonSub && activeSeasonSub !== "ALL") p.set("sub", activeSeasonSub.toLowerCase()); else p.delete("sub");
+    if (activeAudience && activeAudience !== "ALL") p.set("mode", activeAudience.toLowerCase()); else p.delete("mode");
     if (activeVibe && activeVibe !== "ALL") p.set("cat", activeVibe.toLowerCase()); else p.delete("cat");
-    ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+    ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
       if (filterFlags[k]) p.set(k, "1"); else p.delete(k);
     });
     if (selectedDate) p.set("date", selectedDate); else p.delete("date");
@@ -954,6 +1252,16 @@ function syncFiltersToUrl() {
 }
 
 function syncFilterControlsUI() {
+  document.querySelectorAll("[data-season]").forEach(btn => {
+    const active = btn.dataset.season === activeSeason;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll("[data-audience]").forEach(btn => {
+    const active = btn.dataset.audience === activeAudience;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
   document.querySelectorAll("[data-flag]").forEach(btn => {
     const active = !!filterFlags[btn.dataset.flag];
     btn.classList.toggle("active", active);
@@ -996,6 +1304,8 @@ function syncFilterControlsUI() {
   const zone = zoneEl ? zoneEl.value : "ALL";
   const activeCount =
     Object.values(filterFlags).filter(Boolean).length +
+    (activeSeason !== "ALL" ? 1 : 0) +
+    (activeAudience !== "ALL" ? 1 : 0) +
     (selectedDate ? 1 : 0) +
     (nearMeActive ? 1 : 0) +
     (activeVibe !== "ALL" ? 1 : 0) +
@@ -1020,21 +1330,28 @@ function renderDatePresets() {
   const weekdays = getLocalizedWeekdaysShort();
   const presets = [];
   const seen = new Set();
-  const pushPreset = (label, d) => {
-    const iso = toLocalIsoDate(d);
+  const pushPreset = (label, isoOrDate) => {
+    const iso = typeof isoOrDate === "string" ? isoOrDate : toLocalIsoDate(isoOrDate);
     if (seen.has(iso)) return;
     seen.add(iso);
     presets.push({ label, iso });
   };
   pushPreset(t("dates.today"), base);
   pushPreset(t("dates.tomorrow"), addDays(1));
-  // Add upcoming Fri, Sat, Sun
   for (let i = 0; i <= 7; i++) {
     const d = addDays(i);
     const dow = d.getDay();
     if (dow === 5 || dow === 6 || dow === 0) pushPreset(`${weekdays[dow]} ${d.getMonth() + 1}/${d.getDate()}`, d);
-    if (presets.length >= 5) break;
+    if (presets.length >= 4) break;
   }
+  const todayIso = toLocalIsoDate(base);
+  [
+    ["2026-12-31", t("dates.presetNye")],
+    ["2027-01-05", t("dates.presetVispera")],
+    ["2027-01-06", t("dates.presetReyes")]
+  ].forEach(([iso, label]) => {
+    if (iso >= todayIso) pushPreset(label, iso);
+  });
   row.innerHTML = presets.map(p => {
     const active = selectedDate === p.iso;
     return `<button type="button" class="sheet-chip toggle-chip ${active ? 'active' : ''}" data-date-preset="${p.iso}" aria-pressed="${active}" onclick="onDateFilterChange('${p.iso}')">📅 ${esc(p.label)}</button>`;
@@ -1066,13 +1383,16 @@ function onSortChange(sortVal) {
 
 function updateFilterSheetCounts() {
   if (!allEvents.length) return;
-  const base = allEvents.filter(ev => (showPast || !isPastEvent(ev)) && (showCanceled || !isCanceledEvent(ev)));
+  const base = allEvents.filter(ev => (showPast || !isPastEvent(ev)) && (showCanceled || !isCanceledEvent(ev)) && matchesSeason(ev) && matchesAudience(ev));
   const flagTests = {
     tonight: isHappeningTonight,
     weekend: isHappeningThisWeekend,
     free: e => (e.Price_Tier || "").toLowerCase() === "free",
     under15: isUnder15Event,
     treats: isFreeTreatsEvent,
+    stroller: isStrollerOk,
+    bedtime: isBedtimeFriendly,
+    lowcrowd: isLowCrowd,
     late: isOpenLate,
     nocar: isNoCarNeeded,
     indoor: isIndoorFriendly,
@@ -1111,9 +1431,23 @@ function openFiltersSheet(triggerEl = null) {
 }
 
 function restoreFiltersFromUrl() {
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     if (urlParams.get(k) === "1") filterFlags[k] = true;
   });
+  const seasonParam = (urlParams.get("season") || "").trim().toUpperCase();
+  if (["ALL", "CHRISTMAS", "NYE", "REYES"].includes(seasonParam)) {
+    activeSeason = seasonParam;
+  } else {
+    const now = new Date();
+    const m = now.getMonth(), d = now.getDate();
+    if (m === 11 && d >= 26) activeSeason = "NYE";
+    else if (m === 0 && d >= 1 && d <= 10) activeSeason = "REYES";
+  }
+  const subParam = (urlParams.get("sub") || "").trim().toUpperCase();
+  if (subParam) activeSeasonSub = subParam;
+  const modeParam = (urlParams.get("mode") || "").trim().toUpperCase();
+  if (["ALL", "FAMILY", "TEENS"].includes(modeParam)) activeAudience = modeParam;
+
   const dateParam = (urlParams.get("date") || "").trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) selectedDate = dateParam;
   const sortParam = (urlParams.get("sort") || "").trim().toLowerCase();
@@ -1122,6 +1456,9 @@ function restoreFiltersFromUrl() {
   if (cat && document.querySelector(`[data-vibe="${cat}"]`)) activeVibe = cat;
   const q = urlParams.get("q");
   if (q) document.getElementById("searchInput").value = q;
+  applySeasonHeroClass();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
   syncFilterControlsUI();
 }
 
@@ -1171,10 +1508,10 @@ function isFreeTreatsEvent(ev) {
   const mentionsTreat = blob.includes("hot cocoa") || blob.includes("hot chocolate") || blob.includes("cookies") ||
                         blob.includes("pancake") || blob.includes("free food") || blob.includes("free breakfast") ||
                         blob.includes("free treats") || blob.includes("cocoa & cookies") || blob.includes("cocoa and cookies") ||
-                        blob.includes("free snack");
+                        blob.includes("free snack") || blob.includes("free hotdog");
   if (!mentionsTreat) return false;
   const isFree = (ev.Price_Tier || "").toLowerCase() === "free" || (ev.Admission_Cost || "").toLowerCase().includes("$0") || (ev.Admission_Cost || "").toLowerCase().includes("free");
-  return isFree || blob.includes("free cocoa") || blob.includes("free hot cocoa") || blob.includes("free cookies") || blob.includes("free kids' pancakes") || blob.includes("free food") || blob.includes("free breakfast");
+  return isFree || blob.includes("free cocoa") || blob.includes("free hot cocoa") || blob.includes("free cookies") || blob.includes("free kids' pancakes") || blob.includes("free food") || blob.includes("free breakfast") || blob.includes("free hotdog");
 }
 
 function isSchoolBreakEvent(ev) {
@@ -1213,21 +1550,21 @@ function getCrowdBadge(ev) {
 }
 
 function isWithFriendsEvent(ev) {
-  const blob = `${ev.Title} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip}`.toLowerCase();
-  // Filter out toddler / little-kid-specific mornings so With Friends stays curated for teens & college crews
-  const kidOnly = blob.includes("breakfast with santa") || blob.includes("cookies with santa") ||
-                  blob.includes("storytime") || blob.includes("toddler") || blob.includes("preschool") ||
-                  blob.includes("low-sensory") || blob.includes("breakfast with the grinch") ||
-                  blob.includes("santa photo") || blob.includes("santa at the eola");
-  if (kidOnly) return false;
+  if (isAdultsOnlyEvent(ev) || isKidOnlyEvent(ev)) return false;
+  const vibe = (ev.Audience_Vibe || "").toLowerCase();
+  const tags = (ev.Cultural_Tags || "").toLowerCase();
+  const blob = `${ev.Title} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip} ${tags}`.toLowerCase();
+  if (vibe.includes("teen") || tags.includes("teen midnight") || tags.includes("street party") || tags.includes("live dj") || tags.includes("aguinaldo")) {
+    return true;
+  }
   const teenVibe = blob.includes("teen") || blob.includes("skating") || blob.includes("snow slide") ||
                    blob.includes("street party") || blob.includes("krampus") || blob.includes("night market") ||
-                   blob.includes("after dark") || blob.includes("5k") || blob.includes("stroll") ||
-                   blob.includes("violectric") || blob.includes("snowfall") || blob.includes("dazzling") ||
-                   blob.includes("ice!") || blob.includes("concert") || blob.includes("festival") ||
-                   blob.includes("parade") || blob.includes("scavenger") || blob.includes("theme park") ||
-                   blob.includes("light walk") || blob.includes("lantern") || blob.includes("jingle jam") ||
-                   blob.includes("trans-siberian") || blob.includes("block party");
+                   blob.includes("after dark") || blob.includes("5k") || blob.includes("violectric") ||
+                   blob.includes("snowfall") || blob.includes("dazzling") || blob.includes("ice!") ||
+                   blob.includes("jingle jam") || blob.includes("trans-siberian") || blob.includes("block party") ||
+                   blob.includes("fireworks") || blob.includes("mirror ball") || blob.includes("lantern") ||
+                   blob.includes("theme park") || blob.includes("gaming") || blob.includes("anime") ||
+                   blob.includes("aguinaldo") || blob.includes("parranda");
   if (teenVibe) return true;
   return (ev.With_Friends || "").toLowerCase() === "yes" && isOpenLate(ev);
 }
@@ -1297,7 +1634,8 @@ function getLiveTimeBadge(ev) {
 
 function isBedtimeFriendly(ev) {
   const closeM = parseTimeMinutes(ev.Close_Time);
-  return closeM !== null && closeM <= 20 * 60 + 30;
+  // 10:00 AM (600) through 8:30 PM (1230); excludes midnight–3 AM (0–180)
+  return closeM !== null && closeM >= 600 && closeM <= 20 * 60 + 30;
 }
 
 function isHappeningOnDate(ev, dateObj) {
@@ -2033,11 +2371,14 @@ function toggleShowCanceled() {
 
 function clearAllFilters() {
   activeVibe = "ALL";
+  activeSeason = "ALL";
+  activeSeasonSub = "ALL";
+  activeAudience = "ALL";
   showPast = false;
   showCanceled = false;
   selectedDate = "";
   activeSort = "smart";
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].forEach(k => {
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     filterFlags[k] = false;
   });
   if (nearMeActive) {
@@ -2046,6 +2387,9 @@ function clearAllFilters() {
   }
   document.getElementById("searchInput").value = "";
   document.getElementById("zoneFilter").value = "ALL";
+  applySeasonHeroClass();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
   syncFilterControlsUI();
   setVibe("ALL");
 }
@@ -2088,6 +2432,10 @@ function buildEventCardHtml(ev) {
   const boatParade = isBoatParade(ev);
   const faith = isFaithEvent(ev);
   const freeParking = (ev.Parking_Details || "").toLowerCase().includes("free");
+  const ageBand = getAgeBand(ev);
+  const tagsLower = (ev.Cultural_Tags || "").toLowerCase();
+  const reyesDed = isDedicatedReyesEvent(ev);
+  const nyeDed = isDedicatedNyeEvent(ev);
 
   const canceled = isCanceledEvent(ev);
   const paused = isPausedEvent(ev);
@@ -2102,6 +2450,8 @@ function buildEventCardHtml(ev) {
   // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
   const mediaPills = [];
   if (sponsorLabel) mediaPills.push(`<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>`);
+  if (reyesDed) mediaPills.push(`<span class="pill pill-reyes">${esc(t("card.pillReyes"))}</span>`);
+  else if (nyeDed) mediaPills.push(`<span class="pill pill-nye">${esc(t("card.pillNye"))}</span>`);
   if (santa) mediaPills.push(`<span class="pill pill-santa">${esc(t("card.pillSanta"))}</span>`);
   if (parade) mediaPills.push(boatParade ? `<span class="pill pill-parade">${esc(t("card.pillBoatParade"))}</span>` : `<span class="pill pill-parade">${esc(t("card.pillParade"))}</span>`);
   if (concert) mediaPills.push(`<span class="pill pill-concert">${esc(t("card.pillConcert"))}</span>`);
@@ -2113,11 +2463,15 @@ function buildEventCardHtml(ev) {
 
   const metaPills = [];
   if (!canceled && !paused && liveBadge) metaPills.push(`<span class="pill ${liveBadge.cls}">${esc(liveBadge.text)}</span>`);
+  if (ageBand) metaPills.push(`<span class="pill ${ageBand.cls}">${esc(ageBand.text)}</span>`);
+  if (tagsLower.includes("parranda") || tagsLower.includes("aguinaldo")) metaPills.push(`<span class="pill pill-parranda">${esc(t("card.pillParranda"))}</span>`);
+  if (tagsLower.includes("cajita")) metaPills.push(`<span class="pill pill-cajita">${esc(t("card.pillCajita"))}</span>`);
   if (isOpenLate(ev)) metaPills.push(`<span class="pill pill-late">${esc(t("card.pillOpenLate"))}</span>`);
   else if (isBedtimeFriendly(ev)) metaPills.push(`<span class="parking-mini">${esc(t("card.pillBedtime"))}</span>`);
   if (isFreeTreatsEvent(ev)) metaPills.push(`<span class="pill pill-treats">${esc(t("card.pillFreeTreats"))}</span>`);
   const crowdBadge = getCrowdBadge(ev);
   if (crowdBadge) metaPills.push(`<span class="pill ${crowdBadge.cls}">${esc(crowdBadge.text)}</span>`);
+  if (isStrollerOk(ev)) metaPills.push(`<span class="parking-mini">${esc(t("card.pillStroller"))}</span>`);
   if (freeParking) metaPills.push(`<span class="parking-mini">${esc(t("card.pillFreeParking"))}</span>`);
   if (isNoCarNeeded(ev)) metaPills.push(`<span class="pill pill-nocar">${esc(t("card.pillNoCar"))}</span>`);
   if (isSchoolBreakEvent(ev)) metaPills.push(`<span class="pill pill-break">${esc(t("card.pillSchoolBreak"))}</span>`);
@@ -2240,11 +2594,26 @@ function renderActiveFiltersStrip(q, zone) {
   const strip = document.getElementById("activeFiltersStrip");
   if (!strip) return;
   const pills = [];
+  if (activeSeason !== "ALL") {
+    const sLbl = activeSeason === "CHRISTMAS" ? t("season.christmas") : activeSeason === "NYE" ? t("season.nye") : t("season.reyes");
+    const sIcon = activeSeason === "CHRISTMAS" ? "🎄" : activeSeason === "NYE" ? "🎆" : "👑";
+    pills.push(`<button class="af-pill" onclick="setSeason('ALL')">${sIcon} ${esc(sLbl)} <span aria-hidden="true">×</span></button>`);
+  }
+  if (activeSeasonSub !== "ALL") {
+    pills.push(`<button class="af-pill" onclick="setSeasonSub('ALL')">✨ ${esc(getSeasonSubLabel(activeSeason, activeSeasonSub))} <span aria-hidden="true">×</span></button>`);
+  }
+  if (activeAudience !== "ALL") {
+    const aLbl = activeAudience === "FAMILY" ? t("audience.family") : t("audience.teens");
+    pills.push(`<button class="af-pill" onclick="setAudienceMode('ALL')">${esc(aLbl)} <span aria-hidden="true">×</span></button>`);
+  }
   if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 ${esc(t("filters.tonight"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.weekend) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('weekend')">🗓️ ${esc(t("filters.weekend"))} <span aria-hidden="true">×</span></button>`);
   if (selectedDate) pills.push(`<button class="af-pill" onclick="onDateFilterChange('')">📅 ${esc(formatShortDateLabel(selectedDate))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.free) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('free')">💸 ${esc(t("filters.free"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.treats) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('treats')">🍪 ${esc(t("filters.treats"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.stroller) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('stroller')">🚼 ${esc(t("filters.stroller"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.bedtime) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('bedtime')">🌙 ${esc(t("filters.bedtime"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.lowcrowd) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('lowcrowd')">😌 ${esc(t("filters.lowcrowd"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 ${esc(t("filters.schoolbreak"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 ${esc(t("filters.under15"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 ${esc(t("filters.late"))} <span aria-hidden="true">×</span></button>`);
@@ -2282,7 +2651,7 @@ function renderEvents(preserveLimit = false) {
   const zone = document.getElementById("zoneFilter").value;
   const pickedDateObj = selectedDate ? parseLocalDate(selectedDate) : null;
 
-  const hasActiveFilter = activeVibe !== "ALL" || filterFlags.tonight || filterFlags.weekend || !!selectedDate || filterFlags.free || filterFlags.treats || filterFlags.schoolbreak || filterFlags.under15 || filterFlags.late || filterFlags.nocar || filterFlags.indoor || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled;
+  const hasActiveFilter = activeSeason !== "ALL" || activeSeasonSub !== "ALL" || activeAudience !== "ALL" || activeVibe !== "ALL" || Object.values(filterFlags).some(Boolean) || !!selectedDate || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled;
   syncFilterControlsUI();
   renderActiveFiltersStrip(q, zone);
 
@@ -2294,7 +2663,11 @@ function renderEvents(preserveLimit = false) {
       return false;
     }
 
-    const blob = `${ev.Title} ${ev.City} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip} ${ev.Parking_Details} ${ev.Sponsor || ""}`.toLowerCase();
+    if (!matchesSeason(ev)) return false;
+    if (!matchesSeasonSub(ev)) return false;
+    if (!matchesAudience(ev)) return false;
+
+    const blob = `${ev.Title} ${ev.City} ${ev.Category} ${ev.Audience_Vibe} ${ev.Insider_Tip} ${ev.Parking_Details} ${ev.Sponsor || ""} ${ev.Cultural_Tags || ""} ${ev.Holiday_Season || ""}`.toLowerCase();
     if (q && !blob.includes(q)) return false;
     if (zone !== "ALL" && !(ev.Drive_Zone || "").includes(zone)) return false;
 
@@ -2303,6 +2676,9 @@ function renderEvents(preserveLimit = false) {
     if (filterFlags.weekend && !isHappeningThisWeekend(ev)) return false;
     if (filterFlags.free && (ev.Price_Tier || "").toLowerCase() !== "free") return false;
     if (filterFlags.treats && !isFreeTreatsEvent(ev)) return false;
+    if (filterFlags.stroller && !isStrollerOk(ev)) return false;
+    if (filterFlags.bedtime && !isBedtimeFriendly(ev)) return false;
+    if (filterFlags.lowcrowd && !isLowCrowd(ev)) return false;
     if (filterFlags.schoolbreak && !isSchoolBreakEvent(ev)) return false;
     if (filterFlags.under15 && !isUnder15Event(ev)) return false;
     if (filterFlags.late && !isOpenLate(ev)) return false;
@@ -2340,13 +2716,20 @@ function renderEvents(preserveLimit = false) {
   const applyBtn = document.getElementById("filtersApplyBtn");
   if (applyBtn) applyBtn.textContent = t("filters.showCountEvents", { count: filtered.length, noun });
   const filtersEl = document.getElementById("filtersModal");
-  if (filtersEl && filtersEl.classList.contains("open")) updateFilterSheetCounts();
+  if (filtersEl && filtersEl.classList.contains("open")) {
+    updateFilterSheetCounts();
+    renderSeasonSubBar();
+  }
 
-  const activeToggleCount = ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor"].reduce((n, k) => n + (filterFlags[k] ? 1 : 0), 0) + (selectedDate ? 1 : 0);
+  const activeToggleCount = Object.values(filterFlags).reduce((n, v) => n + (v ? 1 : 0), 0) + (selectedDate ? 1 : 0);
   const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
   document.getElementById("mainFeedHeading").textContent =
     stacked ? t("explore.headingMatching") :
     selectedDate ? t("explore.headingOnDate", { date: formatShortDateLabel(selectedDate) }) :
+    activeSeason === "NYE" && activeSeasonSub === "NOON" ? t("explore.headingNyeNoon") :
+    activeSeason === "NYE" && activeSeasonSub === "MIDNIGHT" ? t("explore.headingNyeMidnight") :
+    activeSeason === "NYE" && activeToggleCount === 0 && activeVibe === "ALL" && activeAudience === "ALL" ? t("explore.headingNye") :
+    activeSeason === "REYES" && activeToggleCount === 0 && activeVibe === "ALL" && activeAudience === "ALL" ? t("explore.headingReyes") :
     filterFlags.weekend ? t("explore.headingWeekend") :
     activeVibe === "ADVENTHEALTH" ? t("explore.headingAdventHealth") :
     activeVibe === "SANTA" ? t("explore.headingSanta") :
@@ -2358,12 +2741,17 @@ function renderEvents(preserveLimit = false) {
     activeVibe === "SNOW" ? t("explore.headingSnow") :
     filterFlags.tonight ? t("explore.headingTonight") :
     filterFlags.free ? t("explore.headingFree") :
+    filterFlags.stroller ? t("explore.headingStroller") :
+    filterFlags.bedtime ? t("explore.headingBedtime") :
+    filterFlags.lowcrowd ? t("explore.headingLowCrowd") :
     filterFlags.treats ? t("explore.headingTreats") :
     filterFlags.schoolbreak ? t("explore.headingSchoolBreak") :
     filterFlags.under15 ? t("explore.headingUnder15") :
     filterFlags.late ? t("explore.headingLate") :
     filterFlags.nocar ? t("explore.headingNoCar") :
     filterFlags.indoor ? t("explore.headingIndoor") :
+    activeAudience === "TEENS" ? t("explore.headingTeensMode") :
+    activeAudience === "FAMILY" ? t("explore.headingFamilyMode") :
     hasActiveFilter ? t("explore.headingMatching") : t("explore.headingDefault");
 
   const grid = document.getElementById("eventsGrid");
@@ -2380,22 +2768,35 @@ function renderEvents(preserveLimit = false) {
     return;
   }
 
+  const seasonPriorityCmp = (a, b) => {
+    if (activeSeason === "NYE") {
+      const ad = isDedicatedNyeEvent(a) ? 0 : 1;
+      const bd = isDedicatedNyeEvent(b) ? 0 : 1;
+      if (ad !== bd) return ad - bd;
+    } else if (activeSeason === "REYES") {
+      const ad = isDedicatedReyesEvent(a) ? 0 : 1;
+      const bd = isDedicatedReyesEvent(b) ? 0 : 1;
+      if (ad !== bd) return ad - bd;
+    }
+    return 0;
+  };
+
   if ((activeSort === "distance" || nearMeActive) && userLocation) {
     filtered.sort((a, b) => (getEventDistanceMiles(a) ?? 999) - (getEventDistanceMiles(b) ?? 999));
   } else if (activeSort === "free") {
     filtered.sort((a, b) => {
       const af = (a.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
       const bf = (b.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
-      return (af - bf) || compareEventsSmart(a, b);
+      return (af - bf) || seasonPriorityCmp(a, b) || compareEventsSmart(a, b);
     });
   } else if (activeSort === "late") {
     filtered.sort((a, b) => {
       const al = isOpenLate(a) ? 0 : 1;
       const bl = isOpenLate(b) ? 0 : 1;
-      return (al - bl) || compareEventsSmart(a, b);
+      return (al - bl) || seasonPriorityCmp(a, b) || compareEventsSmart(a, b);
     });
   } else {
-    filtered.sort(compareEventsSmart);
+    filtered.sort((a, b) => seasonPriorityCmp(a, b) || compareEventsSmart(a, b));
   }
   if (eventsViewMode === "map") {
     renderEventsMap(filtered);
@@ -2443,7 +2844,14 @@ function setSpinMode(mode) {
 
 function surpriseMe(keepOpen = false) {
   triggerHaptic(20);
-  const upcoming = allEvents.filter(e => !isPastEvent(e) && !isCanceledEvent(e) && !isPausedEvent(e));
+  const seasonUpcoming = allEvents.filter(e =>
+    !isPastEvent(e) && !isCanceledEvent(e) && !isPausedEvent(e) &&
+    matchesAudience(e) &&
+    (activeSeason === "ALL" || matchesSeason(e))
+  );
+  const upcoming = seasonUpcoming.length
+    ? seasonUpcoming
+    : allEvents.filter(e => !isPastEvent(e) && !isCanceledEvent(e) && !isPausedEvent(e) && matchesAudience(e));
   const isFree = e => (e.Price_Tier || "").toLowerCase() === "free";
   const wetNight = isRainingNow || tonightRainChance >= 40;
   const preferIndoor = list => {
@@ -2938,6 +3346,18 @@ const CURATED_ITINERARIES = [
     badge: "Iconic 80-Mi Road Trip",
     title: "St. Augustine Nights of Lights Day Trip",
     eventIds: ["EVT-018", "EVT-198", "EVT-189", "EVT-190"]
+  },
+  {
+    id: "nye-family-kissimmee",
+    badge: "NYE Dec 31 • Kissimmee",
+    title: "Kissimmee Noon-to-Midnight NYE Loop",
+    eventIds: ["EVT-212", "EVT-220", "EVT-219"]
+  },
+  {
+    id: "reyes-boricua-weekend",
+    badge: "Día de los Reyes • Jan 2–10",
+    title: "Three Kings Day Boricua Heritage Tour",
+    eventIds: ["EVT-225", "EVT-051", "EVT-227", "EVT-226"]
   }
 ];
 
@@ -3315,7 +3735,8 @@ async function shareEvent(id) {
   const ev = allEvents.find(e => e.ID === id);
   if (!ev) return;
   const shareUrl = buildShareUrl({ event: ev.ID });
-  const shareText = t("toasts.shareEventText", { title: ev.Title, city: ev.City, dates: formatFriendlyDateRange(ev.Start_Date, ev.End_Date), cost: ev.Admission_Cost });
+  const textKey = activeAudience === "TEENS" ? "toasts.shareEventTeen" : "toasts.shareEventText";
+  const shareText = t(textKey, { title: ev.Title, city: ev.City, dates: formatFriendlyDateRange(ev.Start_Date, ev.End_Date), cost: ev.Admission_Cost });
   if (canUseNativeShare()) {
     try {
       await navigator.share({ title: ev.Title, text: shareText, url: shareUrl });
@@ -3453,11 +3874,11 @@ function setStoryTitle(title) {
 
 function setStoryTheme(theme) {
   storyTheme = theme;
-  ["pine", "film", "neon"].forEach(t => {
-    const b = document.getElementById("stTheme-" + t);
+  ["pine", "film", "neon", "nye", "reyes"].forEach(k => {
+    const b = document.getElementById("stTheme-" + k);
     if (b) {
-      b.classList.toggle("active", t === theme);
-      b.setAttribute("aria-pressed", String(t === theme));
+      b.classList.toggle("active", k === theme);
+      b.setAttribute("aria-pressed", String(k === theme));
     }
   });
   renderStoryCardCanvas();
@@ -3475,9 +3896,22 @@ async function openStoryCardStudio() {
     showToast(t("toasts.storyNeedsStop"));
     return;
   }
+  if (activeSeason === "NYE") storyTheme = "nye";
+  else if (activeSeason === "REYES") storyTheme = "reyes";
+  ["pine", "film", "neon", "nye", "reyes"].forEach(k => {
+    const b = document.getElementById("stTheme-" + k);
+    if (b) {
+      b.classList.toggle("active", k === storyTheme);
+      b.setAttribute("aria-pressed", String(k === storyTheme));
+    }
+  });
   const titleInp = document.getElementById("storyTitleInput");
   if (titleInp && (!titleInp.value.trim() || titleInp.dataset.autoDefault !== "0")) {
-    titleInp.value = t("modals.story.defaultHeadline");
+    titleInp.value = activeSeason === "NYE"
+      ? t("modals.story.preset5")
+      : activeSeason === "REYES"
+      ? t("modals.story.preset6")
+      : t("modals.story.defaultHeadline");
   }
   openModal("storyModal");
   await ensureQrLib().catch(() => {});
@@ -3532,6 +3966,40 @@ const STORY_THEMES = {
     footer: "#CBD5E1",
     qrBg: "#FFFFFF",
     qrFg: "#0B0A1F"
+  },
+  nye: {
+    kickerKey: "modals.story.kickerNye",
+    bgStops: ["#090D26", "#1E1B4B", "#0B102E"],
+    orb1: "rgba(252, 211, 77, 0.22)",
+    orb2: "rgba(56, 189, 248, 0.20)",
+    border: "#FCD34D",
+    kicker: "#FCD34D",
+    title: "#FFFFFF",
+    cardBg: "rgba(255, 255, 255, 0.10)",
+    cardStroke: "rgba(252, 211, 77, 0.38)",
+    meta: "#7DD3FC",
+    evTitle: "#FFFFFF",
+    evSub: "#FDE68A",
+    footer: "#CBD5E1",
+    qrBg: "#FFFFFF",
+    qrFg: "#0F172A"
+  },
+  reyes: {
+    kickerKey: "modals.story.kickerReyes",
+    bgStops: ["#1E1033", "#581C87", "#2E1065"],
+    orb1: "rgba(251, 191, 36, 0.24)",
+    orb2: "rgba(192, 132, 252, 0.22)",
+    border: "#FBBF24",
+    kicker: "#FCD34D",
+    title: "#FFFFFF",
+    cardBg: "rgba(255, 255, 255, 0.11)",
+    cardStroke: "rgba(251, 191, 36, 0.42)",
+    meta: "#FDE68A",
+    evTitle: "#FFFFFF",
+    evSub: "#E9D5FF",
+    footer: "#DDD6FE",
+    qrBg: "#FFFFFF",
+    qrFg: "#2E1065"
   }
 };
 
@@ -3571,7 +4039,8 @@ async function renderStoryCardCanvas() {
 
   ctx.fillStyle = th.kicker;
   ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText("ORLANDO LIGHTS & HOLIDAY HUB • 2026", 96, 138);
+  const kickerLabel = th.kickerKey ? t(th.kickerKey) : "ORLANDO LIGHTS & HOLIDAY HUB • 2026";
+  ctx.fillText(kickerLabel, 96, 138);
 
   ctx.fillStyle = th.title;
   ctx.font = "700 68px 'Fraunces', Georgia, serif";
@@ -4036,6 +4505,8 @@ function refreshLocalizedUI() {
   applyTheme(document.body.classList.contains("day-mode"));
   updateSyncStatus();
   renderDatePresets();
+  renderSeasonSubBar();
+  renderReyesTraditionBanner();
   syncFilterControlsUI();
   if (allEvents.length || allLights.length) {
     renderAll();
