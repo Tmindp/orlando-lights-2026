@@ -15,6 +15,7 @@
 
   const SUPPORTED_CODES = new Set(LANGUAGES.map((l) => l.code));
   const localeCache = {};
+  const pendingLoads = {};
   const listeners = [];
 
   let currentLang = "en";
@@ -112,16 +113,22 @@
   async function loadLocale(code) {
     const lang = SUPPORTED_CODES.has(code) ? code : "en";
     if (localeCache[lang]) return localeCache[lang];
-    try {
-      const res = await fetch(`/locales/${lang}.json?v=${LOCALE_VERSION}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      localeCache[lang] = data;
-      return data;
-    } catch (e) {
-      if (lang !== "en" && localeCache.en) return localeCache.en;
-      return {};
-    }
+    if (pendingLoads[lang]) return pendingLoads[lang];
+    pendingLoads[lang] = (async () => {
+      try {
+        const res = await fetch(`/locales/${lang}.json?v=${LOCALE_VERSION}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        localeCache[lang] = data;
+        return data;
+      } catch (e) {
+        if (lang !== "en" && localeCache.en) return localeCache.en;
+        return {};
+      } finally {
+        delete pendingLoads[lang];
+      }
+    })();
+    return pendingLoads[lang];
   }
 
   function t(key, vars) {
@@ -264,7 +271,7 @@
     const opts = options || {};
     const next = mapToSupported(code) || "en";
     const fetches = [loadLocale(next)];
-    if (!localeCache.en) fetches.push(loadLocale("en"));
+    if (next !== "en" && !localeCache.en) fetches.push(loadLocale("en"));
     await Promise.all(fetches);
 
     currentLang = next;

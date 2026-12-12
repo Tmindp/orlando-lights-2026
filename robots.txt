@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orlando-lights-2026.netlify.app/sitemap.xml
