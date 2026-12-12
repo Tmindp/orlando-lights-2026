@@ -3438,4 +3438,154 @@ body.day-mode .plan-budget-card {
   }
 }
 
+/* Prominent Severe Storm Disclaimer Banner & Card Alerts (Dec 13–15, 2026) */
+.storm-disclaimer-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.28) 0%, rgba(153, 27, 27, 0.24) 100%);
+  border: 2px solid #F59E0B;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+body.day-mode .storm-disclaimer-banner {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FEE2E2 100%);
+  border-color: #D97706;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.12);
+}
+.storm-disclaimer-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.storm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F59E0B;
+  color: #111827;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.storm-disclaimer-text {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0;
+}
+.storm-disclaimer-text strong {
+  color: #FDE68A;
+}
+body.day-mode .storm-disclaimer-text strong {
+  color: #92400E;
+}
+.storm-disclaimer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.storm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(15, 23, 42, 0.55);
+  color: #FEF3C7;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+.storm-action-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 158, 11, 0.25);
+}
+.storm-action-btn.storm-action-primary.active,
+.storm-action-btn[aria-pressed="true"] {
+  background: #F59E0B;
+  color: #111827;
+  border-color: #FBBF24;
+}
+body.day-mode .storm-action-btn {
+  background: #FFFFFF;
+  color: #92400E;
+  border-color: #D97706;
+}
+body.day-mode .storm-action-btn:hover {
+  background: #FFFBEB;
+}
+body.day-mode .storm-action-btn.storm-action-primary.active,
+body.day-mode .storm-action-btn[aria-pressed="true"] {
+  background: #D97706;
+  color: #FFFFFF;
+  border-color: #B45309;
+}
+.storm-alert-banner {
+  background: rgba(217, 119, 6, 0.22);
+  border: 1.5px solid #F59E0B;
+  color: #FDE68A;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.42;
+}
+body.day-mode .storm-alert-banner {
+  background: #FEF3C7;
+  color: #92400E;
+}
+.storm-day-note {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px dashed rgba(56, 189, 248, 0.48);
+  color: #BAE6FD;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 9px;
+  line-height: 1.38;
+}
+body.day-mode .storm-day-note {
+  background: #F0F9FF;
+  border-color: #0284C7;
+  color: #075985;
+}
+.storm-modal-box {
+  background: rgba(217, 119, 6, 0.18);
+  border: 1.5px solid #F59E0B;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  display: grid;
+  gap: 4px;
+}
+body.day-mode .storm-modal-box {
+  background: #FEF3C7;
+  color: #78350F;
+}
+@media (max-width: 600px) {
+  .storm-disclaimer-banner {
+    padding: 12px 13px;
+  }
+  .storm-action-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+
 .hidden { display: none !important; }

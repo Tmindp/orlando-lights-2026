@@ -224,6 +224,8 @@ let activeSeasonSub = "ALL";
 let activeAudience = "ALL";
 let showPast = false;
 let showCanceled = false;
+let stormOnly = false;
+let stormForcedCanceled = false;
 let savedIds = store.getJSON("cfl_saved_2026", []);
 let stampedStops = store.getJSON("cfl_stamped_stops_2026", []);
 let lastFocusedEl = null;
@@ -839,6 +841,23 @@ function isCanceledEvent(ev) {
 function isPausedEvent(ev) {
   const blob = `${ev.Status || ""} ${ev.Insider_Tip || ""} ${ev.Best_Time || ""}`.toLowerCase();
   return blob.includes("paused") || blob.includes("postponed") || blob.includes("temporarily closed");
+}
+
+function isStormAdjustedEvent(ev) {
+  const tip = ev.Insider_Tip || "";
+  return tip.includes("⛈️ STORM ADJUSTMENT") || tip.includes("⛈️ STORM WATCH");
+}
+
+function isStormAffectedEvent(ev) {
+  return isStormAdjustedEvent(ev) || ev.ID === "EVT-027" || ev.ID === "EVT-020" || ev.ID === "EVT-029" || ev.ID === "EVT-030";
+}
+
+function overlapsStormWindow(ev) {
+  if (!ev || isPastEvent(ev) || isIndoorFriendly(ev)) return false;
+  const s = String(ev.Start_Date || "").trim();
+  const e = String(ev.End_Date || s).trim();
+  if (!s) return false;
+  return s <= "2026-12-15" && e >= "2026-12-13";
 }
 
 function isPastEvent(ev) {
@@ -1518,6 +1537,11 @@ function syncFilterControlsUI() {
     badge.classList.toggle("hidden", activeCount === 0);
   }
   if (openBtn) openBtn.classList.toggle("has-active", activeCount > 0);
+  const stormBtn = document.getElementById("stormFilterBtn");
+  if (stormBtn) {
+    stormBtn.classList.toggle("active", stormOnly);
+    stormBtn.setAttribute("aria-pressed", String(stormOnly));
+  }
 }
 
 function renderDatePresets() {
@@ -2115,6 +2139,10 @@ function renderWeatherModalBody() {
       <div>${rainCue}</div>
       <div>${jacketCue}</div>
     </div>
+    <div class="storm-modal-box">
+      <strong>${esc(t("modals.weather.stormTitle"))}</strong>
+      <div>${t("modals.weather.stormDesc")}</div>
+    </div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
       <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">${esc(t("modals.weather.showIndoor"))}</button>
       <button class="btn btn-gold" onclick="closeModal('weatherModal')">${esc(t("modals.gotIt"))}</button>
@@ -2566,8 +2594,42 @@ function toggleShowPast() {
 
 function toggleShowCanceled() {
   showCanceled = !showCanceled;
+  if (!showCanceled) stormForcedCanceled = false;
   syncFilterControlsUI();
   renderEvents();
+}
+
+function toggleStormAffectedFilter() {
+  stormOnly = !stormOnly;
+  if (stormOnly) {
+    if (!showCanceled) {
+      showCanceled = true;
+      stormForcedCanceled = true;
+    }
+  } else if (stormForcedCanceled) {
+    showCanceled = false;
+    stormForcedCanceled = false;
+  }
+  syncFilterControlsUI();
+  renderEvents();
+  if (stormOnly) {
+    const head = document.getElementById("mainFeedHeading");
+    if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function activateRainyDayPicks() {
+  stormOnly = false;
+  if (stormForcedCanceled) {
+    showCanceled = false;
+    stormForcedCanceled = false;
+  }
+  if (!filterFlags.indoor) filterFlags.indoor = true;
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+  const head = document.getElementById("mainFeedHeading");
+  if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function clearAllFilters() {
@@ -2577,6 +2639,8 @@ function clearAllFilters() {
   activeAudience = "ALL";
   showPast = false;
   showCanceled = false;
+  stormOnly = false;
+  stormForcedCanceled = false;
   selectedDate = "";
   activeSort = "smart";
   ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
@@ -2640,12 +2704,18 @@ function buildEventCardHtml(ev) {
 
   const canceled = isCanceledEvent(ev);
   const paused = isPausedEvent(ev);
+  const stormAdjusted = !canceled && !paused && isStormAdjustedEvent(ev);
+  const stormWindowNote = !canceled && !paused && !stormAdjusted && overlapsStormWindow(ev);
   const isLiveGlow = !canceled && !paused && ((liveBadge && (liveBadge.cls === "pill-open-now" || liveBadge.cls === "pill-closing-soon")) || statusInfo.code === "today");
   const cardStateCls = canceled ? "is-canceled-card" : paused ? "is-paused-card" : isLiveGlow ? "is-live-card" : "";
   const statusNoticeHtml = canceled
     ? `<div class="cancel-alert-banner" role="alert">🚫 <strong>${esc(t("card.canceledBanner"))}</strong> ${esc(ev.Insider_Tip)}</div>`
     : paused
     ? `<div class="pause-alert-banner" role="status">⚠️ <strong>${esc(t("card.pausedBanner"))}</strong> ${esc(ev.Insider_Tip)}</div>`
+    : stormAdjusted
+    ? `<div class="storm-alert-banner" role="status">${esc(ev.Insider_Tip)}</div>`
+    : stormWindowNote
+    ? `<div class="storm-day-note">⛈️ ${esc(t("card.stormDayDisclaimer"))}</div>`
     : "";
 
   // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
@@ -2830,6 +2900,9 @@ function renderActiveFiltersStrip(q, zone) {
   if (q) {
     pills.push(`<button class="af-pill" onclick="document.getElementById('searchInput').value=''; syncFiltersToUrl(); renderEvents();">🔍 "${esc(q)}" <span aria-hidden="true">×</span></button>`);
   }
+  if (stormOnly) {
+    pills.push(`<button class="af-pill" onclick="toggleStormAffectedFilter()">⛈️ ${esc(t("storm.chipAffected"))} <span aria-hidden="true">×</span></button>`);
+  }
   if (showPast) {
     pills.push(`<button class="af-pill" onclick="toggleShowPast()">${esc(t("filters.includingPast"))} <span aria-hidden="true">×</span></button>`);
   }
@@ -2852,7 +2925,7 @@ function renderEvents(preserveLimit = false) {
   const zone = document.getElementById("zoneFilter").value;
   const pickedDateObj = selectedDate ? parseLocalDate(selectedDate) : null;
 
-  const hasActiveFilter = activeSeason !== "ALL" || activeSeasonSub !== "ALL" || activeAudience !== "ALL" || activeVibe !== "ALL" || Object.values(filterFlags).some(Boolean) || !!selectedDate || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled;
+  const hasActiveFilter = activeSeason !== "ALL" || activeSeasonSub !== "ALL" || activeAudience !== "ALL" || activeVibe !== "ALL" || Object.values(filterFlags).some(Boolean) || !!selectedDate || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled || stormOnly;
   syncFilterControlsUI();
   renderActiveFiltersStrip(q, zone);
 
@@ -2863,6 +2936,7 @@ function renderEvents(preserveLimit = false) {
       hiddenCanceledCount++;
       return false;
     }
+    if (stormOnly && !isStormAffectedEvent(ev)) return false;
 
     if (!matchesSeason(ev)) return false;
     if (!matchesSeasonSub(ev)) return false;
@@ -2926,6 +3000,7 @@ function renderEvents(preserveLimit = false) {
   const stacked = (activeToggleCount + (activeVibe !== "ALL" ? 1 : 0)) > 1;
   document.getElementById("mainFeedHeading").textContent =
     stacked ? t("explore.headingMatching") :
+    stormOnly ? t("storm.headingAffected") :
     selectedDate ? t("explore.headingOnDate", { date: formatShortDateLabel(selectedDate) }) :
     activeSeason === "NYE" && activeSeasonSub === "NOON" ? t("explore.headingNyeNoon") :
     activeSeason === "NYE" && activeSeasonSub === "MIDNIGHT" ? t("explore.headingNyeMidnight") :

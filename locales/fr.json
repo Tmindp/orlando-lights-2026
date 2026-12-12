@@ -82,6 +82,16 @@
     "banner": "Pas de réseau pour le moment — affichage de votre copie enregistrée.",
     "retry": "↻ Réessayer"
   },
+  "storm": {
+    "bannerAria": "Alerte météo violente en Floride centrale",
+    "badge": "⛈️ ALERTE ORAGES VIOLENTS • DIM 13 – MAR 15 DÉC",
+    "body": "Une forte tempête apporte de fortes pluies (50–100+ mm), des rafales à 95+ km/h et un risque d'orages violents/tornades en Floride centrale du <strong>dimanche soir 13 déc. au mardi matin 15 déc.</strong>. <strong>Impacts confirmés :</strong> la ville d'Orlando a annulé tous les événements de <strong>Lake Eola Park</strong> le <strong>dimanche 13 déc.</strong> (Sensory Night, Merry Market, neige, Père Noël et spectacle de l'arbre) ; <strong>Dazzling Nights à Leu Gardens</strong> est <strong>fermé le lundi 14 déc.</strong> (billets reportés au mar 15) ; et le <strong>festival des lanternes du Zoo</strong> reste en pause (inondations). <strong>Vérifiez toujours la météo et le site officiel avant de partir.</strong>",
+    "btnAffected": "⛈️ Événements Affectés",
+    "btnIndoor": "☔ Sorties en Intérieur",
+    "btnForecast": "🌡️ Météo en Direct",
+    "headingAffected": "⛈️ Événements affectés ou sous vigilance météo",
+    "chipAffected": "Affectés par la tempête"
+  },
   "nav": {
     "primaryAria": "Navigation principale",
     "explore": "Explorer",
@@ -230,6 +240,7 @@
     "liveEndsDay": "⏳ Fin {day} ({days} j)",
     "canceledBanner": "ÉVÉNEMENT ANNULÉ :",
     "pausedBanner": "TEMPORAIREMENT EN PAUSE :",
+    "stormDayDisclaimer": "Alerte orage (dim 13 – mar 15 déc) : Événement en plein air — vérifiez la météo et l'organisateur avant de partir.",
     "pillSanta": "🎅 Père Noël",
     "pillBoatParade": "⛵ Parade nautique",
     "pillParade": "🎺 Parade",
@@ -495,7 +506,9 @@
       "rainNow": "🌧️ Il pleut en ce moment — touchez ci-dessous pour les sorties en intérieur.",
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
-      "showIndoor": "☔ Voir les sorties en intérieur"
+      "showIndoor": "☔ Voir les sorties en intérieur",
+      "stormTitle": "⛈️ Alerte Orages Violents (Dim 13 – Mar 15 Déc)",
+      "stormDesc": "Fortes pluies (50–100+ mm), rafales à 95+ km/h et risque de tornade isolée du dimanche soir au mardi matin. Lake Eola est annulé dim 13 et Dazzling Nights est fermé lun 14. Vérifiez les annonces officielles avant de partir."
     },
     "calendar": {
       "title": "📅 Ajouter à l'agenda",

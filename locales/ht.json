@@ -82,6 +82,16 @@
     "banner": "Pa gen siyal kounye a — n ap montre kopi ou te anrejistre a.",
     "retry": "↻ Eseye ankò"
   },
+  "storm": {
+    "bannerAria": "Avètisman move tan grav nan Santral Florid",
+    "badge": "⛈️ ALÈT MOVE TAN GRAV • DIM 13 – MADI 15 DES",
+    "body": "Yon gwo tanpèt ap pote gwo lapli (2–4+ pous), van 60+ mph, ak risk loraj/tònad atravè Santral Florid soti <strong>dimanch swa 13 des. rive madi maten 15 des.</strong>. <strong>Sa ki chanje:</strong> Vil Orlando anile tout aktivite Nwèl nan <strong>Lake Eola Park</strong> pou <strong>dimanch 13 des.</strong> (Sensory Night, Merry Market, nèj, Tonton Nwèl ak spektak pye bwa); <strong>Dazzling Nights nan Leu Gardens</strong> <strong>fèmen lendi 14 des.</strong> (tikè yo ale otomatikman madi 15 des.); epi <strong>Asian Lantern Festival</strong> rete kanpe akoz inondasyon. <strong>Toujou tcheke meteo ak paj ofisyèl evènman an anvan ou soti.</strong>",
+    "btnAffected": "⛈️ Evènman ki Afekte yo",
+    "btnIndoor": "☔ Kote Andedan",
+    "btnForecast": "🌡️ Gade Tan an Dirèk",
+    "headingAffected": "⛈️ Evènman ki afekte oswa sou siveyans tanpèt",
+    "chipAffected": "Afekte pa tanpèt"
+  },
   "nav": {
     "primaryAria": "Navigasyon prensipal",
     "explore": "Dekouvri",
@@ -230,6 +240,7 @@
     "liveEndsDay": "⏳ Fini {day} ({days}j rete)",
     "canceledBanner": "EVÈNMAN ANILE:",
     "pausedBanner": "KANPE POU YON TI TAN:",
+    "stormDayDisclaimer": "Alèt Tanpèt (Dim 13 – Madi 15 Des): Evènman deyò — tcheke meteo ak paj ofisyèl la anvan ou soti.",
     "pillSanta": "🎅 Tonton Nwèl",
     "pillBoatParade": "⛵ Parad bato",
     "pillParade": "🎺 Parad",
@@ -495,7 +506,9 @@
       "rainNow": "🌧️ Lapli ap tonbe kounye a — peze anba a pou kote andedan.",
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
-      "showIndoor": "☔ Wè kote andedan yo"
+      "showIndoor": "☔ Wè kote andedan yo",
+      "stormTitle": "⛈️ Avètisman Move Tan Grav (Dim 13 – Madi 15 Des)",
+      "stormDesc": "Gwo lapli (2–4+ pous), van 60+ mph ak risk tònad soti dimanch swa rive madi maten. Evènman Lake Eola dimanch 13 anile epi Dazzling Nights fèmen lendi 14. Tcheke paj ofisyèl la anvan ou pran wout la."
     },
     "calendar": {
       "title": "📅 Mete nan Kalandriye",

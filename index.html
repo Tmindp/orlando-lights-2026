@@ -104,6 +104,27 @@
     <span id="offlineBannerText" data-i18n="offline.banner">No signal right now — showing your saved copy.</span>
     <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
+  <div class="storm-disclaimer-banner" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida severe weather advisory">
+    <div class="storm-disclaimer-main">
+      <div class="storm-disclaimer-head">
+        <span class="storm-badge" data-i18n="storm.badge">⛈️ SEVERE WEATHER ALERT • SUN DEC 13 – TUE DEC 15</span>
+      </div>
+      <p class="storm-disclaimer-text" data-i18n-html="storm.body">
+        A major storm system brings heavy rain (2–4+ in.), 60+ mph wind gusts, and severe thunderstorm/tornado risk across Central Florida from <strong>Sunday evening, Dec. 13 through early Tuesday, Dec. 15</strong>. <strong>Confirmed impacts:</strong> City of Orlando canceled all <strong>Lake Eola Park</strong> holiday events on <strong>Sunday, Dec. 13</strong> (Holiday Sensory Night, Merry Market, Snowfall, Santa at Eola House &amp; Tree Show); <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Monday, Dec. 14</strong> (tickets move automatically to Tue, Dec. 15); and <strong>Central FL Zoo's Asian Lantern Festival</strong> remains paused for flooding. <strong>Always check official event &amp; weather updates before heading out on storm days.</strong>
+      </p>
+    </div>
+    <div class="storm-disclaimer-actions">
+      <button type="button" class="storm-action-btn storm-action-primary" id="stormFilterBtn" aria-pressed="false" onclick="toggleStormAffectedFilter()">
+        <span data-i18n="storm.btnAffected">⛈️ Storm-Affected Events</span>
+      </button>
+      <button type="button" class="storm-action-btn" onclick="activateRainyDayPicks()">
+        <span data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</span>
+      </button>
+      <button type="button" class="storm-action-btn" onclick="onWeatherClick()">
+        <span data-i18n="storm.btnForecast">🌡️ Live Weather Check</span>
+      </button>
+    </div>
+  </div>
   <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
     <!-- Season Switcher + Dual-Audience Toggle -->
     <div class="season-audience-bar">

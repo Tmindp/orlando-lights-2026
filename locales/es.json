@@ -82,6 +82,16 @@
     "banner": "Sin señal ahora mismo — mostrando tu copia guardada.",
     "retry": "↻ Reintentar"
   },
+  "storm": {
+    "bannerAria": "Aviso de tormenta severa en Florida Central",
+    "badge": "⛈️ ALERTA DE TORMENTA SEVERA • DOM 13 – MAR 15 DIC",
+    "body": "Una tormenta fuerte traerá lluvias intensas (2–4+ pulg.), ráfagas de 60+ mph y riesgo de tormentas severas/tornados en Florida Central desde la <strong>tarde-noche del domingo 13 de dic. hasta la mañana del martes 15</strong>. <strong>Cambios confirmados:</strong> la ciudad de Orlando canceló todos los eventos en <strong>Lake Eola Park</strong> el <strong>domingo 13 de dic.</strong> (Sensory Night, Merry Market, nieve, Santa y espectáculo del árbol); <strong>Dazzling Nights en Leu Gardens</strong> cierra el <strong>lunes 14 de dic.</strong> (boletos pasan al mar 15); y el <strong>Asian Lantern Festival</strong> sigue pausado por inundaciones. <strong>Verifica siempre el clima y los avisos oficiales antes de salir.</strong>",
+    "btnAffected": "⛈️ Eventos Afectados",
+    "btnIndoor": "☔ Opciones Bajo Techo",
+    "btnForecast": "🌡️ Ver Clima en Vivo",
+    "headingAffected": "⛈️ Eventos afectados o bajo aviso de tormenta",
+    "chipAffected": "Afectados por tormenta"
+  },
   "nav": {
     "primaryAria": "Navegación principal",
     "explore": "Explorar",
@@ -230,6 +240,7 @@
     "liveEndsDay": "⏳ Termina {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "PAUSADO TEMPORALMENTE:",
+    "stormDayDisclaimer": "Aviso de tormenta (dom 13 – mar 15 dic): Evento al aire libre — confirma el clima y el aviso oficial antes de salir.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Desfile en bote",
     "pillParade": "🎺 Desfile",
@@ -495,7 +506,9 @@
       "rainNow": "🌧️ Está lloviendo ahora — toca abajo para ver opciones bajo techo.",
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
-      "showIndoor": "☔ Ver opciones bajo techo"
+      "showIndoor": "☔ Ver opciones bajo techo",
+      "stormTitle": "⛈️ Aviso de Tormenta Severa (Dom 13 – Mar 15 Dic)",
+      "stormDesc": "Se esperan lluvias fuertes (2–4+ pulg.), ráfagas de 60+ mph y riesgo aislado de tornados del domingo en la noche al martes temprano. Lake Eola canceló el dom 13 y Dazzling Nights cierra el lun 14. Confirma el aviso oficial antes de salir."
     },
     "calendar": {
       "title": "📅 Añadir al calendario",

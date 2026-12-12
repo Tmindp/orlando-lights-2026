@@ -82,6 +82,16 @@
     "banner": "Sem sinal agora — mostrando sua cópia salva.",
     "retry": "↻ Tentar de novo"
   },
+  "storm": {
+    "bannerAria": "Alerta de tempestade severa na Flórida Central",
+    "badge": "⛈️ ALERTA DE TEMPESTADE SEVERA • DOM 13 – TER 15 DEZ",
+    "body": "Uma forte tempestade traz chuva intensa (50–100+ mm), rajadas de 95+ km/h e risco de tempestades severas/tornados na Flórida Central da <strong>noite de domingo, 13 de dez., até a manhã de terça, 15 de dez.</strong>. <strong>Impactos confirmados:</strong> a cidade de Orlando cancelou todos os eventos no <strong>Lake Eola Park</strong> no <strong>domingo, 13 de dez.</strong> (Sensory Night, Merry Market, neve, Papai Noel e show da árvore); <strong>Dazzling Nights no Leu Gardens</strong> estará <strong>fechado na segunda, 14 de dez.</strong> (ingressos mudam para ter 15); e o <strong>Asian Lantern Festival</strong> segue pausado por enchentes. <strong>Sempre confira a previsão do tempo e os avisos oficiais antes de sair.</strong>",
+    "btnAffected": "⛈️ Eventos Afetados",
+    "btnIndoor": "☔ Opções em Local Fechado",
+    "btnForecast": "🌡️ Clima ao Vivo",
+    "headingAffected": "⛈️ Eventos afetados ou sob alerta de tempestade",
+    "chipAffected": "Afetados pela tempestade"
+  },
   "nav": {
     "primaryAria": "Navegação principal",
     "explore": "Explorar",
@@ -230,6 +240,7 @@
     "liveEndsDay": "⏳ Acaba {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "TEMPORARIAMENTE PAUSADO:",
+    "stormDayDisclaimer": "Alerta de tempestade (dom 13 – ter 15 dez): Evento ao ar livre — confira a previsão do tempo e o site oficial antes de sair.",
     "pillSanta": "🎅 Papai Noel",
     "pillBoatParade": "⛵ Desfile de barcos",
     "pillParade": "🎺 Desfile",
@@ -495,7 +506,9 @@
       "rainNow": "🌧️ Chovendo agora — toque abaixo para opções em locais fechados.",
       "rainLikely": "☔ {pct}% de chance de chuva hoje — recomendamos locais fechados.",
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
-      "showIndoor": "☔ Ver locais fechados"
+      "showIndoor": "☔ Ver locais fechados",
+      "stormTitle": "⛈️ Alerta de Tempestade Severa (Dom 13 – Ter 15 Dez)",
+      "stormDesc": "Chuva forte (50–100+ mm), rajadas de 95+ km/h e risco isolado de tornado de domingo à noite até terça de manhã. Lake Eola cancelou domingo (13) e Dazzling Nights fecha segunda (14). Confira os avisos oficiais antes de sair."
     },
     "calendar": {
       "title": "📅 Adicionar à Agenda",
