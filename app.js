@@ -1395,7 +1395,7 @@ function renderReyesTraditionBanner() {
           </div>
         </div>
         <div class="reyes-tradition-actions" style="gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-link" onclick="openReyesKitModal(this)">🥐 ${esc(t("reyes.openKitBtn"))}</button>
+          <button type="button" class="btn btn-link" onclick="openReyesKitModal(this)">${esc(t("reyes.openKitBtn"))}</button>
           <button type="button" class="btn btn-gold" onclick="loadCuratedItinerary('reyes-boricua-weekend'); switchView('plan', document.getElementById('dock-plan'));">👑 ${esc(t("reyes.loadPlanBtn"))}</button>
         </div>
       </div>
@@ -2204,7 +2204,7 @@ function openCalendarPicker(id) {
     <p style="font-weight:700; margin-bottom:8px;">${esc(ev.Title)}</p>
     <div class="form-row">
       <label for="calDatePick">${esc(isMultiDay ? t("modals.calendar.whichNight") : t("modals.calendar.eventDate"))}</label>
-      <input type="date" class="field" id="calDatePick" value="${esc(defaultDate)}" />
+      <input type="date" class="field date-input" id="calDatePick" value="${esc(defaultDate)}" />
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
       <button class="btn btn-gold" onclick="openGoogleCal('${jsArg(ev.ID)}')">${esc(t("modals.calendar.googleCal"))}</button>
@@ -2251,11 +2251,12 @@ function downloadEventIcs(id, pickedDate = "") {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
+  a.rel = "noopener";
   a.download = `${ev.Title.replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   showToast(t("toasts.calendarDownloaded"));
   return;
 }
@@ -3719,11 +3720,12 @@ function downloadLineupIcs() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
+  a.rel = "noopener";
   a.download = "Orlando-Lights-Lineup-2026.ics";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   showToast(t("toasts.exportedIcs", { count: chosen.length }));
 }
 
@@ -4798,13 +4800,17 @@ function openModal(id, triggerEl = null) {
     modalScrollY = window.scrollY || 0;
     document.body.style.position = "fixed";
     document.body.style.top = `-${modalScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
     document.body.style.width = "100%";
     document.body.classList.add("modal-open");
   }
   const modal = document.getElementById(id);
   modal.classList.add("open");
   const firstFocusable = modal.querySelector("button, input, select, a[href]");
-  if (firstFocusable) firstFocusable.focus();
+  if (firstFocusable) {
+    try { firstFocusable.focus({ preventScroll: true }); } catch (e) { firstFocusable.focus(); }
+  }
 }
 
 function closeModal(id) {
@@ -4814,6 +4820,8 @@ function closeModal(id) {
     document.body.classList.remove("modal-open");
     document.body.style.position = "";
     document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
     document.body.style.width = "";
     window.scrollTo(0, modalScrollY);
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
