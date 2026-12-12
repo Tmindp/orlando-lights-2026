@@ -867,7 +867,18 @@ function isPastEvent(ev) {
   if (!end) return false;
   const now = new Date();
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
-  return end < todayStart;
+  if (end < todayStart) return true;
+  // Last day of the event: treat as ended once the posted close time has passed
+  const m = String(ev.Close_Time || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([AaPp])\.?[Mm]/);
+  if (m) {
+    let h = parseInt(m[1], 10) % 12;
+    if (/p/i.test(m[3])) h += 12;
+    const close = new Date(todayStart.getTime());
+    close.setHours(h, parseInt(m[2] || "0", 10), 0, 0);
+    const endDay = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    if (endDay.getTime() === todayStart.getTime() && now > close) return true;
+  }
+  return false;
 }
 
 function getEventDurationDays(ev) {
