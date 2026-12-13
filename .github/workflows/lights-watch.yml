@@ -1,0 +1,33 @@
+name: Weekly Light-Drive Watcher
+
+# Checks the light-drive blog(s) listed in scripts/lights-watch.mjs for
+# addresses the app doesn't list yet, or displays marked closed/moved.
+# Opens (or comments on) a rolling issue labeled `lights-watch` only when
+# something new is found. Reviewed items go in data/lights-watch-ignore.json.
+
+on:
+  schedule:
+    - cron: "0 11 * 11,12,1 1" # Mondays, Nov–Jan
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    name: Check light-drive sources
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run watcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/lights-watch.mjs --issue

@@ -130,7 +130,9 @@ try {
   }
 
   const seenLightIds = new Set();
-  const requiredLightFields = ["Route_ID", "Cluster_Name", "Display_Name", "Street_Address", "Lat", "Lng", "Photo_URL"];
+  // Photo_URL is optional: the UI renders no thumbnail when blank, and we'd
+  // rather leave it empty than show a misleading stock photo.
+  const requiredLightFields = ["Route_ID", "Cluster_Name", "Display_Name", "Street_Address", "Lat", "Lng"];
   for (const lg of lights) {
     const id = String(lg?.Route_ID || "").trim();
     if (!id) {
@@ -144,6 +146,7 @@ try {
         errors.push(`${id} missing required light field: ${field}`);
       }
     }
+    if (!String(lg.Photo_URL ?? "").trim()) warnings.push(`${id} has no photo (optional).`);
   }
 
   summaryLines.push(`- **Data snapshot:** ${events.length} events, ${lights.length} neighborhood light displays verified.`);

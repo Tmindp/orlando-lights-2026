@@ -1,0 +1,12 @@
+{
+  "_comment": "Items already reviewed by a human. Addresses use 'number street' (e.g. '2811 Clemwood St'); headings match by substring (case-insensitive).",
+  "addresses": [
+    "2811 Clemwood St",
+    "3501 Rhapsody St",
+    "1108 Celebration Ave"
+  ],
+  "headings": [
+    "2811 clemwood street lights have moved",
+    "goelz dancing christmas lights in saint cloud (closed in 2026)"
+  ]
+}
