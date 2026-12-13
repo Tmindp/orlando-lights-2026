@@ -85,7 +85,7 @@
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
     "badge": "⛈️ ALERTE ORAGES VIOLENTS • DIM 13 – MAR 15 DÉC",
-    "body": "Une forte tempête apporte de fortes pluies (50–100+ mm), des rafales à 95+ km/h et un risque d'orages violents/tornades en Floride centrale du <strong>dimanche soir 13 déc. au mardi matin 15 déc.</strong>. <strong>Impacts confirmés :</strong> la ville d'Orlando a annulé tous les événements de <strong>Lake Eola Park</strong> le <strong>dimanche 13 déc.</strong> (Sensory Night, Merry Market, neige, Père Noël et spectacle de l'arbre) ; <strong>Dazzling Nights à Leu Gardens</strong> est <strong>fermé le lundi 14 déc.</strong> (billets reportés au mar 15) ; et le <strong>festival des lanternes du Zoo</strong> reste en pause (inondations). <strong>Vérifiez toujours la météo et le site officiel avant de partir.</strong>",
+    "body": "Une forte tempête apporte de fortes pluies (50–100+ mm), des rafales à 95+ km/h et un risque d'orages violents/tornades en Floride centrale du <strong>dimanche soir 13 déc. au mardi matin 15 déc.</strong>. <strong>Impacts confirmés :</strong> <strong>Lake Eola Park</strong> et le <strong>Frontyard Festival (Dr. Phillips Center)</strong> sont annulés le <strong>dimanche 13 déc.</strong> (AdventHealth Orchestra déplacé en intérieur à Apopka à 16h30) ; <strong>Dazzling Nights à Leu Gardens</strong> est <strong>fermé dim 13 et lun 14 déc.</strong> (billets du 13 reportés au mer/jeu 16–17 ; ceux du 14 au mar 15) ; le <strong>défilé de DeBary</strong> est avancé à <strong>13h00</strong> dim 13 ; <strong>Santa's Christmas Tree Forest</strong> est fermé pour pluie <strong>lun 14</strong> ; et le <strong>festival des lanternes du Zoo</strong> reste en pause (inondations). <strong>Vérifiez toujours la météo et le site officiel avant de partir.</strong>",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -516,7 +516,7 @@
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
       "stormTitle": "⛈️ Alerte Orages Violents (Dim 13 – Mar 15 Déc)",
-      "stormDesc": "Fortes pluies (50–100+ mm), rafales à 95+ km/h et risque de tornade isolée du dimanche soir au mardi matin. Lake Eola est annulé dim 13 et Dazzling Nights est fermé lun 14. Vérifiez les annonces officielles avant de partir."
+      "stormDesc": "Fortes pluies (50–100+ mm), rafales à 95+ km/h et risque de tornade isolée du dimanche soir au mardi matin. Lake Eola et Frontyard Festival annulés dim 13 ; Dazzling Nights fermé dim 13 et lun 14 ; défilé de DeBary à 13h ; Santa's Tree Forest fermé lun 14. Vérifiez les annonces officielles avant de partir."
     },
     "calendar": {
       "title": "📅 Ajouter à l'agenda",

@@ -85,7 +85,7 @@
   "storm": {
     "bannerAria": "Central Florida severe weather advisory",
     "badge": "⛈️ SEVERE WEATHER ALERT • SUN DEC 13 – TUE DEC 15",
-    "body": "A major storm system brings heavy rain (2–4+ in.), 60+ mph wind gusts, and severe thunderstorm/tornado risk across Central Florida from <strong>Sunday evening, Dec. 13 through early Tuesday, Dec. 15</strong>. <strong>Confirmed impacts:</strong> City of Orlando canceled all <strong>Lake Eola Park</strong> holiday events on <strong>Sunday, Dec. 13</strong> (Holiday Sensory Night, Merry Market, Snowfall, Santa at Eola House &amp; Tree Show); <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Monday, Dec. 14</strong> (tickets move automatically to Tue, Dec. 15); and <strong>Central FL Zoo's Asian Lantern Festival</strong> remains paused for flooding. <strong>Always check official event &amp; weather updates before heading out on storm days.</strong>",
+    "body": "A major storm system brings heavy rain (2–4+ in.), 60+ mph wind gusts, and severe thunderstorm/tornado risk across Central Florida from <strong>Sunday evening, Dec. 13 through early Tuesday, Dec. 15</strong>. <strong>Confirmed impacts:</strong> <strong>Lake Eola Park</strong> holiday events &amp; <strong>Dr. Phillips Center Frontyard Festival</strong> are canceled <strong>Sunday, Dec. 13</strong> (AdventHealth Orchestra moved indoors to Apopka at 4:30 PM); <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Sun, Dec. 13 &amp; Mon, Dec. 14</strong> (Dec. 13 tickets move to Wed/Thu Dec. 16–17; Dec. 14 moves to Tue, Dec. 15); <strong>DeBary Christmas Parade</strong> moved up to <strong>1:00 PM</strong> Sun, Dec. 13; <strong>Santa's Christmas Tree Forest</strong> is closed for rain <strong>Mon, Dec. 14</strong>; and <strong>Central FL Zoo's Asian Lantern Festival</strong> remains paused for flooding. <strong>Always check official event &amp; weather updates before heading out on storm days.</strong>",
     "btnAffected": "⛈️ Storm-Affected Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -516,7 +516,7 @@
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
       "stormTitle": "⛈️ Severe Storm Advisory (Sun Dec 13 – Tue Dec 15)",
-      "stormDesc": "Heavy rain (2–4+ in.), 60+ mph gusts &amp; isolated tornado risk expected Sunday night through early Tuesday. Lake Eola Sunday events (Dec 13) are canceled &amp; Dazzling Nights is closed Mon, Dec 14. Check official venue updates before driving out."
+      "stormDesc": "Heavy rain (2–4+ in.), 60+ mph gusts &amp; isolated tornado risk expected Sunday night through early Tuesday. Lake Eola &amp; Frontyard Festival are canceled Sun, Dec 13; Dazzling Nights is closed Sun, Dec 13 &amp; Mon, Dec 14; DeBary Parade moved to 1 PM; Santa's Tree Forest closed Mon, Dec 14. Check official venue updates before driving out."
     },
     "calendar": {
       "title": "📅 Add to Calendar",
