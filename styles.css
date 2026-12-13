@@ -2671,6 +2671,7 @@ footer {
   margin-top: 16px;
 }
 
+
 /* v9.5: Prominent Header Language Switcher & Multi-Language Overflow Safeguards */
 .hero-status-pills {
   display: flex;
@@ -3586,6 +3587,35 @@ body.day-mode .storm-modal-box {
     flex: 1 1 auto;
     min-height: 44px;
   }
+}
+
+.hero-coffee-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(252, 211, 77, 0.36);
+}
+@media (hover: hover) {
+  .hero-coffee-btn:hover { background: rgba(251, 191, 36, 0.28); }
+}
+
+.plan-support-note {
+  margin-bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.plan-support-note a {
+  color: var(--amber-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .hidden { display: none !important; }
