@@ -333,7 +333,15 @@
     "stopsInLoop": "{count} {noun} no trajeto",
     "fmCountBadge": "📻 {count} com rádio FM",
     "routeComplete": "🏆 Rota completa!",
-    "stopsVisited": "{visited}/{total} paradas visitadas 🎄"
+    "stopsVisited": "{visited}/{total} paradas visitadas 🎄",
+    "endsThru": "📅 Até {date}",
+    "endsSoon": "⏳ Termina em breve · até {date}",
+    "lastNight": "🔔 Última noite!",
+    "endedBadge": "Encerrado nesta temporada",
+    "showEnded": "Mostrar {count} exibições encerradas",
+    "hideEnded": "Ocultar exibições encerradas",
+    "stormNoteTitle": "⛈️ Noites de tempestade: dom 13 – ter 15 dez",
+    "stormNoteBody": "A maioria dos shows de luzes nas casas desliga com chuva forte e vento, e os shows em FM costumam ser suspensos. Evite sair nas noites de tempestade, planeje seu passeio a partir de qua 16 dez e confira a página do Facebook da casa antes de sair."
   },
   "plan": {
     "sectionAria": "Meu Roteiro",

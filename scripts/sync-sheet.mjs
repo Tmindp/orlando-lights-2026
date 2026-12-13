@@ -178,6 +178,7 @@ function normalizeLightRow(rawObj, rowIndex) {
     out.Lng = lng;
   }
   if (lookup.Photo_URL) out.Photo_URL = lookup.Photo_URL;
+  if (lookup.End_Date) out.End_Date = lookup.End_Date;
   return out;
 }
 

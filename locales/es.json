@@ -333,7 +333,15 @@
     "stopsInLoop": "{count} {noun} en el recorrido",
     "fmCountBadge": "📻 {count} con radio FM",
     "routeComplete": "🏆 ¡Ruta completa!",
-    "stopsVisited": "{visited}/{total} paradas visitadas 🎄"
+    "stopsVisited": "{visited}/{total} paradas visitadas 🎄",
+    "endsThru": "📅 Hasta el {date}",
+    "endsSoon": "⏳ Termina pronto · hasta el {date}",
+    "lastNight": "🔔 ¡Última noche!",
+    "endedBadge": "Terminó por esta temporada",
+    "showEnded": "Mostrar {count} exhibiciones terminadas",
+    "hideEnded": "Ocultar exhibiciones terminadas",
+    "stormNoteTitle": "⛈️ Noches de tormenta: dom 13 – mar 15 de dic",
+    "stormNoteBody": "La mayoría de los shows de luces en casas se apagan con lluvia fuerte y viento, y los shows por FM suelen suspenderse. Evita salir en noches de tormenta, planea tu recorrido a partir del miércoles 16 de dic y revisa la página de Facebook de la casa antes de salir."
   },
   "plan": {
     "sectionAria": "Mi Plan",

@@ -333,7 +333,15 @@
     "stopsInLoop": "{count} {noun} in loop",
     "fmCountBadge": "📻 {count} FM synced",
     "routeComplete": "🏆 Route Complete!",
-    "stopsVisited": "{visited}/{total} stops visited 🎄"
+    "stopsVisited": "{visited}/{total} stops visited 🎄",
+    "endsThru": "📅 Thru {date}",
+    "endsSoon": "⏳ Ends soon · thru {date}",
+    "lastNight": "🔔 Last night!",
+    "endedBadge": "Ended for the season",
+    "showEnded": "Show {count} ended displays",
+    "hideEnded": "Hide ended displays",
+    "stormNoteTitle": "⛈️ Storm nights: Sun Dec 13 – Tue Dec 15",
+    "stormNoteBody": "Most home light shows switch off in heavy rain and wind, and FM shows often go dark. Skip drives on storm nights, plan for Wed Dec 16 onward, and check the display's Facebook page before heading out."
   },
   "plan": {
     "sectionAria": "My Lineup",

@@ -3619,3 +3619,44 @@ body.day-mode .storm-modal-box {
 }
 
 .hidden { display: none !important; }
+
+/* ===== v10.0 Light drive season-end badges & storm-night note ===== */
+.light-end-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  white-space: nowrap;
+}
+.light-end-badge.soon { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.5); }
+.light-end-badge.last { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.55); }
+.light-end-badge.ended { background: rgba(148, 163, 184, 0.14); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.4); }
+body.day-mode .light-end-badge { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+body.day-mode .light-end-badge.soon { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
+body.day-mode .light-end-badge.last { background: #FEE2E2; color: #991B1B; border-color: #F87171; }
+body.day-mode .light-end-badge.ended { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+.lights-ended-toggle { text-align: center; margin: 10px 0 4px; }
+.lights-ended-toggle .btn { font-size: 0.82rem; }
+.lights-storm-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #F59E0B;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.22) 0%, rgba(30, 64, 175, 0.18) 100%);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.lights-storm-note.hidden { display: none; }
+.lights-storm-text { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; }
+body.day-mode .lights-storm-note { background: linear-gradient(135deg, #FEF3C7 0%, #DBEAFE 100%); border-color: #D97706; }

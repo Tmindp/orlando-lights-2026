@@ -333,7 +333,15 @@
     "stopsInLoop": "{count} {noun} sou wout sa a",
     "fmCountBadge": "📻 {count} ak radyo FM",
     "routeComplete": "🏆 Wout la fini!",
-    "stopsVisited": "{visited}/{total} arè vizite 🎄"
+    "stopsVisited": "{visited}/{total} arè vizite 🎄",
+    "endsThru": "📅 Jiska {date}",
+    "endsSoon": "⏳ Ap fini byento · jiska {date}",
+    "lastNight": "🔔 Dènye swa!",
+    "endedBadge": "Fini pou sezon an",
+    "showEnded": "Montre {count} ekspozisyon ki fini",
+    "hideEnded": "Kache ekspozisyon ki fini yo",
+    "stormNoteTitle": "⛈️ Swa tanpèt: dim 13 – mad 15 des",
+    "stormNoteBody": "Pifò show limyè lakay yo etenn lè gen gwo lapli ak van, epi show FM yo souvan sispann. Pa soti swa tanpèt yo, planifye wout ou apati mèkredi 16 des, epi tcheke paj Facebook kay la anvan ou soti."
   },
   "plan": {
     "sectionAria": "Lis Mwen",

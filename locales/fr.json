@@ -333,7 +333,15 @@
     "stopsInLoop": "{count} {noun} sur la boucle",
     "fmCountBadge": "📻 {count} en radio FM",
     "routeComplete": "🏆 Parcours terminé !",
-    "stopsVisited": "{visited}/{total} arrêts visités 🎄"
+    "stopsVisited": "{visited}/{total} arrêts visités 🎄",
+    "endsThru": "📅 Jusqu'au {date}",
+    "endsSoon": "⏳ Bientôt fini · jusqu'au {date}",
+    "lastNight": "🔔 Dernier soir !",
+    "endedBadge": "Terminé pour la saison",
+    "showEnded": "Afficher {count} illuminations terminées",
+    "hideEnded": "Masquer les illuminations terminées",
+    "stormNoteTitle": "⛈️ Soirs d'orage : dim 13 – mar 15 déc",
+    "stormNoteBody": "La plupart des spectacles lumineux des maisons s'éteignent sous la pluie forte et le vent, et les spectacles FM sont souvent suspendus. Évitez les soirs d'orage, prévoyez votre tournée à partir du mer 16 déc et consultez la page Facebook de la maison avant de partir."
   },
   "plan": {
     "sectionAria": "Mon Plan",

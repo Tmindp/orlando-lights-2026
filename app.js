@@ -2610,7 +2610,13 @@ function toggleShowCanceled() {
   renderEvents();
 }
 
+function ensureEventsView() {
+  const ev = document.getElementById("view-events");
+  if (ev && ev.classList.contains("hidden")) switchView("events");
+}
+
 function toggleStormAffectedFilter() {
+  ensureEventsView();
   stormOnly = !stormOnly;
   if (stormOnly) {
     if (!showCanceled) {
@@ -2630,6 +2636,7 @@ function toggleStormAffectedFilter() {
 }
 
 function activateRainyDayPicks() {
+  ensureEventsView();
   stormOnly = false;
   if (stormForcedCanceled) {
     showCanceled = false;
@@ -3316,6 +3323,7 @@ function toggleStamp(routeId, clusterName, btnEl = null) {
 
 let fmOnlyActive = false;
 let favLightsOnlyActive = false;
+let showEndedLights = false;
 let favoriteLights = store.getJSON("cfl_fav_lights_2026", []);
 
 function isFmSyncedLight(stop) {
@@ -3358,10 +3366,64 @@ function toggleFavLight(routeId) {
 
 function getFilteredLights() {
   return allLights.filter(s => {
+    if (!showEndedLights && getLightEndInfo(s).ended) return false;
     if (fmOnlyActive && !isFmSyncedLight(s)) return false;
     if (favLightsOnlyActive && !favoriteLights.includes(s.Route_ID)) return false;
     return true;
   });
+}
+
+// End_Date (YYYY-MM-DD, optional) = last night the display runs. Blank = dates not published, never hidden.
+function getLightEndInfo(s) {
+  const end = parseLocalDate(String((s && s.End_Date) || "").trim());
+  if (!end) return { known: false, ended: false, daysLeft: null, end: null };
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysLeft = Math.round((end - today) / 86400000);
+  return { known: true, ended: daysLeft < 0, daysLeft, end };
+}
+
+function formatLightEndDate(d) {
+  const lang = typeof I18N !== "undefined" ? I18N.getLanguage() : "en";
+  const loc = lang === "ht" ? "fr" : lang;
+  try { return d.toLocaleDateString(loc, { month: "short", day: "numeric" }); }
+  catch (e) { return d.toLocaleDateString("en", { month: "short", day: "numeric" }); }
+}
+
+function lightEndBadgeHtml(s) {
+  const info = getLightEndInfo(s);
+  if (!info.known) return "";
+  const date = formatLightEndDate(info.end);
+  if (info.ended) return `<span class="light-end-badge ended">${esc(t("lights.endedBadge"))}</span>`;
+  if (info.daysLeft === 0) return `<span class="light-end-badge last">${esc(t("lights.lastNight"))}</span>`;
+  if (info.daysLeft <= 3) return `<span class="light-end-badge soon">${esc(t("lights.endsSoon", { date }))}</span>`;
+  return `<span class="light-end-badge">${esc(t("lights.endsThru", { date }))}</span>`;
+}
+
+function toggleShowEndedLights() {
+  showEndedLights = !showEndedLights;
+  renderLights();
+  if (lightsViewMode === "map") renderLightsMap();
+}
+
+// Storm window note for drives — auto-hides once the window has passed.
+const LIGHTS_STORM_WINDOW = { start: "2026-12-13", end: "2026-12-15" };
+function renderLightsStormNote() {
+  const el = document.getElementById("lightsStormNote");
+  if (!el) return;
+  const end = parseLocalDate(LIGHTS_STORM_WINDOW.end, true);
+  if (!end || new Date() > end) {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="lights-storm-text">
+      <strong>${esc(t("lights.stormNoteTitle"))}</strong>
+      <span>${esc(t("lights.stormNoteBody"))}</span>
+    </div>
+    <button type="button" class="storm-action-btn" onclick="onWeatherClick()">${esc(t("storm.btnForecast"))}</button>`;
 }
 
 function renderLightsSummary() {
@@ -3483,15 +3545,20 @@ function jumpToLightCluster(clusterName) {
 
 function renderLights() {
   renderLightsSummary();
+  renderLightsStormNote();
   const container = document.getElementById("lightsContainer");
   const filtered = getFilteredLights();
+  const endedCount = allLights.filter(s => getLightEndInfo(s).ended).length;
+  const endedToggleHtml = endedCount
+    ? `<div class="lights-ended-toggle"><button type="button" class="btn btn-link" aria-pressed="${showEndedLights}" onclick="toggleShowEndedLights()">${esc(showEndedLights ? t("lights.hideEnded") : t("lights.showEnded", { count: endedCount }))}</button></div>`
+    : "";
   if (!filtered.length) {
     container.innerHTML = `
       <div class="route-card" style="text-align:center; padding:28px 16px;">
         <p style="font-weight:700; margin-bottom:6px;">${esc(favLightsOnlyActive ? t("lights.emptyFavTitle") : t("lights.emptyFilterTitle"))}</p>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${esc(favLightsOnlyActive ? t("lights.emptyFavDesc") : t("lights.emptyFilterDesc"))}</p>
         <button class="btn btn-gold" onclick="if(fmOnlyActive) toggleFmOnly(); if(favLightsOnlyActive) toggleFavLightsOnly();">${esc(t("lights.showAllDisplays"))}</button>
-      </div>`;
+      </div>${endedToggleHtml}`;
     return;
   }
 
@@ -3535,6 +3602,7 @@ function renderLights() {
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
               <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
               <span class="fm-tuner ${fmSynced ? '' : 'visual-only'}">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</span>
+              ${lightEndBadgeHtml(s)}
             </div>
             <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
             <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
@@ -3600,7 +3668,7 @@ function renderLights() {
         ${stopsHtml}
       </div>
     `;
-  }).join("");
+  }).join("") + endedToggleHtml;
 }
 
 const CURATED_ITINERARIES = [
