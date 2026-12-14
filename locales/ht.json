@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "⛈️ ALÈT MOVE TAN GRAV • DIM 13 – MADI 15 DES",
-    "body": "Yon gwo tanpèt ap pote gwo lapli (2–4+ pous), van 60+ mph, ak risk loraj/tònad atravè Santral Florid soti <strong>dimanch swa 13 des. rive madi maten 15 des.</strong>. <strong>Sa ki chanje:</strong> aktivite <strong>Lake Eola Park</strong> ak <strong>Frontyard Festival (Dr. Phillips Center)</strong> anile pou <strong>dimanch 13 des.</strong> (AdventHealth Orchestra deplase andedan nan Apopka a 4:30 PM); <strong>Dazzling Nights nan Leu Gardens</strong> <strong>fèmen dimanch 13 ak lendi 14 des.</strong> (tikè 13 yo ale mèkredi/jedi 16–17; tikè 14 yo ale madi 15); <strong>Parad DeBary</strong> avanse pou <strong>1:00 PM</strong> dimanch 13; <strong>Santa's Christmas Tree Forest</strong> fèmen pou lapli <strong>lendi 14</strong>; epi <strong>Asian Lantern Festival</strong> rete kanpe akoz inondasyon. <strong>Toujou tcheke meteo ak paj ofisyèl evènman an anvan ou soti.</strong>",
+    "badge": "⛈️ ALÈT GWO TANPÈT AK INONDASYON • LEN 14 – MAD 15 DES",
+    "body": "Santral Florid rete anba <strong>Risk Nivo 2 Gwo Tanpèt ak Siveyans Inondasyon jodi a (len. 14 des.) jiska madi maten 15 des.</strong> (van 60+ mph, risk tònad, zèklè ak 2–6 pous lapli; tan an ap klè madi aprèmidi anvan frèt la desann nan 40°F). <strong>Fèmti konfime len–mèk:</strong> <strong>Dazzling Nights nan Leu Gardens</strong> <strong>fèmen len. 14 des.</strong> (tikè yo pase otomatikman madi 15); <strong>Santa’s Christmas Tree Forest</strong> fèmen pou lapli <strong>len. 14 des.</strong>; <strong>Frontyard Festival (Dr. Phillips Center)</strong> fèmen <strong>len–mad 14–15 des.</strong> (relouvri mèk. 16); <strong>Disney’s Blizzard Beach</strong> fèmen <strong>len–mèk 14–16 des.</strong>; epi <strong>Asian Lantern Festival nan Central FL Zoo</strong> rete an pòz pou inondasyon. <strong>Aktivite deyò (tankou Disney Springs, Lake Eola ak EPCOT) ka pran pòz pou zèklè — chwazi aktivite anndan kay jodi a epi pa kondwi nan dlo inondasyon.</strong>",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
       "showIndoor": "☔ Wè kote andedan yo",
-      "stormTitle": "⛈️ Avètisman Move Tan Grav (Dim 13 – Madi 15 Des)",
-      "stormDesc": "Gwo lapli (2–4+ pous), van 60+ mph ak risk tònad soti dimanch swa rive madi maten. Lake Eola ak Frontyard Festival anile dimanch 13; Dazzling Nights fèmen dimanch 13 ak lendi 14; Parad DeBary a 1 PM; Santa's Tree Forest fèmen lendi 14. Tcheke paj ofisyèl la anvan ou pran wout la."
+      "stormTitle": "⛈️ Alèt Tanpèt ak Inondasyon (Len 14 – Mad 15 Des)",
+      "stormDesc": "Risk nivo 2 gwo tanpèt (van 60+ mph, zèklè, risk tònad) ak siveyans inondasyon jiska madi maten. Dazzling Nights ak Santa’s Tree Forest fèmen len. 14; Frontyard Festival fèmen len–mad; Blizzard Beach fèmen 14–16 des.; Zoo a rete an pòz. Rete nan aktivite anndan jodi a."
     },
     "calendar": {
       "title": "📅 Mete nan Kalandriye",
@@ -733,6 +733,7 @@
     "d2Lyric": "2 plas piblik k ap klere",
     "d2Filter": "🚗 Tout 11 Wout Limyè →",
     "d1Lyric": "1 bèl sware lavèy Nwèl",
-    "d1Filter": "🎄 Lavèy Nwèl Aswè a →"
+    "d1Filter": "🎄 Lavèy Nwèl Aswè a →",
+    "stormDriveNote": "⛈️ Alèt tanpèt (14–15 des.): Pifò kay limyè fèmen lè gen gwo lapli — kenbe wout sa a pou mèk. 16 des. ak aprè."
   }
 }

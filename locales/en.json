@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida severe weather advisory",
-    "badge": "⛈️ SEVERE WEATHER ALERT • SUN DEC 13 – TUE DEC 15",
-    "body": "A major storm system brings heavy rain (2–4+ in.), 60+ mph wind gusts, and severe thunderstorm/tornado risk across Central Florida from <strong>Sunday evening, Dec. 13 through early Tuesday, Dec. 15</strong>. <strong>Confirmed impacts:</strong> <strong>Lake Eola Park</strong> holiday events &amp; <strong>Dr. Phillips Center Frontyard Festival</strong> are canceled <strong>Sunday, Dec. 13</strong> (AdventHealth Orchestra moved indoors to Apopka at 4:30 PM); <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Sun, Dec. 13 &amp; Mon, Dec. 14</strong> (Dec. 13 tickets move to Wed/Thu Dec. 16–17; Dec. 14 moves to Tue, Dec. 15); <strong>DeBary Christmas Parade</strong> moved up to <strong>1:00 PM</strong> Sun, Dec. 13; <strong>Santa's Christmas Tree Forest</strong> is closed for rain <strong>Mon, Dec. 14</strong>; and <strong>Central FL Zoo's Asian Lantern Festival</strong> remains paused for flooding. <strong>Always check official event &amp; weather updates before heading out on storm days.</strong>",
+    "badge": "⛈️ SEVERE STORM & FLOOD WATCH • MON DEC 14 – TUE DEC 15",
+    "body": "Central Florida remains under a <strong>Level 2 Severe Storm Risk &amp; Flood Watch today (Mon, Dec. 14) through early Tue, Dec. 15</strong> (60+ mph wind gusts, isolated tornadoes, lightning &amp; 2–6 in. rain; clearing Tue afternoon before a cold drop into the 40s Tue night). <strong>Confirmed Mon–Wed impacts:</strong> <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Mon, Dec. 14</strong> (tickets move automatically to Tue, Dec. 15); <strong>Santa’s Christmas Tree Forest</strong> is closed for rain <strong>Mon, Dec. 14</strong>; <strong>Dr. Phillips Center Frontyard Festival</strong> is closed <strong>Mon–Tue, Dec. 14–15</strong> (reopens Wed, Dec. 16); <strong>Disney’s Blizzard Beach</strong> is closed <strong>Mon–Wed, Dec. 14–16</strong>; and <strong>Central FL Zoo’s Asian Lantern Festival</strong> remains paused for flooding. <strong>Open-air walks &amp; park shows (like Disney Springs, Lake Eola &amp; EPCOT) may pause or cancel for lightning—stick to Indoor Picks today and never drive through flooded roads.</strong>",
     "btnAffected": "⛈️ Storm-Affected Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "⛈️ Severe Storm Advisory (Sun Dec 13 – Tue Dec 15)",
-      "stormDesc": "Heavy rain (2–4+ in.), 60+ mph gusts &amp; isolated tornado risk expected Sunday night through early Tuesday. Lake Eola &amp; Frontyard Festival are canceled Sun, Dec 13; Dazzling Nights is closed Sun, Dec 13 &amp; Mon, Dec 14; DeBary Parade moved to 1 PM; Santa's Tree Forest closed Mon, Dec 14. Check official venue updates before driving out."
+      "stormTitle": "⛈️ Severe Storm & Flood Watch (Mon Dec 14 – Tue Dec 15)",
+      "stormDesc": "Level 2 severe storm risk (60+ mph gusts, isolated tornadoes, lightning) & Flood Watch through early Tuesday, clearing Tue afternoon before a drop into the 40s. Dazzling Nights & Santa’s Tree Forest are closed Mon Dec 14; Frontyard Festival closed Mon–Tue; Blizzard Beach closed Dec 14–16; Central FL Zoo lanterns remain paused. Stick to indoor picks today."
     },
     "calendar": {
       "title": "📅 Add to Calendar",
@@ -733,6 +733,7 @@
     "d2Lyric": "2 twinkling town squares",
     "d2Filter": "🚗 All 11 Light Drives →",
     "d1Lyric": "1 Christmas Eve glow",
-    "d1Filter": "🎄 Christmas Eve Tonight →"
+    "d1Filter": "🎄 Christmas Eve Tonight →",
+    "stormDriveNote": "⛈️ Storm & Flood Watch (Dec 14–15): Most home light shows turn off in heavy rain/wind — save this drive for clear skies Wed Dec 16+."
   }
 }

@@ -306,8 +306,8 @@ function updateCountdown() {
 
 // ===== v10.1: 12 Days of Orlando (Interactive Advent Doors + Playful Lyric Strip) =====
 const TWELVE_DAYS_DATA = [
-  { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", filter: { type: "fmLights" } },
-  { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-001", lightId: "LGT-34", filter: { type: "indoor" } },
+  { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", stormDrive: true, filter: { type: "fmLights" } },
+  { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-203", lightId: "LGT-34", stormDrive: true, filter: { type: "indoor" } },
   { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-07", filter: { type: "vibe", value: "CONCERTS" } },
   { day:  9, date: "2026-12-16", icon: "✨", eventId: "EVT-009", lightId: "LGT-20", filter: { type: "flag", value: "free" } },
   { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
@@ -549,6 +549,9 @@ function renderTwelveDaysModal() {
     if (lg) {
       const lgPhoto = safePhotoUrl(lg.Photo_URL);
       const fm = isFmSyncedLight(lg) ? `📻 ${lg.FM_Radio_Station}` : "";
+      const stormWarnHtml = activeItem.stormDrive
+        ? `<div class="td-storm-caution">${esc(t("twelveDays.stormDriveNote"))}</div>`
+        : "";
       lgCardHtml = `
         <div class="td-pick-card">
           ${lgPhoto ? `<img class="td-pick-photo" src="${esc(lgPhoto)}" alt="${esc(lg.Display_Name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
@@ -556,6 +559,7 @@ function renderTwelveDaysModal() {
             <div class="td-pick-kind">🚗 ${esc(t("twelveDays.featuredDrive"))}</div>
             <div class="td-pick-title">${esc(lg.Display_Name)}</div>
             <div class="td-pick-meta">${esc(lg.Neighborhood_City || lg.Cluster_Name || "")}${fm ? ` • ${esc(fm)}` : ""}</div>
+            ${stormWarnHtml}
             <div class="td-pick-actions">
               <button type="button" class="btn btn-route" onclick="openTwelveDayRoute(${activeItem.day})">${esc(t("twelveDays.openRoute"))}</button>
             </div>
@@ -1381,11 +1385,15 @@ function getPriceBadge(ev) {
 }
 
 function isIndoorFriendly(ev) {
-  const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip}`.toLowerCase();
-  return blob.includes("indoor") || blob.includes("ice!") || blob.includes("aquarium") ||
-         blob.includes("stage") || blob.includes("shakes") || blob.includes("church") ||
-         blob.includes("candlelight") || blob.includes("singing christmas trees") || blob.includes("rdv") ||
-         blob.includes("sanctuary") || blob.includes("chapel") || blob.includes("kia center") || blob.includes("news-journal");
+  const title = (ev.Title || "").toLowerCase();
+  const cat = (ev.Category || "").toLowerCase();
+  const tip = (ev.Insider_Tip || "").toLowerCase();
+  const blob = `${title} ${cat} ${tip}`;
+  if (title.includes("moved indoors")) return true;
+  if (blob.includes("ice!")) return true;
+  if (/\b(outdoor|outdoors|frontyard|plaza|gardens|drive-through|drive through|street party|block party|boat parade|parade|zoo|epcot|lakeside|living nativity|big top tent|amphitheatre|amphitheater|tree stroll|waterfront|pavilion|stroll)\b/.test(`${title} ${cat}`)) return false;
+  if (/\b(christmas in the park|central park|outdoor plaza|outdoor lakeside|outdoor living|outdoor amphitheater|outdoor venue|bring a blanket|lawn chair)\b/.test(blob)) return false;
+  return /\b(indoor|aquarium|shakes|family stage|stage show|stage play|stage musical|holiday stage|sanctuary|chapel|kia center|news-journal|science center|crayola|bass pro|mall|ballet|nutcracker|vienna light orchestra|symphony|museum|playhouse|cinema grill|stetson mansion|deland house|lodge|church candlelight|candlelight service|candlelight concert|carols on strings|singing christmas trees|rdv|stone table theatre|limelight theatre|church musical|church play|church family breakfast|church christmas|christian concert|contemporary church|handel)\b/.test(blob);
 }
 
 function isConcertEvent(ev) {

@@ -4042,6 +4042,22 @@ body.day-mode .td-door.is-today .td-door-num { color: #B45309; }
   color: var(--muted);
   line-height: 1.35;
 }
+.td-storm-caution {
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FDE68A;
+  margin-top: 2px;
+}
+body.day-mode .td-storm-caution {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
 .td-pick-actions {
   margin-top: auto;
   padding-top: 7px;

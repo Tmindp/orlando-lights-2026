@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
-    "badge": "⛈️ ALERTA DE TORMENTA SEVERA • DOM 13 – MAR 15 DIC",
-    "body": "Una tormenta fuerte traerá lluvias intensas (2–4+ pulg.), ráfagas de 60+ mph y riesgo de tormentas severas/tornados en Florida Central desde la <strong>tarde-noche del domingo 13 de dic. hasta la mañana del martes 15</strong>. <strong>Cambios confirmados:</strong> se cancelaron los eventos de <strong>Lake Eola Park</strong> y el <strong>Frontyard Festival (Dr. Phillips Center)</strong> el <strong>domingo 13</strong> (AdventHealth Orchestra pasa a interior en Apopka a las 4:30 PM); <strong>Dazzling Nights en Leu Gardens</strong> cierra <strong>dom 13 y lun 14</strong> (boletos del 13 pasan al mié/jue 16–17; los del 14 al mar 15); el <strong>Desfile de DeBary</strong> se adelantó a la <strong>1:00 PM</strong> hoy; <strong>Santa's Christmas Tree Forest</strong> cierra por lluvia el <strong>lun 14</strong>; y el <strong>Asian Lantern Festival</strong> sigue pausado por inundaciones. <strong>Verifica siempre el clima y los avisos oficiales antes de salir.</strong>",
+    "badge": "⛈️ ALERTA DE TORMENTA SEVERA E INUNDACIONES • LUN 14 – MAR 15 DIC",
+    "body": "Florida Central sigue bajo <strong>Riesgo Nivel 2 de Tormentas Severas y Vigilancia de Inundaciones hoy (lun. 14 dic.) hasta la mañana del mar. 15 dic.</strong> (ráfagas de 60+ mph, tornados aislados, rayos y 2–6 pulgadas de lluvia; mejora el martes por la tarde antes de un frente frío en los 40°F). <strong>Impactos confirmados lun–mié:</strong> <strong>Dazzling Nights en Leu Gardens</strong> está <strong>cerrado lun. 14 dic.</strong> (boletos pasan automáticamente al mar. 15); <strong>Santa’s Christmas Tree Forest</strong> cerrado por lluvia <strong>lun. 14 dic.</strong>; <strong>Frontyard Festival (Dr. Phillips Center)</strong> cerrado <strong>lun–mar 14–15 dic.</strong> (reabre mié. 16); <strong>Disney’s Blizzard Beach</strong> cerrado <strong>lun–mié 14–16 dic.</strong>; y <strong>Asian Lantern Festival del Central FL Zoo</strong> sigue pausado por inundaciones. <strong>Paseos al aire libre y shows (como Disney Springs, Lake Eola y EPCOT) pueden pausarse por rayos: elige opciones bajo techo hoy y nunca manejes por calles inundadas.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "⛈️ Aviso de Tormenta Severa (Dom 13 – Mar 15 Dic)",
-      "stormDesc": "Se esperan lluvias fuertes (2–4+ pulg.), ráfagas de 60+ mph y riesgo aislado de tornados del domingo en la noche al martes temprano. Lake Eola y Frontyard Festival cancelados dom 13; Dazzling Nights cierra dom 13 y lun 14; Desfile de DeBary a la 1 PM; Santa's Tree Forest cerrado lun 14. Confirma el aviso oficial antes de salir."
+      "stormTitle": "⛈️ Alerta de Tormenta e Inundaciones (Lun 14 – Mar 15 Dic)",
+      "stormDesc": "Riesgo Nivel 2 de tormentas severas (ráfagas 60+ mph, tornados aislados) y vigilancia de inundaciones hasta el martes temprano. Dazzling Nights y Santa’s Tree Forest cerrados lun. 14; Frontyard Festival cerrado lun–mar; Blizzard Beach cerrado 14–16 dic.; Central FL Zoo sigue pausado. Prioriza planes bajo techo hoy."
     },
     "calendar": {
       "title": "📅 Añadir al calendario",
@@ -733,6 +733,7 @@
     "d2Lyric": "2 plazas resplandecientes",
     "d2Filter": "🚗 Las 11 Rutas de Luces →",
     "d1Lyric": "1 noche mágica de Nochebuena",
-    "d1Filter": "🎄 Nochebuena Hoy →"
+    "d1Filter": "🎄 Nochebuena Hoy →",
+    "stormDriveNote": "⛈️ Alerta de tormenta (14–15 dic.): Muchos shows de luces apagan con lluvia fuerte — guarda esta ruta para el mié. 16 dic. en adelante."
   }
 }
