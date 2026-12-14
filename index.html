@@ -49,7 +49,7 @@
   <div class="container">
     <div class="hero-top-pills">
       <div class="hero-status-pills">
-        <div class="countdown-pill" id="countdownPill" data-i18n="hero.countdownLoading">🎅 Counting down to Christmas...</div>
+        <button type="button" class="countdown-pill" id="countdownPill" onclick="onCountdownPillClick(this)" data-i18n="hero.countdownLoading">🎅 Counting down to Christmas...</button>
         <button class="weather-pill" id="weatherPill" onclick="onWeatherClick()" data-i18n="hero.weatherLoading" data-i18n-title="hero.weatherTitle" title="Orlando tonight forecast">🌡️ Orlando tonight...</button>
       </div>
       <div class="hero-actions">
@@ -127,6 +127,8 @@
     </div>
   </div>
   <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
+    <!-- 12 Days of Orlando Lyric & Advent Strip (auto-hides after Dec 25) -->
+    <div class="twelve-days-strip hidden" id="twelveDaysStrip" role="region" data-i18n-aria="twelveDays.stripAria" aria-label="12 Days of Orlando countdown"></div>
     <!-- Season Switcher + Dual-Audience Toggle -->
     <div class="season-audience-bar">
       <div class="season-switcher" id="seasonSwitcher" role="tablist" data-i18n-aria="season.switcherAria" aria-label="Holiday season">
@@ -766,6 +768,24 @@
     <div id="reyesKitBody"></div>
     <div style="display:flex; justify-content:flex-end; margin-top:14px;">
       <button type="button" class="btn btn-gold" onclick="closeModal('reyesKitModal')" data-i18n="modals.done">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG: 12 Days of Orlando Advent Countdown -->
+<div class="modal-bg" id="twelveDaysModal" role="dialog" aria-modal="true" aria-labelledby="twelveDaysModalTitle">
+  <div class="modal-box twelve-days-modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="twelveDaysModalTitle" style="font-family:'Fraunces',serif; font-size:1.24rem;" data-i18n="twelveDays.modalTitle">🎄 12 Days of Orlando Lights</h3>
+        <div class="td-modal-sub" id="twelveDaysModalSub"></div>
+      </div>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('twelveDaysModal')">&times;</button>
+    </div>
+    <div id="twelveDaysModalBody"></div>
+    <div class="td-modal-foot">
+      <span class="td-progress-note" id="twelveDaysProgressNote"></span>
+      <button type="button" class="btn btn-gold" onclick="closeModal('twelveDaysModal')" data-i18n="modals.done">Done</button>
     </div>
   </div>
 </div>

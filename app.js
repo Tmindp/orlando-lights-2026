@@ -267,28 +267,457 @@ function updateCountdown() {
   const pill = document.getElementById("countdownPill");
   if (!pill) return;
   const m = now.getMonth(), d = now.getDate();
+  const tdState = getTwelveDaysState(now);
+  let label = "";
   if (m === 11 && d >= 26) {
     const nye = new Date(now.getFullYear(), 11, 31);
     const reyes = new Date(now.getFullYear() + 1, 0, 6);
     const toNye = Math.round((nye - today) / (1000 * 60 * 60 * 24));
     const toReyes = Math.round((reyes - today) / (1000 * 60 * 60 * 24));
-    pill.textContent = toNye === 0 ? t("hero.countdownNyeToday") : t("hero.countdownToNye", { days: toNye, reyesDays: toReyes });
+    label = toNye === 0 ? t("hero.countdownNyeToday") : t("hero.countdownToNye", { days: toNye, reyesDays: toReyes });
   } else if (m === 0 && d >= 1 && d <= 4) {
-    pill.textContent = t("hero.countdownToReyes", { days: 6 - d });
+    label = t("hero.countdownToReyes", { days: 6 - d });
   } else if (m === 0 && d === 5) {
-    pill.textContent = t("hero.countdownVispera");
+    label = t("hero.countdownVispera");
   } else if (m === 0 && d === 6) {
-    pill.textContent = t("hero.countdownReyesToday");
+    label = t("hero.countdownReyesToday");
   } else if (m === 0 && d >= 7 && d <= 18) {
-    pill.textContent = t("hero.countdownOctavitas");
+    label = t("hero.countdownOctavitas");
   } else if (diffDays === 0) {
-    pill.textContent = t("hero.countdownMerry");
+    label = t("hero.countdownMerry");
   } else if (diffDays === 1) {
-    pill.textContent = t("hero.countdownOneDay");
+    label = t("hero.countdownOneDay");
   } else {
-    pill.textContent = t("hero.countdownDays", { days: diffDays });
+    label = t("hero.countdownDays", { days: diffDays });
+  }
+  pill.classList.toggle("twelve-days-active", tdState.active);
+  if (tdState.active) {
+    pill.textContent = `${label} 🎁`;
+    pill.setAttribute("aria-haspopup", "dialog");
+    pill.setAttribute("aria-controls", "twelveDaysModal");
+    pill.title = t("twelveDays.pillTitle");
+  } else {
+    pill.textContent = label;
+    pill.removeAttribute("aria-haspopup");
+    pill.removeAttribute("aria-controls");
+    pill.title = "";
   }
 }
+
+// ===== v10.1: 12 Days of Orlando (Interactive Advent Doors + Playful Lyric Strip) =====
+const TWELVE_DAYS_DATA = [
+  { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", filter: { type: "fmLights" } },
+  { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-001", lightId: "LGT-34", filter: { type: "indoor" } },
+  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-07", filter: { type: "vibe", value: "CONCERTS" } },
+  { day:  9, date: "2026-12-16", icon: "✨", eventId: "EVT-009", lightId: "LGT-20", filter: { type: "flag", value: "free" } },
+  { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
+  { day:  7, date: "2026-12-18", icon: "🎅", eventId: "EVT-114", lightId: "LGT-13", filter: { type: "vibe", value: "SANTA" } },
+  { day:  6, date: "2026-12-19", icon: "⛵", eventId: "EVT-061", lightId: "LGT-48", filter: { type: "flag", value: "weekend" } },
+  { day:  5, date: "2026-12-20", icon: "🎁", eventId: "EVT-099", lightId: "LGT-04", filter: { type: "flag", value: "stroller" } },
+  { day:  4, date: "2026-12-21", icon: "❄️", eventId: "EVT-003", lightId: "LGT-30", filter: { type: "vibe", value: "SNOW" } },
+  { day:  3, date: "2026-12-22", icon: "🕯️", eventId: "EVT-107", lightId: "LGT-16", filter: { type: "flag", value: "tonight" } },
+  { day:  2, date: "2026-12-23", icon: "🌟", eventId: "EVT-024", lightId: "LGT-28", filter: { type: "allLights" } },
+  { day:  1, date: "2026-12-24", icon: "🎄", eventId: "EVT-237", lightId: "LGT-26", filter: { type: "christmasTonight" } }
+];
+
+let twelveDaysOpened = store.getJSON("cfl_twelve_days_opened_2026", []);
+if (!Array.isArray(twelveDaysOpened)) twelveDaysOpened = [];
+let selectedTwelveDay = null;
+let justOpenedTwelveDay = null;
+
+function getTwelveDaysState(now = new Date()) {
+  const m = now.getMonth();
+  const d = now.getDate();
+  if (m !== 11 || d < 13 || d > 25) {
+    return { active: false, isChristmasDay: false, todayDay: null, unlockedCount: 0 };
+  }
+  if (d === 25) {
+    return { active: true, isChristmasDay: true, todayDay: 1, unlockedCount: 12 };
+  }
+  const todayDay = 25 - d; // Dec 13 -> 12, Dec 14 -> 11, ..., Dec 24 -> 1
+  return { active: true, isChristmasDay: false, todayDay, unlockedCount: 13 - todayDay };
+}
+
+function isTwelveDayUnlocked(day, state = getTwelveDaysState()) {
+  if (!state.active) return false;
+  if (state.isChristmasDay) return true;
+  return day >= state.todayDay;
+}
+
+function getTwelveDayCopy(day) {
+  switch (day) {
+    case 12: return { lyric: t("twelveDays.d12Lyric"), filterBtn: t("twelveDays.d12Filter") };
+    case 11: return { lyric: t("twelveDays.d11Lyric"), filterBtn: t("twelveDays.d11Filter") };
+    case 10: return { lyric: t("twelveDays.d10Lyric"), filterBtn: t("twelveDays.d10Filter") };
+    case  9: return { lyric: t("twelveDays.d9Lyric"),  filterBtn: t("twelveDays.d9Filter") };
+    case  8: return { lyric: t("twelveDays.d8Lyric"),  filterBtn: t("twelveDays.d8Filter") };
+    case  7: return { lyric: t("twelveDays.d7Lyric"),  filterBtn: t("twelveDays.d7Filter") };
+    case  6: return { lyric: t("twelveDays.d6Lyric"),  filterBtn: t("twelveDays.d6Filter") };
+    case  5: return { lyric: t("twelveDays.d5Lyric"),  filterBtn: t("twelveDays.d5Filter") };
+    case  4: return { lyric: t("twelveDays.d4Lyric"),  filterBtn: t("twelveDays.d4Filter") };
+    case  3: return { lyric: t("twelveDays.d3Lyric"),  filterBtn: t("twelveDays.d3Filter") };
+    case  2: return { lyric: t("twelveDays.d2Lyric"),  filterBtn: t("twelveDays.d2Filter") };
+    case  1: return { lyric: t("twelveDays.d1Lyric"),  filterBtn: t("twelveDays.d1Filter") };
+    default: return { lyric: "", filterBtn: "" };
+  }
+}
+
+function formatTwelveDayShortDate(iso) {
+  const parts = String(iso || "").split("-");
+  if (parts.length !== 3) return iso;
+  const months = getLocalizedMonthsShort();
+  const mIdx = parseInt(parts[1], 10) - 1;
+  const dayNum = parseInt(parts[2], 10);
+  return `${months[mIdx] || "Dec"} ${dayNum}`;
+}
+
+function onCountdownPillClick(btnEl) {
+  const state = getTwelveDaysState();
+  if (state.active) {
+    openTwelveDaysModal(state.todayDay, btnEl);
+    return;
+  }
+  const now = new Date();
+  const m = now.getMonth(), d = now.getDate();
+  if (m === 11 && d >= 26) {
+    ensureEventsView();
+    setSeason("NYE");
+  } else if (m === 0 && d <= 18) {
+    ensureEventsView();
+    setSeason("REYES");
+  } else {
+    openModal("guideModal", btnEl);
+  }
+}
+
+function renderTwelveDaysStrip() {
+  const el = document.getElementById("twelveDaysStrip");
+  if (!el) return;
+  const state = getTwelveDaysState();
+  if (!state.active) {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  const todayItem = TWELVE_DAYS_DATA.find(x => x.day === state.todayDay) || TWELVE_DAYS_DATA[0];
+  const copy = getTwelveDayCopy(todayItem.day);
+  const openedCount = TWELVE_DAYS_DATA.filter(x => twelveDaysOpened.includes(x.day)).length;
+  const pipsHtml = TWELVE_DAYS_DATA.map(item => {
+    const unlocked = isTwelveDayUnlocked(item.day, state);
+    const opened = twelveDaysOpened.includes(item.day);
+    const isToday = !state.isChristmasDay && item.day === state.todayDay;
+    const cls = ["td-pip"];
+    if (opened) cls.push("is-opened");
+    else if (isToday) cls.push("is-today");
+    else if (unlocked) cls.push("is-unlocked");
+    return `<span class="${cls.join(" ")}" aria-hidden="true"></span>`;
+  }).join("");
+
+  const badgeText = state.isChristmasDay
+    ? t("twelveDays.xmasBadge")
+    : t("twelveDays.dayBadge", { day: todayItem.day });
+  const lyricText = state.isChristmasDay
+    ? t("twelveDays.xmasStripLine")
+    : `${todayItem.icon} ${copy.lyric}`;
+
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="td-strip-left">
+      <div class="td-strip-kicker">
+        <span class="td-strip-badge">${esc(badgeText)}</span>
+        <span class="td-strip-progress">${esc(t("twelveDays.openedProgress", { opened: openedCount }))}</span>
+      </div>
+      <div class="td-strip-lyric">${esc(lyricText)}</div>
+      <div class="td-pips" aria-hidden="true">${pipsHtml}</div>
+    </div>
+    <div class="td-strip-actions">
+      <button type="button" class="td-filter-cta" onclick="applyTwelveDayFilter(${todayItem.day})">${esc(copy.filterBtn)}</button>
+      <button type="button" class="td-doors-cta" onclick="openTwelveDaysModal(${todayItem.day}, this)">${esc(t("twelveDays.openDoorsBtn"))}</button>
+    </div>
+  `;
+}
+
+function openTwelveDaysModal(focusDay = null, triggerEl = null) {
+  const state = getTwelveDaysState();
+  if (!state.active) return;
+  const target = (focusDay && isTwelveDayUnlocked(focusDay, state)) ? focusDay : state.todayDay;
+  selectedTwelveDay = target;
+  justOpenedTwelveDay = null;
+  renderTwelveDaysModal();
+  openModal("twelveDaysModal", triggerEl);
+}
+
+function renderTwelveDaysModal() {
+  const body = document.getElementById("twelveDaysModalBody");
+  const sub = document.getElementById("twelveDaysModalSub");
+  const foot = document.getElementById("twelveDaysProgressNote");
+  if (!body) return;
+  const state = getTwelveDaysState();
+  const openedCount = TWELVE_DAYS_DATA.filter(x => twelveDaysOpened.includes(x.day)).length;
+
+  if (sub) {
+    sub.textContent = state.isChristmasDay
+      ? t("twelveDays.modalSubXmas")
+      : t("twelveDays.modalSub");
+  }
+  if (foot) {
+    foot.textContent = openedCount === 12
+      ? t("twelveDays.allOpenedNote")
+      : t("twelveDays.progressFoot", { opened: openedCount, unlocked: state.unlockedCount });
+  }
+
+  const doorsHtml = TWELVE_DAYS_DATA.map(item => {
+    const unlocked = isTwelveDayUnlocked(item.day, state);
+    const opened = twelveDaysOpened.includes(item.day);
+    const isToday = !state.isChristmasDay && item.day === state.todayDay;
+    const isSelected = selectedTwelveDay === item.day;
+    const cls = ["td-door"];
+    if (unlocked) cls.push("is-unlocked");
+    else cls.push("is-locked");
+    if (opened) cls.push("is-opened");
+    if (isToday) cls.push("is-today");
+    if (isSelected) cls.push("is-selected");
+    if (justOpenedTwelveDay === item.day) cls.push("just-opened");
+
+    let tagHtml = "";
+    if (opened) {
+      tagHtml = `<span class="td-door-tag done" aria-hidden="true">✓</span>`;
+    } else if (isToday) {
+      tagHtml = `<span class="td-door-tag today">${esc(t("twelveDays.todayTag"))}</span>`;
+    }
+    const icon = unlocked ? (opened ? item.icon : "🎁") : "🔒";
+    const dateLabel = formatTwelveDayShortDate(item.date);
+    const ariaState = !unlocked
+      ? t("twelveDays.doorAriaLocked", { day: item.day, date: dateLabel })
+      : opened
+        ? t("twelveDays.doorAriaOpened", { day: item.day, date: dateLabel })
+        : t("twelveDays.doorAriaReady", { day: item.day, date: dateLabel });
+
+    return `
+      <button type="button" class="${cls.join(" ")}" data-td-day="${item.day}" aria-label="${esc(ariaState)}" aria-pressed="${isSelected ? "true" : "false"}" onclick="clickTwelveDayDoor(${item.day}, this)">
+        ${tagHtml}
+        <span class="td-door-icon" aria-hidden="true">${icon}</span>
+        <span class="td-door-num">${item.day}</span>
+        <span class="td-door-date">${esc(dateLabel)}</span>
+      </button>
+    `;
+  }).join("");
+
+  const activeItem = TWELVE_DAYS_DATA.find(x => x.day === selectedTwelveDay) || TWELVE_DAYS_DATA.find(x => x.day === state.todayDay) || TWELVE_DAYS_DATA[0];
+  const activeOpened = twelveDaysOpened.includes(activeItem.day);
+  const activeUnlocked = isTwelveDayUnlocked(activeItem.day, state);
+  let spotlightHtml = "";
+
+  if (activeUnlocked && !activeOpened) {
+    spotlightHtml = `
+      <div class="td-spotlight" id="twelveDaysSpotlight">
+        <div class="td-spotlight-unwrap">
+          <div style="font-size:2rem;" aria-hidden="true">🎁</div>
+          <div class="td-spotlight-lyric">${esc(t("twelveDays.unwrapTitle", { day: activeItem.day }))}</div>
+          <p>${esc(t("twelveDays.unwrapDesc", { date: formatTwelveDayShortDate(activeItem.date) }))}</p>
+          <button type="button" class="td-doors-cta" onclick="clickTwelveDayDoor(${activeItem.day}, this)">${esc(t("twelveDays.unwrapBtn", { day: activeItem.day }))}</button>
+        </div>
+      </div>
+    `;
+  } else if (activeUnlocked) {
+    const copy = getTwelveDayCopy(activeItem.day);
+    const ev = allEvents.find(e => e.ID === activeItem.eventId);
+    const lg = allLights.find(l => l.Route_ID === activeItem.lightId);
+
+    let evCardHtml = "";
+    if (ev) {
+      const evPhoto = safePhotoUrl(ev.Photo_URL);
+      const isSaved = savedIds.includes(ev.ID);
+      const priceBadge = getPriceBadge(ev);
+      evCardHtml = `
+        <div class="td-pick-card">
+          ${evPhoto ? `<img class="td-pick-photo" src="${esc(evPhoto)}" alt="${esc(ev.Title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+          <div class="td-pick-body">
+            <div class="td-pick-kind">✨ ${esc(t("twelveDays.featuredEvent"))}</div>
+            <div class="td-pick-title">${esc(ev.Title)}</div>
+            <div class="td-pick-meta">${esc(ev.City || "")}${priceBadge?.text ? ` • ${esc(priceBadge.text)}` : ""}</div>
+            <div class="td-pick-actions">
+              <button type="button" class="btn-save${isSaved ? " saved" : ""}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved ? "true" : "false"}" onclick="toggleSave('${esc(ev.ID)}', this)">${esc(isSaved ? t("card.saved") : t("card.save"))}</button>
+              <button type="button" class="btn btn-link" onclick="jumpToTwelveDayEvent('${esc(ev.ID)}')">${esc(t("twelveDays.viewEvent"))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let lgCardHtml = "";
+    if (lg) {
+      const lgPhoto = safePhotoUrl(lg.Photo_URL);
+      const fm = isFmSyncedLight(lg) ? `📻 ${lg.FM_Radio_Station}` : "";
+      lgCardHtml = `
+        <div class="td-pick-card">
+          ${lgPhoto ? `<img class="td-pick-photo" src="${esc(lgPhoto)}" alt="${esc(lg.Display_Name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+          <div class="td-pick-body">
+            <div class="td-pick-kind">🚗 ${esc(t("twelveDays.featuredDrive"))}</div>
+            <div class="td-pick-title">${esc(lg.Display_Name)}</div>
+            <div class="td-pick-meta">${esc(lg.Neighborhood_City || lg.Cluster_Name || "")}${fm ? ` • ${esc(fm)}` : ""}</div>
+            <div class="td-pick-actions">
+              <button type="button" class="btn btn-route" onclick="openTwelveDayRoute(${activeItem.day})">${esc(t("twelveDays.openRoute"))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    spotlightHtml = `
+      <div class="td-spotlight" id="twelveDaysSpotlight">
+        <div class="td-spotlight-head">
+          <div>
+            <div class="td-spotlight-day">${esc(t("twelveDays.dayLabel", { day: activeItem.day, date: formatTwelveDayShortDate(activeItem.date) }))}</div>
+            <div class="td-spotlight-lyric">${activeItem.icon} ${esc(copy.lyric)}</div>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="applyTwelveDayFilter(${activeItem.day})">${esc(copy.filterBtn)}</button>
+        </div>
+        <div class="td-picks-grid">${evCardHtml}${lgCardHtml}</div>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `<div class="td-doors-grid" role="group" aria-label="${esc(t("twelveDays.gridAria"))}">${doorsHtml}</div>${spotlightHtml}`;
+}
+
+function clickTwelveDayDoor(day, btnEl = null) {
+  const item = TWELVE_DAYS_DATA.find(x => x.day === day);
+  if (!item) return;
+  const state = getTwelveDaysState();
+  if (!isTwelveDayUnlocked(day, state)) {
+    triggerHaptic(10);
+    if (btnEl) {
+      btnEl.classList.remove("td-shake");
+      void btnEl.offsetWidth;
+      btnEl.classList.add("td-shake");
+    }
+    showToast(t("twelveDays.lockedToast", { date: formatTwelveDayShortDate(item.date) }));
+    return;
+  }
+
+  const wasNew = !twelveDaysOpened.includes(day);
+  if (wasNew) {
+    twelveDaysOpened = [...twelveDaysOpened, day];
+    store.set("cfl_twelve_days_opened_2026", JSON.stringify(twelveDaysOpened));
+    justOpenedTwelveDay = day;
+    triggerHaptic(22);
+    let cx = null, cy = null;
+    if (btnEl && typeof btnEl.getBoundingClientRect === "function") {
+      const r = btnEl.getBoundingClientRect();
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    }
+    fireConfetti(cx, cy, 44);
+  } else {
+    justOpenedTwelveDay = null;
+    triggerHaptic(8);
+  }
+  selectedTwelveDay = day;
+  renderTwelveDaysStrip();
+  renderTwelveDaysModal();
+  setTimeout(() => {
+    const spot = document.getElementById("twelveDaysSpotlight");
+    if (spot) spot.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, 60);
+}
+
+function applyTwelveDayFilter(day) {
+  const item = TWELVE_DAYS_DATA.find(x => x.day === day);
+  if (!item) return;
+  const modal = document.getElementById("twelveDaysModal");
+  if (modal && modal.classList.contains("open")) closeModal("twelveDaysModal");
+
+  const f = item.filter || {};
+  if (f.type === "fmLights") {
+    if (favLightsOnlyActive) {
+      favLightsOnlyActive = false;
+      const fb = document.getElementById("toggle-FAVLIGHTS");
+      if (fb) { fb.classList.remove("active"); fb.setAttribute("aria-pressed", "false"); }
+    }
+    fmOnlyActive = true;
+    const mb = document.getElementById("toggle-FMONLY");
+    if (mb) { mb.classList.add("active"); mb.setAttribute("aria-pressed", "true"); }
+    if (lightsViewMode !== "list") setLightsViewMode("list");
+    renderLights();
+    switchView("lights", document.getElementById("dock-lights"));
+    return;
+  }
+  if (f.type === "allLights") {
+    fmOnlyActive = false;
+    favLightsOnlyActive = false;
+    ["toggle-FMONLY", "toggle-FAVLIGHTS"].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
+    });
+    if (lightsViewMode !== "list") setLightsViewMode("list");
+    renderLights();
+    switchView("lights", document.getElementById("dock-lights"));
+    return;
+  }
+
+  ensureEventsView();
+  clearAllFilters();
+  if (f.type === "indoor") {
+    activateRainyDayPicks();
+    return;
+  }
+  if (f.type === "vibe") {
+    setVibe(f.value);
+  } else if (f.type === "flag") {
+    filterFlags[f.value] = true;
+    syncFilterControlsUI();
+    syncFiltersToUrl();
+    renderEvents();
+  } else if (f.type === "christmasFree") {
+    setSeason("CHRISTMAS");
+    filterFlags.free = true;
+    syncFilterControlsUI();
+    syncFiltersToUrl();
+    renderEvents();
+  } else if (f.type === "christmasTonight") {
+    setSeason("CHRISTMAS");
+    filterFlags.tonight = true;
+    syncFilterControlsUI();
+    syncFiltersToUrl();
+    renderEvents();
+  }
+  const head = document.getElementById("mainFeedHeading");
+  if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openTwelveDayRoute(day) {
+  const item = TWELVE_DAYS_DATA.find(x => x.day === day);
+  const lg = item && allLights.find(l => l.Route_ID === item.lightId);
+  if (!lg || !lg.Cluster_Name) return;
+  const modal = document.getElementById("twelveDaysModal");
+  if (modal && modal.classList.contains("open")) closeModal("twelveDaysModal");
+  jumpToLightCluster(lg.Cluster_Name);
+}
+
+function jumpToTwelveDayEvent(eventId) {
+  const ev = allEvents.find(e => e.ID === eventId);
+  if (!ev) return;
+  const modal = document.getElementById("twelveDaysModal");
+  if (modal && modal.classList.contains("open")) closeModal("twelveDaysModal");
+  ensureEventsView();
+  clearAllFilters();
+  visibleEventsLimit = Math.max(allEvents.length, EVENTS_PAGE_SIZE);
+  if (isCanceledEvent(ev) && !showCanceled) showCanceled = true;
+  if (isPastEvent(ev) && !showPast) showPast = true;
+  if (eventsViewMode !== "list") setEventsViewMode("list");
+  syncFilterControlsUI();
+  renderEvents(true);
+  setTimeout(() => {
+    const card = Array.from(document.querySelectorAll(".event-card")).find(c => c.dataset.eventId === ev.ID);
+    if (card) {
+      card.classList.add("shared-highlight");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => card.classList.remove("shared-highlight"), 2600);
+    }
+  }, 80);
+}
+
 updateCountdown();
 
 // --- Theme: bright Day mode while the sun is up (readable outdoors), glowing Night mode after sunset.
@@ -651,6 +1080,7 @@ function focusSharedEvent() {
 
 function renderAll() {
   updateBadges();
+  renderTwelveDaysStrip();
   renderSeasonSubBar();
   renderReyesTraditionBanner();
   renderEvents();
@@ -5261,6 +5691,7 @@ function refreshLocalizedUI() {
   renderDatePresets();
   renderSeasonSubBar();
   renderReyesTraditionBanner();
+  renderTwelveDaysStrip();
   syncFilterControlsUI();
   if (allEvents.length || allLights.length) {
     renderAll();
@@ -5272,6 +5703,8 @@ function refreshLocalizedUI() {
   if (storyModal && storyModal.classList.contains("open")) renderStoryCardCanvas();
   const reyesKitModal = document.getElementById("reyesKitModal");
   if (reyesKitModal && reyesKitModal.classList.contains("open")) renderReyesKitModal();
+  const twelveDaysModal = document.getElementById("twelveDaysModal");
+  if (twelveDaysModal && twelveDaysModal.classList.contains("open")) renderTwelveDaysModal();
 }
 
 if (typeof I18N !== "undefined") {
