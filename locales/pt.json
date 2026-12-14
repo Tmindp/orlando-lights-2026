@@ -85,7 +85,7 @@
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
     "badge": "⛈️ ALERTA DE ALAGAMENTOS E TEMPESTADES • ATÉ TER 15 DEZ (19H)",
-    "body": "O NWS Melbourne elevou a Flórida Central para <strong>Risco Nível 3 de Alagamentos e Alerta até ter., 15 dez. às 19h</strong>, com chuva forte e tempestades <strong>hoje à noite (100%, +2–3\")</strong>, <strong>terça o dia todo (100%, +1–2\")</strong> e <strong>terça à noite (90%, caindo para 44°F)</strong> antes de abrir sol na <strong>qua., 16 dez. (59°F)</strong>. <strong>Impactos confirmados:</strong> <strong>Dazzling Nights (Leu Gardens)</strong> fechado seg. 14 (reconfira ter. 15); <strong>Santa’s Tree Forest</strong> fechado seg. 14; <strong>Frontyard Festival</strong> fechado seg–ter 14–15 (reabre qua. 16); <strong>Blizzard Beach</strong> fechado seg–qua 14–16; e <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado com o rio St. Johns em cheia severa. <strong>Confira os apps oficiais (incl. Disney Jollywood Nights e Lake Eola), prefira opções cobertas seg–ter e não dirija em vias alagadas.</strong>",
+    "body": "O NWS Melbourne mantém a Flórida Central sob <strong>Risco Nível 3 de Alagamentos e Alerta até ter., 15 dez. às 19h</strong>, com chuva forte e tempestades severas <strong>hoje à noite (90%, +2–3\", mín. 67°F)</strong> e <strong>terça (80%, +0,5–0,75\", máx. 69°F)</strong>, diminuindo para <strong>40% antes da meia-noite de terça (frio de 43°F)</strong> antes de abrir sol na <strong>qua., 16 dez. (57°F)</strong>. <strong>Impactos confirmados:</strong> <strong>SeaWorld Orlando</strong> fechou mais cedo às <strong>18h seg. 14</strong> (sem fogos; horários de terça em avaliação); <strong>Dazzling Nights (Leu Gardens)</strong> fechado seg. 14 (reconfira ter. 15); <strong>Santa’s Tree Forest</strong> fechado seg. 14; <strong>Frontyard Festival</strong> fechado seg–ter 14–15 (reabre qua. 16; shows internos mantidos); <strong>Blizzard Beach</strong> (seg–qua) e <strong>Aquatica</strong> (seg.) fechados; e <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado com o rio St. Johns em cheia severa. <strong>Confira os apps oficiais (incl. Disney Jollywood Nights, EPCOT e Lake Eola), prefira opções cobertas seg–ter e não dirija em vias alagadas.</strong>",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -240,7 +240,7 @@
     "liveEndsDay": "⏳ Acaba {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "TEMPORARIAMENTE PAUSADO:",
-    "stormDayDisclaimer": "Alerta de tempestade (dom 13 – ter 15 dez): Evento ao ar livre — confira a previsão do tempo e o site oficial antes de sair.",
+    "stormDayDisclaimer": "Alerta de tempestade (seg 14 – ter 15 dez): Evento ao ar livre — confira a previsão do tempo e o site oficial antes de sair.",
     "pillSanta": "🎅 Papai Noel",
     "pillBoatParade": "⛵ Desfile de barcos",
     "pillParade": "🎺 Desfile",
@@ -340,7 +340,7 @@
     "endedBadge": "Encerrado nesta temporada",
     "showEnded": "Mostrar {count} exibições encerradas",
     "hideEnded": "Ocultar exibições encerradas",
-    "stormNoteTitle": "⛈️ Noites de tempestade: dom 13 – ter 15 dez",
+    "stormNoteTitle": "⛈️ Noites de tempestade: seg 14 – ter 15 dez",
     "stormNoteBody": "A maioria dos shows de luzes nas casas desliga com chuva forte e vento, e os shows em FM costumam ser suspensos. Evite sair nas noites de tempestade, planeje seu passeio a partir de qua 16 dez e confira a página do Facebook da casa antes de sair."
   },
   "plan": {
@@ -516,7 +516,7 @@
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
       "showIndoor": "☔ Ver locais fechados",
       "stormTitle": "⛈️ Alerta de Alagamentos e Tempestades (Até Ter 15, 19h)",
-      "stormDesc": "Risco nível 3 de alagamentos até terça 19h. Chuva 100% seg. noite e terça, e 90% terça à noite (44°F), abrindo sol qua. 16 dez. (59°F). Rio St. Johns em cheia severa; prefira opções cobertas."
+      "stormDesc": "Risco nível 3 de alagamentos até terça 19h (NWS Melbourne). Chuva 90% seg. noite (+2–3\", 67°F) e 80% terça (69°F), caindo para 40% antes da meia-noite (43°F), abrindo sol qua. 16 dez. (57°F). Rio St. Johns em cheia severa; SeaWorld fechou 18h seg. (sem fogos); prefira opções cobertas."
     },
     "calendar": {
       "title": "📅 Adicionar à Agenda",

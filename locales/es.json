@@ -85,7 +85,7 @@
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
     "badge": "⛈️ VIGILANCIA DE INUNDACIONES Y TORMENTAS • HASTA MAR 15 DIC (7 PM)",
-    "body": "NWS Melbourne elevó a Florida Central a <strong>Riesgo Nivel 3 de Inundaciones Repentinas y Vigilancia de Inundaciones hasta el mar. 15 dic. a las 7 PM</strong>, con lluvia fuerte y tormentas <strong>esta noche (100%, 2–3\" más)</strong>, <strong>todo el martes (100%, 1–2\" más)</strong> y hasta la <strong>noche del martes (90%, bajando a 44°F)</strong> antes de despejar el <strong>mié. 16 dic. (soleado, 59°F)</strong>. <strong>Impactos confirmados:</strong> <strong>Dazzling Nights (Leu Gardens)</strong> cerrado lun. 14 (verifica el clima para mar. 15); <strong>Santa’s Tree Forest</strong> cerrado lun. 14; <strong>Frontyard Festival</strong> cerrado lun–mar 14–15 (reabre mié. 16); <strong>Blizzard Beach</strong> cerrado lun–mié 14–16; y <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado por inundación mayor del río St. Johns. <strong>Revisa apps oficiales (incl. Disney Jollywood Nights y Lake Eola), prioriza planes bajo techo lun–mar y no manejes por calles inundadas.</strong>",
+    "body": "NWS Melbourne mantiene a Florida Central bajo <strong>Riesgo Nivel 3 de Inundaciones Repentinas y Vigilancia de Inundaciones hasta el mar. 15 dic. a las 7 PM</strong>, con lluvia fuerte y tormentas severas <strong>esta noche (90%, 2–3\" más, mín. 67°F)</strong> y el <strong>martes (80%, 0.5–0.75\" más, máx. 69°F)</strong>, bajando a <strong>40% antes de medianoche el martes (frío, 43°F)</strong> antes de despejar el <strong>mié. 16 dic. (soleado, 57°F)</strong>. <strong>Impactos confirmados:</strong> <strong>SeaWorld Orlando</strong> cerró temprano a las <strong>6 PM lun. 14 dic.</strong> (sin fuegos artificiales; horario del mar. en evaluación); <strong>Dazzling Nights (Leu Gardens)</strong> cerrado lun. 14 (verifica el clima para mar. 15); <strong>Santa’s Tree Forest</strong> cerrado lun. 14; <strong>Frontyard Festival</strong> cerrado lun–mar 14–15 (reabre mié. 16; teatro interior sigue); <strong>Blizzard Beach</strong> (lun–mié) y <strong>Aquatica</strong> (lun.) cerrados; y <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado por inundación mayor del río St. Johns. <strong>Revisa apps oficiales (incl. Disney Jollywood Nights, EPCOT y Lake Eola), prioriza planes bajo techo lun–mar y no manejes por calles inundadas.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -240,7 +240,7 @@
     "liveEndsDay": "⏳ Termina {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "PAUSADO TEMPORALMENTE:",
-    "stormDayDisclaimer": "Aviso de tormenta (dom 13 – mar 15 dic): Evento al aire libre — confirma el clima y el aviso oficial antes de salir.",
+    "stormDayDisclaimer": "Aviso de tormenta (lun 14 – mar 15 dic): Evento al aire libre — confirma el clima y el aviso oficial antes de salir.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Desfile en bote",
     "pillParade": "🎺 Desfile",
@@ -340,7 +340,7 @@
     "endedBadge": "Terminó por esta temporada",
     "showEnded": "Mostrar {count} exhibiciones terminadas",
     "hideEnded": "Ocultar exhibiciones terminadas",
-    "stormNoteTitle": "⛈️ Noches de tormenta: dom 13 – mar 15 de dic",
+    "stormNoteTitle": "⛈️ Noches de tormenta: lun 14 – mar 15 de dic",
     "stormNoteBody": "La mayoría de los shows de luces en casas se apagan con lluvia fuerte y viento, y los shows por FM suelen suspenderse. Evita salir en noches de tormenta, planea tu recorrido a partir del miércoles 16 de dic y revisa la página de Facebook de la casa antes de salir."
   },
   "plan": {
@@ -516,7 +516,7 @@
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
       "stormTitle": "⛈️ Vigilancia de Inundaciones y Tormentas (Hasta Mar 15, 7 PM)",
-      "stormDesc": "Riesgo Nivel 3 de inundaciones repentinas y vigilancia hasta el martes 7 PM. Lluvia 100% lun. noche y martes, y 90% martes noche (44°F), despejando el mié. 16 dic. (59°F). Río St. Johns en inundación mayor; prioriza planes bajo techo."
+      "stormDesc": "Riesgo Nivel 3 de inundaciones repentinas y vigilancia hasta el martes 7 PM (NWS Melbourne). Lluvia 90% lun. noche (2–3\" más, 67°F) y 80% martes (69°F), bajando a 40% antes de medianoche (43°F) y despejando el mié. 16 dic. (soleado, 57°F). Río St. Johns en inundación mayor; SeaWorld cerró 6 PM lun. (sin fuegos artificiales); prioriza planes bajo techo."
     },
     "calendar": {
       "title": "📅 Añadir al calendario",

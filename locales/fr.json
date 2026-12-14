@@ -85,7 +85,7 @@
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
     "badge": "⛈️ VEILLE INONDATIONS & ORAGES • JUSQU’À MAR 15 DÉC (19H)",
-    "body": "NWS Melbourne place la Floride centrale en <strong>risque niveau 3 de crues soudaines et veille d’inondations jusqu’à mar. 15 déc. à 19 h</strong>, avec fortes pluies et orages <strong>ce soir (100 %, 2–3 po)</strong>, <strong>toute la journée de mardi (100 %, 1–2 po)</strong> et <strong>mardi soir (90 %, baisse à 44°F)</strong> avant le retour du soleil <strong>mer. 16 déc. (59°F)</strong>. <strong>Impacts confirmés :</strong> <strong>Dazzling Nights (Leu Gardens)</strong> fermé lun. 14 (vérifier mardi 15) ; <strong>Santa’s Tree Forest</strong> fermé lun. 14 ; <strong>Frontyard Festival</strong> fermé lun–mar 14–15 (rouvre mer. 16) ; <strong>Blizzard Beach</strong> fermé lun–mer 14–16 ; <strong>Asian Lantern Festival (Central FL Zoo)</strong> en pause (crue majeure du fleuve St. Johns). <strong>Vérifiez les apps officielles (Jollywood Nights, Lake Eola) et privilégiez l’intérieur lun–mar.</strong>",
+    "body": "NWS Melbourne maintient la Floride centrale en <strong>risque niveau 3 de crues soudaines et veille d’inondations jusqu’à mar. 15 déc. à 19 h</strong>, avec fortes pluies et orages violents <strong>ce soir (90 %, 2–3 po, min. 67°F)</strong> et <strong>mardi (80 %, 0,5–0,75 po, max. 69°F)</strong>, faiblissant à <strong>40 % avant minuit mardi soir (frais, 43°F)</strong> avant le retour du soleil <strong>mer. 16 déc. (57°F)</strong>. <strong>Impacts confirmés :</strong> <strong>SeaWorld Orlando</strong> a fermé tôt à <strong>18 h lun. 14</strong> (sans feu d’artifice ; horaires de mardi à confirmer) ; <strong>Dazzling Nights (Leu Gardens)</strong> fermé lun. 14 (vérifier mardi 15) ; <strong>Santa’s Tree Forest</strong> fermé lun. 14 ; <strong>Frontyard Festival</strong> fermé lun–mar 14–15 (rouvre mer. 16 ; spectacles en salle maintenus) ; <strong>Blizzard Beach</strong> (lun–mer) et <strong>Aquatica</strong> (lun.) fermés ; <strong>Asian Lantern Festival (Central FL Zoo)</strong> en pause (crue majeure du fleuve St. Johns). <strong>Vérifiez les apps officielles (Jollywood Nights, EPCOT, Lake Eola) et privilégiez l’intérieur lun–mar.</strong>",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -240,7 +240,7 @@
     "liveEndsDay": "⏳ Fin {day} ({days} j)",
     "canceledBanner": "ÉVÉNEMENT ANNULÉ :",
     "pausedBanner": "TEMPORAIREMENT EN PAUSE :",
-    "stormDayDisclaimer": "Alerte orage (dim 13 – mar 15 déc) : Événement en plein air — vérifiez la météo et l'organisateur avant de partir.",
+    "stormDayDisclaimer": "Alerte orage (lun 14 – mar 15 déc) : Événement en plein air — vérifiez la météo et l'organisateur avant de partir.",
     "pillSanta": "🎅 Père Noël",
     "pillBoatParade": "⛵ Parade nautique",
     "pillParade": "🎺 Parade",
@@ -340,7 +340,7 @@
     "endedBadge": "Terminé pour la saison",
     "showEnded": "Afficher {count} illuminations terminées",
     "hideEnded": "Masquer les illuminations terminées",
-    "stormNoteTitle": "⛈️ Soirs d'orage : dim 13 – mar 15 déc",
+    "stormNoteTitle": "⛈️ Soirs d'orage : lun 14 – mar 15 déc",
     "stormNoteBody": "La plupart des spectacles lumineux des maisons s'éteignent sous la pluie forte et le vent, et les spectacles FM sont souvent suspendus. Évitez les soirs d'orage, prévoyez votre tournée à partir du mer 16 déc et consultez la page Facebook de la maison avant de partir."
   },
   "plan": {
@@ -516,7 +516,7 @@
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
       "stormTitle": "⛈️ Veille Inondations & Orages (Jusqu’à Mar 15, 19h)",
-      "stormDesc": "Risque niveau 3 de crues soudaines jusqu’à mardi 19 h. Pluie 100 % lundi soir et mardi, 90 % mardi soir (44°F), éclaircie mer. 16 déc. (59°F). Crue majeure du St. Johns ; privilégiez les sorties intérieures."
+      "stormDesc": "Risque niveau 3 de crues soudaines jusqu’à mardi 19 h (NWS Melbourne). Pluie 90 % lundi soir (2–3 po, 67°F) et 80 % mardi (69°F), 40 % avant minuit (43°F), éclaircie mer. 16 déc. (soleil, 57°F). Crue majeure du St. Johns ; SeaWorld fermé dès 18 h lun. ; privilégiez les sorties intérieures."
     },
     "calendar": {
       "title": "📅 Ajouter à l'agenda",
