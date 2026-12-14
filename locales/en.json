@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida severe weather advisory",
-    "badge": "⛈️ SEVERE STORM & FLOOD WATCH • MON DEC 14 – TUE DEC 15",
-    "body": "Central Florida remains under a <strong>Level 2 Severe Storm Risk &amp; Flood Watch today (Mon, Dec. 14) through early Tue, Dec. 15</strong> (60+ mph wind gusts, isolated tornadoes, lightning &amp; 2–6 in. rain; clearing Tue afternoon before a cold drop into the 40s Tue night). <strong>Confirmed Mon–Wed impacts:</strong> <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Mon, Dec. 14</strong> (tickets move automatically to Tue, Dec. 15); <strong>Santa’s Christmas Tree Forest</strong> is closed for rain <strong>Mon, Dec. 14</strong>; <strong>Dr. Phillips Center Frontyard Festival</strong> is closed <strong>Mon–Tue, Dec. 14–15</strong> (reopens Wed, Dec. 16); <strong>Disney’s Blizzard Beach</strong> is closed <strong>Mon–Wed, Dec. 14–16</strong>; and <strong>Central FL Zoo’s Asian Lantern Festival</strong> remains paused for flooding. <strong>Open-air walks &amp; park shows (like Disney Springs, Lake Eola &amp; EPCOT) may pause or cancel for lightning—stick to Indoor Picks today and never drive through flooded roads.</strong>",
+    "badge": "⛈️ FLOOD WATCH & SEVERE STORMS • THRU TUE DEC 15 (7 PM)",
+    "body": "NWS Melbourne has Central Florida under an upgraded <strong>Level 3 Flash Flood Risk &amp; Flood Watch through Tue, Dec. 15 at 7 PM</strong>, with heavy rain &amp; storms continuing <strong>tonight (100%, 2–3\" more rain)</strong>, <strong>all day Tuesday (100%, 1–2\" more)</strong>, and into <strong>Tue night (90%, dropping to 44°F)</strong> before skies clear <strong>Wed, Dec. 16 (Sunny, 59°F)</strong>. <strong>Confirmed impacts:</strong> <strong>Dazzling Nights at Leu Gardens</strong> is <strong>closed Mon, Dec. 14</strong> (recheck Tue Dec 15 weather); <strong>Santa’s Christmas Tree Forest</strong> closed Mon, Dec. 14; <strong>Dr. Phillips Frontyard Festival</strong> closed Mon–Tue, Dec. 14–15 (reopens Wed, Dec. 16); <strong>Blizzard Beach</strong> closed Mon–Wed, Dec. 14–16; and <strong>Central FL Zoo’s Asian Lantern Festival</strong> remains paused with the St. Johns River in major flood stage. <strong>Check official park/event apps (incl. Disney Jollywood Nights &amp; Lake Eola), stick to Indoor Picks Mon–Tue, and never drive through flooded roads.</strong>",
     "btnAffected": "⛈️ Storm-Affected Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "⛈️ Severe Storm & Flood Watch (Mon Dec 14 – Tue Dec 15)",
-      "stormDesc": "Level 2 severe storm risk (60+ mph gusts, isolated tornadoes, lightning) & Flood Watch through early Tuesday, clearing Tue afternoon before a drop into the 40s. Dazzling Nights & Santa’s Tree Forest are closed Mon Dec 14; Frontyard Festival closed Mon–Tue; Blizzard Beach closed Dec 14–16; Central FL Zoo lanterns remain paused. Stick to indoor picks today."
+      "stormTitle": "⛈️ Flood Watch & Severe Storms (Thru Tue Dec 15, 7 PM)",
+      "stormDesc": "Upgraded Level 3 Flash Flood Risk & Flood Watch through Tue 7 PM. 100% rain/storms Mon night (2–3\" more) & Tue (1–2\" more), lingering into Tue night (90%, low 44°F) before clearing Wed Dec 16 (Sunny, 59°F). St. Johns River in major flood; Dazzling Nights & Santa’s Tree Forest closed Mon; Frontyard closed Mon–Tue; Blizzard Beach closed Mon–Wed. Stick to indoor picks."
     },
     "calendar": {
       "title": "📅 Add to Calendar",

@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "⛈️ ALERTE ORAGES VIOLENTS & INONDATIONS • LUN 14 – MAR 15 DÉC",
-    "body": "La Floride centrale reste sous <strong>risque d’orages violents niveau 2 et veille d’inondations aujourd’hui (lun. 14 déc.) jusqu’à mar. 15 déc. matin</strong> (rafales 60+ mph, tornades isolées, éclairs et 2–6 po de pluie ; éclaircie mardi après-midi avant une chute dans les 40°F). <strong>Impacts confirmés lun–mer :</strong> <strong>Dazzling Nights à Leu Gardens</strong> est <strong>fermé lun. 14 déc.</strong> (billets reportés au mar. 15) ; <strong>Santa’s Christmas Tree Forest</strong> fermé pour pluie <strong>lun. 14 déc.</strong> ; <strong>Frontyard Festival (Dr. Phillips Center)</strong> fermé <strong>lun–mar 14–15 déc.</strong> (rouvre mer. 16) ; <strong>Disney’s Blizzard Beach</strong> fermé <strong>lun–mer 14–16 déc.</strong> ; et <strong>Asian Lantern Festival du Central FL Zoo</strong> reste en pause pour inondations. <strong>Les sorties en plein air (Disney Springs, Lake Eola, EPCOT) peuvent être suspendues pour éclairs : privilégiez les activités intérieures aujourd’hui.</strong>",
+    "badge": "⛈️ VEILLE INONDATIONS & ORAGES • JUSQU’À MAR 15 DÉC (19H)",
+    "body": "NWS Melbourne place la Floride centrale en <strong>risque niveau 3 de crues soudaines et veille d’inondations jusqu’à mar. 15 déc. à 19 h</strong>, avec fortes pluies et orages <strong>ce soir (100 %, 2–3 po)</strong>, <strong>toute la journée de mardi (100 %, 1–2 po)</strong> et <strong>mardi soir (90 %, baisse à 44°F)</strong> avant le retour du soleil <strong>mer. 16 déc. (59°F)</strong>. <strong>Impacts confirmés :</strong> <strong>Dazzling Nights (Leu Gardens)</strong> fermé lun. 14 (vérifier mardi 15) ; <strong>Santa’s Tree Forest</strong> fermé lun. 14 ; <strong>Frontyard Festival</strong> fermé lun–mar 14–15 (rouvre mer. 16) ; <strong>Blizzard Beach</strong> fermé lun–mer 14–16 ; <strong>Asian Lantern Festival (Central FL Zoo)</strong> en pause (crue majeure du fleuve St. Johns). <strong>Vérifiez les apps officielles (Jollywood Nights, Lake Eola) et privilégiez l’intérieur lun–mar.</strong>",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
-      "stormTitle": "⛈️ Alerte Orages & Inondations (Lun 14 – Mar 15 Déc)",
-      "stormDesc": "Orages violents niveau 2 (rafales 60+ mph, tornades isolées) et veille d’inondations jusqu’à mardi matin. Dazzling Nights et Santa’s Tree Forest fermés lun. 14 ; Frontyard Festival fermé lun–mar ; Blizzard Beach fermé 14–16 déc. ; zoo en pause. Privilégiez les sorties intérieures."
+      "stormTitle": "⛈️ Veille Inondations & Orages (Jusqu’à Mar 15, 19h)",
+      "stormDesc": "Risque niveau 3 de crues soudaines jusqu’à mardi 19 h. Pluie 100 % lundi soir et mardi, 90 % mardi soir (44°F), éclaircie mer. 16 déc. (59°F). Crue majeure du St. Johns ; privilégiez les sorties intérieures."
     },
     "calendar": {
       "title": "📅 Ajouter à l'agenda",

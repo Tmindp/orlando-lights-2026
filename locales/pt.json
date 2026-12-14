@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "⛈️ ALERTA DE TEMPESTADE SEVERA E ALAGAMENTOS • SEG 14 – TER 15 DEZ",
-    "body": "A Flórida Central segue sob <strong>Risco Nível 2 de Tempestades Severas e Alerta de Alagamentos hoje (seg., 14 dez.) até a manhã de ter., 15 dez.</strong> (rajadas de 60+ mph, tornados isolados, raios e 2–6 pol. de chuva; melhora na terça à tarde antes do frio na casa dos 40°F). <strong>Impactos confirmados seg–qua:</strong> <strong>Dazzling Nights no Leu Gardens</strong> está <strong>fechado seg., 14 dez.</strong> (ingressos mudam automaticamente para ter., 15); <strong>Santa’s Christmas Tree Forest</strong> fechado por chuva <strong>seg., 14 dez.</strong>; <strong>Frontyard Festival (Dr. Phillips Center)</strong> fechado <strong>seg–ter, 14–15 dez.</strong> (reabre qua., 16); <strong>Disney’s Blizzard Beach</strong> fechado <strong>seg–qua, 14–16 dez.</strong>; e o <strong>Asian Lantern Festival do Central FL Zoo</strong> segue pausado por alagamentos. <strong>Passeios ao ar livre e shows (como Disney Springs, Lake Eola e EPCOT) podem pausar por raios — prefira opções cobertas hoje e nunca dirija em vias alagadas.</strong>",
+    "badge": "⛈️ ALERTA DE ALAGAMENTOS E TEMPESTADES • ATÉ TER 15 DEZ (19H)",
+    "body": "O NWS Melbourne elevou a Flórida Central para <strong>Risco Nível 3 de Alagamentos e Alerta até ter., 15 dez. às 19h</strong>, com chuva forte e tempestades <strong>hoje à noite (100%, +2–3\")</strong>, <strong>terça o dia todo (100%, +1–2\")</strong> e <strong>terça à noite (90%, caindo para 44°F)</strong> antes de abrir sol na <strong>qua., 16 dez. (59°F)</strong>. <strong>Impactos confirmados:</strong> <strong>Dazzling Nights (Leu Gardens)</strong> fechado seg. 14 (reconfira ter. 15); <strong>Santa’s Tree Forest</strong> fechado seg. 14; <strong>Frontyard Festival</strong> fechado seg–ter 14–15 (reabre qua. 16); <strong>Blizzard Beach</strong> fechado seg–qua 14–16; e <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado com o rio St. Johns em cheia severa. <strong>Confira os apps oficiais (incl. Disney Jollywood Nights e Lake Eola), prefira opções cobertas seg–ter e não dirija em vias alagadas.</strong>",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% de chance de chuva hoje — recomendamos locais fechados.",
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
       "showIndoor": "☔ Ver locais fechados",
-      "stormTitle": "⛈️ Alerta de Tempestade e Alagamentos (Seg 14 – Ter 15 Dez)",
-      "stormDesc": "Risco nível 2 de tempestades severas (rajadas 60+ mph, raios, tornados isolados) e alerta de alagamentos até terça de manhã. Dazzling Nights e Santa’s Tree Forest fechados seg. 14; Frontyard Festival fechado seg–ter; Blizzard Beach fechado 14–16 dez.; Central FL Zoo segue pausado. Prefira opções cobertas hoje."
+      "stormTitle": "⛈️ Alerta de Alagamentos e Tempestades (Até Ter 15, 19h)",
+      "stormDesc": "Risco nível 3 de alagamentos até terça 19h. Chuva 100% seg. noite e terça, e 90% terça à noite (44°F), abrindo sol qua. 16 dez. (59°F). Rio St. Johns em cheia severa; prefira opções cobertas."
     },
     "calendar": {
       "title": "📅 Adicionar à Agenda",

@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
-    "badge": "⛈️ ALERTA DE TORMENTA SEVERA E INUNDACIONES • LUN 14 – MAR 15 DIC",
-    "body": "Florida Central sigue bajo <strong>Riesgo Nivel 2 de Tormentas Severas y Vigilancia de Inundaciones hoy (lun. 14 dic.) hasta la mañana del mar. 15 dic.</strong> (ráfagas de 60+ mph, tornados aislados, rayos y 2–6 pulgadas de lluvia; mejora el martes por la tarde antes de un frente frío en los 40°F). <strong>Impactos confirmados lun–mié:</strong> <strong>Dazzling Nights en Leu Gardens</strong> está <strong>cerrado lun. 14 dic.</strong> (boletos pasan automáticamente al mar. 15); <strong>Santa’s Christmas Tree Forest</strong> cerrado por lluvia <strong>lun. 14 dic.</strong>; <strong>Frontyard Festival (Dr. Phillips Center)</strong> cerrado <strong>lun–mar 14–15 dic.</strong> (reabre mié. 16); <strong>Disney’s Blizzard Beach</strong> cerrado <strong>lun–mié 14–16 dic.</strong>; y <strong>Asian Lantern Festival del Central FL Zoo</strong> sigue pausado por inundaciones. <strong>Paseos al aire libre y shows (como Disney Springs, Lake Eola y EPCOT) pueden pausarse por rayos: elige opciones bajo techo hoy y nunca manejes por calles inundadas.</strong>",
+    "badge": "⛈️ VIGILANCIA DE INUNDACIONES Y TORMENTAS • HASTA MAR 15 DIC (7 PM)",
+    "body": "NWS Melbourne elevó a Florida Central a <strong>Riesgo Nivel 3 de Inundaciones Repentinas y Vigilancia de Inundaciones hasta el mar. 15 dic. a las 7 PM</strong>, con lluvia fuerte y tormentas <strong>esta noche (100%, 2–3\" más)</strong>, <strong>todo el martes (100%, 1–2\" más)</strong> y hasta la <strong>noche del martes (90%, bajando a 44°F)</strong> antes de despejar el <strong>mié. 16 dic. (soleado, 59°F)</strong>. <strong>Impactos confirmados:</strong> <strong>Dazzling Nights (Leu Gardens)</strong> cerrado lun. 14 (verifica el clima para mar. 15); <strong>Santa’s Tree Forest</strong> cerrado lun. 14; <strong>Frontyard Festival</strong> cerrado lun–mar 14–15 (reabre mié. 16); <strong>Blizzard Beach</strong> cerrado lun–mié 14–16; y <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado por inundación mayor del río St. Johns. <strong>Revisa apps oficiales (incl. Disney Jollywood Nights y Lake Eola), prioriza planes bajo techo lun–mar y no manejes por calles inundadas.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -515,8 +515,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "⛈️ Alerta de Tormenta e Inundaciones (Lun 14 – Mar 15 Dic)",
-      "stormDesc": "Riesgo Nivel 2 de tormentas severas (ráfagas 60+ mph, tornados aislados) y vigilancia de inundaciones hasta el martes temprano. Dazzling Nights y Santa’s Tree Forest cerrados lun. 14; Frontyard Festival cerrado lun–mar; Blizzard Beach cerrado 14–16 dic.; Central FL Zoo sigue pausado. Prioriza planes bajo techo hoy."
+      "stormTitle": "⛈️ Vigilancia de Inundaciones y Tormentas (Hasta Mar 15, 7 PM)",
+      "stormDesc": "Riesgo Nivel 3 de inundaciones repentinas y vigilancia hasta el martes 7 PM. Lluvia 100% lun. noche y martes, y 90% martes noche (44°F), despejando el mié. 16 dic. (59°F). Río St. Johns en inundación mayor; prioriza planes bajo techo."
     },
     "calendar": {
       "title": "📅 Añadir al calendario",

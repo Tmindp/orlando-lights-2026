@@ -308,7 +308,7 @@ function updateCountdown() {
 const TWELVE_DAYS_DATA = [
   { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", stormDrive: true, filter: { type: "fmLights" } },
   { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-203", lightId: "LGT-34", stormDrive: true, filter: { type: "indoor" } },
-  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-07", filter: { type: "vibe", value: "CONCERTS" } },
+  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-07", stormDrive: true, filter: { type: "vibe", value: "CONCERTS" } },
   { day:  9, date: "2026-12-16", icon: "✨", eventId: "EVT-009", lightId: "LGT-20", filter: { type: "flag", value: "free" } },
   { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
   { day:  7, date: "2026-12-18", icon: "🎅", eventId: "EVT-114", lightId: "LGT-13", filter: { type: "vibe", value: "SANTA" } },
