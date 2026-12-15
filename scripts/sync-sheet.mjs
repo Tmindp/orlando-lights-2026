@@ -12,11 +12,13 @@ import { fileURLToPath } from "node:url";
 const SHEET_ID = "1u5zx8INs-RQrcDUfbo1KlYPn6ff3-nJSZ9472fgVfH4";
 const EVENTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
 const LIGHTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
+const MOVIES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const JSON_PATH = path.join(REPO_ROOT, "data", "holiday-data.json");
 const JS_PATH = path.join(REPO_ROOT, "data", "baked-data.js");
+const STARTER_MOVIES_PATH = path.join(REPO_ROOT, "data", "movies-starter.json");
 
 function parseCSV(text) {
   const rows = [];
@@ -182,7 +184,47 @@ function normalizeLightRow(rawObj, rowIndex) {
   return out;
 }
 
-function rowsToObjects(rows, requiredHeader, isEvents) {
+function normalizeMovieRow(rawObj, rowIndex) {
+  const lookup = {};
+  for (const k of Object.keys(rawObj)) {
+    lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] ?? "").trim();
+  }
+  const title = lookup.title || lookup.movie_title || lookup.name || "";
+  if (!title) return null;
+
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const id = lookup.id || lookup.movie_id || (slug ? `mov-${slug}` : `MOV-${String(rowIndex).padStart(3, "0")}`);
+  const ratingNum = parseCoord(lookup.rating || lookup.imdb_rating);
+  const runtimeNum = parseCoord(lookup.runtime_mins || lookup.runtime);
+  const yearNum = parseCoord(lookup.year);
+
+  const out = {
+    ID: id,
+    Title: title,
+    Year: yearNum !== null ? Math.round(yearNum) : 2026,
+    Shelf: lookup.shelf || "New Cozy",
+    Network: lookup.network || "Hallmark",
+    Streaming_Services: lookup.streaming_services || lookup.streaming || "Hallmark+",
+    Premiere_Or_Airing: lookup.premiere_or_airing || lookup.airing || "Streaming this season",
+    Rating: ratingNum !== null ? Math.round(ratingNum * 10) / 10 : 6.5,
+    Verdict_Badge: lookup.verdict_badge || lookup.verdict || "Cozy Pick",
+    Runtime_Mins: runtimeNum !== null ? Math.round(runtimeNum) : 86,
+    Age_Band: lookup.age_band || "All Ages",
+    Content_Rating: lookup.content_rating || "TV-G",
+    Tropes: lookup.tropes || lookup.vibes || "Small-Town",
+    Short_Blurb: lookup.short_blurb || lookup.blurb || lookup.description || "",
+    Cozy_Twist: lookup.cozy_twist || "",
+    Outing_Vibe: (lookup.outing_vibe || "LIGHTS").toUpperCase(),
+    IMDb_URL: lookup.imdb_url || lookup.imdb_or_trailer_url || `https://www.imdb.com/find/?q=${encodeURIComponent(title)}`,
+    Icon: lookup.icon || "🎬🎄",
+  };
+  if (lookup.poster_url || lookup.photo_url) {
+    out.Poster_URL = lookup.poster_url || lookup.photo_url;
+  }
+  return out;
+}
+
+function rowsToObjects(rows, requiredHeader, mode) {
   const headerIdx = rows.findIndex((r) =>
     r.some((cell) => String(cell || "").trim().toLowerCase() === requiredHeader.toLowerCase())
   );
@@ -194,9 +236,12 @@ function rowsToObjects(rows, requiredHeader, isEvents) {
     headers.forEach((h, cIdx) => {
       rawObj[h] = r[cIdx] || "";
     });
-    if (isEvents) {
+    if (mode === "events") {
       const normalized = normalizeEventRow(rawObj, idx + 1);
       if (normalized.Title && normalized.ID) items.push(normalized);
+    } else if (mode === "movies") {
+      const normalized = normalizeMovieRow(rawObj, idx + 1);
+      if (normalized) items.push(normalized);
     } else {
       const normalized = normalizeLightRow(rawObj, idx + 1);
       if (normalized) items.push(normalized);
@@ -207,7 +252,7 @@ function rowsToObjects(rows, requiredHeader, isEvents) {
 
 async function fetchValidCsv(url, label) {
   const res = await fetch(`${url}&_t=${Date.now()}`, {
-    headers: { "User-Agent": "OrlandoLightsSyncBot/1.0" },
+    headers: { "User-Agent": "OrlandoLightsSyncBot/1.1" },
   });
   if (!res.ok) throw new Error(`${label} CSV HTTP ${res.status}`);
   const text = await res.text();
@@ -218,15 +263,55 @@ async function fetchValidCsv(url, label) {
   return text;
 }
 
+async function loadStarterMovies() {
+  try {
+    const raw = await fs.readFile(STARTER_MOVIES_PATH, "utf8");
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function fetchOptionalMovies() {
+  try {
+    const csv = await fetchValidCsv(MOVIES_URL, "Movies");
+    const head = csv.slice(0, 600).toLowerCase();
+    // Guard against Google Sheets gviz silently returning Sheet 1 (Events) when no Movies tab exists
+    if (!head.includes("streaming_services") && !head.includes("runtime_mins") && !head.includes("cozy_twist")) {
+      return null;
+    }
+    const parsed = rowsToObjects(parseCSV(csv), "Streaming_Services", "movies");
+    return parsed.length >= 5 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const force = process.argv.includes("--force");
-  const [eventsCsv, lightsCsv] = await Promise.all([
-    fetchValidCsv(EVENTS_URL, "Events"),
-    fetchValidCsv(LIGHTS_URL, "Neighborhood_Lights"),
-  ]);
+  const localOnly = process.argv.includes("--local");
 
-  const events = rowsToObjects(parseCSV(eventsCsv), "Title", true);
-  const lights = rowsToObjects(parseCSV(lightsCsv), "Display_Name", false);
+  let events = [];
+  let lights = [];
+  let movies = null;
+
+  if (localOnly) {
+    const existing = JSON.parse(await fs.readFile(JSON_PATH, "utf8"));
+    events = existing.events || [];
+    lights = existing.lights || [];
+    movies = (Array.isArray(existing.movies) && existing.movies.length) ? existing.movies : await loadStarterMovies();
+  } else {
+    const [eventsCsv, lightsCsv, sheetMovies] = await Promise.all([
+      fetchValidCsv(EVENTS_URL, "Events"),
+      fetchValidCsv(LIGHTS_URL, "Neighborhood_Lights"),
+      fetchOptionalMovies(),
+    ]);
+
+    events = rowsToObjects(parseCSV(eventsCsv), "Title", "events");
+    lights = rowsToObjects(parseCSV(lightsCsv), "Display_Name", "lights");
+    movies = sheetMovies || (await loadStarterMovies());
+  }
 
   if (events.length < 50 || lights.length < 20) {
     throw new Error(`Sanity guard failed: events=${events.length}, lights=${lights.length}`);
@@ -236,13 +321,14 @@ async function main() {
     try {
       const existingRaw = await fs.readFile(JSON_PATH, "utf8");
       const existing = JSON.parse(existingRaw);
-      const nextCanonical = JSON.stringify({ events, lights });
+      const nextCanonical = JSON.stringify({ events, lights, movies });
       const prevCanonical = JSON.stringify({
         events: existing.events || [],
         lights: existing.lights || [],
+        movies: existing.movies || [],
       });
       if (nextCanonical === prevCanonical) {
-        console.log(`No changes detected (${events.length} events, ${lights.length} lights); skipping write.`);
+        console.log(`No changes detected (${events.length} events, ${lights.length} lights, ${movies.length} movies); skipping write.`);
         return;
       }
     } catch {
@@ -257,8 +343,10 @@ async function main() {
     source: "Central_Florida_Holiday_Hub_2026",
     eventCount: events.length,
     lightCount: lights.length,
+    movieCount: movies.length,
     events,
     lights,
+    movies,
   };
 
   const bakedJs = [
@@ -266,12 +354,13 @@ async function main() {
     `const BAKED_TIMESTAMP = Date.parse("${isoNow}");`,
     `const BAKED_EVENTS = ${JSON.stringify(events)};`,
     `const BAKED_LIGHTS = ${JSON.stringify(lights)};`,
+    `const BAKED_MOVIES = ${JSON.stringify(movies)};`,
     "",
   ].join("\n");
 
   await fs.writeFile(JSON_PATH, JSON.stringify(jsonPayload, null, 2) + "\n", "utf8");
   await fs.writeFile(JS_PATH, bakedJs, "utf8");
-  console.log(`Synced ${events.length} events and ${lights.length} lights at ${isoNow}.`);
+  console.log(`Synced ${events.length} events, ${lights.length} lights, and ${movies.length} movies at ${isoNow}.`);
 }
 
 main().catch((err) => {

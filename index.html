@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.4" />
+  <link rel="stylesheet" href="/styles.css?v=10.5" />
 </head>
 <body>
 
@@ -120,6 +120,9 @@
       </button>
       <button type="button" class="storm-action-btn" onclick="activateRainyDayPicks()">
         <span data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</span>
+      </button>
+      <button type="button" class="storm-action-btn" onclick="openMoviesRainyShortcut()">
+        <span data-i18n="storm.btnMovieNight">🍿 Too Rainy? Movie Night</span>
       </button>
       <button type="button" class="storm-action-btn" onclick="onWeatherClick()">
         <span data-i18n="storm.btnForecast">🌡️ Live Weather Check</span>
@@ -223,6 +226,7 @@
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> <span data-i18n="lights.fmSynced">FM Synced</span></button>
         <button class="vibe-chip toggle-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> <span data-i18n="lights.favorites">Favorites</span></button>
+        <button type="button" class="vibe-chip bingo-launch-chip" onclick="openBingoModal('lights', this)"><span aria-hidden="true">🎲</span> <span data-i18n="lights.backseatBingo">Backseat Bingo</span></button>
         <div class="view-toggle-group" role="group" data-i18n-aria="lights.viewModeAria" aria-label="Light drives view mode">
           <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')" data-i18n="explore.list">📋 List</button>
           <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')" data-i18n="explore.map">🗺️ Map</button>
@@ -238,14 +242,113 @@
         <div style="font-weight:800; font-size:0.9rem;" data-i18n="lights.carpoolTitle">🎧 Holiday Carpool Soundtrack</div>
         <div style="font-size:0.78rem; color:var(--muted);" data-i18n="lights.carpoolSub">Queue festive tunes between FM-synced houses on your light drive.</div>
       </div>
-      <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener" data-i18n="lights.carpoolBtn">🎵 Open Spotify Playlists ↗</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-gold" onclick="openBingoModal('lights', this)" data-i18n="lights.playBingoBtn">🎲 Play Light Bingo</button>
+        <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener" data-i18n="lights.carpoolBtn">🎵 Open Spotify Playlists ↗</a>
+      </div>
     </div>
     <div id="lightsMapLegend" class="map-legend hidden" role="group" aria-label="Jump to light drive route on map"></div>
     <div id="lightsMapWrap" class="map-box hidden"></div>
     <div id="lightsContainer"></div>
   </section>
 
-  <!-- VIEW 3: MY LINEUP -->
+  <!-- VIEW 3: COZY NIGHT IN (HOLIDAY MOVIE GUIDE) -->
+  <section id="view-movies" class="hidden" data-i18n-aria="movies.sectionAria" aria-label="Cozy Night In Holiday Movie Guide">
+    <div class="movies-head-bar">
+      <div>
+        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="movies.title">🍿 Cozy Night In — Holiday Movie Guide</h2>
+        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="movies.subtitle">Hallmark, Netflix, GAF &amp; family classics — filter by your services, check off 2026 watches, or play Couch Bingo.</p>
+      </div>
+      <div class="movies-head-actions">
+        <button type="button" class="btn btn-link" onclick="openBingoModal('hallmark', this)" data-i18n="movies.btnTropeBingo">🎲 Trope Bingo</button>
+        <button type="button" class="btn btn-link" onclick="openQuickCheckMoviesModal(this)" data-i18n="movies.btnQuickCheck">⚡ Quick-Check</button>
+        <button type="button" class="btn btn-link" onclick="copyMoviePoll()" data-i18n="movies.btnFamilyPoll">🗳️ Family Poll</button>
+        <button type="button" class="btn btn-gold" onclick="spinMoviePick()" data-i18n="movies.btnSpin">🎲 Spin a Pick</button>
+      </div>
+    </div>
+
+    <div id="moviesProgressBanner" class="lights-summary-banner movies-progress-banner"></div>
+
+    <!-- Shelf Switcher -->
+    <div class="movies-shelf-row">
+      <div class="season-switcher" id="movieShelfSwitcher" role="tablist" data-i18n-aria="movies.shelfAria" aria-label="Holiday movie shelves">
+        <button type="button" class="season-tab active" role="tab" aria-selected="true" data-mshelf="ALL" onclick="setMovieShelf('ALL')"><span aria-hidden="true">✨</span> <span data-i18n="movies.shelfAll">All Picks</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-mshelf="NEW_COZY" onclick="setMovieShelf('NEW_COZY')"><span aria-hidden="true">💝</span> <span data-i18n="movies.shelfNew">New Cozy &amp; Hallmark</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-mshelf="CLASSICS" onclick="setMovieShelf('CLASSICS')"><span aria-hidden="true">🎄</span> <span data-i18n="movies.shelfClassics">Classics</span></button>
+        <button type="button" class="season-tab" role="tab" aria-selected="false" data-mshelf="WATCHLIST" onclick="setMovieShelf('WATCHLIST')"><span aria-hidden="true">📌</span> <span data-i18n="movies.shelfWatchlist">Watchlist</span> <span class="movie-wl-pill" id="movieWatchlistPill">0</span></button>
+      </div>
+    </div>
+
+    <!-- My Streaming Services Filter -->
+    <div class="movie-subs-card" id="movieSubsCard">
+      <div class="movie-subs-head">
+        <div class="movie-subs-title">
+          <span aria-hidden="true">📺</span> <span data-i18n="movies.myServicesTitle">My Streaming Services</span>
+          <span class="movie-subs-hint" data-i18n="movies.myServicesHint">(tap what you have)</span>
+        </div>
+        <button type="button" class="mini-toggle hidden" id="clearMovieSubsBtn" onclick="clearMovieServices()" data-i18n="movies.showAllServices">Show all</button>
+      </div>
+      <div class="movie-subs-row" id="movieSubsRow" role="group" data-i18n-aria="movies.myServicesTitle" aria-label="My Streaming Services"></div>
+    </div>
+
+    <!-- Search + Dropdowns -->
+    <div class="movies-toolbar">
+      <form class="search-form" onsubmit="event.preventDefault(); document.getElementById('movieSearchInput').blur(); renderMovies();">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" class="field" id="movieSearchInput" data-i18n-aria="movies.searchAria" data-i18n-placeholder="movies.searchPlaceholder" aria-label="Search holiday movies, networks, or tropes" placeholder="Search title, Hallmark, trope..." oninput="debouncedRenderMovies()" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      </form>
+      <div class="movies-select-row">
+        <select id="movieAgeFilter" class="sort-select" data-i18n-aria="movies.ageAria" aria-label="Filter by age group" onchange="onMovieFilterChange()">
+          <option value="ALL" data-i18n="movies.ageAll">👨‍👩‍👧 All Ages</option>
+          <option value="LITTLE" data-i18n="movies.ageLittle">🧸 Little Kids (3–6)</option>
+          <option value="FAMILY" data-i18n="movies.ageFamily">🎒 Kids &amp; Family (7–11)</option>
+          <option value="TEENS" data-i18n="movies.ageTeens">⚡ Teens (12+)</option>
+          <option value="ADULTS" data-i18n="movies.ageAdults">🍷 Cozy / Date Night</option>
+        </select>
+        <select id="movieTropeFilter" class="sort-select" data-i18n-aria="movies.tropeAria" aria-label="Filter by vibe or trope" onchange="onMovieFilterChange()">
+          <option value="ALL" data-i18n="movies.tropeAll">🎭 Any Vibe / Trope</option>
+          <option value="Small-Town" data-i18n="movies.tropeSmallTown">🏘️ Small-Town Magic</option>
+          <option value="Fake Dating" data-i18n="movies.tropeFakeDating">💍 Fake Dating / Rom-Com</option>
+          <option value="Laugh-Out-Loud" data-i18n="movies.tropeLaugh">😂 Laugh-Out-Loud</option>
+          <option value="Animated" data-i18n="movies.tropeAnimated">🎨 Animated</option>
+          <option value="Nostalgia" data-i18n="movies.tropeNostalgia">✨ Heartwarming Nostalgia</option>
+          <option value="Bilingual" data-i18n="movies.tropeBilingual">🌴 Bilingual / Latino</option>
+          <option value="Faith & Heart" data-i18n="movies.tropeFaith">✝️ Faith &amp; Heart</option>
+          <option value="Action / Unconventional" data-i18n="movies.tropeAction">💥 Action / Unconventional</option>
+        </select>
+        <select id="movieSortSelect" class="sort-select" data-i18n-aria="movies.sortAria" aria-label="Sort movies" onchange="onMovieFilterChange()">
+          <option value="rating" data-i18n="movies.sortRating">Sort: Top Rated</option>
+          <option value="unwatched" data-i18n="movies.sortUnwatched">Sort: Unwatched First</option>
+          <option value="short" data-i18n="movies.sortShort">Sort: Shortest First</option>
+          <option value="newest" data-i18n="movies.sortNewest">Sort: Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Quick Movie Chips -->
+    <div class="quick-chips-wrap">
+      <div class="chip-scroller" role="group" data-i18n-aria="movies.quickFlagsAria" aria-label="Quick movie filters">
+        <button type="button" class="vibe-chip toggle-chip" data-mflag="noDuds" aria-pressed="false" onclick="toggleMovieFlag('noDuds')"><span aria-hidden="true">⭐</span> <span data-i18n="movies.flagNoDuds">Worth Watching (6.5+)</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-mflag="shortOnly" aria-pressed="false" onclick="toggleMovieFlag('shortOnly')"><span aria-hidden="true">⏱️</span> <span data-i18n="movies.flagShort">School-Night (&lt;45m)</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-mflag="hideWatched" aria-pressed="false" onclick="toggleMovieFlag('hideWatched')"><span aria-hidden="true">👀</span> <span data-i18n="movies.flagHideWatched">Hide Watched</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-mflag="hallmarkOnly" aria-pressed="false" onclick="toggleMovieFlag('hallmarkOnly')"><span aria-hidden="true">💝</span> <span data-i18n="movies.flagHallmark">Hallmark &amp; GAF</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-mflag="freeOnly" aria-pressed="false" onclick="toggleMovieFlag('freeOnly')"><span aria-hidden="true">💸</span> <span data-i18n="movies.flagFree">Free to Stream</span></button>
+      </div>
+    </div>
+
+    <div class="section-head feed-head-bar" style="margin-bottom:10px;">
+      <div class="feed-meta-line">
+        <span id="moviesResultCount" aria-live="polite" data-i18n="explore.loading">Loading...</span>
+      </div>
+      <button type="button" class="mini-toggle hidden" id="resetMovieFiltersBtn" onclick="resetMovieFilters()" data-i18n="filters.resetAll">Reset all</button>
+    </div>
+
+    <div class="cards-grid" id="moviesGrid"></div>
+  </section>
+
+  <!-- VIEW 4: MY LINEUP -->
   <section id="view-plan" class="hidden" data-i18n-aria="plan.sectionAria" aria-label="My Lineup">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 14px;">
       <div>
@@ -292,7 +395,8 @@
 
 <nav class="bottom-dock" data-i18n-aria="nav.primaryAria" aria-label="Primary navigation">
   <button class="dock-btn active" id="dock-events" aria-current="page" onclick="switchView('events', this)"><span aria-hidden="true">🎄</span> <span data-i18n="nav.explore">Explore</span></button>
-  <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> <span data-i18n="nav.lights">Light Drives</span></button>
+  <button class="dock-btn" id="dock-lights" onclick="switchView('lights', this)"><span aria-hidden="true">🚗</span> <span data-i18n="nav.lights">Lights</span></button>
+  <button class="dock-btn" id="dock-movies" onclick="switchView('movies', this)"><span aria-hidden="true">🍿</span> <span data-i18n="nav.nightIn">Night In</span></button>
   <button class="dock-btn" id="dock-plan" onclick="switchView('plan', this)"><span aria-hidden="true">📌</span> <span data-i18n="nav.lineup">Lineup</span> <span class="badge-count" id="savedBadge">0</span></button>
 </nav>
 
@@ -698,6 +802,17 @@
             <button type="button" class="guide-jump-btn" onclick="guideJump('community')" data-i18n="modals.guide.card6Btn2">Suggest a Tip</button>
           </div>
         </div>
+
+        <div class="guide-card">
+          <div>
+            <div class="guide-card-title" data-i18n="modals.guide.card7Title">🍿 Cozy Night In &amp; Holiday Bingo</div>
+            <div class="guide-card-desc" data-i18n="modals.guide.card7Desc">Staying home or rained out? Filter Hallmark, Netflix, GAF &amp; family classics by your services, play Couch Trope Bingo, or bring Backseat Light Bingo on your drive.</div>
+          </div>
+          <div class="guide-card-actions">
+            <button type="button" class="guide-jump-btn" onclick="guideJump('movies')" data-i18n="modals.guide.card7Btn1">Open Night In →</button>
+            <button type="button" class="guide-jump-btn" onclick="guideJump('bingo')" data-i18n="modals.guide.card7Btn2">Play Bingo</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="filter-sheet-foot">
@@ -790,6 +905,62 @@
   </div>
 </div>
 
+<!-- DIALOG: Holiday Bingo (Couch Trope Bingo + Backseat Light Drive Bingo) -->
+<div class="modal-bg" id="bingoModal" role="dialog" aria-modal="true" aria-labelledby="bingoModalTitle">
+  <div class="modal-box bingo-modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="bingoModalTitle" style="font-family:'Fraunces',serif; font-size:1.22rem;" data-i18n="bingo.modalTitle">🎲 Holiday Bingo</h3>
+        <div class="bingo-modal-sub" id="bingoModalSub"></div>
+      </div>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('bingoModal')">&times;</button>
+    </div>
+    <div class="bingo-mode-tabs" role="tablist" data-i18n-aria="bingo.modeAria" aria-label="Choose Bingo mode">
+      <button type="button" class="bingo-mode-btn active" id="bingoTab-hallmark" role="tab" aria-selected="true" onclick="setBingoMode('hallmark')" data-i18n="bingo.modeHallmark">💝 Couch Trope Bingo</button>
+      <button type="button" class="bingo-mode-btn" id="bingoTab-lights" role="tab" aria-selected="false" onclick="setBingoMode('lights')" data-i18n="bingo.modeLights">🚗 Backseat Light Bingo</button>
+    </div>
+    <div id="bingoBanner" class="bingo-win-banner hidden" role="status"></div>
+    <div id="bingoGrid" class="bingo-grid" role="group" aria-label="Holiday Bingo Board"></div>
+    <div class="bingo-modal-foot">
+      <span id="bingoProgressText" class="td-progress-note"></span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+        <button type="button" class="btn btn-link" onclick="shuffleBingoBoard()" data-i18n="bingo.btnShuffle">🔀 Shuffle</button>
+        <button type="button" class="btn btn-link" onclick="resetBingoBoard()" data-i18n="bingo.btnReset">↺ Reset</button>
+        <button type="button" class="btn btn-gold" onclick="shareBingoScore()" data-i18n="bingo.btnShare">📋 Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG: 15-Second Quick-Check Movies -->
+<div class="modal-bg" id="quickMoviesModal" role="dialog" aria-modal="true" aria-labelledby="quickMoviesModalTitle">
+  <div class="modal-box quick-movies-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="quickMoviesModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="movies.quickTitle">⚡ 15-Second Classics Check-Off</h3>
+        <div class="td-modal-sub" data-i18n="movies.quickSub">Tap any holiday movie your family already watched this season.</div>
+      </div>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('quickMoviesModal')">&times;</button>
+    </div>
+    <div id="quickMoviesList" class="quick-movies-list"></div>
+    <div class="td-modal-foot">
+      <span id="quickMoviesCount" class="td-progress-note"></span>
+      <button type="button" class="btn btn-gold" onclick="closeModal('quickMoviesModal')" data-i18n="modals.done">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG: Movie Spin Pick -->
+<div class="modal-bg" id="movieSpinModal" role="dialog" aria-modal="true" aria-labelledby="movieSpinModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="movieSpinModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="movies.spinModalTitle">🎲 Tonight's Cozy Pick</h3>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('movieSpinModal')">&times;</button>
+    </div>
+    <div id="movieSpinBody"></div>
+  </div>
+</div>
+
 <!-- FLOATING LANGUAGE MENU (Outside .hero overflow:hidden so it never clips) -->
 <div class="lang-menu hidden" id="langMenu" role="menu" aria-labelledby="langMenuTitle">
   <div class="lang-menu-head" id="langMenuTitle" data-i18n="lang.menuTitle">Choose Language</div>
@@ -813,8 +984,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.4"></script>
-<script src="/i18n.js?v=10.4"></script>
-<script src="/app.js?v=10.4"></script>
+<script src="/data/baked-data.js?v=10.5"></script>
+<script src="/i18n.js?v=10.5"></script>
+<script src="/app.js?v=10.5"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@ const PROXY_DATA_URL = "/api/sheet-data";
 const STATIC_DATA_URL = "/data/holiday-data.json";
 const EVENTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
 const LIGHTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
+const MOVIES_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
 
 const store = {
   get(key, fallback = null) {
@@ -218,6 +219,7 @@ function fireConfetti(originX = null, originY = null, count = 36) {
 
 let allEvents = [];
 let allLights = [];
+let allMovies = [];
 let activeVibe = "ALL";
 let activeSeason = "ALL";
 let activeSeasonSub = "ALL";
@@ -1089,6 +1091,7 @@ function renderAll() {
   renderReyesTraditionBanner();
   renderEvents();
   renderLights();
+  renderMovies();
   renderPlan();
 }
 
@@ -1097,9 +1100,14 @@ function refreshAll() {
   loadEveningWeather(userLocation ? userLocation.lat : 28.5383, userLocation ? userLocation.lon : -81.3792);
 }
 
-function applyLoadedDataset(eventsArr, lightsArr, source, ts) {
+function applyLoadedDataset(eventsArr, lightsArr, source, ts, moviesArr = null) {
   if (eventsArr && eventsArr.length) allEvents = eventsArr;
   if (lightsArr && lightsArr.length) allLights = lightsArr;
+  if (moviesArr && moviesArr.length) {
+    allMovies = moviesArr;
+  } else if (!allMovies.length && typeof BAKED_MOVIES !== "undefined" && Array.isArray(BAKED_MOVIES)) {
+    allMovies = BAKED_MOVIES.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean);
+  }
   dataSource = source;
   dataTimestamp = ts;
 
@@ -1129,8 +1137,11 @@ function applyLoadedDataset(eventsArr, lightsArr, source, ts) {
 
 async function fetchSheetData(manual = false) {
   const syncText = document.getElementById("syncText");
+  const bakedMoviesSafe = (typeof BAKED_MOVIES !== "undefined" && Array.isArray(BAKED_MOVIES))
+    ? BAKED_MOVIES.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean)
+    : [];
 
-  // Step 1: Instant zero-latency boot from freshest local dataset (localStorage cache or full 210-event baked snapshot)
+  // Step 1: Instant zero-latency boot from freshest local dataset (localStorage cache or baked snapshot)
   if (!allEvents.length) {
     const cached = readDataCache();
     if (cached) {
@@ -1138,14 +1149,16 @@ async function fetchSheetData(manual = false) {
         cached.events,
         (cached.lights && cached.lights.length >= BAKED_LIGHTS.length) ? cached.lights : BAKED_LIGHTS,
         "cache",
-        cached.t || BAKED_TIMESTAMP
+        cached.t || BAKED_TIMESTAMP,
+        (cached.movies && cached.movies.length >= bakedMoviesSafe.length) ? cached.movies : bakedMoviesSafe
       );
     } else {
       applyLoadedDataset(
         BAKED_EVENTS.map((ev, i) => normalizeEventRow(ev, i + 1)),
         BAKED_LIGHTS,
         "baked",
-        BAKED_TIMESTAMP
+        BAKED_TIMESTAMP,
+        bakedMoviesSafe
       );
     }
   }
@@ -1164,6 +1177,7 @@ async function fetchSheetData(manual = false) {
 
   let liveEvents = null;
   let liveLights = null;
+  let liveMovies = null;
   let liveTimestamp = 0;
 
   // Step 2: Try same-origin Netlify Function proxy (/api/sheet-data) first — never blocked by ad blockers or Google 429s
@@ -1183,7 +1197,11 @@ async function fetchSheetData(manual = false) {
         const parsed = rowsToObjects(parseCSV(proxy.lightsCsv), "Display_Name", false);
         if (parsed.length >= BAKED_LIGHTS.length) liveLights = parsed;
       }
-      if (liveEvents || liveLights) liveTimestamp = proxyTs || Date.now();
+      if (isValidCsvText(proxy.moviesCsv)) {
+        const parsed = parseMoviesCsv(proxy.moviesCsv);
+        if (parsed.length >= 5) liveMovies = parsed;
+      }
+      if (liveEvents || liveLights || liveMovies) liveTimestamp = proxyTs || Date.now();
     }
   } catch (e) {
     // Proxy unavailable (e.g. static drag-and-drop deploy without Functions) or serving a stale CDN cache.
@@ -1195,14 +1213,18 @@ async function fetchSheetData(manual = false) {
         if (snap && Array.isArray(snap.events) && snap.events.length >= BAKED_EVENTS.length && snapTs > dataTimestamp) {
           liveEvents = snap.events.map((ev, i) => normalizeEventRow(ev, i + 1));
           liveLights = Array.isArray(snap.lights) && snap.lights.length >= BAKED_LIGHTS.length ? snap.lights : null;
+          liveMovies = Array.isArray(snap.movies) && snap.movies.length >= 5
+            ? snap.movies.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean)
+            : null;
           liveTimestamp = snapTs;
         }
       } catch (e2) {}
     } else {
       // Explicit user tap on "↻ Refresh": try direct Google Sheet CSV as a final fallback
-      const [evResult, lgResult] = await Promise.allSettled([
+      const [evResult, lgResult, mvResult] = await Promise.allSettled([
         fetchCsv(EVENTS_CSV_URL, signal),
-        fetchCsv(LIGHTS_CSV_URL, signal)
+        fetchCsv(LIGHTS_CSV_URL, signal),
+        fetchCsv(MOVIES_CSV_URL, signal)
       ]);
       try {
         if (evResult.status === "fulfilled") {
@@ -1213,23 +1235,29 @@ async function fetchSheetData(manual = false) {
           const parsed = rowsToObjects(parseCSV(lgResult.value), "Display_Name", false);
           if (parsed.length >= BAKED_LIGHTS.length) liveLights = parsed;
         }
-        if (liveEvents || liveLights) liveTimestamp = Date.now();
+        if (mvResult.status === "fulfilled") {
+          const parsed = parseMoviesCsv(mvResult.value);
+          if (parsed.length >= 5) liveMovies = parsed;
+        }
+        if (liveEvents || liveLights || liveMovies) liveTimestamp = Date.now();
       } catch (e3) {}
     }
   } finally {
     if (timeoutId) clearTimeout(timeoutId);
   }
 
-  if ((liveEvents && liveEvents.length) || (liveLights && liveLights.length)) {
+  if ((liveEvents && liveEvents.length) || (liveLights && liveLights.length) || (liveMovies && liveMovies.length)) {
     const effectiveTs = liveTimestamp || Date.now();
     const nextEvents = (liveEvents && liveEvents.length) ? liveEvents : allEvents;
     const nextLights = (liveLights && liveLights.length) ? liveLights : allLights;
+    const nextMovies = (liveMovies && liveMovies.length) ? liveMovies : allMovies;
     store.set(DATA_CACHE_KEY, JSON.stringify({
       t: effectiveTs,
       events: nextEvents,
-      lights: nextLights
+      lights: nextLights,
+      movies: nextMovies
     }));
-    applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs);
+    applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs, nextMovies);
     if (manual) showToast(t("toasts.updatedLive", { events: nextEvents.length, lights: nextLights.length }));
   } else {
     updateSyncStatus();
@@ -2594,6 +2622,7 @@ function renderWeatherModalBody() {
     </div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
       <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">${esc(t("modals.weather.showIndoor"))}</button>
+      <button class="btn btn-link" onclick="closeModal('weatherModal'); openMoviesRainyShortcut();">${esc(t("modals.weather.showMovies"))}</button>
       <button class="btn btn-gold" onclick="closeModal('weatherModal')">${esc(t("modals.gotIt"))}</button>
     </div>
   `;
@@ -2617,6 +2646,7 @@ function applyNearLocation(lat, lon, areaLabel = "") {
   syncFilterControlsUI();
   loadEveningWeather(lat, lon, areaLabel || "Near You");
   renderEvents();
+  renderMovies();
 }
 
 function selectManualArea(label, lat, lon) {
@@ -2640,6 +2670,7 @@ function toggleNearMe() {
     if (activeSort === "distance") activeSort = "smart";
     syncFilterControlsUI();
     renderEvents();
+    renderMovies();
     return;
   }
   if (!navigator.geolocation || !window.isSecureContext) {
@@ -3021,9 +3052,11 @@ function switchView(view, btn) {
     activeBtn.classList.add("active");
     activeBtn.setAttribute("aria-current", "page");
   }
-  ["events", "lights", "plan"].forEach(v => {
-    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+  ["events", "lights", "movies", "plan"].forEach(v => {
+    const el = document.getElementById("view-" + v);
+    if (el) el.classList.toggle("hidden", v !== view);
   });
+  if (view === "movies") renderMovies();
   if (view === "plan") renderPlan();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -5636,6 +5669,818 @@ async function submitCommunityForm(e) {
   }
 }
 
+// ===== v10.5: Cozy Night In (Holiday Movie Guide) & Dual Holiday Bingo =====
+const MOVIE_SERVICES_LIST = [
+  "Netflix",
+  "Disney+",
+  "Hallmark+",
+  "Peacock",
+  "GAF / Pure Flix",
+  "Prime Video",
+  "Hulu",
+  "Apple TV+",
+  "Free (Tubi/Pluto)"
+];
+
+const MOVIE_WATCHED_KEY = "cfl_movie_watched_2026";
+const MOVIE_WATCHLIST_KEY = "cfl_movie_watchlist_2026";
+const MOVIE_SERVICES_KEY = "cfl_movie_services_2026";
+
+let movieWatchedIds = store.getJSON(MOVIE_WATCHED_KEY, []);
+let movieWatchlistIds = store.getJSON(MOVIE_WATCHLIST_KEY, []);
+let movieSelectedServices = store.getJSON(MOVIE_SERVICES_KEY, []);
+let activeMovieShelf = "ALL";
+const movieFlags = {
+  noDuds: false,
+  shortOnly: false,
+  hideWatched: false,
+  hallmarkOnly: false,
+  freeOnly: false
+};
+let movieSearchTimer = null;
+
+function normalizeMovieRow(rawObj, rowIndex) {
+  if (!rawObj || typeof rawObj !== "object") return null;
+  const lookup = {};
+  for (const k of Object.keys(rawObj)) {
+    lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] ?? "").trim();
+  }
+  const title = lookup.title || lookup.movie_title || lookup.name || "";
+  if (!title) return null;
+
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const id = lookup.id || lookup.movie_id || (slug ? `mov-${slug}` : `MOV-${String(rowIndex).padStart(3, "0")}`);
+  const ratingNum = Number(lookup.rating || lookup.imdb_rating);
+  const runtimeNum = Number(lookup.runtime_mins || lookup.runtime);
+  const yearNum = Number(lookup.year);
+
+  const out = {
+    ID: id,
+    Title: title,
+    Year: Number.isFinite(yearNum) && yearNum > 1900 ? Math.round(yearNum) : 2026,
+    Shelf: lookup.shelf || "New Cozy",
+    Network: lookup.network || "Hallmark",
+    Streaming_Services: lookup.streaming_services || lookup.streaming || "Hallmark+",
+    Premiere_Or_Airing: lookup.premiere_or_airing || lookup.airing || "",
+    Rating: Number.isFinite(ratingNum) && ratingNum > 0 ? Math.round(ratingNum * 10) / 10 : 6.5,
+    Verdict_Badge: lookup.verdict_badge || lookup.verdict || "Cozy Pick",
+    Runtime_Mins: Number.isFinite(runtimeNum) && runtimeNum > 0 ? Math.round(runtimeNum) : 86,
+    Age_Band: lookup.age_band || "All Ages",
+    Content_Rating: lookup.content_rating || "TV-G",
+    Tropes: lookup.tropes || lookup.vibes || "Small-Town",
+    Short_Blurb: lookup.short_blurb || lookup.blurb || lookup.description || "",
+    Cozy_Twist: lookup.cozy_twist || "",
+    Outing_Vibe: (lookup.outing_vibe || "LIGHTS").toUpperCase(),
+    IMDb_URL: lookup.imdb_url || lookup.imdb_or_trailer_url || `https://www.imdb.com/find/?q=${encodeURIComponent(title)}`,
+    Icon: lookup.icon || "🎬🎄"
+  };
+  if (lookup.poster_url || lookup.photo_url) {
+    out.Poster_URL = lookup.poster_url || lookup.photo_url;
+  }
+  return out;
+}
+
+function parseMoviesCsv(csvText) {
+  if (!isValidCsvText(csvText)) return [];
+  const head = csvText.slice(0, 600).toLowerCase();
+  // Guard against Google Sheets gviz returning Sheet 1 (Events) if no Movies tab exists
+  if (!head.includes("streaming_services") && !head.includes("runtime_mins") && !head.includes("cozy_twist")) {
+    return [];
+  }
+  const rows = parseCSV(csvText);
+  const headerIdx = rows.findIndex(r =>
+    r.some(cell => String(cell || "").trim().toLowerCase() === "streaming_services")
+  );
+  if (headerIdx === -1) return [];
+  const headers = rows[headerIdx];
+  const out = [];
+  rows.slice(headerIdx + 1).forEach((r, idx) => {
+    const raw = {};
+    headers.forEach((h, cIdx) => { raw[h] = r[cIdx] || ""; });
+    const norm = normalizeMovieRow(raw, idx + 1);
+    if (norm) out.push(norm);
+  });
+  return out;
+}
+
+function openMoviesRainyShortcut() {
+  switchView("movies", document.getElementById("dock-movies"));
+  showToast(t("movies.toastRainyShortcut"));
+}
+
+function getMovieServicesArray(movie) {
+  return String(movie.Streaming_Services || "")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function getMovieTropesArray(movie) {
+  return String(movie.Tropes || "")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function matchesMovieAge(movie, ageCode) {
+  if (ageCode === "ALL") return true;
+  const band = String(movie.Age_Band || "").toLowerCase();
+  if (ageCode === "LITTLE") return band.includes("little") || band.includes("3-6") || band.includes("all ages");
+  if (ageCode === "FAMILY") return band.includes("family") || band.includes("7-11") || band.includes("all ages") || band.includes("little");
+  if (ageCode === "TEENS") return band.includes("teen") || band.includes("12+") || band.includes("all ages") || band.includes("family");
+  if (ageCode === "ADULTS") return band.includes("adult") || band.includes("cozy") || band.includes("date");
+  return true;
+}
+
+function getMovieBannerClass(movie) {
+  if (Number(movie.Runtime_Mins) <= 45) return "movie-bg-short";
+  const net = String(movie.Network || "").toLowerCase();
+  if (net.includes("hallmark")) return "movie-bg-hallmark";
+  if (net.includes("netflix")) return "movie-bg-netflix";
+  if (net.includes("gaf")) return "movie-bg-gaf";
+  if (net.includes("disney")) return "movie-bg-disney";
+  return "movie-bg-classic";
+}
+
+function getMovieCoordsReference() {
+  if (userLocation && Number.isFinite(userLocation.lat) && Number.isFinite(userLocation.lon)) {
+    return { lat: userLocation.lat, lon: userLocation.lon, isCustom: true, label: userAreaLabel || t("movies.nearYou") };
+  }
+  return { lat: 28.5383, lon: -81.3792, isCustom: false, label: "Orlando" };
+}
+
+function getNextNightOutSuggestion(movie) {
+  const vibe = String(movie.Outing_Vibe || "LIGHTS").toUpperCase();
+  const ref = getMovieCoordsReference();
+
+  if (vibe === "LIGHTS" && allLights.length) {
+    const cluster = findNearestLightClusterForCoords(ref.lat, ref.lon, 75);
+    if (cluster) {
+      return {
+        type: "lights",
+        cluster: cluster.cluster,
+        label: cluster.cluster.replace(/^Route\s+[A-Z]:\s*/i, ""),
+        miles: Math.round(cluster.miles)
+      };
+    }
+  }
+
+  if (!allEvents.length) return null;
+  const activePool = allEvents.filter(ev => !isCanceledEvent(ev) && !isPastEvent(ev));
+  const pool = activePool.length ? activePool : allEvents;
+
+  const matcher = (ev) => {
+    const blob = `${ev.Title} ${ev.Category} ${ev.Insider_Tip} ${ev.Cultural_Tags || ""}`.toLowerCase();
+    if (vibe === "SNOW") return blob.includes("snow") || blob.includes("ice!");
+    if (vibe === "SANTA") return isSantaEvent(ev);
+    if (vibe === "CONCERT") return isConcertEvent(ev);
+    if (vibe === "FAITH") return isFaithEvent(ev);
+    if (vibe === "SMALLTOWN") {
+      return blob.includes("mount dora") || blob.includes("winter park") || blob.includes("winter garden") ||
+        blob.includes("celebration") || blob.includes("sanford") || blob.includes("deland") || blob.includes("tree") || blob.includes("stroll");
+    }
+    return true;
+  };
+
+  let candidates = pool.filter(matcher);
+  if (!candidates.length) candidates = pool;
+
+  let best = null;
+  for (const ev of candidates) {
+    const [eLat, eLng] = getEventCoords(ev);
+    const miles = haversineMiles(ref.lat, ref.lon, eLat, eLng);
+    if (!best || miles < best.miles) {
+      best = { ev, miles };
+    }
+  }
+  if (!best) return null;
+  return {
+    type: "event",
+    eventId: best.ev.ID,
+    label: `${best.ev.Title} (${best.ev.City})`,
+    miles: Math.round(best.miles)
+  };
+}
+
+function jumpFromMovieToOuting(type, target) {
+  if (type === "lights") {
+    jumpToLightCluster(target);
+  } else {
+    jumpToTwelveDayEvent(target);
+  }
+}
+
+function renderMovieServicesBar() {
+  const row = document.getElementById("movieSubsRow");
+  if (!row) return;
+  row.innerHTML = MOVIE_SERVICES_LIST.map(svc => {
+    const active = movieSelectedServices.includes(svc);
+    return `<button type="button" class="movie-sub-chip ${active ? "active" : ""}" aria-pressed="${active}" onclick="toggleMovieService('${jsArg(svc)}')">${active ? "✓ " : ""}${esc(svc)}</button>`;
+  }).join("");
+  const clearBtn = document.getElementById("clearMovieSubsBtn");
+  if (clearBtn) clearBtn.classList.toggle("hidden", movieSelectedServices.length === 0);
+}
+
+function toggleMovieService(svc) {
+  if (movieSelectedServices.includes(svc)) {
+    movieSelectedServices = movieSelectedServices.filter(s => s !== svc);
+  } else {
+    movieSelectedServices = [...movieSelectedServices, svc];
+  }
+  store.set(MOVIE_SERVICES_KEY, JSON.stringify(movieSelectedServices));
+  renderMovies();
+}
+
+function clearMovieServices() {
+  movieSelectedServices = [];
+  store.set(MOVIE_SERVICES_KEY, "[]");
+  renderMovies();
+}
+
+function setMovieShelf(shelf) {
+  activeMovieShelf = shelf;
+  document.querySelectorAll("#movieShelfSwitcher .season-tab").forEach(btn => {
+    const active = btn.dataset.mshelf === shelf;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  renderMovies();
+}
+
+function toggleMovieFlag(flag) {
+  if (!(flag in movieFlags)) return;
+  movieFlags[flag] = !movieFlags[flag];
+  document.querySelectorAll("[data-mflag]").forEach(btn => {
+    const f = btn.dataset.mflag;
+    const on = !!movieFlags[f];
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderMovies();
+}
+
+function onMovieFilterChange() {
+  renderMovies();
+}
+
+function debouncedRenderMovies() {
+  clearTimeout(movieSearchTimer);
+  movieSearchTimer = setTimeout(() => renderMovies(), 150);
+}
+
+function resetMovieFilters() {
+  activeMovieShelf = "ALL";
+  movieSelectedServices = [];
+  store.set(MOVIE_SERVICES_KEY, "[]");
+  Object.keys(movieFlags).forEach(k => { movieFlags[k] = false; });
+  const qEl = document.getElementById("movieSearchInput");
+  if (qEl) qEl.value = "";
+  const ageEl = document.getElementById("movieAgeFilter");
+  if (ageEl) ageEl.value = "ALL";
+  const trEl = document.getElementById("movieTropeFilter");
+  if (trEl) trEl.value = "ALL";
+  const sortEl = document.getElementById("movieSortSelect");
+  if (sortEl) sortEl.value = "rating";
+  document.querySelectorAll("#movieShelfSwitcher .season-tab").forEach(btn => {
+    const active = btn.dataset.mshelf === "ALL";
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll("[data-mflag]").forEach(btn => {
+    btn.classList.remove("active");
+    btn.setAttribute("aria-pressed", "false");
+  });
+  renderMovies();
+}
+
+function toggleMovieWatchlist(id, btnEl) {
+  const adding = !movieWatchlistIds.includes(id);
+  if (adding) {
+    movieWatchlistIds = [...movieWatchlistIds, id];
+    triggerHaptic(14);
+    showToast(t("movies.toastAddedWatchlist"));
+  } else {
+    movieWatchlistIds = movieWatchlistIds.filter(x => x !== id);
+    showToast(t("movies.toastRemovedWatchlist"));
+  }
+  store.set(MOVIE_WATCHLIST_KEY, JSON.stringify(movieWatchlistIds));
+  renderMovies();
+}
+
+function toggleMovieWatched(id, btnEl) {
+  const adding = !movieWatchedIds.includes(id);
+  if (adding) {
+    movieWatchedIds = [...movieWatchedIds, id];
+    triggerHaptic(18);
+    if (movieWatchedIds.length === 5 || movieWatchedIds.length === 10 || movieWatchedIds.length === allMovies.length) {
+      const r = btnEl ? btnEl.getBoundingClientRect() : null;
+      fireConfetti(r ? r.left + r.width / 2 : null, r ? r.top : null, 38);
+    }
+  } else {
+    movieWatchedIds = movieWatchedIds.filter(x => x !== id);
+  }
+  store.set(MOVIE_WATCHED_KEY, JSON.stringify(movieWatchedIds));
+  renderMovies();
+  const qm = document.getElementById("quickMoviesModal");
+  if (qm && qm.classList.contains("open")) renderQuickMoviesList();
+}
+
+function getFilteredMovies() {
+  const q = ((document.getElementById("movieSearchInput") || {}).value || "").trim().toLowerCase();
+  const ageVal = (document.getElementById("movieAgeFilter") || {}).value || "ALL";
+  const tropeVal = (document.getElementById("movieTropeFilter") || {}).value || "ALL";
+  const sortVal = (document.getElementById("movieSortSelect") || {}).value || "rating";
+
+  const list = allMovies.filter(m => {
+    const shelfLower = String(m.Shelf || "").toLowerCase();
+    if (activeMovieShelf === "WATCHLIST" && !movieWatchlistIds.includes(m.ID)) return false;
+    if (activeMovieShelf === "NEW_COZY" && !shelfLower.includes("new") && !shelfLower.includes("cozy")) return false;
+    if (activeMovieShelf === "CLASSICS" && !shelfLower.includes("classic")) return false;
+
+    const svcs = getMovieServicesArray(m);
+    if (movieSelectedServices.length > 0 && !svcs.some(s => movieSelectedServices.includes(s))) return false;
+    if (!matchesMovieAge(m, ageVal)) return false;
+    if (tropeVal !== "ALL") {
+      const tropes = getMovieTropesArray(m).map(x => x.toLowerCase());
+      if (!tropes.some(x => x.includes(tropeVal.toLowerCase()))) return false;
+    }
+    if (movieFlags.noDuds && Number(m.Rating) < 6.5) return false;
+    if (movieFlags.shortOnly && Number(m.Runtime_Mins) > 45) return false;
+    if (movieFlags.hideWatched && movieWatchedIds.includes(m.ID)) return false;
+    if (movieFlags.hallmarkOnly) {
+      const blob = `${m.Network} ${m.Streaming_Services}`.toLowerCase();
+      if (!blob.includes("hallmark") && !blob.includes("gaf") && !blob.includes("lifetime")) return false;
+    }
+    if (movieFlags.freeOnly) {
+      if (!String(m.Streaming_Services || "").toLowerCase().includes("free")) return false;
+    }
+    if (q) {
+      const hay = `${m.Title} ${m.Network} ${m.Streaming_Services} ${m.Tropes} ${m.Short_Blurb} ${m.Verdict_Badge}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortVal === "unwatched") {
+      const aw = movieWatchedIds.includes(a.ID) ? 1 : 0;
+      const bw = movieWatchedIds.includes(b.ID) ? 1 : 0;
+      if (aw !== bw) return aw - bw;
+      return Number(b.Rating) - Number(a.Rating);
+    }
+    if (sortVal === "short") return Number(a.Runtime_Mins) - Number(b.Runtime_Mins);
+    if (sortVal === "newest") return Number(b.Year) - Number(a.Year) || Number(b.Rating) - Number(a.Rating);
+    return Number(b.Rating) - Number(a.Rating) || Number(b.Year) - Number(a.Year);
+  });
+
+  return list;
+}
+
+function renderMoviesProgressBanner() {
+  const banner = document.getElementById("moviesProgressBanner");
+  if (!banner) return;
+  const total = allMovies.length;
+  const watchedCount = allMovies.filter(m => movieWatchedIds.includes(m.ID)).length;
+  const watchlistCount = allMovies.filter(m => movieWatchlistIds.includes(m.ID)).length;
+  const pct = total ? Math.round((watchedCount / total) * 100) : 0;
+
+  const wlPill = document.getElementById("movieWatchlistPill");
+  if (wlPill) wlPill.textContent = String(watchlistCount);
+
+  const ref = getMovieCoordsReference();
+  const areaBtnText = ref.isCustom
+    ? t("movies.areaNear", { area: ref.label })
+    : t("movies.areaPickPrompt");
+
+  banner.innerHTML = `
+    <div class="lights-summary-top">
+      <div class="lights-summary-stats">
+        <span>✅ <span class="stat-accent">${watchedCount}/${total}</span> ${esc(t("movies.watchedCountLabel"))}</span>
+        <span>📌 <span class="stat-accent">${watchlistCount}</span> ${esc(t("movies.watchlistCountLabel"))}</span>
+      </div>
+      <button type="button" class="movies-area-pill" onclick="openManualLocationFallback('${jsArg(t("movies.areaPickerIntro"))}')">
+        <span>📍</span> <span>${esc(areaBtnText)}</span>
+      </button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+  `;
+}
+
+function buildMovieCardHtml(m) {
+  const isWatched = movieWatchedIds.includes(m.ID);
+  const isSaved = movieWatchlistIds.includes(m.ID);
+  const svcs = getMovieServicesArray(m);
+  const tropes = getMovieTropesArray(m);
+  const rating = Number(m.Rating) || 6.5;
+  const ratingCls = rating >= 7.0 ? "movie-rating-high" : rating >= 6.5 ? "movie-rating-mid" : "movie-rating-fun";
+  const bgCls = getMovieBannerClass(m);
+  const imdbHref = safeUrl(m.IMDb_URL) || `https://www.imdb.com/find/?q=${encodeURIComponent(m.Title)}`;
+  const outing = getNextNightOutSuggestion(m);
+  const isCozyBingoEligible = /hallmark|gaf|lifetime|netflix/i.test(String(m.Network || "")) && String(m.Shelf || "").toLowerCase().includes("new");
+
+  const outingHtml = outing ? `
+    <div class="movie-outing-bridge">
+      <span>🎄 <strong>${esc(t("movies.nextNightOutLabel"))}</strong> ${esc(outing.label)} <span class="light-pair-dist">(~${outing.miles} mi)</span></span>
+      <button type="button" class="light-pair-btn" onclick="jumpFromMovieToOuting('${outing.type}', '${jsArg(outing.type === "lights" ? outing.cluster : outing.eventId)}')">${esc(t("movies.viewOutingBtn"))}</button>
+    </div>
+  ` : "";
+
+  return `
+    <article class="event-card movie-card ${isWatched ? "is-watched-movie" : ""}" data-movie-id="${esc(m.ID)}">
+      <div class="movie-banner ${bgCls}">
+        <div class="movie-banner-top">
+          <div class="movie-banner-badges">
+            <span class="movie-service-pill">📺 ${esc(svcs.join(" • "))}</span>
+            <span class="movie-rating-pill ${ratingCls}">★ ${rating.toFixed(1)} · ${esc(m.Verdict_Badge)}</span>
+          </div>
+          <span class="movie-runtime-pill">${esc(m.Runtime_Mins)}m</span>
+        </div>
+        <div class="movie-banner-bottom">
+          <div>
+            <div class="movie-year-line">${esc(m.Year)}${m.Premiere_Or_Airing ? ` • ${esc(m.Premiere_Or_Airing)}` : ""}</div>
+            <h3 class="movie-card-title">${esc(m.Title)}</h3>
+          </div>
+          <span class="movie-banner-icon" aria-hidden="true">${esc(m.Icon || "🎬")}</span>
+        </div>
+      </div>
+
+      <div class="movie-card-body">
+        <div class="movie-meta-pills">
+          <span class="parking-mini">${esc(m.Content_Rating)} • ${esc(m.Age_Band)}</span>
+          ${tropes.slice(0, 3).map(tr => `<span class="movie-trope-pill">${esc(tr)}</span>`).join("")}
+        </div>
+
+        <p class="movie-blurb">${esc(m.Short_Blurb)}</p>
+
+        ${m.Cozy_Twist ? `<div class="movie-cozy-box">☕ <strong>${esc(t("movies.cozyTwistLabel"))}</strong> ${esc(m.Cozy_Twist)}</div>` : ""}
+
+        ${outingHtml}
+
+        <div class="movie-card-actions">
+          <button type="button" class="btn-save ${isSaved ? "saved" : ""}" aria-pressed="${isSaved}" onclick="toggleMovieWatchlist('${jsArg(m.ID)}', this)">
+            ${isSaved ? esc(t("movies.inWatchlist")) : esc(t("movies.addWatchlist"))}
+          </button>
+          <button type="button" class="btn btn-link ${isWatched ? "btn-watched-on" : ""}" aria-pressed="${isWatched}" onclick="toggleMovieWatched('${jsArg(m.ID)}', this)">
+            ${isWatched ? esc(t("movies.watchedDone")) : esc(t("movies.markWatched"))}
+          </button>
+          ${isCozyBingoEligible ? `<button type="button" class="btn btn-link movie-imdb-btn" onclick="openBingoModal('hallmark', this)" title="${esc(t("bingo.modeHallmark"))}">🎲</button>` : ""}
+          <a class="btn btn-link movie-imdb-btn" href="${imdbHref}" target="_blank" rel="noopener noreferrer">IMDb ↗</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderMovies() {
+  const grid = document.getElementById("moviesGrid");
+  if (!grid) return;
+  renderMovieServicesBar();
+  renderMoviesProgressBanner();
+
+  const filtered = getFilteredMovies();
+  const countEl = document.getElementById("moviesResultCount");
+  if (countEl) {
+    countEl.textContent = t("movies.resultCount", { count: filtered.length, total: allMovies.length });
+  }
+
+  const hasActiveFilter = activeMovieShelf !== "ALL" ||
+    movieSelectedServices.length > 0 ||
+    Object.values(movieFlags).some(Boolean) ||
+    ((document.getElementById("movieSearchInput") || {}).value || "").trim() !== "" ||
+    ((document.getElementById("movieAgeFilter") || {}).value || "ALL") !== "ALL" ||
+    ((document.getElementById("movieTropeFilter") || {}).value || "ALL") !== "ALL";
+
+  const resetBtn = document.getElementById("resetMovieFiltersBtn");
+  if (resetBtn) resetBtn.classList.toggle("hidden", !hasActiveFilter);
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1 / -1;">
+        <div style="font-size:2rem; margin-bottom:6px;">🍿</div>
+        <div style="font-weight:800; margin-bottom:4px;">${esc(t("movies.emptyTitle"))}</div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">${esc(t("movies.emptySub"))}</p>
+        <button type="button" class="btn btn-gold" onclick="resetMovieFilters()">${esc(t("filters.resetAll"))}</button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(buildMovieCardHtml).join("");
+}
+
+function openQuickCheckMoviesModal(triggerEl = null) {
+  renderQuickMoviesList();
+  openModal("quickMoviesModal", triggerEl);
+}
+
+function renderQuickMoviesList() {
+  const wrap = document.getElementById("quickMoviesList");
+  const countEl = document.getElementById("quickMoviesCount");
+  if (!wrap) return;
+  const sorted = [...allMovies].sort((a, b) => {
+    const aClassic = String(a.Shelf || "").toLowerCase().includes("classic") ? 0 : 1;
+    const bClassic = String(b.Shelf || "").toLowerCase().includes("classic") ? 0 : 1;
+    if (aClassic !== bClassic) return aClassic - bClassic;
+    return Number(b.Rating) - Number(a.Rating);
+  });
+  wrap.innerHTML = sorted.map(m => {
+    const checked = movieWatchedIds.includes(m.ID);
+    return `
+      <button type="button" class="quick-movie-row ${checked ? "checked" : ""}" aria-pressed="${checked}" onclick="toggleMovieWatched('${jsArg(m.ID)}', this)">
+        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(m.Icon || "🎬")} ${esc(m.Title)}</span>
+        <span style="flex-shrink:0;">${checked ? "✅" : "○"}</span>
+      </button>
+    `;
+  }).join("");
+  if (countEl) {
+    const watched = allMovies.filter(m => movieWatchedIds.includes(m.ID)).length;
+    countEl.textContent = t("movies.quickProgress", { watched, total: allMovies.length });
+  }
+}
+
+async function copyMoviePoll() {
+  const wl = allMovies.filter(m => movieWatchlistIds.includes(m.ID));
+  const pool = (wl.length >= 2 ? wl : getFilteredMovies()).slice(0, 5);
+  if (!pool.length) {
+    showToast(t("movies.emptyTitle"));
+    return;
+  }
+  const nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"];
+  const lines = [
+    t("movies.pollHeader"),
+    t("movies.pollSub"),
+    "",
+    ...pool.map((m, i) => `${nums[i]} ${m.Title} (${getMovieServicesArray(m)[0] || m.Network}, ${m.Runtime_Mins}m, ★${Number(m.Rating).toFixed(1)})`),
+    "",
+    `✨ ${APP_URL}`
+  ];
+  await copyText(lines.join("\n"));
+  showToast(t("movies.toastPollCopied"));
+}
+
+function spinMoviePick() {
+  const pool = getFilteredMovies();
+  const unwatched = pool.filter(m => !movieWatchedIds.includes(m.ID));
+  const list = unwatched.length ? unwatched : (pool.length ? pool : allMovies);
+  if (!list.length) return;
+  const pick = list[Math.floor(Math.random() * list.length)];
+  const body = document.getElementById("movieSpinBody");
+  if (!body) return;
+  const isSaved = movieWatchlistIds.includes(pick.ID);
+  const imdbHref = safeUrl(pick.IMDb_URL) || `https://www.imdb.com/find/?q=${encodeURIComponent(pick.Title)}`;
+  body.innerHTML = `
+    <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:14px; display:grid; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <div style="font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700;">${esc(pick.Icon || "🎬")} ${esc(pick.Title)} (${esc(pick.Year)})</div>
+          <div style="font-size:0.78rem; color:var(--amber-text); font-weight:700; margin-top:2px;">📺 ${esc(pick.Streaming_Services)} · ★ ${Number(pick.Rating).toFixed(1)} · ${esc(pick.Runtime_Mins)}m</div>
+        </div>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); line-height:1.45;">${esc(pick.Short_Blurb)}</p>
+      ${pick.Cozy_Twist ? `<div class="movie-cozy-box">☕ <strong>${esc(t("movies.cozyTwistLabel"))}</strong> ${esc(pick.Cozy_Twist)}</div>` : ""}
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:14px;">
+      <button type="button" class="btn btn-link" onclick="spinMoviePick()">${esc(t("movies.spinAgain"))}</button>
+      <button type="button" class="btn-save ${isSaved ? "saved" : ""}" onclick="toggleMovieWatchlist('${jsArg(pick.ID)}', this); spinMoviePickUpdateBtn('${jsArg(pick.ID)}', this);">${isSaved ? esc(t("movies.inWatchlist")) : esc(t("movies.addWatchlist"))}</button>
+      <a class="btn btn-gold" href="${imdbHref}" target="_blank" rel="noopener noreferrer">IMDb ↗</a>
+    </div>
+  `;
+  triggerHaptic(16);
+  openModal("movieSpinModal");
+}
+
+function spinMoviePickUpdateBtn(id, btnEl) {
+  if (!btnEl) return;
+  const saved = movieWatchlistIds.includes(id);
+  btnEl.classList.toggle("saved", saved);
+  btnEl.textContent = saved ? t("movies.inWatchlist") : t("movies.addWatchlist");
+}
+
+// ===== Dual Holiday Bingo (Couch Trope Bingo + Backseat Light Drive Bingo) =====
+const BINGO_STORAGE_KEY = "cfl_holiday_bingo_v1";
+const BINGO_DECKS = {
+  hallmark: [
+    { id: "h1", icon: "🥐", key: "h1", fallback: "Struggling bakery or tree farm" },
+    { id: "h2", icon: "💼", key: "h2", fallback: "Big-city exec visits hometown" },
+    { id: "h3", icon: "❄️", key: "h3", fallback: "Sudden magical snowfall" },
+    { id: "h4", icon: "💋", key: "h4", fallback: "Almost-kiss gets interrupted" },
+    { id: "h5", icon: "☕", key: "h5", fallback: "Two hands on empty cocoa mug" },
+    { id: "h6", icon: "💍", key: "h6", fallback: "Fake dating / pretend fiancé" },
+    { id: "h7", icon: "🎄", key: "h7", fallback: "Tree lighting saves the town" },
+    { id: "h8", icon: "🧣", key: "h8", fallback: "Matching red plaid flannel" },
+    { id: "h9", icon: "🎅", key: "h9", fallback: "Mysterious wise Santa cameo" },
+    { id: "h10", icon: "🍪", key: "h10", fallback: "Gingerbread / baking contest" },
+    { id: "h11", icon: "🌨️", key: "h11", fallback: "Snowed in together" },
+    { id: "h12", icon: "👑", key: "h12", fallback: "Secret prince or royal family" },
+    { id: "h13", icon: "✈️", key: "h13", fallback: "Last-minute airport dash" },
+    { id: "h14", icon: "💔", key: "h14", fallback: "Workaholic city fiancé dumped" },
+    { id: "h15", icon: "🧓", key: "h15", fallback: "Wise grandparent life advice" },
+    { id: "h16", icon: "🎁", key: "h16", fallback: "Big speech at town festival" },
+    { id: "h17", icon: "🐕", key: "h17", fallback: "Adorable golden retriever" },
+    { id: "h18", icon: "🚗", key: "h18", fallback: "Car breaks down in the snow" },
+    { id: "h19", icon: "🎶", key: "h19", fallback: "Spontaneous tree-trimming montage" },
+    { id: "h20", icon: "👧", key: "h20", fallback: "Precocious kid plays matchmaker" }
+  ],
+  lights: [
+    { id: "l1", icon: "🌴", key: "l1", fallback: "Palm tree wrapped in lights" },
+    { id: "l2", icon: "💚", key: "l2", fallback: "Inflatable Grinch on lawn" },
+    { id: "l3", icon: "📻", key: "l3", fallback: "FM-radio synced light house" },
+    { id: "l4", icon: "🦌", key: "l4", fallback: "Rooftop reindeer or sleigh" },
+    { id: "l5", icon: "⭐", key: "l5", fallback: "Glowing Nativity scene" },
+    { id: "l6", icon: "❄️", key: "l6", fallback: "All blue & white Frozen yard" },
+    { id: "l7", icon: "⛄", key: "l7", fallback: "Giant inflatable snowman" },
+    { id: "l8", icon: "🍭", key: "l8", fallback: "Candy cane lined driveway" },
+    { id: "l9", icon: "🦩", key: "l9", fallback: "Florida flamingo in Santa hat" },
+    { id: "l10", icon: "🎄", key: "l10", fallback: "Mega pixel singing tree" },
+    { id: "l11", icon: "🫧", key: "l11", fallback: "Snow machine or bubble snow" },
+    { id: "l12", icon: "🎅", key: "l12", fallback: "Santa stuck in a chimney" },
+    { id: "l13", icon: "🏰", key: "l13", fallback: "Disney or Mickey light display" },
+    { id: "l14", icon: "🌈", key: "l14", fallback: "Glowing light-tunnel archway" },
+    { id: "l15", icon: "🪟", key: "l15", fallback: "Animated window projection" },
+    { id: "l16", icon: "⚔️", key: "l16", fallback: "Star Wars or pop-culture yard" },
+    { id: "l17", icon: "🏘️", key: "l17", fallback: "Two neighbors synced together" },
+    { id: "l18", icon: "🎁", key: "l18", fallback: "Charity donation box at curb" },
+    { id: "l19", icon: "🚂", key: "l19", fallback: "Light-up holiday yard train" },
+    { id: "l20", icon: "🐶", key: "l20", fallback: "Holiday dog or Snoopy lawn" }
+  ]
+};
+
+const BINGO_WIN_LINES = [
+  [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+  [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+  [0, 5, 10, 15], [3, 6, 9, 12]
+];
+
+let activeBingoMode = "hallmark";
+let bingoState = safeJsonObj(store.get(BINGO_STORAGE_KEY, "{}"), {});
+
+function createShuffledBingoBoard(mode) {
+  const deck = [...(BINGO_DECKS[mode] || BINGO_DECKS.hallmark)];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return {
+    tiles: deck.slice(0, 16).map(x => x.id),
+    marked: [],
+    bingoCount: 0
+  };
+}
+
+function getBingoBoardState(mode) {
+  if (!bingoState[mode] || !Array.isArray(bingoState[mode].tiles) || bingoState[mode].tiles.length !== 16) {
+    bingoState[mode] = createShuffledBingoBoard(mode);
+    store.set(BINGO_STORAGE_KEY, JSON.stringify(bingoState));
+  }
+  return bingoState[mode];
+}
+
+function getWinningBingoIndices(markedIndices) {
+  const set = new Set(markedIndices);
+  const winningTiles = new Set();
+  let lines = 0;
+  for (const line of BINGO_WIN_LINES) {
+    if (line.every(idx => set.has(idx))) {
+      lines++;
+      line.forEach(idx => winningTiles.add(idx));
+    }
+  }
+  return { lines, winningTiles };
+}
+
+function getBingoTileLabel(mode, tileObj) {
+  const k = `bingo.tiles.${tileObj.key}`;
+  const translated = t(k);
+  return (translated && translated !== k) ? translated : tileObj.fallback;
+}
+
+function openBingoModal(mode = "hallmark", triggerEl = null) {
+  activeBingoMode = mode === "lights" ? "lights" : "hallmark";
+  renderBingoModal();
+  openModal("bingoModal", triggerEl);
+}
+
+function setBingoMode(mode) {
+  activeBingoMode = mode === "lights" ? "lights" : "hallmark";
+  renderBingoModal();
+}
+
+function renderBingoModal() {
+  const board = getBingoBoardState(activeBingoMode);
+  const deckMap = new Map((BINGO_DECKS[activeBingoMode] || []).map(x => [x.id, x]));
+  const { lines, winningTiles } = getWinningBingoIndices(board.marked);
+
+  ["hallmark", "lights"].forEach(m => {
+    const tab = document.getElementById(`bingoTab-${m}`);
+    if (tab) {
+      const active = m === activeBingoMode;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    }
+  });
+
+  const subEl = document.getElementById("bingoModalSub");
+  if (subEl) {
+    subEl.textContent = activeBingoMode === "lights"
+      ? t("bingo.subLights")
+      : t("bingo.subHallmark");
+  }
+
+  const bannerEl = document.getElementById("bingoBanner");
+  if (bannerEl) {
+    if (lines > 0) {
+      bannerEl.classList.remove("hidden");
+      bannerEl.textContent = lines === 1
+        ? t("bingo.winOne")
+        : t("bingo.winMany", { count: lines });
+    } else {
+      bannerEl.classList.add("hidden");
+    }
+  }
+
+  const gridEl = document.getElementById("bingoGrid");
+  if (gridEl) {
+    gridEl.innerHTML = board.tiles.map((tileId, idx) => {
+      const tile = deckMap.get(tileId) || { id: tileId, icon: "✨", key: tileId, fallback: tileId };
+      const isMarked = board.marked.includes(idx);
+      const isWin = winningTiles.has(idx);
+      return `
+        <button type="button" class="bingo-tile ${isMarked ? "marked" : ""} ${isWin ? "bingo-line" : ""}" aria-pressed="${isMarked}" onclick="toggleBingoTile(${idx}, this)">
+          ${isMarked ? `<span class="bingo-tile-check" aria-hidden="true">✓</span>` : ""}
+          <span class="bingo-tile-icon" aria-hidden="true">${esc(tile.icon)}</span>
+          <span>${esc(getBingoTileLabel(activeBingoMode, tile))}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  const progEl = document.getElementById("bingoProgressText");
+  if (progEl) {
+    progEl.textContent = t("bingo.progress", { count: board.marked.length, total: 16 });
+  }
+}
+
+function toggleBingoTile(idx, btnEl) {
+  const board = getBingoBoardState(activeBingoMode);
+  const prevLines = getWinningBingoIndices(board.marked).lines;
+  if (board.marked.includes(idx)) {
+    board.marked = board.marked.filter(i => i !== idx);
+  } else {
+    board.marked = [...board.marked, idx];
+    triggerHaptic(16);
+  }
+  const nextLines = getWinningBingoIndices(board.marked).lines;
+  board.bingoCount = nextLines;
+  bingoState[activeBingoMode] = board;
+  store.set(BINGO_STORAGE_KEY, JSON.stringify(bingoState));
+  renderBingoModal();
+  if (nextLines > prevLines) {
+    const r = btnEl ? btnEl.getBoundingClientRect() : null;
+    fireConfetti(r ? r.left + r.width / 2 : null, r ? r.top : null, 48);
+    showToast(t("bingo.toastBingo"));
+  }
+}
+
+function shuffleBingoBoard() {
+  bingoState[activeBingoMode] = createShuffledBingoBoard(activeBingoMode);
+  store.set(BINGO_STORAGE_KEY, JSON.stringify(bingoState));
+  renderBingoModal();
+  showToast(t("bingo.toastShuffled"));
+}
+
+function resetBingoBoard() {
+  const board = getBingoBoardState(activeBingoMode);
+  board.marked = [];
+  board.bingoCount = 0;
+  bingoState[activeBingoMode] = board;
+  store.set(BINGO_STORAGE_KEY, JSON.stringify(bingoState));
+  renderBingoModal();
+}
+
+async function shareBingoScore() {
+  const board = getBingoBoardState(activeBingoMode);
+  const { lines, winningTiles } = getWinningBingoIndices(board.marked);
+  const title = activeBingoMode === "lights" ? t("bingo.modeLights") : t("bingo.modeHallmark");
+  const rows = [];
+  for (let r = 0; r < 4; r++) {
+    let line = "";
+    for (let c = 0; c < 4; c++) {
+      const idx = r * 4 + c;
+      if (winningTiles.has(idx)) line += "🟨";
+      else if (board.marked.includes(idx)) line += "🟩";
+      else line += "⬜";
+    }
+    rows.push(line);
+  }
+  const txt = [
+    `${title} — ${board.marked.length}/16${lines ? ` (🎉 ${lines} BINGO!)` : ""}`,
+    ...rows,
+    `🎄 ${APP_URL}`
+  ].join("\n");
+  await copyText(txt);
+  showToast(t("bingo.toastShared"));
+}
+
 function guideJump(target) {
   closeModal("guideModal");
   if (target === "filters") {
@@ -5646,6 +6491,10 @@ function guideJump(target) {
     surpriseMe();
   } else if (target === "lights") {
     switchView("lights", document.getElementById("dock-lights"));
+  } else if (target === "movies") {
+    switchView("movies", document.getElementById("dock-movies"));
+  } else if (target === "bingo") {
+    openBingoModal("hallmark");
   } else if (target === "plan") {
     switchView("plan", document.getElementById("dock-plan"));
   } else if (target === "install") {
@@ -5701,7 +6550,7 @@ function refreshLocalizedUI() {
   renderReyesTraditionBanner();
   renderTwelveDaysStrip();
   syncFilterControlsUI();
-  if (allEvents.length || allLights.length) {
+  if (allEvents.length || allLights.length || allMovies.length) {
     renderAll();
     if (lightsViewMode === "map") renderLightsMap();
   }
@@ -5713,6 +6562,10 @@ function refreshLocalizedUI() {
   if (reyesKitModal && reyesKitModal.classList.contains("open")) renderReyesKitModal();
   const twelveDaysModal = document.getElementById("twelveDaysModal");
   if (twelveDaysModal && twelveDaysModal.classList.contains("open")) renderTwelveDaysModal();
+  const bingoModal = document.getElementById("bingoModal");
+  if (bingoModal && bingoModal.classList.contains("open")) renderBingoModal();
+  const quickMoviesModal = document.getElementById("quickMoviesModal");
+  if (quickMoviesModal && quickMoviesModal.classList.contains("open")) renderQuickMoviesList();
 }
 
 if (typeof I18N !== "undefined") {
