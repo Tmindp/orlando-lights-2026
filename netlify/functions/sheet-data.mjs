@@ -7,6 +7,7 @@ const SHEET_ID = "1u5zx8INs-RQrcDUfbo1KlYPn6ff3-nJSZ9472fgVfH4";
 const EVENTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
 const LIGHTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
 const MOVIES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
+const COFFEE_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Coffee_Shops`;
 
 async function fetchValidCsv(url) {
   const controller = new AbortController();
@@ -14,7 +15,7 @@ async function fetchValidCsv(url) {
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { "User-Agent": "OrlandoLightsHub/10.5" }
+      headers: { "User-Agent": "OrlandoLightsHub/10.9" }
     });
     if (!res.ok) return null;
     const text = await res.text();
@@ -36,14 +37,22 @@ function isRealMoviesCsv(text) {
   return head.includes("streaming_services") || head.includes("runtime_mins") || head.includes("cozy_twist");
 }
 
+function isRealCoffeeCsv(text) {
+  if (!text) return false;
+  const head = text.slice(0, 600).toLowerCase();
+  return head.includes("hours_spec") || head.includes("google_rating") || head.includes("shop_id");
+}
+
 export default async () => {
-  const [eventsCsv, lightsCsv, rawMoviesCsv] = await Promise.all([
+  const [eventsCsv, lightsCsv, rawMoviesCsv, rawCoffeeCsv] = await Promise.all([
     fetchValidCsv(EVENTS_URL),
     fetchValidCsv(LIGHTS_URL),
-    fetchValidCsv(MOVIES_URL)
+    fetchValidCsv(MOVIES_URL),
+    fetchValidCsv(COFFEE_URL)
   ]);
 
   const moviesCsv = isRealMoviesCsv(rawMoviesCsv) ? rawMoviesCsv : "";
+  const coffeeCsv = isRealCoffeeCsv(rawCoffeeCsv) ? rawCoffeeCsv : "";
 
   if (!eventsCsv && !lightsCsv) {
     return new Response(JSON.stringify({ ok: false, error: "Upstream unavailable" }), {
@@ -61,7 +70,8 @@ export default async () => {
       fetchedAt: Date.now(),
       eventsCsv: eventsCsv || "",
       lightsCsv: lightsCsv || "",
-      moviesCsv
+      moviesCsv,
+      coffeeCsv
     }),
     {
       status: 200,

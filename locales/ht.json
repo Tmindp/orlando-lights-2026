@@ -609,7 +609,10 @@
       "card7Title": "🍿 Sware Lakay & Bingo Nwèl",
       "card7Desc": "Ou rete lakay oswa lapli ap tonbe? Filtre fim Hallmark, Netflix, GAF ak klasik selon sèvis ou genyen, oswa jwe Bingo.",
       "card7Btn1": "Ouvri Lakay →",
-      "card7Btn2": "Jwe Bingo"
+      "card7Btn2": "Jwe Bingo",
+      "card8Title": "☕ Kafe Lokal ak Kote Konfòtab",
+      "card8Desc": "Dekouvri 37 kafe endepandan nan Santral Florid (pa gen chèn!) ak lè fèmti an dirèk, jwèt tab, ak sijesyon toupre chak evènman ak wout limyè.",
+      "card8Btn": "Gade Kafe Lokal yo →"
     },
     "community": {
       "title": "📬 Sijere yon kay oswa siyale chanjman",
@@ -633,7 +636,9 @@
       "sending": "Ap voye...",
       "statusThanks": "✅ <strong>Mèsi anpil!</strong> Nou resevwa mesaj ou a epi n ap verifye l anvan nou mete l sou kat la.",
       "statusNetFail": "Nou pa ka voye l otomatikman kounye a. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Kopye mesaj ou a</button> pou ou pa pèdi l.",
-      "statusLocal": "Mòd tès lokal: Fòm nan aktive otomatikman lè sit la sou entènèt. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Kopye tèks la</button>"
+      "statusLocal": "Mòd tès lokal: Fòm nan aktive otomatikman lè sit la sou entènèt. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Kopye tèks la</button>",
+      "typeCoffee": "Sijere yon Kafe Lokal",
+      "titlePhCoffee": "egz., Canon Coffee (Apopka)"
     }
   },
   "toasts": {
@@ -950,5 +955,52 @@
     "unlockBtn": "✨ Louvri Mòd Konplè →",
     "switchedToFull": "✨ Mòd Konplè louvri — kat, 12 Jou, Bingo, Wrapped ak tout filtè yo pare!",
     "switchedToSimple": "🌿 Mòd Senp aktive — tèks pi gwo ak esansyèl sèlman."
+  },
+  "coffee": {
+    "btnCozyCafe": "☕ Kafe Konfòtab",
+    "toolbarBtn": "Kafe Lokal",
+    "lightsBtn": "☕ Kafe Aswè",
+    "nightInBtn": "☕ Kafe Konfòtab",
+    "modalTitle": "☕ Kafe Lokal ak Kote Konfòtab",
+    "modalSub": "37 pi bon kafe endepandan nan Santral Florid (pa gen chèn) ak lè fèmti an dirèk.",
+    "showAllAreas": "Tout Zòn",
+    "searchAria": "Chèche kafe, vil, oswa bwason",
+    "searchPlaceholder": "Chèche Canon, Apopka, jwèt, aswè...",
+    "filtersAria": "Filtre kafe yo",
+    "chipOpenNow": "🟢 Louvri Kounye a",
+    "chipOpenLate": "🌙 Louvri Apre 7 PM",
+    "chipCozyGames": "🎲 Konfòtab ak Jwèt",
+    "chipWorkStudy": "💻 Travay / Etidye",
+    "chipHoliday": "🎄 Bwason Fèt",
+    "chipNearMe": "📍 Toupre Mwen",
+    "locating": "📍 Ap lokalize...",
+    "footNote": "Pa gen chèn (pa gen Starbucks, Foxtail, ni Dunkin') • Lè verifye Des 2026",
+    "suggestBtn": "📬 Sijere yon Kafe",
+    "pairEventLabel": "Kafe Lokal ki Pi Pre:",
+    "pairLightsLabel": "Kafe / Chokola Anvan Limyè:",
+    "allCoffeeBtn": "Tout Kafe →",
+    "moreCoffeeBtn": "Plis Kafe →",
+    "openUntil": "🟢 Louvri jiska {time}",
+    "closesIn": "⏳ Fèmen nan {mins}m ({time})",
+    "closedOpens": "🔴 Fèmen • Louvri {when}",
+    "closedNow": "🔴 Fèmen kounye a",
+    "clockSummary": "🕒 Orlando: {time} • {open}/{total} louvri",
+    "nearAreaLabel": "📍 Toupre {area}",
+    "sortedNearYou": "📍 Klase pi pre w",
+    "vibeCozyGames": "🎲 Konfòtab ak Jwèt",
+    "vibeWorkStudy": "💻 Travay / Etidye",
+    "vibeOpenLate": "🌙 Louvri Ta",
+    "vibeHoliday": "🎄 Bwason Fèt",
+    "vibeQuickStop": "🚗 Kanpe Rapid",
+    "emptyTitle": "Pa gen kafe lokal ki koresponn ak filtè sa yo",
+    "emptySub": "Eseye etenn Louvri Kounye a oswa efase rechèch ou pou wè tout 37 kafe yo.",
+    "resetBtn": "Montre Tout 37 Kafe yo",
+    "localFav": "★ Bijou Lokal",
+    "googleRatingTitle": "Nòt Google Maps verifye",
+    "tryLabel": "Eseye:",
+    "reviewsBtn": "⭐ Avi ↗",
+    "siteBtn": "🌐 Sitwèb ↗",
+    "geoUnsupported": "Lokalizasyon pa disponib sou aparèy sa a — chèche vil ou a.",
+    "geoDenied": "Lokalizasyon refize — tape vil ou a nan rechèch la!"
   }
 }

@@ -609,7 +609,10 @@
       "card7Title": "🍿 Cozy Night In & Holiday Bingo",
       "card7Desc": "Staying home or rained out? Filter Hallmark, Netflix, GAF & family classics by your services, play Couch Trope Bingo, or bring Backseat Light Bingo on your drive.",
       "card7Btn1": "Open Night In →",
-      "card7Btn2": "Play Bingo"
+      "card7Btn2": "Play Bingo",
+      "card8Title": "☕ Indie Coffee & Cozy Hangouts",
+      "card8Desc": "Discover 37 top-rated local Central Florida coffee shops (zero chains!) with live Open Now & closing-time badges, board-game vibes, and auto-pairing near events & light drives.",
+      "card8Btn": "Browse Indie Coffee →"
     },
     "community": {
       "title": "📬 Suggest a Display or Report Update",
@@ -633,7 +636,9 @@
       "sending": "Sending...",
       "statusThanks": "✅ <strong>Thanks!</strong> Your tip is in our curator queue and will be verified before publishing to the live map.",
       "statusNetFail": "Couldn't send automatically right now. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copy your note</button> so nothing is lost.",
-      "statusLocal": "Preview mode (local server): Netlify Forms activates automatically when deployed. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copy submission text</button>"
+      "statusLocal": "Preview mode (local server): Netlify Forms activates automatically when deployed. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copy submission text</button>",
+      "typeCoffee": "Suggest a Local Coffee Shop",
+      "titlePhCoffee": "e.g., Canon Coffee (Apopka)"
     }
   },
   "toasts": {
@@ -950,5 +955,52 @@
     "unlockBtn": "✨ Unlock Full Mode →",
     "switchedToFull": "✨ Full Mode unlocked — maps, 12 Days, Bingo, Wrapped & all filters are ready!",
     "switchedToSimple": "🌿 Simple Mode on — larger text & essentials only."
+  },
+  "coffee": {
+    "btnCozyCafe": "☕ Cozy Coffee Shops",
+    "toolbarBtn": "Indie Coffee",
+    "lightsBtn": "☕ Evening Coffee",
+    "nightInBtn": "☕ Cozy Cafés",
+    "modalTitle": "☕ Indie Coffee & Cozy Hangouts",
+    "modalSub": "37 top-rated independent Central Florida cafés (zero chains) with live closing times.",
+    "showAllAreas": "All Areas",
+    "searchAria": "Search coffee shops, cities, or drinks",
+    "searchPlaceholder": "Search Canon, Apopka, games, coquito, late...",
+    "filtersAria": "Filter coffee shops",
+    "chipOpenNow": "🟢 Open Now",
+    "chipOpenLate": "🌙 Open Past 7 PM",
+    "chipCozyGames": "🎲 Cozy & Games",
+    "chipWorkStudy": "💻 Work / Study",
+    "chipHoliday": "🎄 Holiday Drinks",
+    "chipNearMe": "📍 Near Me",
+    "locating": "📍 Locating...",
+    "footNote": "No chains (no Starbucks, Foxtail, or Dunkin') • Hours verified Dec 2026",
+    "suggestBtn": "📬 Suggest a Coffee Shop",
+    "pairEventLabel": "Nearest Indie Coffee:",
+    "pairLightsLabel": "Cocoa / Coffee Before Lights:",
+    "allCoffeeBtn": "All Coffee →",
+    "moreCoffeeBtn": "More Coffee →",
+    "openUntil": "🟢 Open until {time}",
+    "closesIn": "⏳ Closes in {mins}m ({time})",
+    "closedOpens": "🔴 Closed • Opens {when}",
+    "closedNow": "🔴 Closed now",
+    "clockSummary": "🕒 Orlando: {time} • {open}/{total} open now",
+    "nearAreaLabel": "📍 Near {area}",
+    "sortedNearYou": "📍 Sorted closest to you",
+    "vibeCozyGames": "🎲 Cozy & Games",
+    "vibeWorkStudy": "💻 Work / Study",
+    "vibeOpenLate": "🌙 Open Late",
+    "vibeHoliday": "🎄 Holiday Drinks",
+    "vibeQuickStop": "🚗 Quick Stop",
+    "emptyTitle": "No local coffee shops match those filters right now",
+    "emptySub": "Try turning off Open Now or clearing your search to browse all 37 independent cafés.",
+    "resetBtn": "Show All 37 Cafés",
+    "localFav": "★ Local Gem",
+    "googleRatingTitle": "Verified Google Maps rating",
+    "tryLabel": "Try:",
+    "reviewsBtn": "⭐ Reviews ↗",
+    "siteBtn": "🌐 Website ↗",
+    "geoUnsupported": "Location is not available on this device — try searching your city.",
+    "geoDenied": "Location access declined — type your city in search instead!"
   }
 }

@@ -5,6 +5,7 @@ const STATIC_DATA_URL = "/data/holiday-data.json";
 const EVENTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
 const LIGHTS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
 const MOVIES_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
+const COFFEE_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Coffee_Shops`;
 
 const store = {
   get(key, fallback = null) {
@@ -220,6 +221,7 @@ function fireConfetti(originX = null, originY = null, count = 36) {
 let allEvents = [];
 let allLights = [];
 let allMovies = [];
+let allCoffeeShops = [];
 let activeVibe = "ALL";
 let activeSeason = "ALL";
 let activeSeasonSub = "ALL";
@@ -1194,13 +1196,18 @@ function refreshAll() {
   loadEveningWeather(userLocation ? userLocation.lat : 28.5383, userLocation ? userLocation.lon : -81.3792);
 }
 
-function applyLoadedDataset(eventsArr, lightsArr, source, ts, moviesArr = null) {
+function applyLoadedDataset(eventsArr, lightsArr, source, ts, moviesArr = null, coffeeArr = null) {
   if (eventsArr && eventsArr.length) allEvents = eventsArr;
   if (lightsArr && lightsArr.length) allLights = lightsArr;
   if (moviesArr && moviesArr.length) {
     allMovies = moviesArr;
   } else if (!allMovies.length && typeof BAKED_MOVIES !== "undefined" && Array.isArray(BAKED_MOVIES)) {
     allMovies = BAKED_MOVIES.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean);
+  }
+  if (coffeeArr && coffeeArr.length) {
+    allCoffeeShops = coffeeArr;
+  } else if (!allCoffeeShops.length && typeof BAKED_COFFEE_SHOPS !== "undefined" && Array.isArray(BAKED_COFFEE_SHOPS)) {
+    allCoffeeShops = BAKED_COFFEE_SHOPS.map((c, i) => normalizeCoffeeRow(c, i + 1)).filter(Boolean);
   }
   dataSource = source;
   dataTimestamp = ts;
@@ -1234,6 +1241,9 @@ async function fetchSheetData(manual = false) {
   const bakedMoviesSafe = (typeof BAKED_MOVIES !== "undefined" && Array.isArray(BAKED_MOVIES))
     ? BAKED_MOVIES.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean)
     : [];
+  const bakedCoffeeSafe = (typeof BAKED_COFFEE_SHOPS !== "undefined" && Array.isArray(BAKED_COFFEE_SHOPS))
+    ? BAKED_COFFEE_SHOPS.map((c, i) => normalizeCoffeeRow(c, i + 1)).filter(Boolean)
+    : [];
 
   // Step 1: Instant zero-latency boot from freshest local dataset (localStorage cache or baked snapshot)
   if (!allEvents.length) {
@@ -1244,7 +1254,8 @@ async function fetchSheetData(manual = false) {
         (cached.lights && cached.lights.length >= BAKED_LIGHTS.length) ? cached.lights : BAKED_LIGHTS,
         "cache",
         cached.t || BAKED_TIMESTAMP,
-        (cached.movies && cached.movies.length >= bakedMoviesSafe.length) ? cached.movies : bakedMoviesSafe
+        (cached.movies && cached.movies.length >= bakedMoviesSafe.length) ? cached.movies : bakedMoviesSafe,
+        (cached.coffeeShops && cached.coffeeShops.length >= bakedCoffeeSafe.length) ? cached.coffeeShops : bakedCoffeeSafe
       );
     } else {
       applyLoadedDataset(
@@ -1252,7 +1263,8 @@ async function fetchSheetData(manual = false) {
         BAKED_LIGHTS,
         "baked",
         BAKED_TIMESTAMP,
-        bakedMoviesSafe
+        bakedMoviesSafe,
+        bakedCoffeeSafe
       );
     }
   }
@@ -1272,6 +1284,7 @@ async function fetchSheetData(manual = false) {
   let liveEvents = null;
   let liveLights = null;
   let liveMovies = null;
+  let liveCoffee = null;
   let liveTimestamp = 0;
 
   // Step 2: Try same-origin Netlify Function proxy (/api/sheet-data) first — never blocked by ad blockers or Google 429s
@@ -1295,7 +1308,11 @@ async function fetchSheetData(manual = false) {
         const parsed = parseMoviesCsv(proxy.moviesCsv);
         if (parsed.length >= 5) liveMovies = parsed;
       }
-      if (liveEvents || liveLights || liveMovies) liveTimestamp = proxyTs || Date.now();
+      if (isValidCsvText(proxy.coffeeCsv)) {
+        const parsed = parseCoffeeCsv(proxy.coffeeCsv);
+        if (parsed.length >= 5) liveCoffee = parsed;
+      }
+      if (liveEvents || liveLights || liveMovies || liveCoffee) liveTimestamp = proxyTs || Date.now();
     }
   } catch (e) {
     // Proxy unavailable (e.g. static drag-and-drop deploy without Functions) or serving a stale CDN cache.
@@ -1310,15 +1327,19 @@ async function fetchSheetData(manual = false) {
           liveMovies = Array.isArray(snap.movies) && snap.movies.length >= 5
             ? snap.movies.map((m, i) => normalizeMovieRow(m, i + 1)).filter(Boolean)
             : null;
+          liveCoffee = Array.isArray(snap.coffeeShops) && snap.coffeeShops.length >= 5
+            ? snap.coffeeShops.map((c, i) => normalizeCoffeeRow(c, i + 1)).filter(Boolean)
+            : null;
           liveTimestamp = snapTs;
         }
       } catch (e2) {}
     } else {
       // Explicit user tap on "↻ Refresh": try direct Google Sheet CSV as a final fallback
-      const [evResult, lgResult, mvResult] = await Promise.allSettled([
+      const [evResult, lgResult, mvResult, cfResult] = await Promise.allSettled([
         fetchCsv(EVENTS_CSV_URL, signal),
         fetchCsv(LIGHTS_CSV_URL, signal),
-        fetchCsv(MOVIES_CSV_URL, signal)
+        fetchCsv(MOVIES_CSV_URL, signal),
+        fetchCsv(COFFEE_CSV_URL, signal)
       ]);
       try {
         if (evResult.status === "fulfilled") {
@@ -1333,25 +1354,31 @@ async function fetchSheetData(manual = false) {
           const parsed = parseMoviesCsv(mvResult.value);
           if (parsed.length >= 5) liveMovies = parsed;
         }
-        if (liveEvents || liveLights || liveMovies) liveTimestamp = Date.now();
+        if (cfResult.status === "fulfilled") {
+          const parsed = parseCoffeeCsv(cfResult.value);
+          if (parsed.length >= 5) liveCoffee = parsed;
+        }
+        if (liveEvents || liveLights || liveMovies || liveCoffee) liveTimestamp = Date.now();
       } catch (e3) {}
     }
   } finally {
     if (timeoutId) clearTimeout(timeoutId);
   }
 
-  if ((liveEvents && liveEvents.length) || (liveLights && liveLights.length) || (liveMovies && liveMovies.length)) {
+  if ((liveEvents && liveEvents.length) || (liveLights && liveLights.length) || (liveMovies && liveMovies.length) || (liveCoffee && liveCoffee.length)) {
     const effectiveTs = liveTimestamp || Date.now();
     const nextEvents = (liveEvents && liveEvents.length) ? liveEvents : allEvents;
     const nextLights = (liveLights && liveLights.length) ? liveLights : allLights;
     const nextMovies = (liveMovies && liveMovies.length) ? liveMovies : allMovies;
+    const nextCoffee = (liveCoffee && liveCoffee.length) ? liveCoffee : allCoffeeShops;
     store.set(DATA_CACHE_KEY, JSON.stringify({
       t: effectiveTs,
       events: nextEvents,
       lights: nextLights,
-      movies: nextMovies
+      movies: nextMovies,
+      coffeeShops: nextCoffee
     }));
-    applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs, nextMovies);
+    applyLoadedDataset(nextEvents, nextLights, "live", effectiveTs, nextMovies, nextCoffee);
     if (manual) showToast(t("toasts.updatedLive", { events: nextEvents.length, lights: nextLights.length }));
   } else {
     updateSyncStatus();
@@ -3392,6 +3419,26 @@ function buildEventCardHtml(ev) {
     </div>
   ` : "";
 
+  const [evLat, evLng] = getEventCoords(ev);
+  const nearCoffee = findNearestCoffeeForCoords(evLat, evLng, 15, { preferOpen: true });
+  const nearCoffeeHtml = nearCoffee ? (() => {
+    const cs = nearCoffee.shop;
+    const st = nearCoffee.status;
+    const cDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((cs.Name ? cs.Name + ", " : "") + (cs.Address || cs.City))}&travelmode=driving`;
+    return `
+      <div class="coffee-pair-box">
+        <div class="coffee-pair-info">
+          <span>☕ <strong>${esc(t("coffee.pairEventLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${nearCoffee.miles.toFixed(1)} mi)</span></span>
+          <span class="coffee-status-pill ${st.statusCls}">${esc(st.statusText)}</span>
+        </div>
+        <div class="coffee-pair-actions">
+          <a class="coffee-pair-link" href="${esc(cDir)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
+          <button type="button" class="coffee-pair-all-btn" onclick="openCoffeeModal({ nearLat: ${evLat}, nearLng: ${evLng}, nearLabel: '${jsArg(ev.City || ev.Title)}', triggerEl: this })">${esc(t("coffee.allCoffeeBtn"))}</button>
+        </div>
+      </div>
+    `;
+  })() : "";
+
   return `
     <article class="event-card ${cardStateCls}" data-event-id="${esc(ev.ID)}">
       <${validPhoto ? 'button type="button" class="card-media-btn"' : 'div'} ${lightboxAttr}>
@@ -3435,6 +3482,7 @@ function buildEventCardHtml(ev) {
             <div class="treat-line"><strong>${esc(t("card.treatLabel"))}</strong> ${esc(treatSpot)}</div>
             ${giveBackNote ? `<div class="giveback-line"><strong>${esc(t("card.giveBackLabel"))}</strong> ${esc(giveBackNote)}</div>` : ''}
             ${nearLightHtml}
+            ${nearCoffeeHtml}
             <div class="ride-links">
               <a class="ride-chip" href="${mapsDirUrl}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
               <a class="ride-chip" href="${uberUrl}" target="_blank" rel="noopener">🚗 Uber ↗</a>
@@ -4212,6 +4260,29 @@ function renderLights() {
       ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="${esc(t("lights.nextStopTitle", { name: nextStop.Display_Name }))}">${esc(t("lights.nextStop", { n: nextStopIdx + 1 }))}</a>`
       : "";
 
+    const leadStop = stops[0];
+    const [leadLat, leadLng] = leadStop ? getLightCoords(leadStop) : [null, null];
+    const routeCoffee = (leadLat !== null && leadLng !== null)
+      ? findNearestCoffeeForCoords(leadLat, leadLng, 18, { preferEvening: true })
+      : null;
+    const routeCoffeeHtml = routeCoffee ? (() => {
+      const cs = routeCoffee.shop;
+      const st = routeCoffee.status;
+      const cDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((cs.Name ? cs.Name + ", " : "") + (cs.Address || cs.City))}&travelmode=driving`;
+      return `
+        <div class="route-coffee-box">
+          <div class="coffee-pair-info">
+            <span>☕ <strong>${esc(t("coffee.pairLightsLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${routeCoffee.miles.toFixed(1)} mi)</span></span>
+            <span class="coffee-status-pill ${st.statusCls}">${esc(st.statusText)}</span>
+          </div>
+          <div class="coffee-pair-actions">
+            <a class="coffee-pair-link" href="${esc(cDir)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
+            <button type="button" class="coffee-pair-all-btn" onclick="openCoffeeModal({ nearLat: ${leadLat}, nearLng: ${leadLng}, nearLabel: '${jsArg(cluster)}', filter: 'open_late', triggerEl: this })">${esc(t("coffee.moreCoffeeBtn"))}</button>
+          </div>
+        </div>
+      `;
+    })() : "";
+
     const stopsHtml = stops.map((s, idx) => {
       const stamped = stampedStops.includes(s.Route_ID);
       const fav = favoriteLights.includes(s.Route_ID);
@@ -4256,6 +4327,7 @@ function renderLights() {
           </div>
           <div class="route-card-body">
             <div class="route-action-bar">${nextStopBtn}${routeButtons}</div>
+            ${routeCoffeeHtml}
             <div class="progress-wrap">
               <div class="progress-meta">
                 <span>${esc(isComplete ? t("lights.routeComplete") : t("lights.stopsVisited", { visited: visitedCount, total: stops.length }))}</span>
@@ -4278,6 +4350,7 @@ function renderLights() {
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">${nextStopBtn}${routeButtons}</div>
         </div>
+        ${routeCoffeeHtml}
         <div class="progress-wrap">
           <div class="progress-meta">
             <span>${esc(isComplete ? t("lights.routeComplete") : t("lights.stopsVisited", { visited: visitedCount, total: stops.length }))}</span>
@@ -5926,6 +5999,7 @@ function openCommunityModal(mode = "display", triggerEl = null) {
   const statusEl = document.getElementById("communityFormStatus");
   if (typeEl) {
     if (mode === "event") typeEl.value = "Suggest a Holiday Event";
+    else if (mode === "coffee") typeEl.value = "Suggest a Local Coffee Shop";
     else if (mode === "update") typeEl.value = "Report Canceled / Changed Info";
     else typeEl.value = "Suggest a Light Display";
   }
@@ -5936,7 +6010,9 @@ function openCommunityModal(mode = "display", triggerEl = null) {
   if (titleEl && mode === "update" && !titleEl.value) {
     titleEl.placeholder = t("modals.community.titlePhUpdate");
   } else if (titleEl) {
-    titleEl.placeholder = mode === "event" ? t("modals.community.titlePhEvent") : t("modals.community.titlePhDisplay");
+    titleEl.placeholder = mode === "event"
+      ? t("modals.community.titlePhEvent")
+      : (mode === "coffee" ? t("modals.community.titlePhCoffee") : t("modals.community.titlePhDisplay"));
   }
   openModal("communityModal", triggerEl);
 }
@@ -7165,6 +7241,464 @@ async function copyHolidayWeekText() {
   showToast(t("week.toastCopied"));
 }
 
+// =========================================================================
+// LOCAL / INDEPENDENT COFFEE SHOPS & COZY HANGOUTS (ZERO CHAINS)
+// =========================================================================
+
+function normalizeCoffeeRow(rawObj, rowIndex) {
+  if (!rawObj || typeof rawObj !== "object") return null;
+  const lookup = {};
+  for (const k of Object.keys(rawObj)) {
+    lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] ?? "").trim();
+  }
+  const name = lookup.name || lookup.shop_name || lookup.title || "";
+  if (!name) return null;
+  const ratingNum = Number(lookup.google_rating || lookup.rating);
+  const reviewNum = Number(lookup.review_count || lookup.reviews);
+  const latNum = Number(lookup.lat);
+  const lngNum = Number(lookup.lng);
+  const featured = String(lookup.featured || "").toLowerCase() === "true";
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return {
+    Shop_ID: lookup.shop_id || lookup.id || (slug ? `cof-${slug}` : `COF-${String(rowIndex).padStart(2, "0")}`),
+    Name: name,
+    Neighborhood: lookup.neighborhood || lookup.area || lookup.city || "Central Florida",
+    City: lookup.city || "Orlando",
+    Address: lookup.address || "",
+    Lat: Number.isFinite(latNum) && lookup.lat !== "" ? latNum : null,
+    Lng: Number.isFinite(lngNum) && lookup.lng !== "" ? lngNum : null,
+    Google_Rating: Number.isFinite(ratingNum) && ratingNum > 0 ? Math.round(ratingNum * 10) / 10 : 4.6,
+    Review_Count: Number.isFinite(reviewNum) && reviewNum >= 0 ? Math.round(reviewNum) : 0,
+    Hours_Display: lookup.hours_display || lookup.hours || "",
+    Hours_Spec: lookup.hours_spec || "",
+    Vibes: lookup.vibes || lookup.tags || "cozy_games",
+    Signature_Drink: lookup.signature_drink || lookup.highlight || "",
+    Insider_Note: lookup.insider_note || lookup.notes || "",
+    Website: lookup.website || lookup.url || "",
+    Featured: featured
+  };
+}
+
+function parseCoffeeCsv(csvText) {
+  const rows = parseCSV(csvText);
+  const headerIdx = rows.findIndex(r =>
+    r.some(cell => {
+      const c = String(cell || "").trim().toLowerCase();
+      return c === "hours_spec" || c === "google_rating" || c === "shop_id";
+    })
+  );
+  if (headerIdx === -1) return [];
+  const headers = rows[headerIdx];
+  const out = [];
+  rows.slice(headerIdx + 1).forEach((r, idx) => {
+    const raw = {};
+    headers.forEach((h, cIdx) => { raw[h] = r[cIdx] || ""; });
+    const norm = normalizeCoffeeRow(raw, idx + 1);
+    if (norm) out.push(norm);
+  });
+  return out;
+}
+
+const COFFEE_DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const COFFEE_DAY_LABELS = { sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat" };
+
+function getOrlandoNow(refDate = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(refDate);
+    const map = {};
+    parts.forEach(p => { map[p.type] = p.value; });
+    const wk = String(map.weekday || "Mon").slice(0, 3).toLowerCase();
+    const dayIdx = Math.max(0, COFFEE_DAY_KEYS.indexOf(wk));
+    let hr = parseInt(map.hour || "12", 10);
+    if (hr === 24) hr = 0;
+    const min = parseInt(map.minute || "0", 10);
+    const minsNow = hr * 60 + min;
+    const h12 = hr % 12 === 0 ? 12 : hr % 12;
+    const ampm = hr >= 12 ? "PM" : "AM";
+    const formattedTime = `${COFFEE_DAY_LABELS[COFFEE_DAY_KEYS[dayIdx]]} ${h12}:${String(min).padStart(2, "0")} ${ampm}`;
+    return { dayIdx, dayKey: COFFEE_DAY_KEYS[dayIdx], minsNow, formattedTime };
+  } catch (e) {
+    const d = refDate;
+    const dayIdx = d.getDay();
+    const hr = d.getHours();
+    const min = d.getMinutes();
+    const h12 = hr % 12 === 0 ? 12 : hr % 12;
+    const ampm = hr >= 12 ? "PM" : "AM";
+    return {
+      dayIdx,
+      dayKey: COFFEE_DAY_KEYS[dayIdx],
+      minsNow: hr * 60 + min,
+      formattedTime: `${COFFEE_DAY_LABELS[COFFEE_DAY_KEYS[dayIdx]]} ${h12}:${String(min).padStart(2, "0")} ${ampm}`
+    };
+  }
+}
+
+function parseCoffeeSchedule(specStr) {
+  const sched = {};
+  String(specStr || "").split("|").forEach(seg => {
+    const m = seg.trim().toLowerCase().match(/^(sun|mon|tue|wed|thu|fri|sat):(.+)$/);
+    if (!m) return;
+    const day = m[1];
+    const val = m[2].trim();
+    if (val === "closed" || val === "off") {
+      sched[day] = null;
+      return;
+    }
+    const rng = val.match(/^(\d{2})(\d{2})-(\d{2})(\d{2})$/);
+    if (!rng) return;
+    const open = parseInt(rng[1], 10) * 60 + parseInt(rng[2], 10);
+    let close = parseInt(rng[3], 10) * 60 + parseInt(rng[4], 10);
+    if (close <= open) close += 1440;
+    sched[day] = { open, close };
+  });
+  return sched;
+}
+
+function formatClockMins(totalMins) {
+  const norm = ((totalMins % 1440) + 1440) % 1440;
+  const hr = Math.floor(norm / 60);
+  const min = norm % 60;
+  const h12 = hr % 12 === 0 ? 12 : hr % 12;
+  const ampm = hr >= 12 ? "PM" : "AM";
+  return min === 0 ? `${h12} ${ampm}` : `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
+}
+
+function getCoffeeOpenStatus(shop, refDate = new Date()) {
+  const now = getOrlandoNow(refDate);
+  const sched = parseCoffeeSchedule(shop && shop.Hours_Spec);
+  const todaySlot = sched[now.dayKey] || null;
+  const prevIdx = (now.dayIdx + 6) % 7;
+  const prevSlot = sched[COFFEE_DAY_KEYS[prevIdx]] || null;
+
+  let isOpen = false;
+  let activeCloseMins = null;
+  let minsLeft = 0;
+
+  // Check if still open from yesterday's post-midnight shift (e.g., 12:30 AM before 1 AM close)
+  if (prevSlot && prevSlot.close > 1440 && now.minsNow < (prevSlot.close - 1440)) {
+    isOpen = true;
+    activeCloseMins = prevSlot.close;
+    minsLeft = (prevSlot.close - 1440) - now.minsNow;
+  } else if (todaySlot && now.minsNow >= todaySlot.open && now.minsNow < todaySlot.close) {
+    isOpen = true;
+    activeCloseMins = todaySlot.close;
+    minsLeft = todaySlot.close - now.minsNow;
+  }
+
+  const openPast7Tonight = Boolean(todaySlot && todaySlot.close > 1140);
+  const hasLateNights = Object.values(sched).some(s => s && s.close > 1140) ||
+    String(shop && shop.Vibes || "").toLowerCase().includes("open_late");
+
+  if (isOpen) {
+    const closeLabel = formatClockMins(activeCloseMins);
+    const closesSoon = minsLeft <= 60;
+    return {
+      isOpen: true,
+      closesSoon,
+      minsLeft,
+      openPast7Tonight,
+      hasLateNights,
+      closeLabel,
+      statusCls: closesSoon ? "coffee-status-soon" : "coffee-status-open",
+      statusText: closesSoon
+        ? t("coffee.closesIn", { mins: Math.max(1, minsLeft), time: closeLabel })
+        : t("coffee.openUntil", { time: closeLabel })
+    };
+  }
+
+  // Find next opening window
+  let nextWhen = "";
+  if (todaySlot && now.minsNow < todaySlot.open) {
+    nextWhen = formatClockMins(todaySlot.open);
+  } else {
+    for (let offset = 1; offset <= 7; offset++) {
+      const k = COFFEE_DAY_KEYS[(now.dayIdx + offset) % 7];
+      if (sched[k]) {
+        nextWhen = `${COFFEE_DAY_LABELS[k]} ${formatClockMins(sched[k].open)}`;
+        break;
+      }
+    }
+  }
+  return {
+    isOpen: false,
+    closesSoon: false,
+    minsLeft: 0,
+    openPast7Tonight,
+    hasLateNights,
+    closeLabel: todaySlot ? formatClockMins(todaySlot.close) : "",
+    statusCls: "coffee-status-closed",
+    statusText: nextWhen ? t("coffee.closedOpens", { when: nextWhen }) : t("coffee.closedNow")
+  };
+}
+
+function findNearestCoffeeForCoords(lat, lng, maxMiles = 15, opts = {}) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !allCoffeeShops.length) return null;
+  const now = opts.refDate || new Date();
+  const candidates = [];
+  for (const shop of allCoffeeShops) {
+    if (!Number.isFinite(shop.Lat) || !Number.isFinite(shop.Lng)) continue;
+    const miles = haversineMiles(lat, lng, shop.Lat, shop.Lng);
+    if (miles <= maxMiles) {
+      candidates.push({
+        shop,
+        miles,
+        mins: estimateDriveMinutes(miles),
+        status: getCoffeeOpenStatus(shop, now)
+      });
+    }
+  }
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => a.miles - b.miles);
+  const closest = candidates[0];
+
+  if (opts.preferEvening) {
+    const eveningPick = candidates.find(c =>
+      (c.status.openPast7Tonight || c.status.isOpen) && c.miles <= Math.min(maxMiles, closest.miles + 4.5)
+    );
+    if (eveningPick) return eveningPick;
+  } else if (opts.preferOpen) {
+    const openPick = candidates.find(c =>
+      c.status.isOpen && c.miles <= Math.min(maxMiles, closest.miles + 2.5)
+    );
+    if (openPick) return openPick;
+  }
+  return closest;
+}
+
+const coffeeActiveFilters = new Set();
+let coffeeNearMeActive = false;
+let coffeeRefCoords = null;
+let coffeeRefLabel = "";
+
+function syncCoffeeFilterChipsUI() {
+  document.querySelectorAll("#coffeeFilterChips .coffee-chip").forEach(btn => {
+    const key = btn.getAttribute("data-cfilter");
+    const active = key === "near_me" ? coffeeNearMeActive : coffeeActiveFilters.has(key);
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function openCoffeeModal(opts = {}) {
+  const searchEl = document.getElementById("coffeeSearchInput");
+  if (searchEl) searchEl.value = "";
+  coffeeActiveFilters.clear();
+  if (opts.filter && opts.filter !== "near_me") {
+    coffeeActiveFilters.add(opts.filter);
+  }
+  if (Number.isFinite(opts.nearLat) && Number.isFinite(opts.nearLng)) {
+    coffeeRefCoords = { lat: opts.nearLat, lon: opts.nearLng };
+    coffeeRefLabel = opts.nearLabel || "";
+    coffeeNearMeActive = false;
+  } else {
+    coffeeRefCoords = null;
+    coffeeRefLabel = "";
+  }
+  syncCoffeeFilterChipsUI();
+  renderCoffeeModal();
+  openModal("coffeeModal", opts.triggerEl || null);
+}
+
+function toggleCoffeeFilter(key) {
+  if (coffeeActiveFilters.has(key)) coffeeActiveFilters.delete(key);
+  else coffeeActiveFilters.add(key);
+  syncCoffeeFilterChipsUI();
+  renderCoffeeModal();
+}
+
+function toggleCoffeeNearMe() {
+  if (coffeeNearMeActive) {
+    coffeeNearMeActive = false;
+    syncCoffeeFilterChipsUI();
+    renderCoffeeModal();
+    return;
+  }
+  if (userLocation && Number.isFinite(userLocation.lat)) {
+    coffeeNearMeActive = true;
+    coffeeRefCoords = null;
+    coffeeRefLabel = "";
+    syncCoffeeFilterChipsUI();
+    renderCoffeeModal();
+    return;
+  }
+  if (!navigator.geolocation) {
+    showToast(t("coffee.geoUnsupported"));
+    return;
+  }
+  const btn = document.getElementById("coffeeNearMeBtn");
+  if (btn) btn.textContent = t("coffee.locating");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      coffeeNearMeActive = true;
+      coffeeRefCoords = null;
+      coffeeRefLabel = "";
+      if (btn) btn.textContent = t("coffee.chipNearMe");
+      syncCoffeeFilterChipsUI();
+      renderCoffeeModal();
+    },
+    () => {
+      if (btn) btn.textContent = t("coffee.chipNearMe");
+      showToast(t("coffee.geoDenied"));
+    },
+    { enableHighAccuracy: false, timeout: 8000 }
+  );
+}
+
+function clearCoffeeRefLocation() {
+  coffeeRefCoords = null;
+  coffeeRefLabel = "";
+  coffeeNearMeActive = false;
+  syncCoffeeFilterChipsUI();
+  renderCoffeeModal();
+}
+
+function resetCoffeeFilters() {
+  coffeeActiveFilters.clear();
+  const searchEl = document.getElementById("coffeeSearchInput");
+  if (searchEl) searchEl.value = "";
+  syncCoffeeFilterChipsUI();
+  renderCoffeeModal();
+}
+
+function formatCoffeeVibeBadge(vibeKey) {
+  const k = vibeKey.trim().toLowerCase();
+  if (k === "cozy_games") return t("coffee.vibeCozyGames");
+  if (k === "work_study") return t("coffee.vibeWorkStudy");
+  if (k === "open_late") return t("coffee.vibeOpenLate");
+  if (k === "holiday_drinks") return t("coffee.vibeHoliday");
+  if (k === "quick_stop") return t("coffee.vibeQuickStop");
+  return "";
+}
+
+function renderCoffeeModal() {
+  const listEl = document.getElementById("coffeeList");
+  const clockEl = document.getElementById("coffeeClockPill");
+  const refPill = document.getElementById("coffeeRefPill");
+  const clearRefBtn = document.getElementById("coffeeClearRefBtn");
+  if (!listEl) return;
+
+  const nowDate = new Date();
+  const orlNow = getOrlandoNow(nowDate);
+  const q = String((document.getElementById("coffeeSearchInput") || {}).value || "").trim().toLowerCase();
+  const origin = coffeeRefCoords || (coffeeNearMeActive && userLocation ? userLocation : null);
+
+  const enriched = allCoffeeShops.map(shop => {
+    const status = getCoffeeOpenStatus(shop, nowDate);
+    const distMi = (origin && Number.isFinite(shop.Lat) && Number.isFinite(shop.Lng))
+      ? haversineMiles(origin.lat, origin.lon, shop.Lat, shop.Lng)
+      : null;
+    const vibesArr = String(shop.Vibes || "").split(",").map(v => v.trim().toLowerCase()).filter(Boolean);
+    return { shop, status, distMi, vibesArr };
+  });
+
+  const openNowTotal = enriched.filter(x => x.status.isOpen).length;
+  if (clockEl) {
+    clockEl.textContent = t("coffee.clockSummary", {
+      time: orlNow.formattedTime,
+      open: openNowTotal,
+      total: enriched.length
+    });
+  }
+
+  if (refPill && clearRefBtn) {
+    if (coffeeRefCoords && coffeeRefLabel) {
+      refPill.textContent = t("coffee.nearAreaLabel", { area: coffeeRefLabel });
+      refPill.classList.remove("hidden");
+      clearRefBtn.classList.remove("hidden");
+    } else if (coffeeNearMeActive && userLocation) {
+      refPill.textContent = t("coffee.sortedNearYou");
+      refPill.classList.remove("hidden");
+      clearRefBtn.classList.remove("hidden");
+    } else {
+      refPill.classList.add("hidden");
+      clearRefBtn.classList.add("hidden");
+    }
+  }
+
+  const filtered = enriched.filter(({ shop, status, vibesArr }) => {
+    if (coffeeActiveFilters.has("open_now") && !status.isOpen) return false;
+    if (coffeeActiveFilters.has("open_late") && !status.openPast7Tonight && !status.hasLateNights) return false;
+    if (coffeeActiveFilters.has("cozy_games") && !vibesArr.includes("cozy_games")) return false;
+    if (coffeeActiveFilters.has("work_study") && !vibesArr.includes("work_study")) return false;
+    if (coffeeActiveFilters.has("holiday_drinks") && !vibesArr.includes("holiday_drinks")) return false;
+    if (q) {
+      const hay = `${shop.Name} ${shop.Neighborhood} ${shop.City} ${shop.Address} ${shop.Signature_Drink} ${shop.Insider_Note} ${shop.Hours_Display} ${shop.Vibes}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (origin && a.distMi !== null && b.distMi !== null) {
+      return a.distMi - b.distMi;
+    }
+    if (coffeeActiveFilters.has("open_late")) {
+      if (a.status.openPast7Tonight !== b.status.openPast7Tonight) return a.status.openPast7Tonight ? -1 : 1;
+    }
+    if (a.status.isOpen !== b.status.isOpen) return a.status.isOpen ? -1 : 1;
+    if (a.shop.Featured !== b.shop.Featured) return a.shop.Featured ? -1 : 1;
+    if (b.shop.Google_Rating !== a.shop.Google_Rating) return b.shop.Google_Rating - a.shop.Google_Rating;
+    return (b.shop.Review_Count || 0) - (a.shop.Review_Count || 0);
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `
+      <div class="coffee-empty">
+        <div style="font-size:1.6rem; margin-bottom:6px;">☕</div>
+        <div style="font-weight:800; margin-bottom:4px;">${esc(t("coffee.emptyTitle"))}</div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">${esc(t("coffee.emptySub"))}</div>
+        <button type="button" class="btn btn-gold" onclick="resetCoffeeFilters()">${esc(t("coffee.resetBtn"))}</button>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(({ shop, status, distMi, vibesArr }) => {
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.Name}, ${shop.Address}`)}&travelmode=driving`;
+    const reviewsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.Name} ${shop.Address}`)}`;
+    const hasCustomSite = shop.Website && !shop.Website.includes("google.com/maps");
+    const reviewsText = shop.Review_Count >= 1000
+      ? `${(shop.Review_Count / 1000).toFixed(1)}k`
+      : String(shop.Review_Count || "");
+    const vibePills = vibesArr.map(formatCoffeeVibeBadge).filter(Boolean)
+      .map(lbl => `<span class="coffee-vibe-tag">${esc(lbl)}</span>`).join("");
+
+    return `
+      <article class="coffee-card ${status.isOpen ? 'is-open' : 'is-closed'} ${shop.Featured ? 'is-featured' : ''}">
+        <div class="coffee-card-top">
+          <div class="coffee-card-title-wrap">
+            <div class="coffee-card-name-row">
+              <h4 class="coffee-card-name">${esc(shop.Name)}</h4>
+              ${shop.Featured ? `<span class="coffee-featured-tag">${esc(t("coffee.localFav"))}</span>` : ""}
+            </div>
+            <div class="coffee-card-loc">📍 ${esc(shop.Neighborhood)}${shop.Neighborhood.toLowerCase().includes(shop.City.toLowerCase()) ? "" : `, ${esc(shop.City)}`}${distMi !== null ? ` • <strong>~${distMi.toFixed(1)} mi</strong>` : ""}</div>
+          </div>
+          <div class="coffee-card-badges">
+            <span class="coffee-rating-pill" title="${esc(t("coffee.googleRatingTitle"))}">★ ${shop.Google_Rating.toFixed(1)}${reviewsText ? ` <span class="coffee-rev-cnt">(${reviewsText})</span>` : ""}</span>
+            <span class="coffee-status-pill ${status.statusCls}">${esc(status.statusText)}</span>
+          </div>
+        </div>
+        ${shop.Signature_Drink ? `<div class="coffee-sig-drink">✨ <strong>${esc(t("coffee.tryLabel"))}</strong> ${esc(shop.Signature_Drink)}</div>` : ""}
+        ${shop.Insider_Note ? `<p class="coffee-card-note">${esc(shop.Insider_Note)}</p>` : ""}
+        <div class="coffee-vibe-row">${vibePills}</div>
+        <div class="coffee-hours-line">🕒 ${esc(shop.Hours_Display)}</div>
+        <div class="coffee-card-actions">
+          <a class="btn btn-route coffee-act-btn" href="${esc(dirUrl)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
+          <a class="btn btn-link coffee-act-btn" href="${esc(reviewsUrl)}" target="_blank" rel="noopener">${esc(t("coffee.reviewsBtn"))}</a>
+          ${hasCustomSite ? `<a class="btn btn-link coffee-act-btn" href="${safeUrl(shop.Website)}" target="_blank" rel="noopener">${esc(t("coffee.siteBtn"))}</a>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
 function guideJump(target) {
   closeModal("guideModal");
   if (target === "filters") {
@@ -7177,6 +7711,8 @@ function guideJump(target) {
     switchView("lights", document.getElementById("dock-lights"));
   } else if (target === "movies") {
     switchView("movies", document.getElementById("dock-movies"));
+  } else if (target === "coffee") {
+    openCoffeeModal();
   } else if (target === "bingo") {
     openBingoModal("hallmark");
   } else if (target === "plan") {
@@ -7263,6 +7799,8 @@ function refreshLocalizedUI() {
   if (quickMoviesModal && quickMoviesModal.classList.contains("open")) renderQuickMoviesList();
   const weekModal = document.getElementById("weekAssignModal");
   if (weekModal && weekModal.classList.contains("open")) renderWeekAssignBody();
+  const coffeeModal = document.getElementById("coffeeModal");
+  if (coffeeModal && coffeeModal.classList.contains("open")) renderCoffeeModal();
 }
 
 if (typeof I18N !== "undefined") {

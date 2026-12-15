@@ -149,7 +149,26 @@ try {
     if (!String(lg.Photo_URL ?? "").trim()) warnings.push(`${id} has no photo (optional).`);
   }
 
-  summaryLines.push(`- **Data snapshot:** ${events.length} events, ${lights.length} neighborhood light displays verified.`);
+  const coffeeShops = Array.isArray(parsed?.coffeeShops) ? parsed.coffeeShops : [];
+  if (coffeeShops.length < 25) errors.push(`Expected >= 25 coffeeShops in holiday-data.json, got ${coffeeShops.length}`);
+  const bannedChains = /\b(starbucks|foxtail|dunkin|dutch\s*bros|barnie'?s|panera)\b/i;
+  const seenCoffeeIds = new Set();
+  for (const cs of coffeeShops) {
+    const cid = String(cs?.Shop_ID || "").trim();
+    const cname = String(cs?.Name || "").trim();
+    if (!cid || !cname) errors.push("Found coffeeShop missing Shop_ID or Name.");
+    if (seenCoffeeIds.has(cid)) errors.push(`Duplicate coffee Shop_ID: ${cid}`);
+    seenCoffeeIds.add(cid);
+    if (bannedChains.test(cname)) errors.push(`Chain coffee shop not allowed in Coffee_Shops: ${cname}`);
+    if (!Number.isFinite(Number(cs?.Lat)) || !Number.isFinite(Number(cs?.Lng))) {
+      errors.push(`Coffee shop ${cid} (${cname}) missing Lat/Lng`);
+    }
+    if (!String(cs?.Hours_Spec || "").includes("mon:")) {
+      errors.push(`Coffee shop ${cid} (${cname}) missing structured Hours_Spec`);
+    }
+  }
+
+  summaryLines.push(`- **Data snapshot:** ${events.length} events, ${lights.length} neighborhood light displays, ${coffeeShops.length} indie coffee shops verified.`);
 } catch (err) {
   errors.push(`Failed reading/validating data/holiday-data.json: ${err.message}`);
 }

@@ -609,7 +609,10 @@
       "card7Title": "🍿 Soirée Ciné & Bingo de Noël",
       "card7Desc": "Soirée au chaud ou pluvieuse ? Filtrez les films Hallmark, Netflix, GAF et classiques selon vos plateformes, ou jouez au Bingo.",
       "card7Btn1": "Ouvrir Ciné →",
-      "card7Btn2": "Jouer au Bingo"
+      "card7Btn2": "Jouer au Bingo",
+      "card8Title": "☕ Cafés Indépendants & Cosy",
+      "card8Desc": "Découvrez 37 cafés locaux de Floride centrale (zéro chaîne !) avec horaires de fermeture en direct, ambiance jeux de société et suggestions près des événements et circuits lumineux.",
+      "card8Btn": "Voir les Cafés Locaux →"
     },
     "community": {
       "title": "📬 Suggérer une maison ou signaler un changement",
@@ -633,7 +636,9 @@
       "sending": "Envoi...",
       "statusThanks": "✅ <strong>Merci !</strong> Votre suggestion a bien été reçue et sera vérifiée avant publication sur la carte.",
       "statusNetFail": "Impossible d'envoyer automatiquement. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copier votre message</button> pour ne rien perdre.",
-      "statusLocal": "Mode aperçu (serveur local) : Netlify Forms s'active une fois déployé. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copier le texte</button>"
+      "statusLocal": "Mode aperçu (serveur local) : Netlify Forms s'active une fois déployé. <button type=\"button\" class=\"canceled-reveal-btn\" onclick=\"copyCommunityFallback()\">📋 Copier le texte</button>",
+      "typeCoffee": "Suggérer un Café Local",
+      "titlePhCoffee": "ex., Canon Coffee (Apopka)"
     }
   },
   "toasts": {
@@ -950,5 +955,52 @@
     "unlockBtn": "✨ Activer le Mode Complet →",
     "switchedToFull": "✨ Mode Complet activé — cartes, 12 Jours, Bingo, Wrapped et tous les filtres prêts !",
     "switchedToSimple": "🌿 Mode Simple activé — texte agrandi et essentiel uniquement."
+  },
+  "coffee": {
+    "btnCozyCafe": "☕ Cafés Cosy",
+    "toolbarBtn": "Cafés Locaux",
+    "lightsBtn": "☕ Café en Soirée",
+    "nightInBtn": "☕ Cafés Cosy",
+    "modalTitle": "☕ Cafés Indépendants & Cosy",
+    "modalSub": "37 cafés locaux les mieux notés de Floride centrale (hors chaînes) avec fermetures en direct.",
+    "showAllAreas": "Toutes Zones",
+    "searchAria": "Rechercher un café, une ville ou une boisson",
+    "searchPlaceholder": "Rechercher Canon, Apopka, jeux, tard...",
+    "filtersAria": "Filtrer les cafés",
+    "chipOpenNow": "🟢 Ouvert Maintenant",
+    "chipOpenLate": "🌙 Ouvert Après 19h",
+    "chipCozyGames": "🎲 Cosy & Jeux",
+    "chipWorkStudy": "💻 Travail / Étude",
+    "chipHoliday": "🎄 Boissons de Fête",
+    "chipNearMe": "📍 Près de Moi",
+    "locating": "📍 Localisation...",
+    "footNote": "Hors chaînes (pas de Starbucks, Foxtail ni Dunkin') • Horaires vérifiés déc. 2026",
+    "suggestBtn": "📬 Suggérer un Café",
+    "pairEventLabel": "Café Local le Plus Proche :",
+    "pairLightsLabel": "Chocolat / Café Avant les Lumières :",
+    "allCoffeeBtn": "Tous les Cafés →",
+    "moreCoffeeBtn": "Plus de Cafés →",
+    "openUntil": "🟢 Ouvert jusqu'à {time}",
+    "closesIn": "⏳ Ferme dans {mins}m ({time})",
+    "closedOpens": "🔴 Fermé • Ouvre {when}",
+    "closedNow": "🔴 Fermé actuellement",
+    "clockSummary": "🕒 Orlando : {time} • {open}/{total} ouverts",
+    "nearAreaLabel": "📍 Près de {area}",
+    "sortedNearYou": "📍 Trié au plus près",
+    "vibeCozyGames": "🎲 Cosy & Jeux",
+    "vibeWorkStudy": "💻 Travail / Étude",
+    "vibeOpenLate": "🌙 Ouvert Tard",
+    "vibeHoliday": "🎄 Boissons de Fête",
+    "vibeQuickStop": "🚗 Arrêt Rapide",
+    "emptyTitle": "Aucun café local ne correspond à ces filtres",
+    "emptySub": "Essayez de désactiver Ouvert Maintenant ou d'effacer la recherche pour voir les 37 cafés.",
+    "resetBtn": "Voir les 37 Cafés",
+    "localFav": "★ Pépite Locale",
+    "googleRatingTitle": "Note Google Maps vérifiée",
+    "tryLabel": "À goûter :",
+    "reviewsBtn": "⭐ Avis ↗",
+    "siteBtn": "🌐 Site Web ↗",
+    "geoUnsupported": "Localisation indisponible sur cet appareil — recherchez votre ville.",
+    "geoDenied": "Localisation refusée — tapez votre ville dans la recherche !"
   }
 }

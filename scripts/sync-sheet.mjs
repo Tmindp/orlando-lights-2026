@@ -13,12 +13,14 @@ const SHEET_ID = "1u5zx8INs-RQrcDUfbo1KlYPn6ff3-nJSZ9472fgVfH4";
 const EVENTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Events`;
 const LIGHTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Neighborhood_Lights`;
 const MOVIES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
+const COFFEE_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Coffee_Shops`;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const JSON_PATH = path.join(REPO_ROOT, "data", "holiday-data.json");
 const JS_PATH = path.join(REPO_ROOT, "data", "baked-data.js");
 const STARTER_MOVIES_PATH = path.join(REPO_ROOT, "data", "movies-starter.json");
+const STARTER_COFFEE_PATH = path.join(REPO_ROOT, "data", "coffee-starter.json");
 
 function parseCSV(text) {
   const rows = [];
@@ -230,6 +232,45 @@ function normalizeMovieRow(rawObj, rowIndex) {
   return out;
 }
 
+function normalizeCoffeeRow(rawObj, rowIndex) {
+  const lookup = {};
+  for (const k of Object.keys(rawObj)) {
+    lookup[String(k).trim().toLowerCase().replace(/\s+/g, "_")] = String(rawObj[k] ?? "").trim();
+  }
+  const name = lookup.name || lookup.shop_name || lookup.title || "";
+  if (!name) return null;
+
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const id = lookup.shop_id || lookup.id || (slug ? `cof-${slug}` : `COF-${String(rowIndex).padStart(2, "0")}`);
+  const ratingNum = parseCoord(lookup.google_rating || lookup.rating);
+  const reviewNum = parseCoord(lookup.review_count || lookup.reviews);
+  const lat = parseCoord(lookup.lat);
+  const lng = parseCoord(lookup.lng);
+  const featured = String(lookup.featured || "").toLowerCase() === "true";
+
+  const out = {
+    Shop_ID: id,
+    Name: name,
+    Neighborhood: lookup.neighborhood || lookup.area || lookup.city || "Central Florida",
+    City: lookup.city || "Orlando",
+    Address: lookup.address || "",
+    Google_Rating: ratingNum !== null ? Math.round(ratingNum * 10) / 10 : 4.6,
+    Review_Count: reviewNum !== null ? Math.round(reviewNum) : 0,
+    Hours_Display: lookup.hours_display || lookup.hours || "Check Google Maps for hours",
+    Hours_Spec: lookup.hours_spec || "",
+    Vibes: lookup.vibes || lookup.tags || "cozy_games",
+    Signature_Drink: lookup.signature_drink || lookup.highlight || "Craft Espresso & Seasonal Lattes",
+    Insider_Note: lookup.insider_note || lookup.notes || "",
+    Website: lookup.website || lookup.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + " " + (lookup.address || lookup.city || "FL"))}`,
+    Featured: featured,
+  };
+  if (lat !== null && lng !== null) {
+    out.Lat = lat;
+    out.Lng = lng;
+  }
+  return out;
+}
+
 function rowsToObjects(rows, requiredHeader, mode) {
   const headerIdx = rows.findIndex((r) =>
     r.some((cell) => String(cell || "").trim().toLowerCase() === requiredHeader.toLowerCase())
@@ -248,6 +289,9 @@ function rowsToObjects(rows, requiredHeader, mode) {
     } else if (mode === "movies") {
       const normalized = normalizeMovieRow(rawObj, idx + 1);
       if (normalized) items.push(normalized);
+    } else if (mode === "coffee") {
+      const normalized = normalizeCoffeeRow(rawObj, idx + 1);
+      if (normalized) items.push(normalized);
     } else {
       const normalized = normalizeLightRow(rawObj, idx + 1);
       if (normalized) items.push(normalized);
@@ -258,7 +302,7 @@ function rowsToObjects(rows, requiredHeader, mode) {
 
 async function fetchValidCsv(url, label) {
   const res = await fetch(`${url}&_t=${Date.now()}`, {
-    headers: { "User-Agent": "OrlandoLightsSyncBot/1.1" },
+    headers: { "User-Agent": "OrlandoLightsSyncBot/1.2" },
   });
   if (!res.ok) throw new Error(`${label} CSV HTTP ${res.status}`);
   const text = await res.text();
@@ -294,6 +338,30 @@ async function fetchOptionalMovies() {
   }
 }
 
+async function loadStarterCoffee() {
+  try {
+    const raw = await fs.readFile(STARTER_COFFEE_PATH, "utf8");
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.map((c, i) => normalizeCoffeeRow(c, i + 1)).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function fetchOptionalCoffee() {
+  try {
+    const csv = await fetchValidCsv(COFFEE_URL, "Coffee_Shops");
+    const head = csv.slice(0, 600).toLowerCase();
+    if (!head.includes("hours_spec") && !head.includes("google_rating") && !head.includes("shop_id")) {
+      return null;
+    }
+    const parsed = rowsToObjects(parseCSV(csv), "Hours_Spec", "coffee");
+    return parsed.length >= 5 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const force = process.argv.includes("--force");
   const localOnly = process.argv.includes("--local");
@@ -301,22 +369,26 @@ async function main() {
   let events = [];
   let lights = [];
   let movies = null;
+  let coffeeShops = null;
 
   if (localOnly) {
     const existing = JSON.parse(await fs.readFile(JSON_PATH, "utf8"));
     events = existing.events || [];
     lights = existing.lights || [];
     movies = (Array.isArray(existing.movies) && existing.movies.length) ? existing.movies : await loadStarterMovies();
+    coffeeShops = (Array.isArray(existing.coffeeShops) && existing.coffeeShops.length) ? existing.coffeeShops : await loadStarterCoffee();
   } else {
-    const [eventsCsv, lightsCsv, sheetMovies] = await Promise.all([
+    const [eventsCsv, lightsCsv, sheetMovies, sheetCoffee] = await Promise.all([
       fetchValidCsv(EVENTS_URL, "Events"),
       fetchValidCsv(LIGHTS_URL, "Neighborhood_Lights"),
       fetchOptionalMovies(),
+      fetchOptionalCoffee(),
     ]);
 
     events = rowsToObjects(parseCSV(eventsCsv), "Title", "events");
     lights = rowsToObjects(parseCSV(lightsCsv), "Display_Name", "lights");
     movies = sheetMovies || (await loadStarterMovies());
+    coffeeShops = sheetCoffee || (await loadStarterCoffee());
   }
 
   if (events.length < 50 || lights.length < 20) {
@@ -327,14 +399,15 @@ async function main() {
     try {
       const existingRaw = await fs.readFile(JSON_PATH, "utf8");
       const existing = JSON.parse(existingRaw);
-      const nextCanonical = JSON.stringify({ events, lights, movies });
+      const nextCanonical = JSON.stringify({ events, lights, movies, coffeeShops });
       const prevCanonical = JSON.stringify({
         events: existing.events || [],
         lights: existing.lights || [],
         movies: existing.movies || [],
+        coffeeShops: existing.coffeeShops || [],
       });
       if (nextCanonical === prevCanonical) {
-        console.log(`No changes detected (${events.length} events, ${lights.length} lights, ${movies.length} movies); skipping write.`);
+        console.log(`No changes detected (${events.length} events, ${lights.length} lights, ${movies.length} movies, ${coffeeShops.length} coffee shops); skipping write.`);
         return;
       }
     } catch {
@@ -350,9 +423,11 @@ async function main() {
     eventCount: events.length,
     lightCount: lights.length,
     movieCount: movies.length,
+    coffeeCount: coffeeShops.length,
     events,
     lights,
     movies,
+    coffeeShops,
   };
 
   const bakedJs = [
@@ -361,12 +436,13 @@ async function main() {
     `const BAKED_EVENTS = ${JSON.stringify(events)};`,
     `const BAKED_LIGHTS = ${JSON.stringify(lights)};`,
     `const BAKED_MOVIES = ${JSON.stringify(movies)};`,
+    `const BAKED_COFFEE_SHOPS = ${JSON.stringify(coffeeShops)};`,
     "",
   ].join("\n");
 
   await fs.writeFile(JSON_PATH, JSON.stringify(jsonPayload, null, 2) + "\n", "utf8");
   await fs.writeFile(JS_PATH, bakedJs, "utf8");
-  console.log(`Synced ${events.length} events, ${lights.length} lights, and ${movies.length} movies at ${isoNow}.`);
+  console.log(`Synced ${events.length} events, ${lights.length} lights, ${movies.length} movies, and ${coffeeShops.length} coffee shops at ${isoNow}.`);
 }
 
 main().catch((err) => {
