@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.7" />
+  <link rel="stylesheet" href="/styles.css?v=10.8" />
 </head>
-<body>
+<body class="simple-mode">
 
 <canvas id="confettiCanvas"></canvas>
 
@@ -76,6 +76,15 @@
         <h1 data-i18n="hero.title">Orlando Lights &amp; Holiday Hub</h1>
         <p class="hero-sub" data-i18n="hero.subtitle">Your free Central Florida guide from Christmas lights &amp; snow shows to New Year's Eve &amp; Three Kings Day (Día de los Reyes).</p>
         <div class="hero-cta-row">
+          <div class="mode-toggle-group" id="modeToggleGroup" role="group" data-i18n-aria="mode.groupAria" aria-label="Display mode">
+            <button type="button" class="mode-toggle-btn active" id="modeSimpleBtn" data-mode="simple" aria-pressed="true" onclick="setUiMode('simple')">
+              <span aria-hidden="true">🌿</span> <span data-i18n="mode.simple">Simple</span>
+            </button>
+            <button type="button" class="mode-toggle-btn" id="modeFullBtn" data-mode="full" aria-pressed="false" onclick="setUiMode('full')">
+              <span aria-hidden="true">✨</span> <span data-i18n="mode.full">Full Mode</span>
+            </button>
+          </div>
+          <span class="simple-mode-hint" id="simpleModeHint" data-i18n="mode.simpleHint">Essentials only • Tap Full Mode for maps, 12 Days, Bingo &amp; more</span>
           <button type="button" class="hero-guide-btn" id="openGuideBtn" onclick="openModal('guideModal', this)" aria-haspopup="dialog" aria-controls="guideModal">
             <span data-i18n="hero.guideCta">✨ See everything you can do</span> <span aria-hidden="true">→</span>
           </button>
@@ -105,28 +114,33 @@
     <span id="offlineBannerText" data-i18n="offline.banner">No signal right now — showing your saved copy.</span>
     <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
-  <div class="storm-disclaimer-banner" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida severe weather advisory">
-    <div class="storm-disclaimer-main">
-      <div class="storm-disclaimer-head">
-        <span class="storm-badge" data-i18n="storm.badge">⛈️ FLOOD WATCH &amp; SEVERE STORMS • THRU TUE DEC 15 (7 PM)</span>
+  <div class="storm-disclaimer-banner is-collapsed" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida severe weather advisory">
+    <div class="storm-summary-row">
+      <span class="storm-badge" data-i18n="storm.badge">⛈️ FLOOD WATCH &amp; SEVERE STORMS • THRU TUE DEC 15 (7 PM)</span>
+      <div class="storm-summary-actions">
+        <button type="button" class="storm-action-btn storm-action-primary" onclick="activateRainyDayPicks()">
+          <span data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</span>
+        </button>
+        <button type="button" class="storm-action-btn storm-expand-btn" id="stormToggleBtn" aria-expanded="false" aria-controls="stormDetailsPanel" onclick="toggleStormDetails()">
+          <span data-i18n="storm.detailsBtn">Details ▾</span>
+        </button>
       </div>
+    </div>
+    <div class="storm-details-panel hidden" id="stormDetailsPanel">
       <p class="storm-disclaimer-text" data-i18n-html="storm.body">
         NWS Melbourne keeps Central Florida under a <strong>Level 3 Flash Flood Risk &amp; Flood Watch through Tue, Dec. 15 at 7 PM</strong>, with heavy rain &amp; severe storms <strong>tonight (90%, 2–3" more rain, low 67°F)</strong> and <strong>Tuesday (80%, 0.5–0.75" more, high 69°F)</strong>, tapering to <strong>40% before midnight Tue night (chilly low 43°F)</strong> before skies clear <strong>Wed, Dec. 16 (Sunny, 57°F)</strong>. <strong>Confirmed impacts:</strong> <strong>SeaWorld Orlando</strong> closed early at <strong>6 PM Mon, Dec. 14</strong> (no fireworks; Tue hours under review); <strong>Dazzling Nights at Leu Gardens</strong> closed Mon, Dec. 14 (recheck Tue Dec 15 weather); <strong>Santa's Christmas Tree Forest</strong> closed Mon, Dec. 14; <strong>Dr. Phillips Frontyard Festival</strong> closed Mon–Tue, Dec. 14–15 (reopens Wed, Dec. 16; indoor theater shows stay ON); <strong>Blizzard Beach</strong> (Mon–Wed) &amp; <strong>Aquatica</strong> (Mon) closed; and <strong>Central FL Zoo's Asian Lantern Festival</strong> remains paused with the St. Johns River in major flood stage. <strong>Check official park/event apps (incl. Disney Jollywood Nights, EPCOT &amp; Lake Eola), stick to Indoor Picks Mon–Tue, and never drive through flooded roads.</strong>
       </p>
-    </div>
-    <div class="storm-disclaimer-actions">
-      <button type="button" class="storm-action-btn storm-action-primary" id="stormFilterBtn" aria-pressed="false" onclick="toggleStormAffectedFilter()">
-        <span data-i18n="storm.btnAffected">⛈️ Storm-Affected Events</span>
-      </button>
-      <button type="button" class="storm-action-btn" onclick="activateRainyDayPicks()">
-        <span data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</span>
-      </button>
-      <button type="button" class="storm-action-btn" onclick="openMoviesRainyShortcut()">
-        <span data-i18n="storm.btnMovieNight">🍿 Too Rainy? Movie Night</span>
-      </button>
-      <button type="button" class="storm-action-btn" onclick="onWeatherClick()">
-        <span data-i18n="storm.btnForecast">🌡️ Live Weather Check</span>
-      </button>
+      <div class="storm-disclaimer-actions">
+        <button type="button" class="storm-action-btn" id="stormFilterBtn" aria-pressed="false" onclick="toggleStormAffectedFilter()">
+          <span data-i18n="storm.btnAffected">⛈️ Storm-Affected Events</span>
+        </button>
+        <button type="button" class="storm-action-btn" onclick="openMoviesRainyShortcut()">
+          <span data-i18n="storm.btnMovieNight">🍿 Too Rainy? Movie Night</span>
+        </button>
+        <button type="button" class="storm-action-btn" onclick="onWeatherClick()">
+          <span data-i18n="storm.btnForecast">🌡️ Live Weather Check</span>
+        </button>
+      </div>
     </div>
   </div>
   <!-- Dynamic Rainy-Night Plan B Banner (auto-activates after storm advisory expires whenever rain >= 55%) -->
@@ -179,13 +193,14 @@
       </div>
     </div>
 
-    <!-- Curated Quick Chips (Full filter set lives in Filters Sheet) -->
+    <!-- Curated Quick Chips (Simple mode shows 4 core chips; Full mode shows all) -->
     <div class="quick-chips-wrap">
       <div class="chip-scroller" role="group" data-i18n-aria="explore.quickFiltersAria" aria-label="Quick holiday filters">
-        <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
-        <button type="button" class="vibe-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span aria-hidden="true">☔</span> <span data-i18n="filters.indoorShort">Indoor</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="afterxmas" aria-pressed="false" onclick="toggleFilterFlag('afterxmas')"><span aria-hidden="true">❄️</span> <span data-i18n="filters.afterxmas">Open Dec 26+</span></button>
-        <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
         <button type="button" class="vibe-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span aria-hidden="true">👯</span> <span data-i18n="filters.friends">Teens &amp; Squad</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="stroller" aria-pressed="false" onclick="toggleFilterFlag('stroller')"><span aria-hidden="true">🚼</span> <span data-i18n="filters.stroller">Stroller OK</span></button>
         <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
@@ -231,12 +246,12 @@
 
   <!-- VIEW 2: GAMIFIED LIGHT DRIVES -->
   <section id="view-lights" class="hidden" data-i18n-aria="lights.sectionAria" aria-label="Neighborhood Light Drives">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 12px;">
+    <div class="lights-header-row" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 12px;">
       <div>
         <h2 class="section-title" style="font-size:1.35rem;" data-i18n="lights.title">Neighborhood Light Drives</h2>
-        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="lights.subtitle">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
+        <p class="lights-subtitle" style="font-size:0.84rem; color:var(--muted);" data-i18n="lights.subtitle">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <div class="lights-toolbar-controls" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> <span data-i18n="lights.fmSynced">FM Synced</span></button>
         <button class="vibe-chip toggle-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> <span data-i18n="lights.favorites">Favorites</span></button>
         <button type="button" class="vibe-chip bingo-launch-chip" onclick="openBingoModal('lights', this)"><span aria-hidden="true">🎲</span> <span data-i18n="lights.backseatBingo">Backseat Bingo</span></button>
@@ -371,18 +386,23 @@
         <h2 class="section-title" style="font-size:1.35rem;" data-i18n="plan.title">My Lineup</h2>
         <p style="font-size:0.84rem; color:var(--muted);" data-i18n="plan.subtitle">Plan your whole holiday week, send a preloaded link to friends, or export your 2026 Holiday Wrapped card.</p>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn btn-gold" onclick="openHolidayWrappedCard()" data-i18n="plan.wrappedBtn">🏆 2026 Wrapped</button>
-        <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-link hidden" id="planMapBtn" aria-pressed="false" onclick="togglePlanMap()" data-i18n="plan.plotMap">🗺️ Plot Route</button>
-          <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
-          <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
-          <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
-          <button class="btn btn-gold" onclick="shareLineupLink()" data-i18n="plan.sendLink">🔗 Send Link</button>
-          <button class="btn btn-link" onclick="copyGroupChatPoll()" data-i18n="plan.copyPoll">🗳️ Copy GC Poll</button>
-          <button class="btn btn-link" onclick="openStoryCardStudio()" data-i18n="plan.storyCard">🖼️ Story Card</button>
-          <button class="btn btn-link" onclick="copyPlanText()" data-i18n="plan.copyText">📋 Copy Text</button>
-          <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
+      <div class="plan-top-right" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-gold plan-wrapped-btn" onclick="openHolidayWrappedCard()" data-i18n="plan.wrappedBtn">🏆 2026 Wrapped</button>
+        <div id="planActions" class="plan-actions-wrap hidden">
+          <div class="plan-primary-actions">
+            <button class="btn btn-gold" onclick="shareLineupLink()" data-i18n="plan.sendLink">🔗 Send Link</button>
+            <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
+            <button type="button" class="btn btn-link plan-more-toggle" id="planMoreToolsToggle" aria-expanded="false" aria-controls="planMoreToolsDrawer" onclick="togglePlanMoreTools()" data-i18n="plan.moreTools">⋯ More Tools ▾</button>
+            <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
+          </div>
+          <div class="plan-more-drawer hidden" id="planMoreToolsDrawer">
+            <button type="button" class="btn btn-link hidden" id="planMapBtn" aria-pressed="false" onclick="togglePlanMap()" data-i18n="plan.plotMap">🗺️ Plot Route</button>
+            <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
+            <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
+            <button class="btn btn-link" onclick="copyGroupChatPoll()" data-i18n="plan.copyPoll">🗳️ Copy GC Poll</button>
+            <button class="btn btn-link" onclick="openStoryCardStudio()" data-i18n="plan.storyCard">🖼️ Story Card</button>
+            <button class="btn btn-link" onclick="copyPlanText()" data-i18n="plan.copyText">📋 Copy Text</button>
+          </div>
         </div>
       </div>
     </div>
@@ -391,6 +411,14 @@
     <div id="planSupportNote" class="plan-support-note hidden">Enjoying the free, ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</div>
     <div id="planContainer"></div>
   </section>
+
+  <div class="simple-unlock-banner" id="simpleUnlockBanner" role="region" data-i18n-aria="mode.unlockAria" aria-label="Unlock extra features">
+    <div class="simple-unlock-copy">
+      <div class="simple-unlock-title" data-i18n="mode.unlockTitle">✨ Want more holiday tools?</div>
+      <div class="simple-unlock-desc" data-i18n="mode.unlockDesc">Switch to Full Mode to unlock the 12 Days Advent, Holiday Bingo, Week Planner, 2026 Wrapped, interactive maps &amp; all filters.</div>
+    </div>
+    <button type="button" class="btn btn-gold" onclick="setUiMode('full')" data-i18n="mode.unlockBtn">✨ Unlock Full Mode →</button>
+  </div>
 </main>
 
 <aside class="support-wrap" data-i18n-aria="support.aria" aria-label="Support this project">
@@ -1024,8 +1052,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.7"></script>
-<script src="/i18n.js?v=10.7"></script>
-<script src="/app.js?v=10.7"></script>
+<script src="/data/baked-data.js?v=10.8"></script>
+<script src="/i18n.js?v=10.8"></script>
+<script src="/app.js?v=10.8"></script>
 </body>
 </html>

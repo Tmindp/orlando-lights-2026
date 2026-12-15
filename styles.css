@@ -4805,6 +4805,227 @@ body.day-mode .rain-planb-banner {
   color: var(--pink-ink);
 }
 
+/* ===== v10.8: Simple Mode vs Full Mode + Collapsible Storm & Lineup Drawers ===== */
+.mode-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  gap: 3px;
+}
+.mode-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+.mode-toggle-btn.active {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #111827;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.34);
+}
+.mode-toggle-btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+.mode-toggle-btn:active { transform: scale(0.97); }
+.simple-mode-hint {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(254, 243, 199, 0.88);
+  line-height: 1.35;
+}
+body.simple-mode .simple-mode-hint { display: inline-block; }
+
+/* Collapsible Storm Banner (tidy for both Simple & Full modes) */
+.storm-disclaimer-banner.is-collapsed {
+  padding: 10px 13px;
+}
+.storm-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.storm-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.storm-details-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(251, 191, 36, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.day-mode .storm-details-panel {
+  border-top-color: rgba(180, 83, 9, 0.22);
+}
+
+/* Tidy My Lineup Actions + More Tools Drawer */
+.plan-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.plan-primary-actions,
+.plan-more-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.plan-more-drawer {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+/* Simple-only helpers (hidden in Full Mode) */
+.simple-dir-btn { display: none; }
+.simple-unlock-banner {
+  display: none;
+  margin-top: 18px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(252, 211, 77, 0.4);
+  background: linear-gradient(135deg, rgba(16, 62, 45, 0.72), rgba(15, 34, 28, 0.88));
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body.day-mode .simple-unlock-banner {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FEF9C3 100%);
+  border-color: #D97706;
+}
+.simple-unlock-copy { flex: 1 1 260px; }
+.simple-unlock-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.simple-unlock-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* ===== SIMPLE MODE: Calm, spacious, larger text, essentials only ===== */
+body.simple-mode #countdownPill,
+body.simple-mode .hero-coffee-btn,
+body.simple-mode #utilityToggle,
+body.simple-mode #utilityDrawer,
+body.simple-mode #openGuideBtn,
+body.simple-mode #twelveDaysStrip,
+body.simple-mode .season-audience-bar,
+body.simple-mode #seasonSubBar,
+body.simple-mode #reyesTraditionBanner,
+body.simple-mode .explore-toolbar .toolbar-actions,
+body.simple-mode #view-events .chip-scroller .vibe-chip:not([data-simple-keep]),
+body.simple-mode .feed-head-controls,
+body.simple-mode .quick-meta-row,
+body.simple-mode .card-vibe-row,
+body.simple-mode .btn-card-cal,
+body.simple-mode .btn-card-share,
+body.simple-mode .lights-toolbar-controls,
+body.simple-mode .lights-subtitle,
+body.simple-mode #lightsSummaryBanner,
+body.simple-mode .carpool-banner,
+body.simple-mode #lightsContainer .progress-wrap,
+body.simple-mode .fav-light-btn,
+body.simple-mode .stamp-btn,
+body.simple-mode .movies-head-actions,
+body.simple-mode #moviesProgressBanner,
+body.simple-mode #movieSubsCard,
+body.simple-mode .movies-select-row,
+body.simple-mode #view-movies .quick-chips-wrap,
+body.simple-mode .plan-wrapped-btn,
+body.simple-mode #weekPlannerWrap,
+body.simple-mode #planMoreToolsToggle,
+body.simple-mode #planMoreToolsDrawer,
+body.simple-mode #planMapWrap {
+  display: none !important;
+}
+
+body.simple-mode .simple-dir-btn { display: inline-flex; }
+body.simple-mode .simple-unlock-banner { display: flex; }
+
+/* Comfortable wrapping 4-button chip row & larger readable text in Simple Mode */
+body.simple-mode #view-events .chip-scroller {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+}
+body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+}
+body.simple-mode #searchInput,
+body.simple-mode #movieSearchInput {
+  min-height: 46px;
+  font-size: 0.96rem;
+}
+body.simple-mode .event-title {
+  font-size: 1.12rem;
+  line-height: 1.28;
+}
+body.simple-mode .event-city-date {
+  font-size: 0.9rem;
+}
+body.simple-mode .price-hours-box {
+  font-size: 0.88rem;
+}
+body.simple-mode .card-actions .btn,
+body.simple-mode .card-actions .btn-save {
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+body.simple-mode .stop-row {
+  padding: 13px 12px;
+}
+body.simple-mode .stop-row strong {
+  font-size: 1.04rem !important;
+}
+
+@media (max-width: 600px) {
+  .storm-summary-actions { width: 100%; }
+  .storm-summary-actions .storm-action-btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+  }
+  .plan-actions-wrap { align-items: stretch; width: 100%; }
+  .plan-primary-actions, .plan-more-drawer { width: 100%; }
+  body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+  }
+  .simple-unlock-banner .btn { width: 100%; justify-content: center; min-height: 44px; }
+}
+
+
 
 
 

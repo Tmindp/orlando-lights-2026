@@ -726,6 +726,100 @@ function jumpToTwelveDayEvent(eventId) {
 
 updateCountdown();
 
+// ===== v10.8: Simple Mode vs Full Mode + Collapsible Storm & Lineup Drawers =====
+const UI_MODE_STORAGE_KEY = "cfl_ui_mode_2026";
+let uiMode = "simple";
+
+function resolveInitialUiMode() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const paramMode = (params.get("mode") || "").toLowerCase();
+    if (paramMode === "full" || paramMode === "advanced") return "full";
+    if (paramMode === "simple" || paramMode === "easy") return "simple";
+  } catch (e) {}
+  const saved = store.get(UI_MODE_STORAGE_KEY);
+  if (saved === "full" || saved === "simple") return saved;
+  return "simple";
+}
+
+function syncModeToggleUI() {
+  const isSimple = uiMode === "simple";
+  document.body.classList.toggle("simple-mode", isSimple);
+  const simpleBtn = document.getElementById("modeSimpleBtn");
+  const fullBtn = document.getElementById("modeFullBtn");
+  if (simpleBtn) {
+    simpleBtn.classList.toggle("active", isSimple);
+    simpleBtn.setAttribute("aria-pressed", String(isSimple));
+  }
+  if (fullBtn) {
+    fullBtn.classList.toggle("active", !isSimple);
+    fullBtn.setAttribute("aria-pressed", String(!isSimple));
+  }
+}
+
+function setUiMode(mode, opts = {}) {
+  const { persist = true, announce = true } = opts;
+  const next = mode === "full" ? "full" : "simple";
+  const changed = next !== uiMode;
+  uiMode = next;
+  if (persist) store.set(UI_MODE_STORAGE_KEY, uiMode);
+  syncModeToggleUI();
+
+  if (uiMode === "simple") {
+    if (typeof eventsViewMode !== "undefined" && eventsViewMode === "map") setEventsViewMode("list");
+    if (typeof lightsViewMode !== "undefined" && lightsViewMode === "map") setLightsViewMode("list");
+    const util = document.getElementById("utilityDrawer");
+    const utilBtn = document.getElementById("utilityToggle");
+    if (util && !util.classList.contains("hidden")) util.classList.add("hidden");
+    if (utilBtn) utilBtn.setAttribute("aria-expanded", "false");
+    const moreDrawer = document.getElementById("planMoreToolsDrawer");
+    const moreBtn = document.getElementById("planMoreToolsToggle");
+    if (moreDrawer) moreDrawer.classList.add("hidden");
+    if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+    if (typeof planMapVisible !== "undefined" && planMapVisible) {
+      planMapVisible = false;
+      const mapWrap = document.getElementById("planMapWrap");
+      if (mapWrap) mapWrap.classList.add("hidden");
+    }
+  }
+
+  if (announce && changed) {
+    triggerHaptic(uiMode === "full" ? 18 : 10);
+    if (uiMode === "full") {
+      fireConfetti(null, null, 28);
+      showToast(t("mode.switchedToFull"));
+    } else {
+      showToast(t("mode.switchedToSimple"));
+    }
+  }
+}
+
+function toggleStormDetails() {
+  const banner = document.getElementById("stormDisclaimerBanner");
+  const panel = document.getElementById("stormDetailsPanel");
+  const btn = document.getElementById("stormToggleBtn");
+  if (!panel || !btn) return;
+  const willOpen = panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", !willOpen);
+  if (banner) banner.classList.toggle("is-collapsed", !willOpen);
+  btn.setAttribute("aria-expanded", String(willOpen));
+  const span = btn.querySelector("span");
+  if (span) span.textContent = willOpen ? t("storm.hideDetailsBtn") : t("storm.detailsBtn");
+}
+
+function togglePlanMoreTools() {
+  const drawer = document.getElementById("planMoreToolsDrawer");
+  const btn = document.getElementById("planMoreToolsToggle");
+  if (!drawer || !btn) return;
+  const willOpen = drawer.classList.contains("hidden");
+  drawer.classList.toggle("hidden", !willOpen);
+  btn.setAttribute("aria-expanded", String(willOpen));
+  btn.textContent = willOpen ? t("plan.lessTools") : t("plan.moreTools");
+}
+
+uiMode = resolveInitialUiMode();
+syncModeToggleUI();
+
 // --- Theme: bright Day mode while the sun is up (readable outdoors), glowing Night mode after sunset.
 // A manual choice from the header button always wins and is remembered.
 const DEFAULT_SUNSET_HOUR = 17.5; // ~5:30 PM in Orlando during December, refined by the weather API
@@ -3359,8 +3453,9 @@ function buildEventCardHtml(ev) {
           <button class="btn btn-save ${isSaved ? 'saved' : ''}" data-save-id="${esc(ev.ID)}" aria-pressed="${isSaved}" onclick="toggleSave('${jsArg(ev.ID)}', this)">
             ${esc(isSaved ? t("card.saved") : t("card.save"))}
           </button>
-          <button class="btn btn-link" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="${esc(t("card.addToCalAria"))}" title="${esc(t("card.addToCalAria"))}">${esc(t("card.calShort"))}</button>
-          <button class="btn btn-link" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="${esc(t("card.shareAria"))}" title="${esc(t("card.shareAria"))}">
+          <a class="btn btn-route simple-dir-btn" href="${mapsDirUrl}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
+          <button class="btn btn-link btn-card-cal" onclick="openCalendarPicker('${jsArg(ev.ID)}')" aria-label="${esc(t("card.addToCalAria"))}" title="${esc(t("card.addToCalAria"))}">${esc(t("card.calShort"))}</button>
+          <button class="btn btn-link btn-card-share" onclick="shareEvent('${jsArg(ev.ID)}')" aria-label="${esc(t("card.shareAria"))}" title="${esc(t("card.shareAria"))}">
             <svg class="share-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           </button>
           <a class="btn btn-link" href="${safeUrl(ev.Source_URL)}" target="_blank" rel="noopener">${esc(t("card.info"))}</a>
@@ -7138,6 +7233,17 @@ function refreshLocalizedUI() {
   renderSeasonSubBar();
   renderReyesTraditionBanner();
   renderTwelveDaysStrip();
+  const stormToggleBtn = document.getElementById("stormToggleBtn");
+  if (stormToggleBtn) {
+    const isOpen = stormToggleBtn.getAttribute("aria-expanded") === "true";
+    const sp = stormToggleBtn.querySelector("span");
+    if (sp) sp.textContent = isOpen ? t("storm.hideDetailsBtn") : t("storm.detailsBtn");
+  }
+  const moreToolsBtn = document.getElementById("planMoreToolsToggle");
+  if (moreToolsBtn) {
+    const isOpen = moreToolsBtn.getAttribute("aria-expanded") === "true";
+    moreToolsBtn.textContent = isOpen ? t("plan.lessTools") : t("plan.moreTools");
+  }
   syncFilterControlsUI();
   if (allEvents.length || allLights.length || allMovies.length) {
     renderAll();

@@ -97,7 +97,9 @@
     "planBTitleNow": "🌧️ Chovendo em Orlando agora — opções Plano B:",
     "planBTitlePct": "☔ {pct}% de chance de chuva hoje — mude para o Plano B:",
     "planBSub": "Fique sequinho com passeios cobertos, rota de luzes de carro ou noite de filmes.",
-    "btnStayInCar": "🚗 Luzes de Carro"
+    "btnStayInCar": "🚗 Luzes de Carro",
+    "detailsBtn": "Detalhes ▾",
+    "hideDetailsBtn": "Ocultar ▴"
   },
   "nav": {
     "primaryAria": "Navegação principal",
@@ -219,7 +221,8 @@
     "stroller": "Carrinho OK",
     "bedtime": "Cedo / Dormir",
     "lowcrowd": "Menos lotado",
-    "afterxmas": "Aberto 26 Dez+"
+    "afterxmas": "Aberto 26 Dez+",
+    "indoorShort": "Coberto"
   },
   "card": {
     "bannerSanta": "Fotos com Papai Noel",
@@ -455,7 +458,9 @@
     "checkFmRadio": "Sintonize o rádio FM do carro nas {count} casas sincronizadas em {cluster}.",
     "checkComfort": "Leve casaco leve, tênis confortável, água e carregador portátil.",
     "wrappedBtn": "🏆 Retrospectiva 2026",
-    "budgetMovieNights": "{count} noite(s) de filme grátis ($0)"
+    "budgetMovieNights": "{count} noite(s) de filme grátis ($0)",
+    "moreTools": "⋯ Mais Ferramentas ▾",
+    "lessTools": "⋯ Menos ▴"
   },
   "support": {
     "aria": "Apoiar este projeto",
@@ -873,7 +878,49 @@
     "btnShare": "📋 Compartilhar",
     "toastBingo": "🎉 BINGO! 4 em linha!",
     "toastShuffled": "🔀 Nova cartela de Bingo!",
-    "toastShared": "📋 Placar do Bingo copiado!"
+    "toastShared": "📋 Placar do Bingo copiado!",
+    "tiles": {
+      "h1": "Padaria ou fazenda de pinheiros em apuros",
+      "h2": "Executivo da cidade grande volta para casa",
+      "h3": "Nevasca mágica repentina",
+      "h4": "Quase-beijo interrompido",
+      "h5": "Duas mãos na caneca vazia de chocolate",
+      "h6": "Namoro de mentira / noivo falso",
+      "h7": "Acender a árvore salva a cidade",
+      "h8": "Camisas xadrez vermelhas combinando",
+      "h9": "Papai Noel misterioso e sábio",
+      "h10": "Concurso de biscoitos ou bolo de gengibre",
+      "h11": "Presos juntos na neve",
+      "h12": "Príncipe secreto ou família real",
+      "h13": "Corrida de última hora ao aeroporto",
+      "h14": "Noivo workaholic da cidade dispensado",
+      "h15": "Conselho sábio de um avô ou avó",
+      "h16": "Grande discurso no festival da cidade",
+      "h17": "Golden retriever adorável",
+      "h18": "Carro quebra na neve",
+      "h19": "Montagem espontânea decorando a árvore",
+      "h20": "Criança esperta faz papel de cupido",
+      "l1": "Palmeira enrolada em luzes",
+      "l2": "Grinch inflável no gramado",
+      "l3": "Casa com luzes sincronizadas em rádio FM",
+      "l4": "Renas ou trenó no telhado",
+      "l5": "Presépio iluminado",
+      "l6": "Jardim todo azul e branco estilo Frozen",
+      "l7": "Boneco de neve inflável gigante",
+      "l8": "Entrada ladeada de bengalas doces",
+      "l9": "Flamingo da Flórida com gorro de Natal",
+      "l10": "Mega árvore de pixels que canta",
+      "l11": "Máquina de neve ou bolhas de neve",
+      "l12": "Papai Noel preso na chaminé",
+      "l13": "Decoração iluminada da Disney ou Mickey",
+      "l14": "Túnel de arcos iluminados",
+      "l15": "Projeção animada na janela",
+      "l16": "Jardim de Star Wars ou cultura pop",
+      "l17": "Dois vizinhos sincronizados juntos",
+      "l18": "Caixa de doação beneficente na calçada",
+      "l19": "Trenzinho natalino iluminado no quintal",
+      "l20": "Cachorro natalino ou Snoopy no gramado"
+    }
   },
   "week": {
     "title": "🗓️ Planejador da Semana Natalina",
@@ -891,5 +938,17 @@
     "shareHeader": "🎄 Nosso Plano da Semana de Natal 2026",
     "toastCopied": "📋 Plano da semana copiado para o grupo!",
     "toastCleared": "Planejador semanal limpo."
+  },
+  "mode": {
+    "groupAria": "Modo de exibição",
+    "simple": "Simples",
+    "full": "Modo Completo",
+    "simpleHint": "Apenas o essencial • Toque em Modo Completo para mapas, 12 Dias, Bingo e mais",
+    "unlockAria": "Desbloquear recursos extras",
+    "unlockTitle": "✨ Quer mais recursos de Natal?",
+    "unlockDesc": "Ative o Modo Completo para liberar os 12 Dias, Bingo, Plano Semanal, 2026 Wrapped, mapas e todos os filtros.",
+    "unlockBtn": "✨ Ativar Modo Completo →",
+    "switchedToFull": "✨ Modo Completo ativado — mapas, 12 Dias, Bingo, Wrapped e todos os filtros prontos!",
+    "switchedToSimple": "🌿 Modo Simples ativado — texto maior e apenas o essencial."
   }
 }

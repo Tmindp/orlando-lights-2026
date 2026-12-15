@@ -97,7 +97,9 @@
     "planBTitleNow": "🌧️ Raining in Orlando right now — instant Plan B options:",
     "planBTitlePct": "☔ {pct}% rain chance tonight — switch to Plan B:",
     "planBSub": "Stay dry with indoor holiday picks, a stay-in-car light drive, or a cozy Christmas movie night.",
-    "btnStayInCar": "🚗 Stay-in-Car Lights"
+    "btnStayInCar": "🚗 Stay-in-Car Lights",
+    "detailsBtn": "Details ▾",
+    "hideDetailsBtn": "Hide details ▴"
   },
   "nav": {
     "primaryAria": "Primary navigation",
@@ -219,7 +221,8 @@
     "stroller": "Stroller OK",
     "bedtime": "Early / Bedtime",
     "lowcrowd": "Chill crowds",
-    "afterxmas": "Open Dec 26+"
+    "afterxmas": "Open Dec 26+",
+    "indoorShort": "Indoor"
   },
   "card": {
     "bannerSanta": "Photos with Santa",
@@ -455,7 +458,9 @@
     "checkFmRadio": "Tune car stereo to FM stations across {count} synced houses in {cluster}.",
     "checkComfort": "Pack light jackets, comfy walking shoes, water & a phone power bank.",
     "wrappedBtn": "🏆 2026 Wrapped",
-    "budgetMovieNights": "{count} free movie night(s) ($0)"
+    "budgetMovieNights": "{count} free movie night(s) ($0)",
+    "moreTools": "⋯ More Tools ▾",
+    "lessTools": "⋯ Less Tools ▴"
   },
   "support": {
     "aria": "Support this project",
@@ -933,5 +938,17 @@
     "shareHeader": "🎄 Our 2026 Orlando Holiday Week Plan",
     "toastCopied": "📋 Holiday Week plan copied for family chat!",
     "toastCleared": "Holiday Week planner cleared."
+  },
+  "mode": {
+    "groupAria": "Display mode",
+    "simple": "Simple",
+    "full": "Full Mode",
+    "simpleHint": "Essentials only • Tap Full Mode for maps, 12 Days, Bingo & more",
+    "unlockAria": "Unlock extra features",
+    "unlockTitle": "✨ Want more holiday tools?",
+    "unlockDesc": "Switch to Full Mode to unlock the 12 Days Advent, Holiday Bingo, Week Planner, 2026 Wrapped, interactive maps & all filters.",
+    "unlockBtn": "✨ Unlock Full Mode →",
+    "switchedToFull": "✨ Full Mode unlocked — maps, 12 Days, Bingo, Wrapped & all filters are ready!",
+    "switchedToSimple": "🌿 Simple Mode on — larger text & essentials only."
   }
 }

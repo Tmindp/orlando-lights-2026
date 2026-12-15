@@ -97,7 +97,9 @@
     "planBTitleNow": "🌧️ Está lloviendo en Orlando — opciones Plan B:",
     "planBTitlePct": "☔ {pct}% de lluvia esta noche — cambia al Plan B:",
     "planBSub": "Mantente seco con eventos bajo techo, ruta de luces en auto o noche de películas.",
-    "btnStayInCar": "🚗 Luces sin Bajar del Auto"
+    "btnStayInCar": "🚗 Luces sin Bajar del Auto",
+    "detailsBtn": "Detalles ▾",
+    "hideDetailsBtn": "Ocultar ▴"
   },
   "nav": {
     "primaryAria": "Navegación principal",
@@ -219,7 +221,8 @@
     "stroller": "Con cochecito",
     "bedtime": "Temprano",
     "lowcrowd": "Poca gente",
-    "afterxmas": "Abierto Dic 26+"
+    "afterxmas": "Abierto Dic 26+",
+    "indoorShort": "Bajo techo"
   },
   "card": {
     "bannerSanta": "Fotos con Santa",
@@ -455,7 +458,9 @@
     "checkFmRadio": "Sintoniza la radio del auto en {count} casas con música FM en {cluster}.",
     "checkComfort": "Empaca chaqueta ligera, tenis cómodos, agua y batería portátil para el celular.",
     "wrappedBtn": "🏆 Resumen 2026",
-    "budgetMovieNights": "{count} noche(s) de peli gratis ($0)"
+    "budgetMovieNights": "{count} noche(s) de peli gratis ($0)",
+    "moreTools": "⋯ Más Herramientas ▾",
+    "lessTools": "⋯ Menos ▴"
   },
   "support": {
     "aria": "Apoyar este proyecto",
@@ -933,5 +938,17 @@
     "shareHeader": "🎄 Nuestro Plan de Semana Navideña 2026",
     "toastCopied": "📋 ¡Plan semanal copiado para el chat familiar!",
     "toastCleared": "Plan semanal borrado."
+  },
+  "mode": {
+    "groupAria": "Modo de pantalla",
+    "simple": "Simple",
+    "full": "Modo Completo",
+    "simpleHint": "Solo lo esencial • Toca Modo Completo para mapas, 12 Días, Bingo y más",
+    "unlockAria": "Desbloquear funciones extra",
+    "unlockTitle": "✨ ¿Quieres más herramientas navideñas?",
+    "unlockDesc": "Cambia a Modo Completo para desbloquear los 12 Días, Bingo Navideño, Plan Semanal, 2026 Wrapped, mapas y todos los filtros.",
+    "unlockBtn": "✨ Activar Modo Completo →",
+    "switchedToFull": "✨ ¡Modo Completo activado — mapas, 12 Días, Bingo, Wrapped y todos los filtros listos!",
+    "switchedToSimple": "🌿 Modo Simple activado — texto más grande y solo lo esencial."
   }
 }

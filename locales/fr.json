@@ -97,7 +97,9 @@
     "planBTitleNow": "🌧️ Il pleut à Orlando — options Plan B :",
     "planBTitlePct": "☔ {pct}% de pluie ce soir — passez au Plan B :",
     "planBSub": "Restez au sec avec les sorties intérieures, un circuit lumières en voiture ou une soirée ciné.",
-    "btnStayInCar": "🚗 Lumières en Voiture"
+    "btnStayInCar": "🚗 Lumières en Voiture",
+    "detailsBtn": "Détails ▾",
+    "hideDetailsBtn": "Masquer ▴"
   },
   "nav": {
     "primaryAria": "Navigation principale",
@@ -219,7 +221,8 @@
     "stroller": "Poussette OK",
     "bedtime": "Tôt / Coucher",
     "lowcrowd": "Calme / Peu de monde",
-    "afterxmas": "Ouvert 26 déc+"
+    "afterxmas": "Ouvert 26 déc+",
+    "indoorShort": "Intérieur"
   },
   "card": {
     "bannerSanta": "Photos avec le Père Noël",
@@ -455,7 +458,9 @@
     "checkFmRadio": "Réglez la radio FM de la voiture sur {count} maisons synchronisées ({cluster}).",
     "checkComfort": "Prévoyez vestes légères, bonnes chaussures, eau et batterie externe.",
     "wrappedBtn": "🏆 Bilan 2026",
-    "budgetMovieNights": "{count} soirée(s) ciné gratuite(s) (0$)"
+    "budgetMovieNights": "{count} soirée(s) ciné gratuite(s) (0$)",
+    "moreTools": "⋯ Plus d’outils ▾",
+    "lessTools": "⋯ Moins ▴"
   },
   "support": {
     "aria": "Soutenir ce projet",
@@ -873,7 +878,49 @@
     "btnShare": "📋 Partager",
     "toastBingo": "🎉 BINGO ! 4 alignés !",
     "toastShuffled": "🔀 Nouvelle grille prête !",
-    "toastShared": "📋 Score Bingo copié !"
+    "toastShared": "📋 Score Bingo copié !",
+    "tiles": {
+      "h1": "Boulangerie ou ferme de sapins en difficulté",
+      "h2": "Cadre de grande ville de retour au bercail",
+      "h3": "Chute de neige magique soudaine",
+      "h4": "Baiser presque échangé interrompu",
+      "h5": "Deux mains sur une tasse de chocolat vide",
+      "h6": "Faux couple / faux fiancé",
+      "h7": "L’illumination du sapin sauve la ville",
+      "h8": "Chemises à carreaux rouges assorties",
+      "h9": "Mystérieux Père Noël plein de sagesse",
+      "h10": "Concours de pain d’épice ou pâtisserie",
+      "h11": "Bloqués ensemble par la neige",
+      "h12": "Prince secret ou famille royale",
+      "h13": "Course de dernière minute à l’aéroport",
+      "h14": "Fiancé bourreau de travail largué",
+      "h15": "Conseils avisés d’un grand-parent",
+      "h16": "Grand discours au festival de la ville",
+      "h17": "Adorable golden retriever",
+      "h18": "Voiture en panne dans la neige",
+      "h19": "Montage spontané de décoration du sapin",
+      "h20": "Enfant malin qui joue les entremetteurs",
+      "l1": "Palmier enroulé de guirlandes",
+      "l2": "Grinch gonflable sur la pelouse",
+      "l3": "Maison synchronisée sur radio FM",
+      "l4": "Rennes ou traîneau sur le toit",
+      "l5": "Crèche lumineuse",
+      "l6": "Jardin tout bleu et blanc Reine des Neiges",
+      "l7": "Bonhomme de neige gonflable géant",
+      "l8": "Allée bordée de sucres d’orge",
+      "l9": "Flamant rose de Floride en bonnet de Noël",
+      "l10": "Méga sapin pixel qui chante",
+      "l11": "Machine à neige ou bulles de neige",
+      "l12": "Père Noël coincé dans la cheminée",
+      "l13": "Décoration lumineuse Disney ou Mickey",
+      "l14": "Tunnel d’arches lumineuses",
+      "l15": "Projection animée à la fenêtre",
+      "l16": "Jardin Star Wars ou pop culture",
+      "l17": "Deux voisins synchronisés ensemble",
+      "l18": "Boîte de dons caritatifs au trottoir",
+      "l19": "Petit train de Noël illuminé",
+      "l20": "Chien de Noël ou Snoopy dans le jardin"
+    }
   },
   "week": {
     "title": "🗓️ Ma Semaine des Fêtes",
@@ -891,5 +938,17 @@
     "shareHeader": "🎄 Notre Semaine des Fêtes à Orlando 2026",
     "toastCopied": "📋 Planning de la semaine copié !",
     "toastCleared": "Planning de la semaine effacé."
+  },
+  "mode": {
+    "groupAria": "Mode d’affichage",
+    "simple": "Simple",
+    "full": "Mode Complet",
+    "simpleHint": "L’essentiel • Touchez Mode Complet pour cartes, 12 Jours, Bingo et plus",
+    "unlockAria": "Débloquer plus de fonctions",
+    "unlockTitle": "✨ Envie de plus d’outils des fêtes ?",
+    "unlockDesc": "Passez en Mode Complet pour débloquer les 12 Jours, Bingo, Plan de Semaine, 2026 Wrapped, cartes et tous les filtres.",
+    "unlockBtn": "✨ Activer le Mode Complet →",
+    "switchedToFull": "✨ Mode Complet activé — cartes, 12 Jours, Bingo, Wrapped et tous les filtres prêts !",
+    "switchedToSimple": "🌿 Mode Simple activé — texte agrandi et essentiel uniquement."
   }
 }

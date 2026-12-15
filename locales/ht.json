@@ -97,7 +97,9 @@
     "planBTitleNow": "🌧️ Lapli ap tonbe Orlando — opsyon Plan B:",
     "planBTitlePct": "☔ {pct}% chans lapli aswè a — pase sou Plan B:",
     "planBSub": "Rete sèk ak aktivite anndan, vwayaj limyè nan machin, oswa sware fim lakay.",
-    "btnStayInCar": "🚗 Limyè nan Machin"
+    "btnStayInCar": "🚗 Limyè nan Machin",
+    "detailsBtn": "Detay ▾",
+    "hideDetailsBtn": "Kache ▴"
   },
   "nav": {
     "primaryAria": "Navigasyon prensipal",
@@ -219,7 +221,8 @@
     "stroller": "Pousèt OK",
     "bedtime": "Bonè / Dòmi",
     "lowcrowd": "Mwens moun",
-    "afterxmas": "Louvri 26 Des+"
+    "afterxmas": "Louvri 26 Des+",
+    "indoorShort": "Anndan"
   },
   "card": {
     "bannerSanta": "Foto ak Tonton Nwèl",
@@ -455,7 +458,9 @@
     "checkFmRadio": "Mete radyo FM machin nan sou {count} kay ki gen mizik nan {cluster}.",
     "checkComfort": "Pote ti jakèt, soulye konfòtab, dlo ak batri pòtab pou telefòn.",
     "wrappedBtn": "🏆 Bilan 2026",
-    "budgetMovieNights": "{count} sware fim gratis ($0)"
+    "budgetMovieNights": "{count} sware fim gratis ($0)",
+    "moreTools": "⋯ Plis Zouti ▾",
+    "lessTools": "⋯ Mwens ▴"
   },
   "support": {
     "aria": "Sipòte pwojè sa a",
@@ -873,7 +878,49 @@
     "btnShare": "📋 Pataje",
     "toastBingo": "🎉 BINGO! 4 an liy!",
     "toastShuffled": "🔀 Nouvo kat Bingo!",
-    "toastShared": "📋 Nòt Bingo kopye!"
+    "toastShared": "📋 Nòt Bingo kopye!",
+    "tiles": {
+      "h1": "Boulanjri oswa fèm pye sapen ki an difikilte",
+      "h2": "Gwo chèf lavil ki tounen nan ti vil li",
+      "h3": "Nèj majik ki tonbe toudenkou",
+      "h4": "Yon bo ki prèske fèt men ki entèwonp",
+      "h5": "De men sou yon tas chokola vid",
+      "h6": "Fo koup / fo fiyanse",
+      "h7": "Limyè pye sapen sove vil la",
+      "h8": "Chemiz karo wouj menm jan",
+      "h9": "Tonton Nwèl misterye ki bay bon konsèy",
+      "h10": "Konkou gato oswa pen jenjanm",
+      "h11": "Bloke ansanm anba nèj",
+      "h12": "Prens sekrè oswa fanmi wayal",
+      "h13": "Kouri nan ayewopò dènye minit",
+      "h14": "Kite fiyanse ki travay twòp",
+      "h15": "Granparan ki bay bon konsèy lavi",
+      "h16": "Gwo diskou nan festival vil la",
+      "h17": "Ti chen golden retriever ki bèl anpil",
+      "h18": "Machin pran pàn nan nèj",
+      "h19": "Dekore pye sapen ansanm ak kè kontan",
+      "h20": "Ti moun entèlijan k ap marye yo",
+      "l1": "Pye palmis ki vlope ak limyè",
+      "l2": "Grinch gonflab sou gazon",
+      "l3": "Kay limyè ki mache ak radyo FM",
+      "l4": "Rèn oswa treno sou do kay",
+      "l5": "Krèch Nwèl k ap klere",
+      "l6": "Lakou tout ble ak blan Frozen",
+      "l7": "Gwo bonòm nèj gonflab",
+      "l8": "Antre kay ak baton sirèt",
+      "l9": "Flaman woz Florid ak chapo Nwèl",
+      "l10": "Gwo pye sapen piksel k ap chante",
+      "l11": "Machin nèj oswa ti boul nèj",
+      "l12": "Tonton Nwèl kole nan chemine",
+      "l13": "Dekorasyon limyè Disney oswa Mickey",
+      "l14": "Tinèl limyè k ap klere",
+      "l15": "Pwojeksyon anime nan fenèt",
+      "l16": "Lakou Star Wars oswa fim popilè",
+      "l17": "De vwazen ki konekte limyè ansanm",
+      "l18": "Bwat don charite bò wout",
+      "l19": "Ti tren Nwèl ak limyè",
+      "l20": "Chen Nwèl oswa Snoopy nan lakou"
+    }
   },
   "week": {
     "title": "🗓️ Plan Semèn Fèt Mwen",
@@ -891,5 +938,17 @@
     "shareHeader": "🎄 Plan Semèn Fèt Orlando 2026 Nou an",
     "toastCopied": "📋 Plan semèn nan kopye pou gwoup fanmi!",
     "toastCleared": "Plan semèn nan efase."
+  },
+  "mode": {
+    "groupAria": "Mòd afichaj",
+    "simple": "Senp",
+    "full": "Mòd Konplè",
+    "simpleHint": "Esansyèl sèlman • Peze Mòd Konplè pou kat, 12 Jou, Bingo ak plis",
+    "unlockAria": "Debloke plis fonksyon",
+    "unlockTitle": "✨ Ou vle plis zouti fèt?",
+    "unlockDesc": "Pase nan Mòd Konplè pou debloke 12 Jou, Bingo, Plan Semèn, 2026 Wrapped, kat entèaktif ak tout filtè yo.",
+    "unlockBtn": "✨ Louvri Mòd Konplè →",
+    "switchedToFull": "✨ Mòd Konplè louvri — kat, 12 Jou, Bingo, Wrapped ak tout filtè yo pare!",
+    "switchedToSimple": "🌿 Mòd Senp aktive — tèks pi gwo ak esansyèl sèlman."
   }
 }
