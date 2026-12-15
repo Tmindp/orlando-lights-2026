@@ -7502,6 +7502,8 @@ function openCoffeeModal(opts = {}) {
   }
   syncCoffeeFilterChipsUI();
   renderCoffeeModal();
+  const scrollBody = document.getElementById("coffeeScrollBody");
+  if (scrollBody) scrollBody.scrollTop = 0;
   openModal("coffeeModal", opts.triggerEl || null);
 }
 

@@ -5187,27 +5187,47 @@ body.day-mode .coffee-status-closed {
 .coffee-modal-box {
   max-width: 780px;
   width: min(96vw, 780px);
-  max-height: 90vh;
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  padding: 18px 20px;
+  padding: 16px 18px 0;
   overflow: hidden;
 }
 .coffee-modal-head {
-  align-items: flex-start;
-  margin-bottom: 10px;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-bottom: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.coffee-modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.24rem;
+  margin: 0;
+  line-height: 1.2;
+}
+.coffee-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 10px 2px 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .coffee-modal-sub {
   font-size: 0.82rem;
   color: var(--muted);
-  margin-top: 2px;
+  margin: 0;
+  line-height: 1.38;
 }
 .coffee-live-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 7px;
+  margin: 0;
 }
 .coffee-clock-pill {
   display: inline-flex;
@@ -5246,7 +5266,7 @@ body.day-mode .coffee-ref-pill {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 12px;
+  margin: 0;
 }
 .coffee-search-wrap {
   position: relative;
@@ -5271,9 +5291,11 @@ body.day-mode .coffee-ref-pill {
   gap: 6px;
 }
 .coffee-chip {
+  flex: 0 0 auto;
   min-height: 34px;
   padding: 5px 11px;
   font-size: 0.79rem;
+  white-space: nowrap;
 }
 .coffee-chip.active {
   background: #10B981 !important;
@@ -5286,13 +5308,9 @@ body.day-mode .coffee-chip.active {
   border-color: #047857 !important;
 }
 .coffee-list {
-  flex: 1 1 auto;
-  overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-  padding-right: 4px;
-  min-height: 180px;
 }
 .coffee-card {
   background: var(--surface-soft);
@@ -5433,8 +5451,8 @@ body.day-mode .coffee-rating-pill {
   border: 1px dashed var(--border);
 }
 .coffee-modal-foot {
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 6px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
@@ -5447,10 +5465,42 @@ body.day-mode .coffee-rating-pill {
   color: var(--muted);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
+  .coffee-modal-bg {
+    align-items: flex-end;
+    padding: 0;
+  }
   .coffee-modal-box {
-    padding: 14px 13px;
-    max-height: 92vh;
+    width: 100%;
+    max-width: 100%;
+    height: 93dvh;
+    max-height: 93dvh;
+    border-radius: 20px 20px 0 0;
+    padding: 13px 14px 0;
+  }
+  .coffee-modal-title {
+    font-size: 1.12rem;
+  }
+  .coffee-scroll-body {
+    padding: 9px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+  .coffee-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin: 0 -2px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .coffee-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .coffee-card {
+    padding: 12px 12px;
+    gap: 6px;
   }
   .coffee-modal-foot .btn {
     width: 100%;
