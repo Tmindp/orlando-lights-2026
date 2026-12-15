@@ -5921,6 +5921,7 @@ const MOVIE_SERVICES_LIST = [
   "Prime Video",
   "Hulu",
   "Apple TV+",
+  "Live TV / Cable",
   "Free (Tubi/Pluto)"
 ];
 
@@ -5933,6 +5934,7 @@ let movieWatchlistIds = store.getJSON(MOVIE_WATCHLIST_KEY, []);
 let movieSelectedServices = store.getJSON(MOVIE_SERVICES_KEY, []);
 let activeMovieShelf = "ALL";
 const movieFlags = {
+  liveUpcoming: false,
   noDuds: false,
   shortOnly: false,
   hideWatched: false,
@@ -5976,6 +5978,12 @@ function normalizeMovieRow(rawObj, rowIndex) {
     IMDb_URL: lookup.imdb_url || lookup.imdb_or_trailer_url || `https://www.imdb.com/find/?q=${encodeURIComponent(title)}`,
     Icon: lookup.icon || "🎬🎄"
   };
+  if (lookup.release_date || lookup.premiere_date) {
+    out.Release_Date = toIsoDate(lookup.release_date || lookup.premiere_date);
+  }
+  if (lookup.broadcast_time || lookup.air_time) {
+    out.Broadcast_Time = lookup.broadcast_time || lookup.air_time;
+  }
   if (lookup.poster_url || lookup.photo_url) {
     out.Poster_URL = lookup.poster_url || lookup.photo_url;
   }
@@ -6182,7 +6190,7 @@ function resetMovieFilters() {
   const trEl = document.getElementById("movieTropeFilter");
   if (trEl) trEl.value = "ALL";
   const sortEl = document.getElementById("movieSortSelect");
-  if (sortEl) sortEl.value = "rating";
+  if (sortEl) sortEl.value = "newest";
   document.querySelectorAll("#movieShelfSwitcher .season-tab").forEach(btn => {
     const active = btn.dataset.mshelf === "ALL";
     btn.classList.toggle("active", active);
@@ -6193,6 +6201,75 @@ function resetMovieFilters() {
     btn.setAttribute("aria-pressed", "false");
   });
   renderMovies();
+}
+
+function isUpcomingLiveBroadcast(movie) {
+  if (!movie || !movie.Broadcast_Time || !movie.Release_Date) return false;
+  const todayIso = toLocalIsoDate(new Date());
+  return movie.Release_Date >= todayIso;
+}
+
+function formatMovieReleaseLabel(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+  const d = parseLocalDate(iso);
+  if (!d) return iso;
+  const wdays = getLocalizedWeekdaysShort();
+  const months = getLocalizedMonthsShort();
+  return `${wdays[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+function downloadMovieReminderIcs(movieId) {
+  const m = allMovies.find(x => x.ID === movieId);
+  if (!m || !m.Release_Date) return;
+  const useDate = m.Release_Date.replace(/-/g, "");
+  // Parse hour from Broadcast_Time (default 8:00 PM ET = 20:00)
+  let startHr = 20, startMin = 0;
+  const tm = String(m.Broadcast_Time || "").match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+  if (tm) {
+    startHr = parseInt(tm[1], 10) % 12;
+    if (/pm/i.test(tm[3])) startHr += 12;
+    startMin = tm[2] ? parseInt(tm[2], 10) : 0;
+  }
+  const endMinsTotal = startHr * 60 + startMin + Math.max(90, Number(m.Runtime_Mins) || 90);
+  const endHr = Math.min(23, Math.floor(endMinsTotal / 60));
+  const endMin = endMinsTotal >= 24 * 60 ? 59 : (endMinsTotal % 60);
+  const fmt = (h, mn) => `${String(h).padStart(2, "0")}${String(mn).padStart(2, "0")}00`;
+  const dtstamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\r?\n/g, " ");
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Orlando Lights Holiday Hub 2026//EN",
+    "BEGIN:VEVENT",
+    `UID:movie-${m.ID}-${useDate}@orlando-lights-2026`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART;TZID=America/New_York:${useDate}T${fmt(startHr, startMin)}`,
+    `DTEND;TZID=America/New_York:${useDate}T${fmt(endHr, endMin)}`,
+    `SUMMARY:${escIcs(`📺 ${m.Title} (${m.Network} Premiere)`)}`,
+    `LOCATION:${escIcs(m.Streaming_Services || m.Network)}`,
+    `DESCRIPTION:${escIcs(`${m.Premiere_Or_Airing} | ${m.Short_Blurb} | Planned via ${APP_URL}`)}`,
+    "BEGIN:VALARM",
+    "TRIGGER:-PT15M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${escIcs(`${m.Title} airs in 15 minutes!`)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${m.Title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-2026.ics`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 400);
+  triggerHaptic(15);
+  showToast(t("movies.toastReminderSaved", { title: m.Title }));
 }
 
 function toggleMovieWatchlist(id, btnEl) {
@@ -6231,11 +6308,12 @@ function getFilteredMovies() {
   const q = ((document.getElementById("movieSearchInput") || {}).value || "").trim().toLowerCase();
   const ageVal = (document.getElementById("movieAgeFilter") || {}).value || "ALL";
   const tropeVal = (document.getElementById("movieTropeFilter") || {}).value || "ALL";
-  const sortVal = (document.getElementById("movieSortSelect") || {}).value || "rating";
+  const sortVal = (document.getElementById("movieSortSelect") || {}).value || "newest";
 
   const list = allMovies.filter(m => {
     const shelfLower = String(m.Shelf || "").toLowerCase();
     if (activeMovieShelf === "WATCHLIST" && !movieWatchlistIds.includes(m.ID)) return false;
+    if (activeMovieShelf === "NEW_2026" && Number(m.Year) !== 2026) return false;
     if (activeMovieShelf === "NEW_COZY" && !shelfLower.includes("new") && !shelfLower.includes("cozy")) return false;
     if (activeMovieShelf === "CLASSICS" && !shelfLower.includes("classic")) return false;
 
@@ -6246,6 +6324,7 @@ function getFilteredMovies() {
       const tropes = getMovieTropesArray(m).map(x => x.toLowerCase());
       if (!tropes.some(x => x.includes(tropeVal.toLowerCase()))) return false;
     }
+    if (movieFlags.liveUpcoming && !isUpcomingLiveBroadcast(m)) return false;
     if (movieFlags.noDuds && Number(m.Rating) < 6.5) return false;
     if (movieFlags.shortOnly && Number(m.Runtime_Mins) > 45) return false;
     if (movieFlags.hideWatched && movieWatchedIds.includes(m.ID)) return false;
@@ -6257,21 +6336,34 @@ function getFilteredMovies() {
       if (!String(m.Streaming_Services || "").toLowerCase().includes("free")) return false;
     }
     if (q) {
-      const hay = `${m.Title} ${m.Network} ${m.Streaming_Services} ${m.Tropes} ${m.Short_Blurb} ${m.Verdict_Badge}`.toLowerCase();
+      const hay = `${m.Title} ${m.Network} ${m.Streaming_Services} ${m.Tropes} ${m.Short_Blurb} ${m.Verdict_Badge} ${m.Premiere_Or_Airing || ""} ${m.Release_Date || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   list.sort((a, b) => {
+    // When viewing Upcoming Live TV, always sort chronologically soonest broadcast first!
+    if (movieFlags.liveUpcoming) {
+      return String(a.Release_Date || "9999").localeCompare(String(b.Release_Date || "9999")) || Number(b.Rating) - Number(a.Rating);
+    }
     if (sortVal === "unwatched") {
       const aw = movieWatchedIds.includes(a.ID) ? 1 : 0;
       const bw = movieWatchedIds.includes(b.ID) ? 1 : 0;
       if (aw !== bw) return aw - bw;
-      return Number(b.Rating) - Number(a.Rating);
+      return Number(b.Year) - Number(a.Year) || Number(b.Rating) - Number(a.Rating);
     }
     if (sortVal === "short") return Number(a.Runtime_Mins) - Number(b.Runtime_Mins);
-    if (sortVal === "newest") return Number(b.Year) - Number(a.Year) || Number(b.Rating) - Number(a.Rating);
+    if (sortVal === "newest") {
+      const yrDiff = Number(b.Year) - Number(a.Year);
+      if (yrDiff !== 0) return yrDiff;
+      const aLive = isUpcomingLiveBroadcast(a) ? 1 : 0;
+      const bLive = isUpcomingLiveBroadcast(b) ? 1 : 0;
+      if (aLive !== bLive) return bLive - aLive;
+      const dDiff = String(b.Release_Date || "").localeCompare(String(a.Release_Date || ""));
+      if (dDiff !== 0) return dDiff;
+      return Number(b.Rating) - Number(a.Rating);
+    }
     return Number(b.Rating) - Number(a.Rating) || Number(b.Year) - Number(a.Year);
   });
 
@@ -6319,6 +6411,16 @@ function buildMovieCardHtml(m) {
   const imdbHref = safeUrl(m.IMDb_URL) || `https://www.imdb.com/find/?q=${encodeURIComponent(m.Title)}`;
   const outing = getNextNightOutSuggestion(m);
   const isCozyBingoEligible = /hallmark|gaf|lifetime|netflix/i.test(String(m.Network || "")) && String(m.Shelf || "").toLowerCase().includes("new");
+  const isLive = isUpcomingLiveBroadcast(m);
+  const isNew2026 = Number(m.Year) === 2026;
+  const friendlyRel = formatMovieReleaseLabel(m.Release_Date);
+
+  const liveStripHtml = isLive ? `
+    <div class="movie-live-strip" role="status">
+      <span>📺 <strong>${esc(t("movies.liveBroadcastBadge"))}</strong> ${esc(friendlyRel)} • ${esc(m.Broadcast_Time)} (${esc(m.Network)})</span>
+      <button type="button" class="light-pair-btn" onclick="downloadMovieReminderIcs('${jsArg(m.ID)}')">${esc(t("movies.remindMeBtn"))}</button>
+    </div>
+  ` : "";
 
   const outingHtml = outing ? `
     <div class="movie-outing-bridge">
@@ -6328,10 +6430,11 @@ function buildMovieCardHtml(m) {
   ` : "";
 
   return `
-    <article class="event-card movie-card ${isWatched ? "is-watched-movie" : ""}" data-movie-id="${esc(m.ID)}">
+    <article class="event-card movie-card ${isWatched ? "is-watched-movie" : ""} ${isLive ? "is-live-movie" : ""}" data-movie-id="${esc(m.ID)}">
       <div class="movie-banner ${bgCls}">
         <div class="movie-banner-top">
           <div class="movie-banner-badges">
+            ${isNew2026 ? `<span class="movie-new2026-pill">🆕 2026</span>` : ""}
             <span class="movie-service-pill">📺 ${esc(svcs.join(" • "))}</span>
             <span class="movie-rating-pill ${ratingCls}">★ ${rating.toFixed(1)} · ${esc(m.Verdict_Badge)}</span>
           </div>
@@ -6347,6 +6450,7 @@ function buildMovieCardHtml(m) {
       </div>
 
       <div class="movie-card-body">
+        ${liveStripHtml}
         <div class="movie-meta-pills">
           <span class="parking-mini">${esc(m.Content_Rating)} • ${esc(m.Age_Band)}</span>
           ${tropes.slice(0, 3).map(tr => `<span class="movie-trope-pill">${esc(tr)}</span>`).join("")}

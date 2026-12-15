@@ -218,6 +218,12 @@ function normalizeMovieRow(rawObj, rowIndex) {
     IMDb_URL: lookup.imdb_url || lookup.imdb_or_trailer_url || `https://www.imdb.com/find/?q=${encodeURIComponent(title)}`,
     Icon: lookup.icon || "🎬🎄",
   };
+  if (lookup.release_date || lookup.premiere_date) {
+    out.Release_Date = toIsoDate(lookup.release_date || lookup.premiere_date);
+  }
+  if (lookup.broadcast_time || lookup.air_time) {
+    out.Broadcast_Time = lookup.broadcast_time || lookup.air_time;
+  }
   if (lookup.poster_url || lookup.photo_url) {
     out.Poster_URL = lookup.poster_url || lookup.photo_url;
   }

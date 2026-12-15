@@ -4774,5 +4774,37 @@ body.day-mode .rain-planb-banner {
   border-color: var(--pine-accent);
 }
 
+/* v10.7: 2026 Releases & Live Broadcast Premiere Strip */
+.movie-new2026-pill {
+  background: #FBBF24;
+  color: #18201C;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.movie-card.is-live-movie {
+  border-color: rgba(244, 114, 182, 0.55);
+  box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.25), var(--shadow-sm);
+}
+.movie-live-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--pink-soft);
+  border: 1px solid rgba(244, 114, 182, 0.42);
+  font-size: 0.77rem;
+  color: var(--ink);
+}
+.movie-live-strip strong {
+  color: var(--pink-ink);
+}
+
+
 
 
