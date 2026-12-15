@@ -91,7 +91,13 @@
     "btnForecast": "🌡️ Live Weather Check",
     "headingAffected": "⛈️ Storm-affected & weather-watch events",
     "chipAffected": "Storm-affected",
-    "btnMovieNight": "🍿 Too Rainy? Movie Night"
+    "btnMovieNight": "🍿 Too Rainy? Movie Night",
+    "planBAria": "Rainy-night Plan B options",
+    "planBTitle": "🌧️ Rain in tonight's Orlando forecast — switch to Plan B:",
+    "planBTitleNow": "🌧️ Raining in Orlando right now — instant Plan B options:",
+    "planBTitlePct": "☔ {pct}% rain chance tonight — switch to Plan B:",
+    "planBSub": "Stay dry with indoor holiday picks, a stay-in-car light drive, or a cozy Christmas movie night.",
+    "btnStayInCar": "🚗 Stay-in-Car Lights"
   },
   "nav": {
     "primaryAria": "Primary navigation",
@@ -212,7 +218,8 @@
     "showCountEvents": "Show {count} {noun}",
     "stroller": "Stroller OK",
     "bedtime": "Early / Bedtime",
-    "lowcrowd": "Chill crowds"
+    "lowcrowd": "Chill crowds",
+    "afterxmas": "Open Dec 26+"
   },
   "card": {
     "bannerSanta": "Photos with Santa",
@@ -350,7 +357,7 @@
   "plan": {
     "sectionAria": "My Lineup",
     "title": "My Lineup",
-    "subtitle": "Send a preloaded link to friends or save a Story Card for Instagram & Snapchat.",
+    "subtitle": "Plan your whole holiday week, send a preloaded link to friends, or export your 2026 Holiday Wrapped card.",
     "optimizeRoute": "✨ Optimize Route",
     "routeLineup": "🗺️ Route Lineup ↗",
     "exportIcs": "📅 Export .ics",
@@ -407,6 +414,18 @@
       "reyes-boricua-weekend": {
         "badge": "Día de los Reyes • Jan 2–10",
         "title": "Three Kings Day Boricua Heritage Tour"
+      },
+      "visiting-no-parks": {
+        "badge": "Free • Visiting Family",
+        "title": "3-Stop Orlando Guest Tour (No Theme Park Tickets)"
+      },
+      "grandparent-easy": {
+        "badge": "Easy Parking • All Ages",
+        "title": "Grandparent-Friendly & Easy-Parking Gems"
+      },
+      "winter-break-open": {
+        "badge": "Open Dec 26 – Jan 4",
+        "title": "Winter Break Survival Pack (Still Open After Xmas)"
       }
     },
     "plotMap": "🗺️ Plot Route",
@@ -434,7 +453,9 @@
     "checkReyes": "Pick up warm quesitos or Rosca de Reyes & prep a shoebox (cajita de yerba) for Jan 5!",
     "checkNye": "For NYE stops, arrive 45–60 min early for parking and fireworks sightlines.",
     "checkFmRadio": "Tune car stereo to FM stations across {count} synced houses in {cluster}.",
-    "checkComfort": "Pack light jackets, comfy walking shoes, water & a phone power bank."
+    "checkComfort": "Pack light jackets, comfy walking shoes, water & a phone power bank.",
+    "wrappedBtn": "🏆 2026 Wrapped",
+    "budgetMovieNights": "{count} free movie night(s) ($0)"
   },
   "support": {
     "aria": "Support this project",
@@ -506,7 +527,21 @@
       "themeNye": "🎆 NYE Midnight",
       "themeReyes": "👑 Reyes Gold",
       "kickerNye": "ORLANDO NYE 2026 → 2027",
-      "kickerReyes": "¡FELIZ DÍA DE LOS REYES! • 2027"
+      "kickerReyes": "¡FELIZ DÍA DE LOS REYES! • 2027",
+      "preset7": "2026 Holiday Wrapped",
+      "themeWrapped": "🏆 2026 Wrapped",
+      "kickerWrapped": "MY 2026 ORLANDO HOLIDAY WRAPPED",
+      "wrappedPersonaKicker": "My 2026 Holiday Persona",
+      "wrappedLights": "Light Displays Stamped",
+      "wrappedMovies": "Holiday Movies Watched",
+      "wrappedEvents": "Orlando Events Saved",
+      "wrappedBingos": "Holiday Bingos Hit",
+      "wrappedHighlightKicker": "Season Highlight",
+      "wrappedDefaultHighlight": "Central Florida Lights & Cozy Nights",
+      "personaExplorer": "✨ Orlando Holiday Explorer",
+      "personaGriswold": "💡 Griswold Light Chaser",
+      "personaCozy": "🍿 Cozy Hallmark Connoisseur",
+      "personaHost": "🎄 Ultimate Holiday Host"
     },
     "weather": {
       "title": "🌤️ Tonight's Holiday Forecast",
@@ -876,5 +911,22 @@
       "l19": "Light-up holiday yard train",
       "l20": "Holiday dog or Snoopy lawn"
     }
+  },
+  "week": {
+    "title": "🗓️ My Holiday Week Planner",
+    "subtitle": "Mix local events, light drives & movie nights onto specific days with live 7-day Orlando weather.",
+    "addNightBtn": "+ Plan Night",
+    "exportWeekIcs": "📅 Export Week .ics",
+    "copyWeekBtn": "📋 Copy Week",
+    "rainSwapHint": "Rainy! Add a cozy movie or light drive.",
+    "assignModalTitle": "🗓️ Plan This Night",
+    "secSavedEvents": "🎄 Your Saved Lineup Events",
+    "secPopularEvents": "🎄 Popular Upcoming Events",
+    "secWatchlistMovies": "🍿 Your Movie Watchlist",
+    "secTopMovies": "🍿 Top-Rated Cozy Movies",
+    "secLightRoutes": "🚗 Neighborhood Light Drive Routes",
+    "shareHeader": "🎄 Our 2026 Orlando Holiday Week Plan",
+    "toastCopied": "📋 Holiday Week plan copied for family chat!",
+    "toastCleared": "Holiday Week planner cleared."
   }
 }

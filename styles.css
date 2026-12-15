@@ -4580,4 +4580,199 @@ body.day-mode .quick-movie-row.checked {
   .quick-movies-list { grid-template-columns: 1fr; }
 }
 
+/* ===== v10.6: Rainy-Night Plan B Banner & Holiday Week Planner ===== */
+.rain-planb-banner {
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+body.day-mode .rain-planb-banner {
+  background: linear-gradient(135deg, #E0F2FE, #ECFDF5);
+  border-color: #38BDF8;
+}
+.rain-planb-copy {
+  display: grid;
+  gap: 2px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.rain-planb-copy span { color: var(--muted); font-size: 0.78rem; }
+.rain-planb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.week-planner-wrap {
+  margin-bottom: 16px;
+}
+.week-planner-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.week-planner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+.week-planner-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+.week-planner-sub {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.week-days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.week-day-col {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 124px;
+}
+.week-day-col.is-today {
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28);
+}
+.week-day-col.is-rainy-day {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+.week-day-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+.week-day-label {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.week-day-wx {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+.week-day-wx.rain-high { color: var(--sky-ink); }
+.week-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.week-slot-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 7px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5px;
+}
+.week-slot-pill.slot-movie { border-left: 3px solid var(--pink-ink); }
+.week-slot-pill.slot-light { border-left: 3px solid var(--gold-accent); }
+.week-slot-pill.slot-event { border-left: 3px solid var(--pine-accent); }
+.week-slot-remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.week-slot-remove:hover { color: var(--cranberry); }
+.week-rain-nudge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--sky-ink);
+  background: var(--sky-soft);
+  border-radius: 7px;
+  padding: 4px 6px;
+}
+.week-add-btn {
+  margin-top: auto;
+  width: 100%;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.week-add-btn:hover {
+  border-color: var(--gold-accent);
+  color: var(--ink);
+  background: var(--gold-soft);
+}
+.week-assign-section {
+  margin-bottom: 12px;
+}
+.week-assign-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--amber-text);
+  margin-bottom: 6px;
+}
+.week-assign-list {
+  display: grid;
+  gap: 6px;
+  max-height: 22vh;
+  overflow-y: auto;
+}
+.week-assign-item {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.week-assign-item:hover { border-color: var(--pine-accent); }
+.week-assign-item.assigned {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--pine-accent);
+}
+
+
 

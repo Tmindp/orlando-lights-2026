@@ -91,7 +91,13 @@
     "btnForecast": "🌡️ Gade Tan an Dirèk",
     "headingAffected": "⛈️ Evènman ki afekte oswa sou siveyans tanpèt",
     "chipAffected": "Afekte pa tanpèt",
-    "btnMovieNight": "🍿 Twòp lapli? Sware Fim"
+    "btnMovieNight": "🍿 Twòp lapli? Sware Fim",
+    "planBAria": "Opsyon Plan B pou lapli",
+    "planBTitle": "🌧️ Lapli nan previzyon aswè a — chanje pou Plan B:",
+    "planBTitleNow": "🌧️ Lapli ap tonbe Orlando — opsyon Plan B:",
+    "planBTitlePct": "☔ {pct}% chans lapli aswè a — pase sou Plan B:",
+    "planBSub": "Rete sèk ak aktivite anndan, vwayaj limyè nan machin, oswa sware fim lakay.",
+    "btnStayInCar": "🚗 Limyè nan Machin"
   },
   "nav": {
     "primaryAria": "Navigasyon prensipal",
@@ -212,7 +218,8 @@
     "showCountEvents": "Wè {count} {noun}",
     "stroller": "Pousèt OK",
     "bedtime": "Bonè / Dòmi",
-    "lowcrowd": "Mwens moun"
+    "lowcrowd": "Mwens moun",
+    "afterxmas": "Louvri 26 Des+"
   },
   "card": {
     "bannerSanta": "Foto ak Tonton Nwèl",
@@ -350,7 +357,7 @@
   "plan": {
     "sectionAria": "Lis Mwen",
     "title": "Lis Mwen",
-    "subtitle": "Voye yon lyen tou pare bay fanmi ak zanmi, oswa anrejistre yon Kat Story pou Instagram ak WhatsApp.",
+    "subtitle": "Planifye tout semèn fèt ou, voye lyen bay fanmi, oswa telechaje kat Bilan 2026 ou.",
     "optimizeRoute": "✨ Ranje wout la",
     "routeLineup": "🗺️ Wout sou kat ↗",
     "exportIcs": "📅 Kalandriye .ics",
@@ -407,6 +414,18 @@
       "reyes-boricua-weekend": {
         "badge": "Jou Wa yo • 2–10 jan",
         "title": "Toune Jou Wa yo ak Kilti Boricua"
+      },
+      "visiting-no-parks": {
+        "badge": "Gratis • Fanmi an Vizit",
+        "title": "Tou 3 Etap Orlando (San Tikè Pak)"
+      },
+      "grandparent-easy": {
+        "badge": "Pakin Fasil • Tout Laj",
+        "title": "Sòti Fasil pou Granparan ak Pakin Senp"
+      },
+      "winter-break-open": {
+        "badge": "Louvri 26 Des – 4 Jan",
+        "title": "Pak Vakans Ivè (Toujou Louvri Apre Nwèl)"
       }
     },
     "plotMap": "🗺️ Wè Wout la",
@@ -434,7 +453,9 @@
     "checkReyes": "Achte quesitos oswa Rosca de Reyes epi prepare bwat zèb la pou lannwit 5 janvye!",
     "checkNye": "Pou lannwit Nouvèl Ane, rive 45–60 minit bonè pou pakin ak fedatifis.",
     "checkFmRadio": "Mete radyo FM machin nan sou {count} kay ki gen mizik nan {cluster}.",
-    "checkComfort": "Pote ti jakèt, soulye konfòtab, dlo ak batri pòtab pou telefòn."
+    "checkComfort": "Pote ti jakèt, soulye konfòtab, dlo ak batri pòtab pou telefòn.",
+    "wrappedBtn": "🏆 Bilan 2026",
+    "budgetMovieNights": "{count} sware fim gratis ($0)"
   },
   "support": {
     "aria": "Sipòte pwojè sa a",
@@ -506,7 +527,21 @@
       "themeNye": "🎆 Minwi 2027",
       "themeReyes": "👑 Lò Wa yo",
       "kickerNye": "ORLANDO NOUVÈL AN 2026 → 2027",
-      "kickerReyes": "BÒN FÈT WA YO! • 2027"
+      "kickerReyes": "BÒN FÈT WA YO! • 2027",
+      "preset7": "Bilan Nwèl 2026",
+      "themeWrapped": "🏆 Bilan 2026",
+      "kickerWrapped": "BILAN FÈT MWEN NAN ORLANDO • 2026",
+      "wrappedPersonaKicker": "Pwofil Fèt Mwen 2026",
+      "wrappedLights": "Kay Limyè Vizite",
+      "wrappedMovies": "Fim Nwèl Gade",
+      "wrappedEvents": "Evènman Sove",
+      "wrappedBingos": "Bingo Genyen",
+      "wrappedHighlightKicker": "Pi Bèl Moman",
+      "wrappedDefaultHighlight": "Limyè Santral Florid ak Sware Lakay",
+      "personaExplorer": "✨ Eksploratè Nwèl",
+      "personaGriswold": "💡 Chasè Limyè",
+      "personaCozy": "🍿 Fanatik Fim Nwèl",
+      "personaHost": "🎄 Pi Bon Ot Nwèl"
     },
     "weather": {
       "title": "🌤️ Tan pou Aswè a",
@@ -834,5 +869,22 @@
     "toastBingo": "🎉 BINGO! 4 an liy!",
     "toastShuffled": "🔀 Nouvo kat Bingo!",
     "toastShared": "📋 Nòt Bingo kopye!"
+  },
+  "week": {
+    "title": "🗓️ Plan Semèn Fèt Mwen",
+    "subtitle": "Melanje evènman, limyè ak fim sou chak jou ak meteyo 7 jou Orlando.",
+    "addNightBtn": "+ Planifye Sware",
+    "exportWeekIcs": "📅 Ekspòte .ics",
+    "copyWeekBtn": "📋 Kopye Semèn",
+    "rainSwapHint": "Lapli! Ajoute yon fim oswa tou limyè.",
+    "assignModalTitle": "🗓️ Planifye Sware Sa a",
+    "secSavedEvents": "🎄 Evènman Ou Sove yo",
+    "secPopularEvents": "🎄 Evènman Popilè",
+    "secWatchlistMovies": "🍿 Lis Fim Ou yo",
+    "secTopMovies": "🍿 Pi Bon Fim Nwèl",
+    "secLightRoutes": "🚗 Wout Limyè Katye yo",
+    "shareHeader": "🎄 Plan Semèn Fèt Orlando 2026 Nou an",
+    "toastCopied": "📋 Plan semèn nan kopye pou gwoup fanmi!",
+    "toastCleared": "Plan semèn nan efase."
   }
 }

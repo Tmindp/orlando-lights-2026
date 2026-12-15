@@ -1476,6 +1476,7 @@ const filterFlags = {
   free: false,
   treats: false,
   schoolbreak: false,
+  afterxmas: false,
   under15: false,
   late: false,
   nocar: false,
@@ -1934,7 +1935,7 @@ function syncFiltersToUrl() {
     if (activeSeasonSub && activeSeasonSub !== "ALL") p.set("sub", activeSeasonSub.toLowerCase()); else p.delete("sub");
     if (activeAudience && activeAudience !== "ALL") p.set("mode", activeAudience.toLowerCase()); else p.delete("mode");
     if (activeVibe && activeVibe !== "ALL") p.set("cat", activeVibe.toLowerCase()); else p.delete("cat");
-    ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+    ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
       if (filterFlags[k]) p.set(k, "1"); else p.delete(k);
     });
     if (selectedDate) p.set("date", selectedDate); else p.delete("date");
@@ -2096,7 +2097,8 @@ function updateFilterSheetCounts() {
     late: isOpenLate,
     nocar: isNoCarNeeded,
     indoor: isIndoorFriendly,
-    schoolbreak: isSchoolBreakEvent
+    schoolbreak: isSchoolBreakEvent,
+    afterxmas: isOpenAfterChristmas
   };
   Object.entries(flagTests).forEach(([k, fn]) => {
     const el = document.querySelector(`[data-count-flag="${k}"]`);
@@ -2131,7 +2133,7 @@ function openFiltersSheet(triggerEl = null) {
 }
 
 function restoreFiltersFromUrl() {
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     if (urlParams.get(k) === "1") filterFlags[k] = true;
   });
   const seasonParam = (urlParams.get("season") || "").trim().toUpperCase();
@@ -2221,6 +2223,13 @@ function isSchoolBreakEvent(ev) {
   const breakStart = new Date(2026, 11, 19, 0, 0, 0); // Sat Dec 19, 2026
   const breakEnd = new Date(2027, 0, 5, 23, 59, 59);   // Tue Jan 5, 2027
   return start <= breakEnd && end >= breakStart;
+}
+
+function isOpenAfterChristmas(ev) {
+  const end = parseLocalDate(ev.End_Date || ev.Start_Date, true);
+  if (!end) return false;
+  const dec26 = new Date(2026, 11, 26, 0, 0, 0);
+  return end >= dec26;
 }
 
 function isUnder15Event(ev) {
@@ -2534,17 +2543,44 @@ let isRainingNow = false;
 let weatherLoadFailed = false;
 
 const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
+const STORM_ADVISORY_EXPIRES_MS = Date.parse("2026-12-15T19:00:00-05:00");
+window._dailyForecast = window._dailyForecast || {};
+
+function wmoIcon(code, rainPct = 0) {
+  if (RAIN_WMO_CODES.has(code) || rainPct >= 55) return "🌧️";
+  if (rainPct >= 30 || code === 3) return "⛅";
+  return "✨";
+}
+
+function syncWeatherBanners() {
+  const stormEl = document.getElementById("stormDisclaimerBanner");
+  const planBEl = document.getElementById("rainPlanBBanner");
+  const advisoryActive = Date.now() <= STORM_ADVISORY_EXPIRES_MS;
+  if (stormEl) stormEl.classList.toggle("hidden", !advisoryActive);
+  if (planBEl) {
+    const showPlanB = !advisoryActive && (isRainingNow || tonightRainChance >= 55);
+    planBEl.classList.toggle("hidden", !showPlanB);
+    const titleEl = document.getElementById("rainPlanBTitle");
+    if (showPlanB && titleEl) {
+      titleEl.textContent = isRainingNow
+        ? t("storm.planBTitleNow")
+        : t("storm.planBTitlePct", { pct: tonightRainChance });
+    }
+  }
+}
 
 function updateWeatherPill() {
   const pill = document.getElementById("weatherPill");
   if (!pill) return;
   if (weatherLoadFailed) {
     pill.textContent = t("hero.weatherFallback");
+    syncWeatherBanners();
     return;
   }
   const snap = window._weatherSnapshot;
   if (!snap) {
     pill.textContent = t("hero.weatherLoading");
+    syncWeatherBanners();
     return;
   }
   if (isRainingNow) {
@@ -2553,11 +2589,13 @@ function updateWeatherPill() {
     const icon = tonightRainChance >= 40 ? "☔" : snap.temp <= 58 ? "🧥" : "🌡️";
     pill.textContent = t("hero.weatherForecast", { icon, temp: snap.temp, rain: tonightRainChance });
   }
+  syncWeatherBanners();
 }
 
 async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orlando") {
+  syncWeatherBanners();
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&daily=sunset&timezone=America%2FNew_York&forecast_days=1`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=temperature_2m,precipitation_probability&daily=sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7`;
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error("Weather fetch failed");
     const data = await res.json();
@@ -2565,6 +2603,19 @@ async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orland
     const sunsetIso = data.daily && data.daily.sunset && data.daily.sunset[0];
     const sm = String(sunsetIso || "").match(/T(\d{2}):(\d{2})/);
     if (sm && !themeChosenManually) applyTheme(isDaylightNow(+sm[1] + +sm[2] / 60));
+
+    // Store 7-day forecast map for Holiday Week Planner
+    const dMap = {};
+    if (data.daily && Array.isArray(data.daily.time)) {
+      data.daily.time.forEach((iso, i) => {
+        const high = Math.round((data.daily.temperature_2m_max || [])[i] ?? 72);
+        const low = Math.round((data.daily.temperature_2m_min || [])[i] ?? 54);
+        const rainPct = Math.round((data.daily.precipitation_probability_max || [])[i] ?? 0);
+        const code = (data.daily.weather_code || [])[i] ?? 0;
+        dMap[iso] = { high, low, rainPct, code, icon: wmoIcon(code, rainPct) };
+      });
+    }
+    window._dailyForecast = dMap;
 
     const cur = data.current || {};
     const estHourStr = new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/New_York" }).format(new Date());
@@ -2588,6 +2639,7 @@ async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orland
     tonightRainChance = Math.round(peakRain);
     weatherLoadFailed = false;
     updateWeatherPill();
+    if (typeof renderWeekPlanner === "function") renderWeekPlanner();
   } catch (e) {
     weatherLoadFailed = true;
     updateWeatherPill();
@@ -3132,7 +3184,7 @@ function clearAllFilters() {
   stormForcedCanceled = false;
   selectedDate = "";
   activeSort = "smart";
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+  ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     filterFlags[k] = false;
   });
   if (nearMeActive) {
@@ -3375,6 +3427,7 @@ function renderActiveFiltersStrip(q, zone) {
   if (filterFlags.bedtime) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('bedtime')">🌙 ${esc(t("filters.bedtime"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.lowcrowd) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('lowcrowd')">😌 ${esc(t("filters.lowcrowd"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.schoolbreak) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('schoolbreak')">🎒 ${esc(t("filters.schoolbreak"))} <span aria-hidden="true">×</span></button>`);
+  if (filterFlags.afterxmas) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('afterxmas')">❄️ ${esc(t("filters.afterxmas"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.under15) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('under15')">💵 ${esc(t("filters.under15"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.late) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('late')">🌃 ${esc(t("filters.late"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.nocar) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('nocar')">🚆 ${esc(t("filters.nocar"))} <span aria-hidden="true">×</span></button>`);
@@ -3444,6 +3497,7 @@ function renderEvents(preserveLimit = false) {
     if (filterFlags.bedtime && !isBedtimeFriendly(ev)) return false;
     if (filterFlags.lowcrowd && !isLowCrowd(ev)) return false;
     if (filterFlags.schoolbreak && !isSchoolBreakEvent(ev)) return false;
+    if (filterFlags.afterxmas && !isOpenAfterChristmas(ev)) return false;
     if (filterFlags.under15 && !isUnder15Event(ev)) return false;
     if (filterFlags.late && !isOpenLate(ev)) return false;
     if (filterFlags.nocar && !isNoCarNeeded(ev)) return false;
@@ -4184,6 +4238,24 @@ const CURATED_ITINERARIES = [
     badge: "Día de los Reyes • Jan 2–10",
     title: "Three Kings Day Boricua Heritage Tour",
     eventIds: ["EVT-225", "EVT-051", "EVT-227", "EVT-226"]
+  },
+  {
+    id: "visiting-no-parks",
+    badge: "Free • Visiting Family",
+    title: "3-Stop Orlando Guest Tour (No Theme Park Tickets)",
+    eventIds: ["EVT-001", "EVT-003", "EVT-230"]
+  },
+  {
+    id: "grandparent-easy",
+    badge: "Easy Parking • All Ages",
+    title: "Grandparent-Friendly & Easy-Parking Gems",
+    eventIds: ["EVT-210", "EVT-096", "EVT-015"]
+  },
+  {
+    id: "winter-break-open",
+    badge: "Open Dec 26 – Jan 4",
+    title: "Winter Break Survival Pack (Still Open After Xmas)",
+    eventIds: ["EVT-009", "EVT-010", "EVT-001", "EVT-230"]
   }
 ];
 
@@ -4295,7 +4367,8 @@ function optimizeLineupOrder() {
 
 function downloadLineupIcs() {
   const chosen = getSavedEvents();
-  if (!chosen.length) {
+  const weekItems = getAllAssignedWeekItems();
+  if (!chosen.length && !weekItems.length) {
     showToast(t("toasts.saveOneFirst"));
     return;
   }
@@ -4304,8 +4377,14 @@ function downloadLineupIcs() {
   const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\r?\n/g, " ");
   const dateSlotCounts = {};
 
+  // Build map of eventId -> assigned week ISO date
+  const assignedEventDate = {};
+  weekItems.forEach(it => {
+    if (it.type === "event" && !assignedEventDate[it.id]) assignedEventDate[it.id] = it.iso;
+  });
+
   const vevents = chosen.map((ev, idx) => {
-    let useIso = selectedDate || "";
+    let useIso = assignedEventDate[ev.ID] || selectedDate || "";
     if (!useIso) {
       const isSingleDayFuture = ev.Start_Date && ev.Start_Date === ev.End_Date && ev.Start_Date >= todayIso;
       if (isSingleDayFuture) useIso = ev.Start_Date;
@@ -4330,6 +4409,31 @@ function downloadLineupIcs() {
       `DESCRIPTION:${desc}`,
       "END:VEVENT"
     ].join("\r\n");
+  });
+
+  // Also include Holiday Week Movies & Light Drives
+  weekItems.filter(it => it.type !== "event").forEach((it, idx) => {
+    const useDate = it.iso.replace(/-/g, "");
+    const slot = dateSlotCounts[it.iso] || 0;
+    dateSlotCounts[it.iso] = slot + 1;
+    const startMins = Math.min(21 * 60 + 30, 19 * 60 + slot * 60);
+    const endMins = Math.min(23 * 60 + 30, startMins + 95);
+    const fmtTime = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}${String(m % 60).padStart(2, "0")}00`;
+    const summary = it.type === "movie" ? `🍿 Movie Night: ${it.label}` : `🚗 Light Drive: ${it.label}`;
+    const desc = it.type === "movie"
+      ? escIcs(`Cozy Night In | ${it.meta || "Holiday Movie"} | Planned via Orlando Lights & Holiday Hub 2026`)
+      : escIcs(`Neighborhood Light Drive Route | ${it.label} | Planned via Orlando Lights & Holiday Hub 2026`);
+    vevents.push([
+      "BEGIN:VEVENT",
+      `UID:week-${it.type}-${useDate}-${idx}@orlando-lights-2026`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART;TZID=America/New_York:${useDate}T${fmtTime(startMins)}`,
+      `DTEND;TZID=America/New_York:${useDate}T${fmtTime(endMins)}`,
+      `SUMMARY:${escIcs(summary)}`,
+      `LOCATION:${escIcs(it.type === "movie" ? "Home (Cozy Night In)" : "Central Florida Light Drive")}`,
+      `DESCRIPTION:${desc}`,
+      "END:VEVENT"
+    ].join("\r\n"));
   });
 
   const ics = [
@@ -4540,6 +4644,7 @@ function renderPlanBudgetCard(chosen) {
         <span class="budget-pill">🎟️ ${esc(t("plan.budgetTickets", { val: ticketsStr }))}</span>
         <span class="budget-pill">🅿️ ${esc(t("plan.budgetParking", { val: parkingStr }))}</span>
         <span class="budget-pill">✨ ${esc(t("plan.budgetFreeCount", { free: freeStops, total: chosen.length }))}</span>
+        ${countPlannedWeekMovies() > 0 ? `<span class="budget-pill">🍿 ${esc(t("plan.budgetMovieNights", { count: countPlannedWeekMovies() }))}</span>` : ""}
       </div>
       <div class="budget-note">${esc(unknownStops > 0 ? t("plan.budgetNoteUnknown") : t("plan.budgetNote"))}</div>
     </div>
@@ -4727,6 +4832,7 @@ function renderPlanMap(chosen) {
 }
 
 function renderPlan() {
+  if (typeof renderWeekPlanner === "function") renderWeekPlanner();
   const container = document.getElementById("planContainer");
   const actionsEl = document.getElementById("planActions");
   const supportNoteEl = document.getElementById("planSupportNote");
@@ -5093,7 +5199,7 @@ function setStoryTitle(title) {
 
 function setStoryTheme(theme) {
   storyTheme = theme;
-  ["pine", "film", "neon", "nye", "reyes"].forEach(k => {
+  ["pine", "film", "neon", "nye", "reyes", "wrapped"].forEach(k => {
     const b = document.getElementById("stTheme-" + k);
     if (b) {
       b.classList.toggle("active", k === theme);
@@ -5108,16 +5214,39 @@ function debouncedStoryRender() {
   storyDebounceTimer = setTimeout(renderStoryCardCanvas, 120);
 }
 
+async function openHolidayWrappedCard() {
+  storyTheme = "wrapped";
+  ["pine", "film", "neon", "nye", "reyes", "wrapped"].forEach(k => {
+    const b = document.getElementById("stTheme-" + k);
+    if (b) {
+      b.classList.toggle("active", k === "wrapped");
+      b.setAttribute("aria-pressed", String(k === "wrapped"));
+    }
+  });
+  const titleInp = document.getElementById("storyTitleInput");
+  if (titleInp) {
+    titleInp.value = t("modals.story.preset7");
+  }
+  openModal("storyModal");
+  await ensureQrLib().catch(() => {});
+  await renderStoryCardCanvas();
+}
+
 async function openStoryCardStudio() {
   const chosen = getSavedEvents();
   const completedRoutes = getCompletedClusters();
+  const hasAnyWrappedStats = stampedStops.length > 0 || movieWatchedIds.length > 0 || movieWatchlistIds.length > 0;
   if (!chosen.length && !completedRoutes.length) {
+    if (hasAnyWrappedStats) {
+      return openHolidayWrappedCard();
+    }
     showToast(t("toasts.storyNeedsStop"));
     return;
   }
   if (activeSeason === "NYE") storyTheme = "nye";
   else if (activeSeason === "REYES") storyTheme = "reyes";
-  ["pine", "film", "neon", "nye", "reyes"].forEach(k => {
+  else if (storyTheme === "wrapped" && chosen.length) storyTheme = "pine";
+  ["pine", "film", "neon", "nye", "reyes", "wrapped"].forEach(k => {
     const b = document.getElementById("stTheme-" + k);
     if (b) {
       b.classList.toggle("active", k === storyTheme);
@@ -5219,14 +5348,53 @@ const STORY_THEMES = {
     footer: "#DDD6FE",
     qrBg: "#FFFFFF",
     qrFg: "#2E1065"
+  },
+  wrapped: {
+    kickerKey: "modals.story.kickerWrapped",
+    bgStops: ["#081A14", "#1B3B2B", "#2B1128"],
+    orb1: "rgba(251, 191, 36, 0.26)",
+    orb2: "rgba(244, 114, 182, 0.20)",
+    border: "#FBBF24",
+    kicker: "#FCD34D",
+    title: "#FFFFFF",
+    cardBg: "rgba(255, 255, 255, 0.11)",
+    cardStroke: "rgba(251, 191, 36, 0.40)",
+    meta: "#34D399",
+    evTitle: "#FFFFFF",
+    evSub: "#FDE68A",
+    footer: "#CBD5E1",
+    qrBg: "#FFFFFF",
+    qrFg: "#081A14"
   }
 };
+
+function getHolidayWrappedSummary() {
+  const lightsCount = allLights.filter(s => stampedStops.includes(s.Route_ID)).length;
+  const routesDone = getCompletedClusters().length;
+  const eventsCount = savedIds.length;
+  const moviesCount = allMovies.filter(m => movieWatchedIds.includes(m.ID)).length;
+  const hallmarkBingo = getWinningBingoIndices(getBingoBoardState("hallmark").marked).lines;
+  const lightsBingo = getWinningBingoIndices(getBingoBoardState("lights").marked).lines;
+  const totalBingos = hallmarkBingo + lightsBingo;
+
+  let persona = t("modals.story.personaExplorer");
+  if (lightsCount >= 8 || routesDone >= 1) persona = t("modals.story.personaGriswold");
+  else if (moviesCount >= 5) persona = t("modals.story.personaCozy");
+  else if (eventsCount >= 4) persona = t("modals.story.personaHost");
+
+  const watchedMovies = allMovies.filter(m => movieWatchedIds.includes(m.ID));
+  const topHighlight = getSavedEvents()[0]?.Title ||
+    (watchedMovies[0] ? `🍿 ${watchedMovies[0].Title}` : "") ||
+    (getCompletedClusters()[0] ? `🚗 ${getCompletedClusters()[0]}` : t("modals.story.wrappedDefaultHighlight"));
+
+  return { lightsCount, routesDone, eventsCount, moviesCount, totalBingos, persona, topHighlight };
+}
 
 async function renderStoryCardCanvas() {
   const chosen = getSavedEvents();
   const completedRoutes = getCompletedClusters();
   const th = STORY_THEMES[storyTheme] || STORY_THEMES.pine;
-  const fallbackHeadline = t("modals.story.defaultHeadline");
+  const fallbackHeadline = storyTheme === "wrapped" ? t("modals.story.preset7") : t("modals.story.defaultHeadline");
   const customTitle = ((document.getElementById("storyTitleInput") && document.getElementById("storyTitleInput").value) || fallbackHeadline).trim() || fallbackHeadline;
 
   const canvas = document.getElementById("storyCanvas");
@@ -5267,56 +5435,130 @@ async function renderStoryCardCanvas() {
   headLines.forEach((ln, idx) => ctx.fillText(ln, 96, 222 + idx * 78));
 
   let y = headLines.length > 1 ? 355 : 292;
-  const shown = chosen.slice(0, 4);
-  const extraCount = Math.max(0, chosen.length - shown.length);
 
-  shown.forEach((ev, idx) => {
+  if (storyTheme === "wrapped") {
+    const w = getHolidayWrappedSummary();
+    // Personality Badge Pill
+    ctx.fillStyle = "rgba(251, 191, 36, 0.20)";
+    ctx.beginPath();
+    roundRectPath(ctx, 96, y, 888, 128, 28);
+    ctx.fill();
+    ctx.strokeStyle = th.border;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = th.kicker;
+    ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(t("modals.story.wrappedPersonaKicker").toUpperCase(), 134, y + 48);
+    ctx.fillStyle = th.title;
+    ctx.font = "700 42px 'Fraunces', Georgia, serif";
+    ctx.fillText(w.persona, 134, y + 102);
+    y += 164;
+
+    // 2x2 Big Stat Cards
+    const stats = [
+      { icon: "🎄", val: `${w.lightsCount}/${allLights.length || 64}`, label: t("modals.story.wrappedLights") },
+      { icon: "🍿", val: `${w.moviesCount}/${allMovies.length || 64}`, label: t("modals.story.wrappedMovies") },
+      { icon: "📌", val: `${w.eventsCount}`, label: t("modals.story.wrappedEvents") },
+      { icon: "🎲", val: `${w.totalBingos}`, label: t("modals.story.wrappedBingos") }
+    ];
+    const cardW = 428, cardH = 264, gap = 32;
+    stats.forEach((st, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const cx = 96 + col * (cardW + gap);
+      const cy = y + row * (cardH + gap);
+      ctx.fillStyle = th.cardBg;
+      ctx.beginPath();
+      roundRectPath(ctx, cx, cy, cardW, cardH, 26);
+      ctx.fill();
+      ctx.strokeStyle = th.cardStroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = "700 48px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = th.title;
+      ctx.fillText(st.icon, cx + 32, cy + 72);
+
+      ctx.font = "700 72px 'Fraunces', Georgia, serif";
+      ctx.fillStyle = th.kicker;
+      ctx.fillText(st.val, cx + 32, cy + 168);
+
+      ctx.font = "700 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = th.evTitle;
+      const lblLines = wrapCanvasText(ctx, st.label, cardW - 64, 2);
+      lblLines.forEach((ln, li) => ctx.fillText(ln, cx + 32, cy + 216 + li * 32));
+    });
+    y += (cardH * 2) + gap + 36;
+
+    // Top Highlight Card
     ctx.fillStyle = th.cardBg;
     ctx.beginPath();
-    roundRectPath(ctx, 96, y, 888, 260, 26);
+    roundRectPath(ctx, 96, y, 888, 178, 26);
     ctx.fill();
     ctx.strokeStyle = th.cardStroke;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    const badge = getPriceBadge(ev).text;
     ctx.fillStyle = th.meta;
-    ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(`${t("card.stopNum", { n: idx + 1 }).toUpperCase()}  •  ${badge}  •  ${ev.City.toUpperCase()}`, 132, y + 52);
-
+    ctx.font = "800 25px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(t("modals.story.wrappedHighlightKicker").toUpperCase(), 132, y + 54);
     ctx.fillStyle = th.evTitle;
     ctx.font = "700 38px 'Fraunces', Georgia, serif";
-    const titleLines = wrapCanvasText(ctx, ev.Title, 816, 2);
-    titleLines.forEach((ln, li) => ctx.fillText(ln, 132, y + 106 + li * 46));
+    const hlLines = wrapCanvasText(ctx, w.topHighlight, 816, 2);
+    hlLines.forEach((ln, li) => ctx.fillText(ln, 132, y + 108 + li * 46));
+  } else {
+    const shown = chosen.slice(0, 4);
+    const extraCount = Math.max(0, chosen.length - shown.length);
 
-    ctx.fillStyle = th.evSub;
-    ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
-    const subText = `📅 ${formatFriendlyDateRange(ev.Start_Date, ev.End_Date)}  •  ⏰ ${ev.Best_Time}`;
-    const subLines = wrapCanvasText(ctx, subText, 816, 1);
-    ctx.fillText(subLines[0] || "", 132, y + (titleLines.length > 1 ? 214 : 182));
+    shown.forEach((ev, idx) => {
+      ctx.fillStyle = th.cardBg;
+      ctx.beginPath();
+      roundRectPath(ctx, 96, y, 888, 260, 26);
+      ctx.fill();
+      ctx.strokeStyle = th.cardStroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-    y += 282;
-  });
+      const badge = getPriceBadge(ev).text;
+      ctx.fillStyle = th.meta;
+      ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`${t("card.stopNum", { n: idx + 1 }).toUpperCase()}  •  ${badge}  •  ${ev.City.toUpperCase()}`, 132, y + 52);
 
-  if (extraCount > 0) {
-    ctx.fillStyle = th.kicker;
-    ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(t("modals.story.canvasMoreStops", { count: extraCount }), 96, y + 36);
-    y += 66;
-  }
+      ctx.fillStyle = th.evTitle;
+      ctx.font = "700 38px 'Fraunces', Georgia, serif";
+      const titleLines = wrapCanvasText(ctx, ev.Title, 816, 2);
+      titleLines.forEach((ln, li) => ctx.fillText(ln, 132, y + 106 + li * 46));
 
-  if (completedRoutes.length > 0 && y < 1540) {
-    ctx.fillStyle = th.cardBg;
-    ctx.beginPath();
-    roundRectPath(ctx, 96, y + 8, 888, 128, 22);
-    ctx.fill();
-    ctx.fillStyle = th.kicker;
-    ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(t("modals.story.canvasBadges", { count: completedRoutes.length }), 132, y + 56);
-    ctx.fillStyle = th.evTitle;
-    ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
-    const rLines = wrapCanvasText(ctx, completedRoutes.slice(0, 2).join(" • "), 816, 1);
-    ctx.fillText(rLines[0] || "", 132, y + 102);
+      ctx.fillStyle = th.evSub;
+      ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+      const subText = `📅 ${formatFriendlyDateRange(ev.Start_Date, ev.End_Date)}  •  ⏰ ${ev.Best_Time}`;
+      const subLines = wrapCanvasText(ctx, subText, 816, 1);
+      ctx.fillText(subLines[0] || "", 132, y + (titleLines.length > 1 ? 214 : 182));
+
+      y += 282;
+    });
+
+    if (extraCount > 0) {
+      ctx.fillStyle = th.kicker;
+      ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(t("modals.story.canvasMoreStops", { count: extraCount }), 96, y + 36);
+      y += 66;
+    }
+
+    if (completedRoutes.length > 0 && y < 1540) {
+      ctx.fillStyle = th.cardBg;
+      ctx.beginPath();
+      roundRectPath(ctx, 96, y + 8, 888, 128, 22);
+      ctx.fill();
+      ctx.fillStyle = th.kicker;
+      ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(t("modals.story.canvasBadges", { count: completedRoutes.length }), 132, y + 56);
+      ctx.fillStyle = th.evTitle;
+      ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+      const rLines = wrapCanvasText(ctx, completedRoutes.slice(0, 2).join(" • "), 816, 1);
+      ctx.fillText(rLines[0] || "", 132, y + 102);
+    }
   }
 
   // Footer + Scannable QR Code to this exact lineup
@@ -6481,6 +6723,249 @@ async function shareBingoScore() {
   showToast(t("bingo.toastShared"));
 }
 
+// ===== v10.6: Holiday Week Planner (7-Day Weather Strip + Events, Lights & Movies) =====
+const HOLIDAY_WEEK_KEY = "cfl_holiday_week_2026";
+let holidayWeekPlan = safeJsonObj(store.get(HOLIDAY_WEEK_KEY, "{}"), {});
+let activeWeekAssignIso = "";
+
+function getUpcomingWeekDates() {
+  const days = [];
+  const base = new Date();
+  base.setHours(12, 0, 0, 0);
+  const wdays = getLocalizedWeekdaysShort();
+  const months = getLocalizedMonthsShort();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(base.getTime() + i * 86400000);
+    const iso = toLocalIsoDate(d);
+    const label = i === 0
+      ? t("dates.today")
+      : i === 1
+      ? t("dates.tomorrow")
+      : `${wdays[d.getDay()]} ${months[d.getMonth()]} ${d.getDate()}`;
+    const shortDate = `${months[d.getMonth()]} ${d.getDate()}`;
+    days.push({ iso, label, shortDate, isToday: i === 0 });
+  }
+  return days;
+}
+
+function getAllAssignedWeekItems() {
+  const out = [];
+  Object.keys(holidayWeekPlan).sort().forEach(iso => {
+    const arr = Array.isArray(holidayWeekPlan[iso]) ? holidayWeekPlan[iso] : [];
+    arr.forEach(item => {
+      if (item && item.type && item.id) out.push({ ...item, iso });
+    });
+  });
+  return out;
+}
+
+function countPlannedWeekMovies() {
+  return getAllAssignedWeekItems().filter(it => it.type === "movie").length;
+}
+
+function getWeekSlotDisplay(item) {
+  if (item.type === "event") {
+    const ev = allEvents.find(e => e.ID === item.id);
+    return {
+      icon: "🎄",
+      cls: "slot-event",
+      label: ev ? ev.Title : item.label,
+      outdoor: ev ? !isIndoorFriendly(ev) : true
+    };
+  }
+  if (item.type === "light") {
+    return {
+      icon: "🚗",
+      cls: "slot-light",
+      label: item.label,
+      outdoor: false
+    };
+  }
+  const mv = allMovies.find(m => m.ID === item.id);
+  return {
+    icon: "🍿",
+    cls: "slot-movie",
+    label: mv ? mv.Title : item.label,
+    outdoor: false
+  };
+}
+
+function renderWeekPlanner() {
+  const wrap = document.getElementById("weekPlannerWrap");
+  if (!wrap) return;
+  const days = getUpcomingWeekDates();
+  const totalAssigned = getAllAssignedWeekItems().length;
+  const forecastMap = window._dailyForecast || {};
+
+  const colsHtml = days.map(day => {
+    const slots = Array.isArray(holidayWeekPlan[day.iso]) ? holidayWeekPlan[day.iso] : [];
+    const wx = forecastMap[day.iso];
+    const isRainy = wx && wx.rainPct >= 55;
+    const hasOutdoor = slots.some(s => getWeekSlotDisplay(s).outdoor);
+
+    const wxHtml = wx
+      ? `<div class="week-day-wx ${isRainy ? "rain-high" : ""}">${wx.icon} ${wx.high}°/${wx.low}°<br>${wx.rainPct}% 💧</div>`
+      : `<div class="week-day-wx">${esc(day.shortDate)}</div>`;
+
+    const slotsHtml = slots.map((s, idx) => {
+      const disp = getWeekSlotDisplay(s);
+      return `
+        <div class="week-slot-pill ${disp.cls}">
+          <span>${disp.icon} ${esc(disp.label)}</span>
+          <button type="button" class="week-slot-remove" aria-label="${esc(t("plan.remove"))}" onclick="removeWeekSlot('${jsArg(day.iso)}', ${idx})">&times;</button>
+        </div>
+      `;
+    }).join("");
+
+    const rainNudgeHtml = (isRainy && hasOutdoor)
+      ? `<div class="week-rain-nudge">⛈️ ${esc(t("week.rainSwapHint"))}</div>`
+      : "";
+
+    return `
+      <div class="week-day-col ${day.isToday ? "is-today" : ""} ${isRainy ? "is-rainy-day" : ""}">
+        <div class="week-day-top">
+          <div class="week-day-label">${esc(day.label)}</div>
+          ${wxHtml}
+        </div>
+        <div class="week-slot-list">
+          ${slotsHtml}
+          ${rainNudgeHtml}
+        </div>
+        <button type="button" class="week-add-btn" onclick="openWeekAssignModal('${jsArg(day.iso)}', '${jsArg(day.label)}', this)">${esc(t("week.addNightBtn"))}</button>
+      </div>
+    `;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="week-planner-card">
+      <div class="week-planner-head">
+        <div>
+          <div class="week-planner-title">${esc(t("week.title"))}</div>
+          <div class="week-planner-sub">${esc(t("week.subtitle"))}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${totalAssigned > 0 ? `<button type="button" class="btn btn-link" onclick="downloadLineupIcs()">${esc(t("week.exportWeekIcs"))}</button>` : ""}
+          ${totalAssigned > 0 ? `<button type="button" class="btn btn-link" onclick="copyHolidayWeekText()">${esc(t("week.copyWeekBtn"))}</button>` : ""}
+          ${totalAssigned > 0 ? `<button type="button" class="btn btn-link" onclick="clearHolidayWeek()">${esc(t("plan.clear"))}</button>` : ""}
+        </div>
+      </div>
+      <div class="week-days-grid">${colsHtml}</div>
+    </div>
+  `;
+}
+
+function openWeekAssignModal(iso, dayLabel, triggerEl = null) {
+  activeWeekAssignIso = iso;
+  const sub = document.getElementById("weekAssignModalSub");
+  const wx = (window._dailyForecast || {})[iso];
+  if (sub) {
+    sub.textContent = wx
+      ? `${dayLabel} (${iso}) • ${wx.icon} ${wx.high}°/${wx.low}°F • ${wx.rainPct}% rain`
+      : `${dayLabel} (${iso})`;
+  }
+  renderWeekAssignBody();
+  openModal("weekAssignModal", triggerEl);
+}
+
+function renderWeekAssignBody() {
+  const body = document.getElementById("weekAssignBody");
+  if (!body || !activeWeekAssignIso) return;
+  const current = Array.isArray(holidayWeekPlan[activeWeekAssignIso]) ? holidayWeekPlan[activeWeekAssignIso] : [];
+  const hasItem = (type, id) => current.some(x => x.type === type && x.id === id);
+
+  const savedEvents = getSavedEvents();
+  const topEvents = savedEvents.length ? savedEvents : allEvents.filter(e => !isCanceledEvent(e) && !isPastEvent(e)).slice(0, 6);
+  const clusters = Array.from(new Set(allLights.map(s => s.Cluster_Name || "Central Florida Displays"))).slice(0, 8);
+  const wlMovies = allMovies.filter(m => movieWatchlistIds.includes(m.ID));
+  const movieChoices = wlMovies.length ? wlMovies : allMovies.filter(m => Number(m.Rating) >= 7.0).slice(0, 8);
+
+  const renderSection = (title, items) => `
+    <div class="week-assign-section">
+      <div class="week-assign-heading">${esc(title)}</div>
+      <div class="week-assign-list">
+        ${items.map(it => {
+          const on = hasItem(it.type, it.id);
+          return `
+            <button type="button" class="week-assign-item ${on ? "assigned" : ""}" onclick="toggleWeekAssignment('${jsArg(it.type)}', '${jsArg(it.id)}', '${jsArg(it.label)}', '${jsArg(it.meta || "")}')">
+              <span>${it.icon} ${esc(it.label)}</span>
+              <span>${on ? "✅" : "+"}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+
+  body.innerHTML =
+    renderSection(
+      savedEvents.length ? t("week.secSavedEvents") : t("week.secPopularEvents"),
+      topEvents.map(e => ({ type: "event", id: e.ID, icon: "🎄", label: `${e.Title} (${e.City})`, meta: e.Admission_Cost }))
+    ) +
+    renderSection(
+      wlMovies.length ? t("week.secWatchlistMovies") : t("week.secTopMovies"),
+      movieChoices.map(m => ({ type: "movie", id: m.ID, icon: "🍿", label: m.Title, meta: `${m.Streaming_Services} • ${m.Runtime_Mins}m` }))
+    ) +
+    renderSection(
+      t("week.secLightRoutes"),
+      clusters.map(c => ({ type: "light", id: c, icon: "🚗", label: c.replace(/^Route\s+[A-Z]:\s*/i, ""), meta: c }))
+    );
+}
+
+function toggleWeekAssignment(type, id, label, meta = "") {
+  if (!activeWeekAssignIso) return;
+  const list = Array.isArray(holidayWeekPlan[activeWeekAssignIso]) ? [...holidayWeekPlan[activeWeekAssignIso]] : [];
+  const existsIdx = list.findIndex(x => x.type === type && x.id === id);
+  if (existsIdx >= 0) {
+    list.splice(existsIdx, 1);
+  } else {
+    list.push({ type, id, label, meta });
+    triggerHaptic(14);
+  }
+  if (list.length) holidayWeekPlan[activeWeekAssignIso] = list;
+  else delete holidayWeekPlan[activeWeekAssignIso];
+  store.set(HOLIDAY_WEEK_KEY, JSON.stringify(holidayWeekPlan));
+  renderWeekAssignBody();
+  renderPlan();
+}
+
+function removeWeekSlot(iso, idx) {
+  const list = Array.isArray(holidayWeekPlan[iso]) ? [...holidayWeekPlan[iso]] : [];
+  list.splice(idx, 1);
+  if (list.length) holidayWeekPlan[iso] = list;
+  else delete holidayWeekPlan[iso];
+  store.set(HOLIDAY_WEEK_KEY, JSON.stringify(holidayWeekPlan));
+  renderPlan();
+}
+
+function clearHolidayWeek() {
+  holidayWeekPlan = {};
+  store.set(HOLIDAY_WEEK_KEY, "{}");
+  renderPlan();
+  showToast(t("week.toastCleared"));
+}
+
+async function copyHolidayWeekText() {
+  const days = getUpcomingWeekDates();
+  const lines = [t("week.shareHeader"), ""];
+  let any = false;
+  days.forEach(d => {
+    const slots = Array.isArray(holidayWeekPlan[d.iso]) ? holidayWeekPlan[d.iso] : [];
+    if (!slots.length) return;
+    any = true;
+    const wx = (window._dailyForecast || {})[d.iso];
+    const wxStr = wx ? ` (${wx.icon} ${wx.high}°/${wx.low}°, ${wx.rainPct}% rain)` : "";
+    lines.push(`📅 ${d.label}${wxStr}`);
+    slots.forEach(s => {
+      const disp = getWeekSlotDisplay(s);
+      lines.push(`  • ${disp.icon} ${disp.label}`);
+    });
+  });
+  if (!any) return;
+  lines.push("", `✨ ${APP_URL}`);
+  await copyText(lines.join("\n"));
+  showToast(t("week.toastCopied"));
+}
+
 function guideJump(target) {
   closeModal("guideModal");
   if (target === "filters") {
@@ -6566,6 +7051,8 @@ function refreshLocalizedUI() {
   if (bingoModal && bingoModal.classList.contains("open")) renderBingoModal();
   const quickMoviesModal = document.getElementById("quickMoviesModal");
   if (quickMoviesModal && quickMoviesModal.classList.contains("open")) renderQuickMoviesList();
+  const weekModal = document.getElementById("weekAssignModal");
+  if (weekModal && weekModal.classList.contains("open")) renderWeekAssignBody();
 }
 
 if (typeof I18N !== "undefined") {

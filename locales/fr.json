@@ -91,7 +91,13 @@
     "btnForecast": "🌡️ Météo en Direct",
     "headingAffected": "⛈️ Événements affectés ou sous vigilance météo",
     "chipAffected": "Affectés par la tempête",
-    "btnMovieNight": "🍿 Trop de pluie ? Soirée Ciné"
+    "btnMovieNight": "🍿 Trop de pluie ? Soirée Ciné",
+    "planBAria": "Options Plan B pluie",
+    "planBTitle": "🌧️ Pluie prévue ce soir — passez au Plan B :",
+    "planBTitleNow": "🌧️ Il pleut à Orlando — options Plan B :",
+    "planBTitlePct": "☔ {pct}% de pluie ce soir — passez au Plan B :",
+    "planBSub": "Restez au sec avec les sorties intérieures, un circuit lumières en voiture ou une soirée ciné.",
+    "btnStayInCar": "🚗 Lumières en Voiture"
   },
   "nav": {
     "primaryAria": "Navigation principale",
@@ -212,7 +218,8 @@
     "showCountEvents": "Voir {count} {noun}",
     "stroller": "Poussette OK",
     "bedtime": "Tôt / Coucher",
-    "lowcrowd": "Calme / Peu de monde"
+    "lowcrowd": "Calme / Peu de monde",
+    "afterxmas": "Ouvert 26 déc+"
   },
   "card": {
     "bannerSanta": "Photos avec le Père Noël",
@@ -350,7 +357,7 @@
   "plan": {
     "sectionAria": "Mon Plan",
     "title": "Mon Plan",
-    "subtitle": "Envoyez un lien prêt à vos proches ou créez une carte Story pour Instagram et Snapchat.",
+    "subtitle": "Planifiez toute votre semaine de fêtes, partagez un lien ou exportez votre carte Bilan 2026.",
     "optimizeRoute": "✨ Optimiser l'ordre",
     "routeLineup": "🗺️ Itinéraire complet ↗",
     "exportIcs": "📅 Exporter .ics",
@@ -407,6 +414,18 @@
       "reyes-boricua-weekend": {
         "badge": "Jour des Rois • 2–10 jan",
         "title": "Circuit Jour des Rois & Culture Boricua"
+      },
+      "visiting-no-parks": {
+        "badge": "Gratuit • Invités",
+        "title": "Circuit 3 Étapes Orlando (Sans Parcs d'Attractions)"
+      },
+      "grandparent-easy": {
+        "badge": "Parking Facile • Tous Âges",
+        "title": "Sorties Faciles Grands-Parents & Parking Simple"
+      },
+      "winter-break-open": {
+        "badge": "Ouvert 26 déc – 4 jan",
+        "title": "Pack Vacances d'Hiver (Ouvert Après Noël)"
       }
     },
     "plotMap": "🗺️ Voir la Carte",
@@ -434,7 +453,9 @@
     "checkReyes": "Passez chercher une Rosca de Reyes ou des quesitos et préparez la boîte d'herbe du 5 janv. !",
     "checkNye": "Pour le Réveillon, arrivez 45 à 60 min en avance pour le parking et les feux d'artifice.",
     "checkFmRadio": "Réglez la radio FM de la voiture sur {count} maisons synchronisées ({cluster}).",
-    "checkComfort": "Prévoyez vestes légères, bonnes chaussures, eau et batterie externe."
+    "checkComfort": "Prévoyez vestes légères, bonnes chaussures, eau et batterie externe.",
+    "wrappedBtn": "🏆 Bilan 2026",
+    "budgetMovieNights": "{count} soirée(s) ciné gratuite(s) (0$)"
   },
   "support": {
     "aria": "Soutenir ce projet",
@@ -506,7 +527,21 @@
       "themeNye": "🎆 Minuit 2027",
       "themeReyes": "👑 Or des Rois",
       "kickerNye": "ORLANDO RÉVEILLON 2026 → 2027",
-      "kickerReyes": "JOYEUX JOUR DES ROIS • 2027"
+      "kickerReyes": "JOYEUX JOUR DES ROIS • 2027",
+      "preset7": "Bilan Fêtes 2026",
+      "themeWrapped": "🏆 Bilan 2026",
+      "kickerWrapped": "MON BILAN DES FÊTES À ORLANDO • 2026",
+      "wrappedPersonaKicker": "Mon Profil des Fêtes 2026",
+      "wrappedLights": "Maisons Illuminées",
+      "wrappedMovies": "Films de Noël Vus",
+      "wrappedEvents": "Sorties Enregistrées",
+      "wrappedBingos": "Bingos Gagnés",
+      "wrappedHighlightKicker": "Temps Fort",
+      "wrappedDefaultHighlight": "Lumières d'Orlando & Soirées Ciné",
+      "personaExplorer": "✨ Explorateur des Fêtes",
+      "personaGriswold": "💡 Chasseur de Lumières",
+      "personaCozy": "🍿 Fan de Films de Noël",
+      "personaHost": "🎄 Hôte des Fêtes Ultime"
     },
     "weather": {
       "title": "🌤️ Météo de Ce Soir",
@@ -834,5 +869,22 @@
     "toastBingo": "🎉 BINGO ! 4 alignés !",
     "toastShuffled": "🔀 Nouvelle grille prête !",
     "toastShared": "📋 Score Bingo copié !"
+  },
+  "week": {
+    "title": "🗓️ Ma Semaine des Fêtes",
+    "subtitle": "Associez sorties, circuits lumières et films jour par jour avec la météo 7 jours.",
+    "addNightBtn": "+ Planifier",
+    "exportWeekIcs": "📅 Exporter .ics",
+    "copyWeekBtn": "📋 Copier Semaine",
+    "rainSwapHint": "Pluie ! Ajoutez un film ou circuit auto.",
+    "assignModalTitle": "🗓️ Planifier ce Soir",
+    "secSavedEvents": "🎄 Vos Sorties Enregistrées",
+    "secPopularEvents": "🎄 Sorties Populaires",
+    "secWatchlistMovies": "🍿 Votre Liste de Films",
+    "secTopMovies": "🍿 Films Mieux Notés",
+    "secLightRoutes": "🚗 Circuits Lumières",
+    "shareHeader": "🎄 Notre Semaine des Fêtes à Orlando 2026",
+    "toastCopied": "📋 Planning de la semaine copié !",
+    "toastCleared": "Planning de la semaine effacé."
   }
 }

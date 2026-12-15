@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.5" />
+  <link rel="stylesheet" href="/styles.css?v=10.6" />
 </head>
 <body>
 
@@ -129,6 +129,18 @@
       </button>
     </div>
   </div>
+  <!-- Dynamic Rainy-Night Plan B Banner (auto-activates after storm advisory expires whenever rain >= 55%) -->
+  <div class="rain-planb-banner hidden" id="rainPlanBBanner" role="region" data-i18n-aria="storm.planBAria" aria-label="Rainy-night Plan B options">
+    <div class="rain-planb-copy">
+      <strong id="rainPlanBTitle" data-i18n="storm.planBTitle">🌧️ Rain in tonight's Orlando forecast — switch to Plan B:</strong>
+      <span id="rainPlanBSub" data-i18n="storm.planBSub">Stay dry with indoor holiday picks, a stay-in-car light drive, or a cozy Christmas movie night.</span>
+    </div>
+    <div class="rain-planb-actions">
+      <button type="button" class="storm-action-btn" onclick="activateRainyDayPicks()" data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</button>
+      <button type="button" class="storm-action-btn" onclick="switchView('lights', document.getElementById('dock-lights'))" data-i18n="storm.btnStayInCar">🚗 Stay-in-Car Lights</button>
+      <button type="button" class="storm-action-btn storm-action-primary" onclick="openMoviesRainyShortcut()" data-i18n="storm.btnMovieNight">🍿 Too Rainy? Movie Night</button>
+    </div>
+  </div>
   <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
     <!-- 12 Days of Orlando Lyric & Advent Strip (auto-hides after Dec 25) -->
     <div class="twelve-days-strip hidden" id="twelveDaysStrip" role="region" data-i18n-aria="twelveDays.stripAria" aria-label="12 Days of Orlando countdown"></div>
@@ -172,6 +184,7 @@
       <div class="chip-scroller" role="group" data-i18n-aria="explore.quickFiltersAria" aria-label="Quick holiday filters">
         <button type="button" class="vibe-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-flag="afterxmas" aria-pressed="false" onclick="toggleFilterFlag('afterxmas')"><span aria-hidden="true">❄️</span> <span data-i18n="filters.afterxmas">Open Dec 26+</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
         <button type="button" class="vibe-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span aria-hidden="true">👯</span> <span data-i18n="filters.friends">Teens &amp; Squad</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="stroller" aria-pressed="false" onclick="toggleFilterFlag('stroller')"><span aria-hidden="true">🚼</span> <span data-i18n="filters.stroller">Stroller OK</span></button>
@@ -263,6 +276,7 @@
         <button type="button" class="btn btn-link" onclick="openBingoModal('hallmark', this)" data-i18n="movies.btnTropeBingo">🎲 Trope Bingo</button>
         <button type="button" class="btn btn-link" onclick="openQuickCheckMoviesModal(this)" data-i18n="movies.btnQuickCheck">⚡ Quick-Check</button>
         <button type="button" class="btn btn-link" onclick="copyMoviePoll()" data-i18n="movies.btnFamilyPoll">🗳️ Family Poll</button>
+        <button type="button" class="btn btn-link" onclick="openHolidayWrappedCard()" data-i18n="plan.wrappedBtn">🏆 2026 Wrapped</button>
         <button type="button" class="btn btn-gold" onclick="spinMoviePick()" data-i18n="movies.btnSpin">🎲 Spin a Pick</button>
       </div>
     </div>
@@ -348,25 +362,29 @@
     <div class="cards-grid" id="moviesGrid"></div>
   </section>
 
-  <!-- VIEW 4: MY LINEUP -->
+  <!-- VIEW 4: MY LINEUP & HOLIDAY WEEK -->
   <section id="view-plan" class="hidden" data-i18n-aria="plan.sectionAria" aria-label="My Lineup">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 14px;">
       <div>
         <h2 class="section-title" style="font-size:1.35rem;" data-i18n="plan.title">My Lineup</h2>
-        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="plan.subtitle">Send a preloaded link to friends or save a Story Card for Instagram &amp; Snapchat.</p>
+        <p style="font-size:0.84rem; color:var(--muted);" data-i18n="plan.subtitle">Plan your whole holiday week, send a preloaded link to friends, or export your 2026 Holiday Wrapped card.</p>
       </div>
-      <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-link hidden" id="planMapBtn" aria-pressed="false" onclick="togglePlanMap()" data-i18n="plan.plotMap">🗺️ Plot Route</button>
-        <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
-        <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
-        <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
-        <button class="btn btn-gold" onclick="shareLineupLink()" data-i18n="plan.sendLink">🔗 Send Link</button>
-        <button class="btn btn-link" onclick="copyGroupChatPoll()" data-i18n="plan.copyPoll">🗳️ Copy GC Poll</button>
-        <button class="btn btn-link" onclick="openStoryCardStudio()" data-i18n="plan.storyCard">🖼️ Story Card</button>
-        <button class="btn btn-link" onclick="copyPlanText()" data-i18n="plan.copyText">📋 Copy Text</button>
-        <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-gold" onclick="openHolidayWrappedCard()" data-i18n="plan.wrappedBtn">🏆 2026 Wrapped</button>
+        <div id="planActions" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-link hidden" id="planMapBtn" aria-pressed="false" onclick="togglePlanMap()" data-i18n="plan.plotMap">🗺️ Plot Route</button>
+          <button type="button" class="btn btn-link hidden" id="planOptimizeBtn" onclick="optimizeLineupOrder()" data-i18n="plan.optimizeRoute">✨ Optimize Route</button>
+          <a class="btn btn-route hidden" id="planRouteLink" target="_blank" rel="noopener" data-i18n="plan.routeLineup">🗺️ Route Lineup ↗</a>
+          <button type="button" class="btn btn-link" id="planIcsBtn" onclick="downloadLineupIcs()" data-i18n="plan.exportIcs">📅 Export .ics</button>
+          <button class="btn btn-gold" onclick="shareLineupLink()" data-i18n="plan.sendLink">🔗 Send Link</button>
+          <button class="btn btn-link" onclick="copyGroupChatPoll()" data-i18n="plan.copyPoll">🗳️ Copy GC Poll</button>
+          <button class="btn btn-link" onclick="openStoryCardStudio()" data-i18n="plan.storyCard">🖼️ Story Card</button>
+          <button class="btn btn-link" onclick="copyPlanText()" data-i18n="plan.copyText">📋 Copy Text</button>
+          <button class="btn btn-link" onclick="clearSaved()" data-i18n="plan.clear">Clear</button>
+        </div>
       </div>
     </div>
+    <div id="weekPlannerWrap" class="week-planner-wrap"></div>
     <div id="planMapWrap" class="map-box plan-map-box hidden" data-i18n-aria="plan.mapAria" aria-label="My Lineup route map"></div>
     <div id="planSupportNote" class="plan-support-note hidden">Enjoying the free, ad-free hub? <a href="https://buymeacoffee.com/OrlandoHolidayApp" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a> to help cover hosting &amp; dev costs.</div>
     <div id="planContainer"></div>
@@ -414,6 +432,7 @@
           <button type="button" class="sheet-chip toggle-chip" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span>🌙 <span data-i18n="filters.tonight">Tonight</span></span><span class="chip-count" data-count-flag="tonight"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span>🗓️ <span data-i18n="filters.weekend">This Weekend</span></span><span class="chip-count" data-count-flag="weekend"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="schoolbreak" aria-pressed="false" onclick="toggleFilterFlag('schoolbreak')"><span>🎒 <span data-i18n="filters.schoolbreak">School break</span></span><span class="chip-count" data-count-flag="schoolbreak"></span></button>
+          <button type="button" class="sheet-chip toggle-chip" data-flag="afterxmas" aria-pressed="false" onclick="toggleFilterFlag('afterxmas')"><span>❄️ <span data-i18n="filters.afterxmas">Open Dec 26+</span></span><span class="chip-count" data-count-flag="afterxmas"></span></button>
         </div>
         <div class="date-pick-row">
           <label class="field-label" for="dateFilter" style="min-width:92px;" data-i18n="filters.pickDateLabel">Pick a specific night:</label>
@@ -542,6 +561,7 @@
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset4'))" data-i18n="modals.story.preset4">Squad Night</button>
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset5'))" data-i18n="modals.story.preset5">NYE 2027</button>
           <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset6'))" data-i18n="modals.story.preset6">Día de los Reyes</button>
+          <button type="button" class="story-pill-btn" onclick="setStoryTitle(t('modals.story.preset7'))" data-i18n="modals.story.preset7">2026 Wrapped</button>
         </div>
         <div class="story-theme-row" role="group" aria-label="Story card theme">
           <button type="button" class="story-pill-btn active" id="stTheme-pine" aria-pressed="true" onclick="setStoryTheme('pine')" data-i18n="modals.story.themePine">🎄 Pine Glow</button>
@@ -549,6 +569,7 @@
           <button type="button" class="story-pill-btn" id="stTheme-neon" aria-pressed="false" onclick="setStoryTheme('neon')" data-i18n="modals.story.themeNeon">🌆 Midnight Neon</button>
           <button type="button" class="story-pill-btn" id="stTheme-nye" aria-pressed="false" onclick="setStoryTheme('nye')" data-i18n="modals.story.themeNye">🎆 NYE Midnight</button>
           <button type="button" class="story-pill-btn" id="stTheme-reyes" aria-pressed="false" onclick="setStoryTheme('reyes')" data-i18n="modals.story.themeReyes">👑 Reyes Gold</button>
+          <button type="button" class="story-pill-btn" id="stTheme-wrapped" aria-pressed="false" onclick="setStoryTheme('wrapped')" data-i18n="modals.story.themeWrapped">🏆 2026 Wrapped</button>
         </div>
         <p style="font-size:0.78rem; color:var(--muted); line-height:1.4;" data-i18n-html="modals.story.hint">
           Includes a scannable QR code to your lineup. On a phone, tap <strong>Share Story</strong> or <strong>press &amp; hold</strong> the preview to save.
@@ -961,6 +982,23 @@
   </div>
 </div>
 
+<!-- DIALOG: Assign Item to Holiday Week Night -->
+<div class="modal-bg" id="weekAssignModal" role="dialog" aria-modal="true" aria-labelledby="weekAssignModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="weekAssignModalTitle" style="font-family:'Fraunces',serif; font-size:1.2rem;" data-i18n="week.assignModalTitle">🗓️ Plan This Night</h3>
+        <div class="td-modal-sub" id="weekAssignModalSub"></div>
+      </div>
+      <button type="button" class="close-modal-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="closeModal('weekAssignModal')">&times;</button>
+    </div>
+    <div id="weekAssignBody"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button type="button" class="btn btn-gold" onclick="closeModal('weekAssignModal')" data-i18n="modals.done">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING LANGUAGE MENU (Outside .hero overflow:hidden so it never clips) -->
 <div class="lang-menu hidden" id="langMenu" role="menu" aria-labelledby="langMenuTitle">
   <div class="lang-menu-head" id="langMenuTitle" data-i18n="lang.menuTitle">Choose Language</div>
@@ -984,8 +1022,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.5"></script>
-<script src="/i18n.js?v=10.5"></script>
-<script src="/app.js?v=10.5"></script>
+<script src="/data/baked-data.js?v=10.6"></script>
+<script src="/i18n.js?v=10.6"></script>
+<script src="/app.js?v=10.6"></script>
 </body>
 </html>

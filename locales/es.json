@@ -91,7 +91,13 @@
     "btnForecast": "🌡️ Ver Clima en Vivo",
     "headingAffected": "⛈️ Eventos afectados o bajo aviso de tormenta",
     "chipAffected": "Afectados por tormenta",
-    "btnMovieNight": "🍿 ¿Mucha lluvia? Noche de Pelis"
+    "btnMovieNight": "🍿 ¿Mucha lluvia? Noche de Pelis",
+    "planBAria": "Opciones Plan B para lluvia",
+    "planBTitle": "🌧️ Lluvia en el pronóstico de hoy — cambia al Plan B:",
+    "planBTitleNow": "🌧️ Está lloviendo en Orlando — opciones Plan B:",
+    "planBTitlePct": "☔ {pct}% de lluvia esta noche — cambia al Plan B:",
+    "planBSub": "Mantente seco con eventos bajo techo, ruta de luces en auto o noche de películas.",
+    "btnStayInCar": "🚗 Luces sin Bajar del Auto"
   },
   "nav": {
     "primaryAria": "Navegación principal",
@@ -212,7 +218,8 @@
     "showCountEvents": "Ver {count} {noun}",
     "stroller": "Con cochecito",
     "bedtime": "Temprano",
-    "lowcrowd": "Poca gente"
+    "lowcrowd": "Poca gente",
+    "afterxmas": "Abierto Dic 26+"
   },
   "card": {
     "bannerSanta": "Fotos con Santa",
@@ -350,7 +357,7 @@
   "plan": {
     "sectionAria": "Mi Plan",
     "title": "Mi Plan",
-    "subtitle": "Envía un enlace listo a tu familia y amigos o guarda una tarjeta para Instagram y WhatsApp.",
+    "subtitle": "Planea toda tu semana festiva, comparte un enlace o guarda tu tarjeta 2026 Holiday Wrapped.",
     "optimizeRoute": "✨ Optimizar ruta",
     "routeLineup": "🗺️ Ver ruta en mapa ↗",
     "exportIcs": "📅 Exportar .ics",
@@ -407,6 +414,18 @@
       "reyes-boricua-weekend": {
         "badge": "Día de los Reyes • 2–10 ene",
         "title": "Tour Boricua del Día de los Reyes"
+      },
+      "visiting-no-parks": {
+        "badge": "Gratis • Familia de Visita",
+        "title": "Tour de 3 Paradas en Orlando (Sin Boletos de Parques)"
+      },
+      "grandparent-easy": {
+        "badge": "Parking Fácil • Todas Edades",
+        "title": "Plan para Abuelos y Estacionamiento Fácil"
+      },
+      "winter-break-open": {
+        "badge": "Abierto Dic 26 – Ene 4",
+        "title": "Guía de Vacaciones (Aún Abierto tras Navidad)"
       }
     },
     "plotMap": "🗺️ Ver Mapa",
@@ -434,7 +453,9 @@
     "checkReyes": "¡Busca quesitos o Rosca de Reyes y prepara tu cajita de yerba para la Víspera (5 de enero)!",
     "checkNye": "Para Fin de Año, llega 45–60 min antes por tráfico y mejores vistas de fuegos artificiales.",
     "checkFmRadio": "Sintoniza la radio del auto en {count} casas con música FM en {cluster}.",
-    "checkComfort": "Empaca chaqueta ligera, tenis cómodos, agua y batería portátil para el celular."
+    "checkComfort": "Empaca chaqueta ligera, tenis cómodos, agua y batería portátil para el celular.",
+    "wrappedBtn": "🏆 Resumen 2026",
+    "budgetMovieNights": "{count} noche(s) de peli gratis ($0)"
   },
   "support": {
     "aria": "Apoyar este proyecto",
@@ -506,7 +527,21 @@
       "themeNye": "🎆 Medianoche 2027",
       "themeReyes": "👑 Dorado Reyes",
       "kickerNye": "DESPEDIDA DE AÑO ORLANDO • 2027",
-      "kickerReyes": "¡FELIZ DÍA DE LOS REYES! • 2027"
+      "kickerReyes": "¡FELIZ DÍA DE LOS REYES! • 2027",
+      "preset7": "Mi Navidad 2026",
+      "themeWrapped": "🏆 Resumen 2026",
+      "kickerWrapped": "MI RESUMEN NAVIDEÑO EN ORLANDO • 2026",
+      "wrappedPersonaKicker": "Mi Perfil Navideño 2026",
+      "wrappedLights": "Casas de Luces Visitadas",
+      "wrappedMovies": "Películas Navideñas Vistas",
+      "wrappedEvents": "Eventos Guardados",
+      "wrappedBingos": "Bingos Logrados",
+      "wrappedHighlightKicker": "Momento Destacado",
+      "wrappedDefaultHighlight": "Luces de Florida Central y Noches en Casa",
+      "personaExplorer": "✨ Explorador Navideño",
+      "personaGriswold": "💡 Cazador de Luces",
+      "personaCozy": "🍿 Experto en Pelis Navideñas",
+      "personaHost": "🎄 Anfitrión Navideño Estrella"
     },
     "weather": {
       "title": "🌤️ Pronóstico de Esta Noche",
@@ -876,5 +911,22 @@
       "l19": "Trencito navideño iluminado",
       "l20": "Perrito o Snoopy navideño"
     }
+  },
+  "week": {
+    "title": "🗓️ Mi Semana Navideña",
+    "subtitle": "Combina eventos, rutas de luces y noches de cine con el clima de 7 días en Orlando.",
+    "addNightBtn": "+ Planear Noche",
+    "exportWeekIcs": "📅 Exportar Semana .ics",
+    "copyWeekBtn": "📋 Copiar Semana",
+    "rainSwapHint": "¡Lluvia! Agrega una peli o ruta en auto.",
+    "assignModalTitle": "🗓️ Planear Esta Noche",
+    "secSavedEvents": "🎄 Tus Eventos Guardados",
+    "secPopularEvents": "🎄 Eventos Populares",
+    "secWatchlistMovies": "🍿 Tu Lista de Películas",
+    "secTopMovies": "🍿 Mejores Películas Navideñas",
+    "secLightRoutes": "🚗 Rutas de Luces Vecinales",
+    "shareHeader": "🎄 Nuestro Plan de Semana Navideña 2026",
+    "toastCopied": "📋 ¡Plan semanal copiado para el chat familiar!",
+    "toastCleared": "Plan semanal borrado."
   }
 }
