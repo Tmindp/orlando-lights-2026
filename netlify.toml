@@ -87,6 +87,16 @@
   status = 200
 
 [[redirects]]
+  from = "/apple-touch-icon-240x240.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
+  from = "/apple-touch-icon-240x240-precomposed.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
   from = "/apple-touch-icon-180x180.png"
   to = "/icons/apple-touch-icon.png"
   status = 200
@@ -97,11 +107,36 @@
   status = 200
 
 [[redirects]]
+  from = "/apple-touch-icon-167x167.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
+  from = "/apple-touch-icon-167x167-precomposed.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
   from = "/apple-touch-icon-152x152.png"
   to = "/icons/apple-touch-icon.png"
   status = 200
 
 [[redirects]]
+  from = "/apple-touch-icon-152x152-precomposed.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
   from = "/apple-touch-icon-120x120.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
+  from = "/apple-touch-icon-120x120-precomposed.png"
+  to = "/icons/apple-touch-icon.png"
+  status = 200
+
+[[redirects]]
+  from = "/apple-touch-icon-*"
   to = "/icons/apple-touch-icon.png"
   status = 200
