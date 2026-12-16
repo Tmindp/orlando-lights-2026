@@ -355,7 +355,12 @@
     "stormNoteTitle": "⛈️ Noites de tempestade: seg 14 – ter 15 dez",
     "stormNoteBody": "A maioria dos shows de luzes nas casas desliga com chuva forte e vento, e os shows em FM costumam ser suspensos. Evite sair nas noites de tempestade, planeje seu passeio a partir de qua 16 dez e confira a página do Facebook da casa antes de sair.",
     "backseatBingo": "Bingo no Carro",
-    "playBingoBtn": "🎲 Jogar Bingo de Luzes"
+    "playBingoBtn": "🎲 Jogar Bingo de Luzes",
+    "driveAllStops": "🚗 Rota das {count} Paradas ↗",
+    "streetsHeader": "{count} ruas nesta parada (toque em qualquer uma para ir)",
+    "streetsSeen": "{seen}/{total} vistas",
+    "streetsAllSeen": "✓ Todas as {count} vistas!",
+    "toggleStreetAria": "Marcar {label} como visitada"
   },
   "plan": {
     "sectionAria": "Meu Roteiro",

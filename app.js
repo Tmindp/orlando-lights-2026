@@ -232,6 +232,7 @@ let stormOnly = false;
 let stormForcedCanceled = false;
 let savedIds = store.getJSON("cfl_saved_2026", []);
 let stampedStops = store.getJSON("cfl_stamped_stops_2026", []);
+let checkedSubStops = store.getJSON("cfl_sub_stops_2026", []);
 let lastFocusedEl = null;
 
 function clampNum(val, min, max, fallback) {
@@ -3180,7 +3181,13 @@ function renderLightsMap() {
         pinLon = baseLon + ((Math.floor(idx / 5) % 5) - 2) * 0.004;
       }
       pts.push([pinLat, pinLon]);
-      const mapHref = safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
+      const subStops = getLightSubStops(s);
+      const mapHref = subStops.length > 1
+        ? esc(buildMultiStopMapsUrl(subStops))
+        : safeUrl(s.Google_Maps_Route_Link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.Street_Address || ""));
+      const mapLabel = subStops.length > 1
+        ? t("lights.driveAllStops", { count: subStops.length })
+        : t("card.openInGoogleMaps");
       const fmSynced = isFmSyncedLight(s);
       const popupThumb = safePhotoUrl(s.Photo_URL);
       const popupThumbHtml = popupThumb
@@ -3193,7 +3200,7 @@ function renderLightsMap() {
           <div style="font-weight:800; font-size:13px; margin-bottom:2px;">${esc(s.Display_Name)}</div>
           <div style="font-size:11px; color:${fmSynced ? '#B91C1C' : '#4B5751'}; font-weight:700; margin-bottom:3px;">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</div>
           <div style="font-size:11px; color:#4B5751; margin-bottom:6px;">${esc(s.Street_Address)}</div>
-          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">${esc(t("card.openInGoogleMaps"))}</a>
+          <a href="${mapHref}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:#1B4332;">${esc(mapLabel)}</a>
         </div>`;
       L.circleMarker([pinLat, pinLon], {
         radius: 8,
@@ -3923,6 +3930,130 @@ function sortStops(stops) {
 //   "4424 & 4564 New Broad St, Orlando, FL"          -> "4424 New Broad St, Orlando, FL"
 //   "3640 Oak Vista Ln & 1752 W Cheryl Dr, Winter Park" -> "3640 Oak Vista Ln, Winter Park"
 //   "Wekiva Blvd & Fox Hunt Trl, Longwood, FL"         -> unchanged (Google resolves intersections)
+// Multi-street light crawl sub-stops so drivers get 1-tap multi-waypoint routes & individual street chips
+const MULTI_STOP_LIGHTS = {
+  "LGT-62": [
+    { label: "Neely Nights • 1003 McKinnon Ave", addr: "1003 McKinnon Ave, Oviedo, FL 32765" },
+    { label: "1009 Cutoff Branch Ct", addr: "1009 Cutoff Branch Ct, Oviedo, FL 32765" },
+    { label: "517 Oak St (90.1 FM)", addr: "517 Oak St, Oviedo, FL 32765", fm: true },
+    { label: "Lake Claire Cir", addr: "Lake Claire Cir, Oviedo, FL 32765" },
+    { label: "Williams Show • 1037 Brielle Ave", addr: "1037 Brielle Ave, Oviedo, FL 32765" }
+  ],
+  "LGT-64": [
+    { label: "1502 Oakley St", addr: "1502 Oakley St, Orlando, FL 32806" },
+    { label: "1204 Angeline Ave", addr: "1204 Angeline Ave, Orlando, FL 32806" },
+    { label: "Wheelhouse Ct", addr: "Wheelhouse Ct, Orlando, FL 32806" },
+    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Orlando, FL 32812" },
+    { label: "2643 Vine St", addr: "2643 Vine St, Orlando, FL 32806" },
+    { label: "Hoffner Ave", addr: "Hoffner Ave, Orlando, FL 32812" }
+  ],
+  "LGT-30": [
+    { label: "1104 Celebration Ave (Radio)", addr: "1104 Celebration Ave, Celebration, FL 34747", fm: true },
+    { label: "1026 Maiden Terrace (Frozen)", addr: "1026 Maiden Terrace, Celebration, FL 34747" },
+    { label: "821 Spring Park Loop (12 Days)", addr: "821 Spring Park Loop, Celebration, FL 34747" },
+    { label: "618 Golfpark Dr", addr: "618 Golfpark Dr, Celebration, FL 34747" }
+  ],
+  "LGT-37": [
+    { label: "Lake Conway Woods Blvd", addr: "Lake Conway Woods Blvd, Orlando, FL 32812" },
+    { label: "4320 Meadowood Ave", addr: "4320 Meadowood Ave, Orlando, FL 32812" },
+    { label: "4101 Summerwood Ave (91.3 FM)", addr: "4101 Summerwood Ave, Orlando, FL 32812", fm: true },
+    { label: "Dorian & Monet Ave", addr: "Dorian Ave & Monet Ave, Orlando, FL 32812" }
+  ],
+  "LGT-50": [
+    { label: "6826 Forkmead Ln", addr: "6826 Forkmead Ln, Port Orange, FL 32128" },
+    { label: "6854 Forkmead Ln", addr: "6854 Forkmead Ln, Port Orange, FL 32128" },
+    { label: "6857 Forkmead Ln", addr: "6857 Forkmead Ln, Port Orange, FL 32128" },
+    { label: "3539 Red Pontiac Dr", addr: "3539 Red Pontiac Dr, Port Orange, FL 32128" }
+  ],
+  "LGT-12": [
+    { label: "3640 Oak Vista Ln", addr: "3640 Oak Vista Ln, Winter Park, FL 32792" },
+    { label: "1752 W Cheryl Dr", addr: "1752 W Cheryl Dr, Winter Park, FL 32792" }
+  ],
+  "LGT-15": [
+    { label: "9659 Castle Way Dr", addr: "9659 Castle Way Dr, Windermere, FL 34786" },
+    { label: "2746 Park Royal Dr", addr: "2746 Park Royal Dr, Windermere, FL 34786" }
+  ],
+  "LGT-60": [
+    { label: "Elf'N Edwards • 7324 Blue Jacket Pl W", addr: "7324 Blue Jacket Pl W, Winter Park, FL 32792" },
+    { label: "659 Greene Dr", addr: "659 Greene Dr, Winter Park, FL 32792" }
+  ],
+  "LGT-63": [
+    { label: "274 Clearview Rd", addr: "274 Clearview Rd, Chuluota, FL 32766" },
+    { label: "1200 Enderby Ct", addr: "1200 Enderby Ct, Chuluota, FL 32766" }
+  ],
+  "LGT-09": [
+    { label: "4424 New Broad St", addr: "4424 New Broad St, Orlando, FL 32814" },
+    { label: "4564 New Broad St", addr: "4564 New Broad St, Orlando, FL 32814" }
+  ],
+  "LGT-53": [
+    { label: "Berkshire Ln", addr: "Berkshire Ln, Palm Coast, FL 32137" },
+    { label: "Boston Ln", addr: "Boston Ln, Palm Coast, FL 32137" }
+  ],
+  "LGT-54": [
+    { label: "Freeport Ln", addr: "Freeport Ln, Palm Coast, FL 32137" },
+    { label: "Fulton Pl", addr: "Fulton Pl, Palm Coast, FL 32137" }
+  ],
+  "LGT-55": [
+    { label: "Central Park • 975 Central Ave", addr: "975 Central Ave, Palm Coast, FL 32164" },
+    { label: "Sexton Pl", addr: "Sexton Pl, Palm Coast, FL 32164" },
+    { label: "Avalon Ave (Flagler Beach)", addr: "Avalon Ave, Flagler Beach, FL 32136" },
+    { label: "Osprey Dr (Flagler Beach)", addr: "Osprey Dr, Flagler Beach, FL 32136" }
+  ]
+};
+
+function getLightSubStops(stop) {
+  if (!stop) return [];
+  const rid = String(stop.Route_ID || "").trim();
+  if (rid && MULTI_STOP_LIGHTS[rid]) return MULTI_STOP_LIGHTS[rid];
+  // Fallback: auto-detect future Sheet rows listing two house numbers separated by "&" (e.g. "123 Oak St & 456 Pine Rd, City, FL")
+  const raw = String(stop.Street_Address || "").trim();
+  const m = raw.match(/^(\d+\s+[^&,]+?)\s*&\s*(\d+\s+[^,]+)(,.*)$/);
+  if (m) {
+    const tail = m[3] || "";
+    return [
+      { label: m[1].trim(), addr: `${m[1].trim()}${tail}` },
+      { label: m[2].trim(), addr: `${m[2].trim()}${tail}` }
+    ];
+  }
+  return [];
+}
+
+function buildSingleStopMapsUrl(addr) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr || "Orlando, FL")}&travelmode=driving`;
+}
+
+function buildMultiStopMapsUrl(subStops) {
+  if (!Array.isArray(subStops) || !subStops.length) return "https://www.google.com/maps/search/?api=1&query=Orlando+FL";
+  if (subStops.length === 1) return buildSingleStopMapsUrl(subStops[0].addr);
+  const destination = encodeURIComponent(subStops[subStops.length - 1].addr);
+  const waypoints = subStops.slice(0, -1).map(s => encodeURIComponent(s.addr)).join("%7C");
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}&waypoints=${waypoints}&travelmode=driving`;
+}
+
+function subStopKey(routeId, idx) {
+  return `${routeId}::${idx}`;
+}
+
+function toggleSubStopVisited(routeId, idx) {
+  const key = subStopKey(routeId, idx);
+  if (checkedSubStops.includes(key)) {
+    checkedSubStops = checkedSubStops.filter(k => k !== key);
+  } else {
+    checkedSubStops.push(key);
+  }
+  store.set("cfl_sub_stops_2026", JSON.stringify(checkedSubStops));
+  renderLights();
+}
+
+function markSubStopVisited(routeId, idx) {
+  const key = subStopKey(routeId, idx);
+  if (!checkedSubStops.includes(key)) {
+    checkedSubStops.push(key);
+    store.set("cfl_sub_stops_2026", JSON.stringify(checkedSubStops));
+    setTimeout(() => renderLights(), 120);
+  }
+}
+
 function routableAddress(addr) {
   const a = String(addr || "").trim();
   const m = a.match(/^([^&,]+?)\s*&\s*([^,]+)(,.*)?$/);
@@ -4253,8 +4384,11 @@ function renderLights() {
 
     const nextStopIdx = stops.findIndex(s => !stampedStops.includes(s.Route_ID));
     const nextStop = nextStopIdx >= 0 ? stops[nextStopIdx] : null;
+    const nextStopSubs = nextStop ? getLightSubStops(nextStop) : [];
     const nextStopUrl = nextStop
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routableAddress(nextStop.Street_Address) || nextStop.Display_Name)}&travelmode=driving`
+      ? (nextStopSubs.length > 1
+        ? buildMultiStopMapsUrl(nextStopSubs)
+        : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routableAddress(nextStop.Street_Address) || nextStop.Display_Name)}&travelmode=driving`)
       : "";
     const nextStopBtn = nextStop
       ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="${esc(t("lights.nextStopTitle", { name: nextStop.Display_Name }))}">${esc(t("lights.nextStop", { n: nextStopIdx + 1 }))}</a>`
@@ -4287,8 +4421,45 @@ function renderLights() {
       const stamped = stampedStops.includes(s.Route_ID);
       const fav = favoriteLights.includes(s.Route_ID);
       const fmSynced = isFmSyncedLight(s);
+      const subStops = getLightSubStops(s);
+      const isMulti = subStops.length > 1;
+      const mapBtnHref = isMulti
+        ? esc(buildMultiStopMapsUrl(subStops))
+        : safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''));
+      const mapBtnHtml = isMulti
+        ? `<a class="btn btn-route multi-route-btn" href="${mapBtnHref}" target="_blank" rel="noopener">${esc(t("lights.driveAllStops", { count: subStops.length }))}</a>`
+        : `<a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${mapBtnHref}" target="_blank" rel="noopener">${esc(t("lights.mapLink"))}</a>`;
+
+      const subStopsHtml = isMulti ? (() => {
+        const seenCount = subStops.filter((_, si) => checkedSubStops.includes(subStopKey(s.Route_ID, si))).length;
+        const allSeen = seenCount === subStops.length;
+        const chipsHtml = subStops.map((sub, si) => {
+          const isChecked = checkedSubStops.includes(subStopKey(s.Route_ID, si));
+          const subUrl = buildSingleStopMapsUrl(sub.addr);
+          return `
+            <span class="sub-stop-chip ${isChecked ? 'is-seen' : ''}">
+              <button type="button" class="sub-stop-check" aria-pressed="${isChecked}" aria-label="${esc(t("lights.toggleStreetAria", { label: sub.label }))}" onclick="toggleSubStopVisited('${jsArg(s.Route_ID)}', ${si})">${isChecked ? '✓' : ''}</button>
+              <a class="sub-stop-link" href="${esc(subUrl)}" target="_blank" rel="noopener" onclick="markSubStopVisited('${jsArg(s.Route_ID)}', ${si})">
+                <span class="sub-stop-num">${sub.fm ? '📻' : `${si + 1}.`}</span>
+                <span>${esc(sub.label)}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </span>
+          `;
+        }).join("");
+        return `
+          <div class="sub-stops-wrap">
+            <div class="sub-stops-head">
+              <span>🗺️ ${esc(t("lights.streetsHeader", { count: subStops.length }))}</span>
+              <span class="sub-stops-progress ${allSeen ? 'is-done' : ''}">${esc(allSeen ? t("lights.streetsAllSeen", { count: subStops.length }) : t("lights.streetsSeen", { seen: seenCount, total: subStops.length }))}</span>
+            </div>
+            <div class="sub-stops-chips">${chipsHtml}</div>
+          </div>
+        `;
+      })() : "";
+
       return `
-        <div class="stop-row">
+        <div class="stop-row ${isMulti ? 'is-multi-stop' : ''}">
           <div style="flex:1; min-width:210px;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
               <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
@@ -4297,6 +4468,7 @@ function renderLights() {
             </div>
             <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
             <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
+            ${subStopsHtml}
           </div>
           <div class="stop-actions" style="display:flex; gap:6px; align-items:center;">
             <button type="button" class="fav-light-btn ${fav ? 'favorited' : ''}" aria-pressed="${fav}" aria-label="${esc(fav ? t("lights.favRemoveAria") : t("lights.favAddAria"))}" title="${esc(fav ? t("lights.favRemoveTitle") : t("lights.favAddTitle"))}" onclick="toggleFavLight('${jsArg(s.Route_ID)}')">
@@ -4305,7 +4477,7 @@ function renderLights() {
             <button class="stamp-btn ${stamped ? 'stamped' : ''}" aria-pressed="${stamped}" onclick="toggleStamp('${jsArg(s.Route_ID)}', '${jsArg(cluster)}', this)">
               ${esc(stamped ? t("lights.stamped") : t("lights.stampVisit"))}
             </button>
-            <a class="btn btn-link" style="padding:8px 12px; font-size:0.8rem;" href="${safeUrl(s.Google_Maps_Route_Link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.Street_Address || ''))}" target="_blank" rel="noopener">${esc(t("lights.mapLink"))}</a>
+            ${mapBtnHtml}
           </div>
         </div>
       `;

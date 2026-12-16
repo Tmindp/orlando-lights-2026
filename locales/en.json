@@ -355,7 +355,12 @@
     "stormNoteTitle": "⛈️ Storm nights: Mon Dec 14 – Tue Dec 15",
     "stormNoteBody": "Most home light shows switch off in heavy rain and wind, and FM shows often go dark. Skip drives on storm nights, plan for Wed Dec 16 onward, and check the display's Facebook page before heading out.",
     "backseatBingo": "Backseat Bingo",
-    "playBingoBtn": "🎲 Play Light Bingo"
+    "playBingoBtn": "🎲 Play Light Bingo",
+    "driveAllStops": "🚗 Drive All {count} Stops ↗",
+    "streetsHeader": "{count} streets on this stop (tap any to navigate)",
+    "streetsSeen": "{seen}/{total} seen",
+    "streetsAllSeen": "✓ All {count} seen!",
+    "toggleStreetAria": "Mark {label} as visited"
   },
   "plan": {
     "sectionAria": "My Lineup",

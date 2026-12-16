@@ -5512,6 +5512,156 @@ body.day-mode .coffee-rating-pill {
   }
 }
 
+/* ===== v10.11: MULTI-STOP LIGHT CRAWL ROUTES & TAPPABLE STREET CHIPS ===== */
+.sub-stops-wrap {
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+body.day-mode .sub-stops-wrap {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+}
+.sub-stops-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.sub-stops-progress {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--muted);
+}
+.sub-stops-progress.is-done {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6EE7B7;
+}
+body.day-mode .sub-stops-progress {
+  background: #E2E8F0;
+  color: #475569;
+}
+body.day-mode .sub-stops-progress.is-done {
+  background: #D1FAE5;
+  color: #065F46;
+}
+.sub-stops-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sub-stop-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  max-width: 100%;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.sub-stop-chip:hover {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+.sub-stop-chip.is-seen {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+}
+body.day-mode .sub-stop-chip {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+body.day-mode .sub-stop-chip.is-seen {
+  background: #ECFDF5;
+  border-color: #10B981;
+}
+.sub-stop-check {
+  flex: 0 0 auto;
+  width: 28px;
+  min-height: 32px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: #052E16;
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.sub-stop-check::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.8px solid var(--muted);
+  display: inline-block;
+}
+.sub-stop-chip.is-seen .sub-stop-check::before {
+  display: none;
+}
+.sub-stop-chip.is-seen .sub-stop-check {
+  background: #10B981;
+  color: #052E16;
+  border-right-color: rgba(16, 185, 129, 0.45);
+}
+body.day-mode .sub-stop-chip.is-seen .sub-stop-check {
+  background: #059669;
+  color: #FFFFFF;
+}
+.sub-stop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.2;
+  min-height: 32px;
+}
+.sub-stop-chip.is-seen .sub-stop-link {
+  opacity: 0.78;
+}
+.sub-stop-num {
+  font-weight: 800;
+  color: var(--gold-text, #FCD34D);
+}
+body.day-mode .sub-stop-num {
+  color: #047857;
+}
+.multi-route-btn {
+  padding: 8px 13px !important;
+  font-size: 0.81rem !important;
+  white-space: nowrap;
+}
+body.simple-mode .sub-stop-link {
+  font-size: 0.84rem;
+  min-height: 38px;
+  padding: 7px 11px 7px 9px;
+}
+body.simple-mode .sub-stop-check {
+  width: 34px;
+  min-height: 38px;
+}
+body.simple-mode .multi-route-btn {
+  min-height: 44px;
+  font-size: 0.88rem !important;
+}
+
 
 
 

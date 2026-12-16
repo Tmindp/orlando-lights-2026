@@ -355,7 +355,12 @@
     "stormNoteTitle": "⛈️ Soirs d'orage : lun 14 – mar 15 déc",
     "stormNoteBody": "La plupart des spectacles lumineux des maisons s'éteignent sous la pluie forte et le vent, et les spectacles FM sont souvent suspendus. Évitez les soirs d'orage, prévoyez votre tournée à partir du mer 16 déc et consultez la page Facebook de la maison avant de partir.",
     "backseatBingo": "Bingo Auto",
-    "playBingoBtn": "🎲 Bingo des Lumières"
+    "playBingoBtn": "🎲 Bingo des Lumières",
+    "driveAllStops": "🚗 Itinéraire des {count} Arrêts ↗",
+    "streetsHeader": "{count} rues sur cet arrêt (touchez pour naviguer)",
+    "streetsSeen": "{seen}/{total} vues",
+    "streetsAllSeen": "✓ Toutes les {count} vues !",
+    "toggleStreetAria": "Marquer {label} comme visitée"
   },
   "plan": {
     "sectionAria": "Mon Plan",

@@ -355,7 +355,12 @@
     "stormNoteTitle": "⛈️ Noches de tormenta: lun 14 – mar 15 de dic",
     "stormNoteBody": "La mayoría de los shows de luces en casas se apagan con lluvia fuerte y viento, y los shows por FM suelen suspenderse. Evita salir en noches de tormenta, planea tu recorrido a partir del miércoles 16 de dic y revisa la página de Facebook de la casa antes de salir.",
     "backseatBingo": "Bingo en Auto",
-    "playBingoBtn": "🎲 Jugar Bingo de Luces"
+    "playBingoBtn": "🎲 Jugar Bingo de Luces",
+    "driveAllStops": "🚗 Ruta por las {count} Paradas ↗",
+    "streetsHeader": "{count} calles en esta parada (toca cualquiera para navegar)",
+    "streetsSeen": "{seen}/{total} vistas",
+    "streetsAllSeen": "✓ ¡Las {count} vistas!",
+    "toggleStreetAria": "Marcar {label} como visitada"
   },
   "plan": {
     "sectionAria": "Mi Plan",
