@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "⛈️ ALERTA DE ALAGAMENTOS E TEMPESTADES • ATÉ TER 15 DEZ (19H)",
-    "body": "O NWS Melbourne mantém a Flórida Central sob <strong>Risco Nível 3 de Alagamentos e Alerta até ter., 15 dez. às 19h</strong>, com chuva forte e tempestades severas <strong>hoje à noite (90%, +2–3\", mín. 67°F)</strong> e <strong>terça (80%, +0,5–0,75\", máx. 69°F)</strong>, diminuindo para <strong>40% antes da meia-noite de terça (frio de 43°F)</strong> antes de abrir sol na <strong>qua., 16 dez. (57°F)</strong>. <strong>Impactos confirmados:</strong> <strong>SeaWorld Orlando</strong> fechou mais cedo às <strong>18h seg. 14</strong> (sem fogos; horários de terça em avaliação); <strong>Dazzling Nights (Leu Gardens)</strong> fechado seg. 14 (reconfira ter. 15); <strong>Santa’s Tree Forest</strong> fechado seg. 14; <strong>Frontyard Festival</strong> fechado seg–ter 14–15 (reabre qua. 16; shows internos mantidos); <strong>Blizzard Beach</strong> (seg–qua) e <strong>Aquatica</strong> (seg.) fechados; e <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado com o rio St. Johns em cheia severa. <strong>Confira os apps oficiais (incl. Disney Jollywood Nights, EPCOT e Lake Eola), prefira opções cobertas seg–ter e não dirija em vias alagadas.</strong>",
+    "badge": "❄️ CÉU LIMPO E CHEIA DO RIO • QUA 16 – DOM 20 DEZ",
+    "body": "<strong>As tempestades severas e o Alerta de Alagamentos terminaram!</strong> A chuva cessa antes da meia-noite (mín. <strong>43°F</strong>), trazendo <strong>sol e frio na qua., 16 dez. (58°F / mín. 47°F)</strong>, <strong>qui. (65°F)</strong> e <strong>sex. (67°F)</strong>—perfeito para passeios de luzes (leve casaco!). <strong>Atualizações:</strong> o <strong>rio St. Johns segue em cheia severa</strong> (<strong>Central FL Zoo e Asian Lantern Festival</strong> continuam fechados; <strong>Desfile de Barcos de 19 dez.</strong> cancelado); <strong>Blizzard Beach</strong> estendeu o fechamento até <strong>qui., 17 dez.</strong> pelo frio; <strong>Frontyard Festival</strong> reabre <strong>qua., 16 dez.</strong>; e a <strong>Sensory Night do Lake Eola</strong> foi <strong>remarcada para qui., 17 dez.</strong>!",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -559,8 +559,8 @@
       "rainLikely": "☔ {pct}% de chance de chuva hoje — recomendamos locais fechados.",
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
       "showIndoor": "☔ Ver locais fechados",
-      "stormTitle": "⛈️ Alerta de Alagamentos e Tempestades (Até Ter 15, 19h)",
-      "stormDesc": "Risco nível 3 de alagamentos até terça 19h (NWS Melbourne). Chuva 90% seg. noite (+2–3\", 67°F) e 80% terça (69°F), caindo para 40% antes da meia-noite (43°F), abrindo sol qua. 16 dez. (57°F). Rio St. Johns em cheia severa; SeaWorld fechou 18h seg. (sem fogos); prefira opções cobertas.",
+      "stormTitle": "❄️ Céu Limpo, Frio e Cheia do St. Johns (16–20 Dez)",
+      "stormDesc": "As tempestades severas e o alerta de alagamentos terminaram! Sol e frio qua. 16 dez. (58°F / 47°F), qui. 65°F e sex. 67°F—ideal para luzes ao ar livre (leve casaco!). Rio St. Johns segue em cheia severa (Central FL Zoo e Lanterns seguem fechados; desfile de barcos de 19 dez. cancelado) e Blizzard Beach fecha até qui. 17 dez. pelo frio. Frontyard Festival reabre qua. 16 e Lake Eola Sensory Night foi remarcada para qui. 17 dez.",
       "showMovies": "🍿 Noite de Filmes"
     },
     "calendar": {

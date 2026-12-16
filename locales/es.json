@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
-    "badge": "⛈️ VIGILANCIA DE INUNDACIONES Y TORMENTAS • HASTA MAR 15 DIC (7 PM)",
-    "body": "NWS Melbourne mantiene a Florida Central bajo <strong>Riesgo Nivel 3 de Inundaciones Repentinas y Vigilancia de Inundaciones hasta el mar. 15 dic. a las 7 PM</strong>, con lluvia fuerte y tormentas severas <strong>esta noche (90%, 2–3\" más, mín. 67°F)</strong> y el <strong>martes (80%, 0.5–0.75\" más, máx. 69°F)</strong>, bajando a <strong>40% antes de medianoche el martes (frío, 43°F)</strong> antes de despejar el <strong>mié. 16 dic. (soleado, 57°F)</strong>. <strong>Impactos confirmados:</strong> <strong>SeaWorld Orlando</strong> cerró temprano a las <strong>6 PM lun. 14 dic.</strong> (sin fuegos artificiales; horario del mar. en evaluación); <strong>Dazzling Nights (Leu Gardens)</strong> cerrado lun. 14 (verifica el clima para mar. 15); <strong>Santa’s Tree Forest</strong> cerrado lun. 14; <strong>Frontyard Festival</strong> cerrado lun–mar 14–15 (reabre mié. 16; teatro interior sigue); <strong>Blizzard Beach</strong> (lun–mié) y <strong>Aquatica</strong> (lun.) cerrados; y <strong>Asian Lantern Festival (Central FL Zoo)</strong> pausado por inundación mayor del río St. Johns. <strong>Revisa apps oficiales (incl. Disney Jollywood Nights, EPCOT y Lake Eola), prioriza planes bajo techo lun–mar y no manejes por calles inundadas.</strong>",
+    "badge": "❄️ CIELO DESPEJADO Y ALERTA FLUVIAL • MIÉ 16 – DOM 20 DIC",
+    "body": "<strong>¡Terminaron las tormentas severas y la Vigilancia de Inundaciones!</strong> Las lluvias despejan antes de medianoche (mín. <strong>43°F</strong>), dando paso a días <strong>soleados y frescos: mié. 16 dic. (58°F / mín. 47°F)</strong>, <strong>jue. (65°F)</strong> y <strong>vie. (67°F)</strong>—ideales para luces al aire libre (¡lleva abrigo!). <strong>Actualizaciones:</strong> el <strong>río St. Johns sigue en inundación mayor</strong> (<strong>Central FL Zoo y Asian Lantern Festival</strong> siguen cerrados; <strong>Desfile de Botes del St. Johns del 19 dic.</strong> cancelado); <strong>Blizzard Beach</strong> extiende cierre hasta el <strong>jue. 17 dic.</strong> por frío; <strong>Frontyard Festival</strong> reabre el <strong>mié. 16 dic.</strong>; y <strong>Lake Eola Sensory Night</strong> fue <strong>reprogramado para el jue. 17 dic.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -559,8 +559,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "⛈️ Vigilancia de Inundaciones y Tormentas (Hasta Mar 15, 7 PM)",
-      "stormDesc": "Riesgo Nivel 3 de inundaciones repentinas y vigilancia hasta el martes 7 PM (NWS Melbourne). Lluvia 90% lun. noche (2–3\" más, 67°F) y 80% martes (69°F), bajando a 40% antes de medianoche (43°F) y despejando el mié. 16 dic. (soleado, 57°F). Río St. Johns en inundación mayor; SeaWorld cerró 6 PM lun. (sin fuegos artificiales); prioriza planes bajo techo.",
+      "stormTitle": "❄️ Cielo Despejado, Frío y Alerta Fluvial (16–20 Dic)",
+      "stormDesc": "¡Terminaron las tormentas severas y la vigilancia de inundaciones! Días soleados y frescos mié. 16 dic. (58°F / 47°F), jue. 65°F y vie. 67°F—ideales para luces y paseos (¡lleva chaqueta!). Río St. Johns sigue en inundación mayor (Central FL Zoo y Asian Lantern Festival cerrados; desfile de botes 19 dic. cancelado) y Blizzard Beach cierra hasta jue. 17 dic. por frío. Frontyard Festival reabre mié. 16 y Lake Eola Sensory Night pasó al jue. 17 dic.",
       "showMovies": "🍿 Noche de Películas"
     },
     "calendar": {

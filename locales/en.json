@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida severe weather advisory",
-    "badge": "⛈️ FLOOD WATCH & SEVERE STORMS • THRU TUE DEC 15 (7 PM)",
-    "body": "NWS Melbourne keeps Central Florida under a <strong>Level 3 Flash Flood Risk &amp; Flood Watch through Tue, Dec. 15 at 7 PM</strong>, with heavy rain &amp; severe storms <strong>tonight (90%, 2–3\" more rain, low 67°F)</strong> and <strong>Tuesday (80%, 0.5–0.75\" more, high 69°F)</strong>, tapering to <strong>40% before midnight Tue night (chilly low 43°F)</strong> before skies clear <strong>Wed, Dec. 16 (Sunny, 57°F)</strong>. <strong>Confirmed impacts:</strong> <strong>SeaWorld Orlando</strong> closed early at <strong>6 PM Mon, Dec. 14</strong> (no fireworks; Tue hours under review); <strong>Dazzling Nights at Leu Gardens</strong> closed Mon, Dec. 14 (recheck Tue Dec 15 weather); <strong>Santa’s Christmas Tree Forest</strong> closed Mon, Dec. 14; <strong>Dr. Phillips Frontyard Festival</strong> closed Mon–Tue, Dec. 14–15 (reopens Wed, Dec. 16; indoor theater shows stay ON); <strong>Blizzard Beach</strong> (Mon–Wed) &amp; <strong>Aquatica</strong> (Mon) closed; and <strong>Central FL Zoo’s Asian Lantern Festival</strong> remains paused with the St. Johns River in major flood stage. <strong>Check official park/event apps (incl. Disney Jollywood Nights, EPCOT &amp; Lake Eola), stick to Indoor Picks Mon–Tue, and never drive through flooded roads.</strong>",
+    "badge": "❄️ CLEAR SKIES & RIVER FLOOD NOTE • WED DEC 16 – SUN DEC 20",
+    "body": "<strong>Severe storms &amp; the Flood Watch have ended!</strong> Lingering showers clear before midnight Tue night (dropping to <strong>43°F</strong>), bringing <strong>sunny, crisp skies Wed, Dec. 16 (58°F / low 47°F)</strong>, <strong>Thu (65°F)</strong> &amp; <strong>Fri (67°F)</strong>—great for outdoor lights &amp; drives (bundle up!). <strong>Ongoing updates:</strong> <strong>St. Johns River remains in major flood stage</strong> (<strong>Central FL Zoo &amp; Asian Lantern Festival</strong> remain closed; <strong>Dec. 19 St. Johns Boat Parade</strong> canceled); <strong>Disney’s Blizzard Beach</strong> closure extended through <strong>Thu, Dec. 17</strong> for cold weather; <strong>Dr. Phillips Frontyard Festival</strong> reopens <strong>Wed, Dec. 16</strong>; and <strong>Lake Eola Sensory Night</strong> is <strong>rescheduled to Thu, Dec. 17</strong>!",
     "btnAffected": "⛈️ Storm-Affected Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -559,8 +559,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "⛈️ Flood Watch & Severe Storms (Thru Tue Dec 15, 7 PM)",
-      "stormDesc": "Level 3 Flash Flood Risk & Flood Watch through Tue 7 PM (NWS Melbourne). 90% rain/storms Mon night (2–3\" more, low 67°F) & 80% Tue (0.5–0.75\", high 69°F), tapering to 40% before midnight Tue night (low 43°F) before clearing Wed Dec 16 (Sunny, 57°F). St. Johns River in major flood; SeaWorld closed early 6 PM Mon (no fireworks); Dazzling Nights & Santa’s Tree Forest closed Mon; Frontyard closed Mon–Tue; Blizzard Beach closed Mon–Wed. Stick to indoor picks.",
+      "stormTitle": "❄️ Crisp Clear Skies & River Flood Update (Dec 16–20)",
+      "stormDesc": "Severe storms & the Flood Watch have ended! Skies turn sunny & crisp Wed Dec 16 (high 58°F, low 47°F), Thu 65°F & Fri 67°F—ideal for outdoor light walks & drives (bring a jacket!). Ongoing impacts: St. Johns River remains in major flood stage (Central FL Zoo & Asian Lantern Festival still closed; Dec 19 St. Johns Boat Parade canceled), and Disney’s Blizzard Beach closure is extended through Thu Dec 17 for cold weather. Dr. Phillips Frontyard Festival reopens Wed Dec 16 & Lake Eola Sensory Night is rescheduled to Thu Dec 17.",
       "showMovies": "🍿 Cozy Movie Night"
     },
     "calendar": {

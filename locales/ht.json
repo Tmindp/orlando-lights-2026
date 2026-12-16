@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "⛈️ SIVEYANS INONDASYON AK TANPÈT • JISKA MAD 15 DES (7 PM)",
-    "body": "NWS Melbourne kenbe Santral Florid anba <strong>Risk Nivo 3 Inondasyon Rapid ak Siveyans Inondasyon jiska mad. 15 des. a 7 PM</strong>, ak gwo lapli ak tanpèt <strong>aswè a (90%, 2–3\" anplis, 67°F)</strong> epi <strong>madi (80%, 0.5–0.75\" anplis, 69°F)</strong>, k ap bese a <strong>40% anvan minwi madi swa (frèt 43°F)</strong> anvan solèy la klè <strong>mèk. 16 des. (57°F)</strong>. <strong>Fèmti konfime:</strong> <strong>SeaWorld Orlando</strong> fèmen bonè a <strong>6 PM len. 14 des.</strong> (pa gen fedatifis; orè madi anba evalyasyon); <strong>Dazzling Nights (Leu Gardens)</strong> fèmen len. 14 (verifye madi 15); <strong>Santa’s Tree Forest</strong> fèmen len. 14; <strong>Frontyard Festival</strong> fèmen len–mad 14–15 (relouvri mèk. 16; spektak anndan yo rete louvri); <strong>Blizzard Beach</strong> (len–mèk) ak <strong>Aquatica</strong> (len.) fèmen; <strong>Central FL Zoo Lanterns</strong> an pòz pou gwo inondasyon rivyè St. Johns. <strong>Tcheke aplikasyon ofisyèl yo (Jollywood Nights, EPCOT, Lake Eola), rete nan aktivite anndan len–mad epi pa kondwi nan dlo.</strong>",
+    "badge": "❄️ SYÈL KLÈ AK NÒT INONDASYON RIVYÈ • MÈK 16 – DIM 20 DES",
+    "body": "<strong>Gwo tanpèt yo ak Siveyans Inondasyon an fini!</strong> Dènye lapli yo ap pase anvan minwi (desann a <strong>43°F</strong>), ak bèl <strong>solèy fre mèk. 16 des. (58°F / 47°F)</strong>, <strong>jed. (65°F)</strong> ak <strong>van. (67°F)</strong>—pafè pou gade limyè deyò (mete jakèt!). <strong>Dènye nouvèl:</strong> <strong>Rivyè St. Johns rete nan gwo inondasyon</strong> (<strong>Central FL Zoo ak Asian Lantern Festival</strong> rete fèmen; <strong>Parad Bato 19 des.</strong> anile); <strong>Blizzard Beach</strong> pwolonje fèmti jiska <strong>jed. 17 des.</strong> pou frèt; <strong>Frontyard Festival</strong> relouvri <strong>mèk. 16 des.</strong>; epi <strong>Lake Eola Sensory Night</strong> <strong>repwograme pou jed. 17 des.</strong>!",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -559,8 +559,8 @@
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
       "showIndoor": "☔ Wè kote andedan yo",
-      "stormTitle": "⛈️ Siveyans Inondasyon ak Tanpèt (Jiska Mad 15, 7 PM)",
-      "stormDesc": "Risk nivo 3 inondasyon rapid jiska madi 7 PM (NWS Melbourne). Lapli 90% lendi swa (2–3\" anplis, 67°F) ak 80% madi (69°F), bese a 40% anvan minwi (43°F), tan an klè mèk. 16 des. (57°F). Gwo inondasyon nan St. Johns; SeaWorld fèmen bonè 6 PM len.; chwazi aktivite anndan.",
+      "stormTitle": "❄️ Syèl Klè, Frèt ak Inondasyon St. Johns (16–20 Des)",
+      "stormDesc": "Gwo tanpèt yo ak Siveyans Inondasyon an fini! Solèy fre mèk. 16 des. (58°F / 47°F), jed. 65°F ak van. 67°F—pafè pou wout limyè ak pwomnad (pote jakèt!). Rivyè St. Johns rete nan gwo inondasyon (Central FL Zoo ak Lanterns toujou fèmen; Parad Bato 19 des. anile), Blizzard Beach fèmen jiska jed. 17 des. pou frèt. Frontyard Festival relouvri mèk. 16 epi Lake Eola Sensory Night deplase pou jed. 17 des.",
       "showMovies": "🍿 Sware Fim Lakay"
     },
     "calendar": {
