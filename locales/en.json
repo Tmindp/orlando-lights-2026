@@ -360,7 +360,11 @@
     "streetsHeader": "{count} streets on this stop (tap any to navigate)",
     "streetsSeen": "{seen}/{total} seen",
     "streetsAllSeen": "✓ All {count} seen!",
-    "toggleStreetAria": "Mark {label} as visited"
+    "toggleStreetAria": "Mark {label} as visited",
+    "socialPreviewBtn": "Preview on TikTok & IG",
+    "socialPreviewHint": "See recent local reels & walkthrough clips before you drive:",
+    "watchTikTok": "TikTok Clips ↗",
+    "watchIgReels": "IG Reels ↗"
   },
   "plan": {
     "sectionAria": "My Lineup",

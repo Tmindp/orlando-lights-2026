@@ -360,7 +360,11 @@
     "streetsHeader": "{count} lari nan kanpe sa a (tape nenpòt pou navige)",
     "streetsSeen": "{seen}/{total} wè",
     "streetsAllSeen": "✓ Tout {count} wè!",
-    "toggleStreetAria": "Make {label} kòm vizite"
+    "toggleStreetAria": "Make {label} kòm vizite",
+    "socialPreviewBtn": "Gade sou TikTok ak IG",
+    "socialPreviewHint": "Wè videyo lokal resan anvan ou kondwi ale:",
+    "watchTikTok": "Videyo TikTok ↗",
+    "watchIgReels": "IG Reels ↗"
   },
   "plan": {
     "sectionAria": "Lis Mwen",

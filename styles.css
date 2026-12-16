@@ -5662,6 +5662,79 @@ body.simple-mode .multi-route-btn {
   font-size: 0.88rem !important;
 }
 
+/* ===== v10.15: LIGHT DRIVE SOCIAL PREVIEWS (FULL MODE ONLY, COLLAPSIBLE) ===== */
+body.simple-mode .light-vibe-drawer {
+  display: none !important;
+}
+.light-vibe-drawer {
+  margin-top: 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.light-vibe-drawer[open] {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(15, 23, 42, 0.42);
+}
+body.day-mode .light-vibe-drawer {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+body.day-mode .light-vibe-drawer[open] {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+.light-vibe-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 11px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.light-vibe-summary::-webkit-details-marker {
+  display: none;
+}
+.light-vibe-drawer[open] .light-vibe-summary {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+.light-vibe-chev {
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+}
+.light-vibe-drawer[open] .light-vibe-chev {
+  transform: rotate(180deg);
+}
+.light-vibe-body {
+  padding: 8px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.light-vibe-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.32;
+}
+.light-vibe-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.light-vibe-pills .vibe-pill-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
 
 
 

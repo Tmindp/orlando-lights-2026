@@ -4054,6 +4054,26 @@ function markSubStopVisited(routeId, idx) {
   }
 }
 
+function buildLightSocialLinks(stop) {
+  const rawName = String((stop && stop.Display_Name) || "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const addrParts = String((stop && stop.Street_Address) || "").split(",").map(p => p.trim()).filter(Boolean);
+  const city = addrParts.length >= 2 ? addrParts[addrParts.length - 2].replace(/\bFL\b.*$/i, "").trim() : "Orlando";
+  const hasLightWord = /light|christmas|holiday|xmas/i.test(rawName);
+  const queryText = [
+    rawName,
+    rawName.toLowerCase().includes(city.toLowerCase()) ? "" : city,
+    hasLightWord ? "" : "christmas lights"
+  ].filter(Boolean).join(" ").trim();
+  const q = encodeURIComponent(queryText || "Orlando christmas lights");
+  return {
+    tiktokUrl: (stop && stop.TikTok_URL) ? stop.TikTok_URL : `https://www.tiktok.com/search?q=${q}`,
+    igUrl: (stop && stop.IG_URL) ? stop.IG_URL : `https://www.instagram.com/explore/search/keyword/?q=${q}`
+  };
+}
+
 function routableAddress(addr) {
   const a = String(addr || "").trim();
   const m = a.match(/^([^&,]+?)\s*&\s*([^,]+)(,.*)?$/);
@@ -4458,6 +4478,23 @@ function renderLights() {
         `;
       })() : "";
 
+      const social = buildLightSocialLinks(s);
+      const socialDrawerHtml = `
+        <details class="light-vibe-drawer">
+          <summary class="light-vibe-summary">
+            <span>🎬 ${esc(t("lights.socialPreviewBtn"))}</span>
+            <span class="light-vibe-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="light-vibe-body">
+            <div class="light-vibe-hint">${esc(t("lights.socialPreviewHint"))}</div>
+            <div class="light-vibe-pills">
+              <a class="vibe-pill-btn tiktok" href="${esc(social.tiktokUrl)}" target="_blank" rel="noopener">🎬 ${esc(t("lights.watchTikTok"))}</a>
+              <a class="vibe-pill-btn ig" href="${esc(social.igUrl)}" target="_blank" rel="noopener">📸 ${esc(t("lights.watchIgReels"))}</a>
+            </div>
+          </div>
+        </details>
+      `;
+
       return `
         <div class="stop-row ${isMulti ? 'is-multi-stop' : ''}">
           <div style="flex:1; min-width:210px;">
@@ -4469,6 +4506,7 @@ function renderLights() {
             <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
             <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
             ${subStopsHtml}
+            ${socialDrawerHtml}
           </div>
           <div class="stop-actions" style="display:flex; gap:6px; align-items:center;">
             <button type="button" class="fav-light-btn ${fav ? 'favorited' : ''}" aria-pressed="${fav}" aria-label="${esc(fav ? t("lights.favRemoveAria") : t("lights.favAddAria"))}" title="${esc(fav ? t("lights.favRemoveTitle") : t("lights.favAddTitle"))}" onclick="toggleFavLight('${jsArg(s.Route_ID)}')">

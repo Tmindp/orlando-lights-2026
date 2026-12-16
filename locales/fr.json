@@ -360,7 +360,11 @@
     "streetsHeader": "{count} rues sur cet arrêt (touchez pour naviguer)",
     "streetsSeen": "{seen}/{total} vues",
     "streetsAllSeen": "✓ Toutes les {count} vues !",
-    "toggleStreetAria": "Marquer {label} comme visitée"
+    "toggleStreetAria": "Marquer {label} comme visitée",
+    "socialPreviewBtn": "Aperçu sur TikTok & IG",
+    "socialPreviewHint": "Regardez les vidéos locales récentes avant de partir :",
+    "watchTikTok": "Clips TikTok ↗",
+    "watchIgReels": "IG Reels ↗"
   },
   "plan": {
     "sectionAria": "Mon Plan",
