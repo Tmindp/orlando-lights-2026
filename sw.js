@@ -1,17 +1,17 @@
 // Orlando Lights & Holiday Hub 2026 — Offline-Ready Service Worker
-const CACHE_NAME = "orlando-lights-v10-11";
+const CACHE_NAME = "orlando-lights-v10-12";
 const APP_SHELL = [
   "/",
   "/index.html",
-  "/styles.css?v=10.11",
-  "/data/baked-data.js?v=10.11",
-  "/i18n.js?v=10.11",
-  "/app.js?v=10.11",
-  "/locales/en.json?v=10.11",
-  "/locales/es.json?v=10.11",
-  "/locales/fr.json?v=10.11",
-  "/locales/ht.json?v=10.11",
-  "/locales/pt.json?v=10.11",
+  "/styles.css?v=10.12",
+  "/data/baked-data.js?v=10.12",
+  "/i18n.js?v=10.12",
+  "/app.js?v=10.12",
+  "/locales/en.json?v=10.12",
+  "/locales/es.json?v=10.12",
+  "/locales/fr.json?v=10.12",
+  "/locales/ht.json?v=10.12",
+  "/locales/pt.json?v=10.12",
   "/data/holiday-data.json",
   "/manifest.webmanifest",
   "/favicon.ico",
