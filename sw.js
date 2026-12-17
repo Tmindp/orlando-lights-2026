@@ -1,29 +1,29 @@
 // Orlando Lights & Holiday Hub 2026 — Offline-Ready Service Worker
-const CACHE_NAME = "orlando-lights-v10-15";
+const CACHE_NAME = "orlando-lights-v10-16";
+// Keep install precache lean (7 core assets); other locales, icons, and live JSON cache on demand
+// so mobile browsers don't burst 17 simultaneous downloads (which caused 499 client-abort logs).
 const APP_SHELL = [
-  "/",
   "/index.html",
   "/styles.css?v=10.15",
   "/data/baked-data.js?v=10.15",
   "/i18n.js?v=10.15",
   "/app.js?v=10.15",
   "/locales/en.json?v=10.15",
-  "/locales/es.json?v=10.15",
-  "/locales/fr.json?v=10.15",
-  "/locales/ht.json?v=10.15",
-  "/locales/pt.json?v=10.15",
-  "/data/holiday-data.json",
-  "/manifest.webmanifest",
-  "/favicon.ico",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon.svg"
+  "/manifest.webmanifest"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.allSettled(
+          APP_SHELL.map((url) =>
+            fetch(new Request(url, { cache: "default" }))
+              .then((res) => (res && res.ok ? cache.put(url, res) : null))
+              .catch(() => null)
+          )
+        )
+      )
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
