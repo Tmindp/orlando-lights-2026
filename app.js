@@ -43,6 +43,72 @@ function isNetlifyHost() {
   return window.location.protocol === "https:" && h && h !== "localhost" && h !== "127.0.0.1";
 }
 
+// Privacy-friendly, zero-cookie anonymous feature analytics (GoatCounter)
+function trackFeature(slug, title) {
+  if (!slug) return;
+  const path = "/feature/" + String(slug).toLowerCase().replace(/[^a-z0-9/_-]+/g, "-");
+  const label = title || slug;
+  try {
+    if (typeof window.__TEST_TRACK_HOOK === "function") {
+      window.__TEST_TRACK_HOOK({ path, title: label });
+    }
+    if (!isNetlifyHost()) return;
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path, title: label, event: true });
+    }
+  } catch (e) {}
+}
+
+// Delegated listener for links, drawers, and map switches so feature usage stays clean & zero-bloat
+document.addEventListener("click", (e) => {
+  const target = e.target && e.target.closest ? e.target : null;
+  if (!target) return;
+  const multiRoute = target.closest(".multi-route-btn");
+  if (multiRoute) { trackFeature("lights-drive-all", "🚗 Lights: Drive All Stops"); return; }
+  const subStop = target.closest(".sub-stop-link");
+  if (subStop) { trackFeature("lights-street-chip", "📍 Lights: Street Chip Tap"); return; }
+  const lightSocial = target.closest(".light-vibe-drawer a.vibe-pill-btn");
+  if (lightSocial) {
+    trackFeature(
+      lightSocial.classList.contains("tiktok") ? "lights-social-tiktok" : "lights-social-ig",
+      lightSocial.classList.contains("tiktok") ? "🎬 Lights: TikTok Clips" : "📸 Lights: IG Reels"
+    );
+    return;
+  }
+  const evSocial = target.closest(".card-vibe-row a.vibe-pill-btn");
+  if (evSocial) {
+    trackFeature(
+      evSocial.classList.contains("tiktok") ? "event-social-tiktok" : "event-social-ig",
+      evSocial.classList.contains("tiktok") ? "🎬 Event: TikTok" : "📸 Event: IG Reels"
+    );
+    return;
+  }
+  const coffeeDir = target.closest(".coffee-pair-link, .coffee-card-actions a.btn-route");
+  if (coffeeDir) { trackFeature("coffee-directions", "☕ Coffee: Directions"); return; }
+  const evDir = target.closest(".simple-dir-btn, .ride-links a.ride-chip[href*='google.com/maps']");
+  if (evDir) { trackFeature("event-directions", "🗺️ Event: Directions"); return; }
+  const mapBtn = target.closest("#lightsMapBtn, #evMapBtn");
+  if (mapBtn) {
+    trackFeature(
+      mapBtn.id === "lightsMapBtn" ? "lights-map-view" : "events-map-view",
+      mapBtn.id === "lightsMapBtn" ? "🗺️ Lights: Map View" : "🗺️ Events: Map View"
+    );
+    return;
+  }
+  const langBtn = target.closest(".lang-option-btn[data-lang]");
+  if (langBtn) {
+    const code = langBtn.getAttribute("data-lang") || "en";
+    trackFeature("lang-" + code, "🌍 Language: " + code.toUpperCase());
+  }
+}, { passive: true });
+
+document.addEventListener("toggle", (e) => {
+  const el = e.target;
+  if (el && el.classList && el.classList.contains("light-vibe-drawer") && el.open) {
+    trackFeature("lights-social-open", "🎬 Lights: Opened TikTok/IG Preview");
+  }
+}, true);
+
 // Allow https:// URLs as well as local relative paths like /images/disney.jpg
 // Load external https:// URLs directly (avoiding /.netlify/images 403 blocks on un-allowlisted domains)
 function safePhotoUrl(url) {
@@ -443,6 +509,7 @@ function renderTwelveDaysStrip() {
 }
 
 function openTwelveDaysModal(focusDay = null, triggerEl = null) {
+  trackFeature("twelve-days-open", "🎁 Feature: 12 Days Advent");
   const state = getTwelveDaysState();
   if (!state.active) return;
   const target = (focusDay && isTwelveDayUnlocked(focusDay, state)) ? focusDay : state.todayDay;
@@ -787,6 +854,10 @@ function setUiMode(mode, opts = {}) {
   }
 
   if (announce && changed) {
+    trackFeature(
+      uiMode === "full" ? "mode-full" : "mode-simple",
+      uiMode === "full" ? "✨ Mode: Unlocked Full Mode" : "🌿 Mode: Switched to Simple Mode"
+    );
     triggerHaptic(uiMode === "full" ? 18 : 10);
     if (uiMode === "full") {
       fireConfetti(null, null, 28);
@@ -3236,6 +3307,13 @@ function switchView(view, btn) {
     const el = document.getElementById("view-" + v);
     if (el) el.classList.toggle("hidden", v !== view);
   });
+  const tabTitles = {
+    events: "🎄 Tab: Explore Events",
+    lights: "🚗 Tab: Light Drives",
+    movies: "🍿 Tab: Night In Movies",
+    plan: "📌 Tab: My Lineup"
+  };
+  if (tabTitles[view]) trackFeature("tab-" + view, tabTitles[view]);
   if (view === "movies") renderMovies();
   if (view === "plan") renderPlan();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3812,6 +3890,7 @@ function setSpinMode(mode) {
 }
 
 function surpriseMe(keepOpen = false) {
+  trackFeature("surprise-spin", "🎲 Feature: Surprise Me");
   triggerHaptic(20);
   const seasonUpcoming = allEvents.filter(e =>
     !isPastEvent(e) && !isCanceledEvent(e) && !isPausedEvent(e) &&
@@ -4133,9 +4212,11 @@ function toggleStamp(routeId, clusterName, btnEl = null) {
 
   const afterComplete = getCompletedClusters().includes(clusterName);
   if (!beforeComplete && afterComplete) {
+    trackFeature("lights-route-complete", "🏆 Lights: Completed Route");
     fireConfetti(null, null, 56);
     showToast(t("toasts.routeComplete", { cluster: clusterName }));
   } else if (!already) {
+    trackFeature("lights-stamp", "✅ Lights: Stamped Stop");
     fireConfetti(cx, cy, 22);
   }
 }
@@ -5352,6 +5433,7 @@ function toggleSave(id, btnEl = null) {
   store.set("cfl_saved_2026", JSON.stringify(savedIds));
   triggerHaptic(adding ? 18 : 10);
   if (adding) {
+    trackFeature("event-save", "❤️ Event: Saved to Lineup");
     let cx = null, cy = null;
     if (btnEl && typeof btnEl.getBoundingClientRect === "function") {
       const rect = btnEl.getBoundingClientRect();
@@ -5437,6 +5519,7 @@ function buildShareUrl(params) {
 async function shareEvent(id) {
   const ev = allEvents.find(e => e.ID === id);
   if (!ev) return;
+  trackFeature("share-event", "📤 Share: Event Link");
   const shareUrl = buildShareUrl({ event: ev.ID });
   const textKey = activeAudience === "TEENS" ? "toasts.shareEventTeen" : "toasts.shareEventText";
   const shareText = t(textKey, { title: ev.Title, city: ev.City, dates: formatFriendlyDateRange(ev.Start_Date, ev.End_Date), cost: ev.Admission_Cost });
@@ -5458,6 +5541,7 @@ async function shareLineupLink() {
     showToast(t("toasts.saveOneFirst"));
     return;
   }
+  trackFeature("share-lineup", "📤 Share: Lineup Link");
   const link = buildShareUrl({ lineup: chosen.map(e => e.ID).join(",") });
   const text = t("toasts.shareLineupText", { count: chosen.length });
   if (canUseNativeShare()) {
@@ -6946,6 +7030,7 @@ async function copyMoviePoll() {
 }
 
 function spinMoviePick() {
+  trackFeature("movies-spin", "🍿 Night In: Movie Spinner");
   const pool = getFilteredMovies();
   const unwatched = pool.filter(m => !movieWatchedIds.includes(m.ID));
   const list = unwatched.length ? unwatched : (pool.length ? pool : allMovies);
@@ -7082,6 +7167,7 @@ function getBingoTileLabel(mode, tileObj) {
 }
 
 function openBingoModal(mode = "hallmark", triggerEl = null) {
+  trackFeature("bingo-open", "🎯 Feature: Holiday Bingo");
   activeBingoMode = mode === "lights" ? "lights" : "hallmark";
   renderBingoModal();
   openModal("bingoModal", triggerEl);
@@ -7696,6 +7782,7 @@ function syncCoffeeFilterChipsUI() {
 }
 
 function openCoffeeModal(opts = {}) {
+  trackFeature("coffee-open", "☕ Indie Coffee: Opened Guide");
   const searchEl = document.getElementById("coffeeSearchInput");
   if (searchEl) searchEl.value = "";
   coffeeActiveFilters.clear();
@@ -7719,7 +7806,10 @@ function openCoffeeModal(opts = {}) {
 
 function toggleCoffeeFilter(key) {
   if (coffeeActiveFilters.has(key)) coffeeActiveFilters.delete(key);
-  else coffeeActiveFilters.add(key);
+  else {
+    coffeeActiveFilters.add(key);
+    trackFeature("coffee-filter-" + key, "☕ Coffee Filter: " + key);
+  }
   syncCoffeeFilterChipsUI();
   renderCoffeeModal();
 }
