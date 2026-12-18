@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "❄️ CIEL DÉGAGÉ & CRUE DU FLEUVE • MER 16 – DIM 20 DÉC",
-    "body": "<strong>Les orages violents et la veille d’inondations sont terminés !</strong> Les dernières averses s’évacuent avant minuit (min. <strong>43°F</strong>), laissant place à un temps <strong>ensoleillé et frais mer. 16 déc. (58°F / min. 47°F)</strong>, <strong>jeu. (65°F)</strong> et <strong>ven. (67°F)</strong>—idéal pour les illuminations (couvrez-vous !). <strong>Suivi :</strong> le <strong>fleuve St. Johns reste en crue majeure</strong> (<strong>Central FL Zoo &amp; Asian Lantern Festival</strong> toujours fermés ; <strong>parade nautique du 19 déc.</strong> annulée) ; <strong>Blizzard Beach</strong> reste fermé jusqu’au <strong>jeu. 17 déc.</strong> (froid) ; <strong>Frontyard Festival</strong> rouvre <strong>mer. 16 déc.</strong> ; et la <strong>Sensory Night de Lake Eola</strong> est <strong>reportée au jeu. 17 déc.</strong>",
+    "badge": "❄️ WEEK-END SEC & POINTS VENT/CRUE • 18–24 DÉC",
+    "body": "<strong>Temps sec idéal pour les illuminations tout le week-end !</strong> Ven. soir <strong>56°F</strong> ; <strong>sam. 19 déc.</strong> partiellement ensoleillé et venteux (<strong>63°F</strong>, rafales NO 25 mph — nuit fraîche à <strong>47°F</strong>) ; <strong>dim. (66°F)</strong> et <strong>lun. (69°F)</strong>. <strong>Semaine de Noël :</strong> redoux à <strong>79–81°F</strong> avec retour des averses <strong>mer.–jeu. réveillon (50–60 %)</strong>. <strong>Impacts en cours :</strong> <strong>Parade nautique de Daytona Beach (sam. 19 déc.) ANNULÉE</strong> (vents forts) ; la <strong>crue du fleuve St. Johns</strong> maintient fermés le <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> (<strong>prolongé jusqu’au 14 fév. 2027</strong>) et la <strong>parade nautique St. Johns (19 déc.)</strong> annulée ; <strong>Blizzard Beach</strong> reste fermé jusqu’au <strong>dim. 20 déc.</strong>",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
-      "stormTitle": "❄️ Ciel Clair, Fraîcheur & Crue St. Johns (16–20 Déc)",
-      "stormDesc": "Les orages et la veille d’inondations sont terminés ! Soleil et fraîcheur mer. 16 déc. (58°F / 47°F), jeu. 65°F et ven. 67°F—parfait pour les lumières (prenez une veste !). Fleuve St. Johns toujours en crue majeure (Central FL Zoo et Lanterns fermés ; parade nautique du 19 déc. annulée), Blizzard Beach fermé jusqu’au jeu. 17 déc. pour le froid. Frontyard Festival rouvre mer. 16 et Lake Eola Sensory Night est reportée au jeu. 17 déc.",
+      "stormTitle": "❄️ Week-End Frais & Sec et Météo de Noël (18–24 Déc)",
+      "stormDesc": "Temps sec idéal pour les illuminations tout le week-end ! Ven. soir 56°F ; sam. 19 déc. partiellement ensoleillé et venteux (63°F, rafales NO 25 mph — min. 47°F) ; dim. 66°F et lun. 69°F. Semaine de Noël : redoux à 79–81°F avec averses de retour mer.–jeu. réveillon (50–60 %). Impacts en cours : Parade nautique de Daytona Beach (sam. 19) ANNULÉE pour vents forts ; crue du fleuve St. Johns maintenant fermés Central FL Zoo et Asian Lantern Festival (prolongé jusqu’au 14 fév. 2027) et parade St. Johns (19 déc.) annulée ; Blizzard Beach fermé jusqu’au dim. 20 déc.",
       "showMovies": "🍿 Soirée Ciné Douillette"
     },
     "calendar": {

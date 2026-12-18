@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida severe weather advisory",
-    "badge": "❄️ CLEAR SKIES & RIVER FLOOD NOTE • WED DEC 16 – SUN DEC 20",
-    "body": "<strong>Severe storms &amp; the Flood Watch have ended!</strong> Lingering showers clear before midnight Tue night (dropping to <strong>43°F</strong>), bringing <strong>sunny, crisp skies Wed, Dec. 16 (58°F / low 47°F)</strong>, <strong>Thu (65°F)</strong> &amp; <strong>Fri (67°F)</strong>—great for outdoor lights &amp; drives (bundle up!). <strong>Ongoing updates:</strong> <strong>St. Johns River remains in major flood stage</strong> (<strong>Central FL Zoo &amp; Asian Lantern Festival</strong> remain closed; <strong>Dec. 19 St. Johns Boat Parade</strong> canceled); <strong>Disney’s Blizzard Beach</strong> closure extended through <strong>Thu, Dec. 17</strong> for cold weather; <strong>Dr. Phillips Frontyard Festival</strong> reopens <strong>Wed, Dec. 16</strong>; and <strong>Lake Eola Sensory Night</strong> is <strong>rescheduled to Thu, Dec. 17</strong>!",
+    "badge": "❄️ CRISP DRY WEEKEND & WIND/FLOOD NOTES • DEC 18–24",
+    "body": "<strong>Great dry weather for lights all weekend!</strong> Fri night <strong>56°F</strong>; <strong>Sat, Dec. 19</strong> partly sunny &amp; breezy (<strong>63°F</strong>, NW gusts to 25 mph — chilly low <strong>47°F</strong>); <strong>Sun (66°F)</strong> &amp; <strong>Mon (69°F)</strong>. <strong>Christmas Week heads-up:</strong> warming to <strong>79–81°F</strong> with rain chances returning <strong>Wed–Thu Christmas Eve (50–60%)</strong>. <strong>Ongoing impacts:</strong> <strong>Daytona Beach Boat Parade (Sat, Dec. 19)</strong> is <strong>CANCELED</strong> for high winds; <strong>St. Johns River flooding</strong> keeps <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> closed (<strong>extended thru Feb. 14, 2027</strong>) &amp; <strong>Dec. 19 St. Johns Boat Parade</strong> canceled; and <strong>Disney’s Blizzard Beach</strong> remains closed through <strong>Sun, Dec. 20</strong>.",
     "btnAffected": "⛈️ Storm-Affected Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "❄️ Crisp Clear Skies & River Flood Update (Dec 16–20)",
-      "stormDesc": "Severe storms & the Flood Watch have ended! Skies turn sunny & crisp Wed Dec 16 (high 58°F, low 47°F), Thu 65°F & Fri 67°F—ideal for outdoor light walks & drives (bring a jacket!). Ongoing impacts: St. Johns River remains in major flood stage (Central FL Zoo & Asian Lantern Festival still closed; Dec 19 St. Johns Boat Parade canceled), and Disney’s Blizzard Beach closure is extended through Thu Dec 17 for cold weather. Dr. Phillips Frontyard Festival reopens Wed Dec 16 & Lake Eola Sensory Night is rescheduled to Thu Dec 17.",
+      "stormTitle": "❄️ Crisp Dry Weekend & Christmas Week Outlook (Dec 18–24)",
+      "stormDesc": "Great dry weather for lights all weekend! Fri night 56°F; Sat Dec 19 partly sunny & breezy (63°F, NW gusts 25 mph — chilly low 47°F); Sun 66°F & Mon 69°F. Heads-up: warming to 79–81°F with rain chances returning Wed–Thu Christmas Eve (50–60%). Ongoing impacts: Daytona Beach Boat Parade (Sat Dec 19) CANCELED for high winds; St. Johns River flooding keeps Central FL Zoo & Asian Lantern Festival closed (extended thru Feb 14, 2027) & Dec 19 St. Johns Boat Parade canceled; Disney’s Blizzard Beach closed thru Sun Dec 20.",
       "showMovies": "🍿 Cozy Movie Night"
     },
     "calendar": {

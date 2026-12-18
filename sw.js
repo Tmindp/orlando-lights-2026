@@ -1,14 +1,14 @@
 // Orlando Lights & Holiday Hub 2026 — Offline-Ready Service Worker
-const CACHE_NAME = "orlando-lights-v10-17";
+const CACHE_NAME = "orlando-lights-v10-18";
 // Keep install precache lean (7 core assets); other locales, icons, and live JSON cache on demand
 // so mobile browsers don't burst 17 simultaneous downloads (which caused 499 client-abort logs).
 const APP_SHELL = [
   "/index.html",
-  "/styles.css?v=10.16",
-  "/data/baked-data.js?v=10.16",
-  "/i18n.js?v=10.16",
-  "/app.js?v=10.16",
-  "/locales/en.json?v=10.16",
+  "/styles.css?v=10.17",
+  "/data/baked-data.js?v=10.17",
+  "/i18n.js?v=10.17",
+  "/app.js?v=10.17",
+  "/locales/en.json?v=10.17",
   "/manifest.webmanifest"
 ];
 

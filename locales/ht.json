@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "❄️ SYÈL KLÈ AK NÒT INONDASYON RIVYÈ • MÈK 16 – DIM 20 DES",
-    "body": "<strong>Gwo tanpèt yo ak Siveyans Inondasyon an fini!</strong> Dènye lapli yo ap pase anvan minwi (desann a <strong>43°F</strong>), ak bèl <strong>solèy fre mèk. 16 des. (58°F / 47°F)</strong>, <strong>jed. (65°F)</strong> ak <strong>van. (67°F)</strong>—pafè pou gade limyè deyò (mete jakèt!). <strong>Dènye nouvèl:</strong> <strong>Rivyè St. Johns rete nan gwo inondasyon</strong> (<strong>Central FL Zoo ak Asian Lantern Festival</strong> rete fèmen; <strong>Parad Bato 19 des.</strong> anile); <strong>Blizzard Beach</strong> pwolonje fèmti jiska <strong>jed. 17 des.</strong> pou frèt; <strong>Frontyard Festival</strong> relouvri <strong>mèk. 16 des.</strong>; epi <strong>Lake Eola Sensory Night</strong> <strong>repwograme pou jed. 17 des.</strong>!",
+    "badge": "❄️ WIKENN SÈK AK NÒT VAN/INONDASYON • 18–24 DES",
+    "body": "<strong>Bèl tan sèk pou gade limyè tout wikenn nan!</strong> Van. swa <strong>56°F</strong>; <strong>sam. 19 des.</strong> solèy ak van fò (<strong>63°F</strong>, rafal NO 25 mph — lannwit frèt <strong>47°F</strong>); <strong>dim. (66°F)</strong> ak <strong>len. (69°F)</strong>. <strong>Semèn Nwèl:</strong> tan an chofe a <strong>79–81°F</strong> ak lapli k ap retounen <strong>mèk.–jed. Vèy Nwèl (50–60%)</strong>. <strong>Enpak k ap kontinye:</strong> <strong>Parad Bato Daytona Beach (sam. 19 des.) ANILE</strong> pou gwo van; <strong>inondasyon Rivyè St. Johns</strong> kenbe <strong>Central FL Zoo ak Asian Lantern Festival</strong> fèmen (<strong>pwolonje jiska 14 fev. 2027</strong>) epi <strong>Parad Bato St. Johns (19 des.)</strong> anile; <strong>Blizzard Beach</strong> rete fèmen jiska <strong>dim. 20 des.</strong>",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
       "showIndoor": "☔ Wè kote andedan yo",
-      "stormTitle": "❄️ Syèl Klè, Frèt ak Inondasyon St. Johns (16–20 Des)",
-      "stormDesc": "Gwo tanpèt yo ak Siveyans Inondasyon an fini! Solèy fre mèk. 16 des. (58°F / 47°F), jed. 65°F ak van. 67°F—pafè pou wout limyè ak pwomnad (pote jakèt!). Rivyè St. Johns rete nan gwo inondasyon (Central FL Zoo ak Lanterns toujou fèmen; Parad Bato 19 des. anile), Blizzard Beach fèmen jiska jed. 17 des. pou frèt. Frontyard Festival relouvri mèk. 16 epi Lake Eola Sensory Night deplase pou jed. 17 des.",
+      "stormTitle": "❄️ Wikenn Sèk e Fre & Previzyon Semèn Nwèl (18–24 Des)",
+      "stormDesc": "Bèl tan sèk pou limyè tout wikenn nan! Van. swa 56°F; sam. 19 des. solèy ak van fò (63°F, rafal NO 25 mph — frèt 47°F); dim. 66°F ak len. 69°F. Semèn Nwèl: chofe a 79–81°F ak chans lapli k ap retounen mèk.–jed. Vèy Nwèl (50–60%). Enpak k ap kontinye: Parad Bato Daytona Beach (sam. 19) ANILE pou gwo van; inondasyon Rivyè St. Johns kenbe Central FL Zoo ak Asian Lantern Festival fèmen (pwolonje jiska 14 fev. 2027) ak Parad St. Johns (19 des.) anile; Blizzard Beach fèmen jiska dim. 20 des.",
       "showMovies": "🍿 Sware Fim Lakay"
     },
     "calendar": {

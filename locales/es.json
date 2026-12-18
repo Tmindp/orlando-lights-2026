@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
-    "badge": "❄️ CIELO DESPEJADO Y ALERTA FLUVIAL • MIÉ 16 – DOM 20 DIC",
-    "body": "<strong>¡Terminaron las tormentas severas y la Vigilancia de Inundaciones!</strong> Las lluvias despejan antes de medianoche (mín. <strong>43°F</strong>), dando paso a días <strong>soleados y frescos: mié. 16 dic. (58°F / mín. 47°F)</strong>, <strong>jue. (65°F)</strong> y <strong>vie. (67°F)</strong>—ideales para luces al aire libre (¡lleva abrigo!). <strong>Actualizaciones:</strong> el <strong>río St. Johns sigue en inundación mayor</strong> (<strong>Central FL Zoo y Asian Lantern Festival</strong> siguen cerrados; <strong>Desfile de Botes del St. Johns del 19 dic.</strong> cancelado); <strong>Blizzard Beach</strong> extiende cierre hasta el <strong>jue. 17 dic.</strong> por frío; <strong>Frontyard Festival</strong> reabre el <strong>mié. 16 dic.</strong>; y <strong>Lake Eola Sensory Night</strong> fue <strong>reprogramado para el jue. 17 dic.</strong>",
+    "badge": "❄️ FIN DE SEMANA SECO Y AVISOS DE VIENTO/RÍO • 18–24 DIC",
+    "body": "<strong>¡Excelente clima seco para ver luces todo el fin de semana!</strong> Vie. noche <strong>56°F</strong>; <strong>sáb. 19 dic.</strong> parcialmente soleado y ventoso (<strong>63°F</strong>, ráfagas NO de 25 mph — mín. fría de <strong>47°F</strong>); <strong>dom. (66°F)</strong> y <strong>lun. (69°F)</strong>. <strong>Semana de Navidad:</strong> sube a <strong>79–81°F</strong> con lluvias de vuelta <strong>mié.–jue. Nochebuena (50–60%)</strong>. <strong>Impactos activos:</strong> <strong>Desfile de Botes de Daytona Beach (sáb. 19 dic.) CANCELADO</strong> por vientos fuertes; las <strong>inundaciones del río St. Johns</strong> mantienen cerrados el <strong>Central FL Zoo y Asian Lantern Festival</strong> (<strong>extendido hasta el 14 feb. 2027</strong>) y cancelado el <strong>Desfile de Botes del St. Johns (19 dic.)</strong>; y <strong>Blizzard Beach</strong> cierra hasta el <strong>dom. 20 dic.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "❄️ Cielo Despejado, Frío y Alerta Fluvial (16–20 Dic)",
-      "stormDesc": "¡Terminaron las tormentas severas y la vigilancia de inundaciones! Días soleados y frescos mié. 16 dic. (58°F / 47°F), jue. 65°F y vie. 67°F—ideales para luces y paseos (¡lleva chaqueta!). Río St. Johns sigue en inundación mayor (Central FL Zoo y Asian Lantern Festival cerrados; desfile de botes 19 dic. cancelado) y Blizzard Beach cierra hasta jue. 17 dic. por frío. Frontyard Festival reabre mié. 16 y Lake Eola Sensory Night pasó al jue. 17 dic.",
+      "stormTitle": "❄️ Fin de Semana Seco y Pronóstico de Navidad (18–24 Dic)",
+      "stormDesc": "¡Clima seco ideal para luces todo el fin de semana! Vie. noche 56°F; sáb. 19 dic. parcialmente soleado y ventoso (63°F, ráfagas NO 25 mph — mín. 47°F); dom. 66°F y lun. 69°F. Aviso navideño: sube a 79–81°F con lluvias regresando mié.–jue. Nochebuena (50–60%). Impactos activos: Desfile de Botes de Daytona Beach (sáb. 19) CANCELADO por viento fuerte; inundación del río St. Johns mantiene cerrados Central FL Zoo y Asian Lantern Festival (extendido hasta 14 feb. 2027) y cancelado el desfile del St. Johns (19 dic.); Blizzard Beach cierra hasta dom. 20 dic.",
       "showMovies": "🍿 Noche de Películas"
     },
     "calendar": {
