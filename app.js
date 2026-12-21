@@ -3542,7 +3542,7 @@ function buildEventCardHtml(ev) {
       <div class="coffee-pair-box">
         <div class="coffee-pair-info">
           <span>☕ <strong>${esc(t("coffee.pairEventLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${nearCoffee.miles.toFixed(1)} mi)</span></span>
-          <span class="coffee-status-pill ${st.statusCls}">${esc(st.statusText)}</span>
+          <span class="coffee-status-pill ${st.statusCls}" data-coffee-id="${esc(cs.Shop_ID)}">${esc(st.statusText)}</span>
         </div>
         <div class="coffee-pair-actions">
           <a class="coffee-pair-link" href="${esc(cDir)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
@@ -4730,7 +4730,7 @@ function renderLights(opts = {}) {
         <div class="route-coffee-box">
           <div class="coffee-pair-info">
             <span>☕ <strong>${esc(t("coffee.pairLightsLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${routeCoffee.miles.toFixed(1)} mi)</span></span>
-            <span class="coffee-status-pill ${st.statusCls}">${esc(st.statusText)}</span>
+            <span class="coffee-status-pill ${st.statusCls}" data-coffee-id="${esc(cs.Shop_ID)}">${esc(st.statusText)}</span>
           </div>
           <div class="coffee-pair-actions">
             <a class="coffee-pair-link" href="${esc(cDir)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
@@ -7933,6 +7933,10 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
   const openPast7Tonight = Boolean(todaySlot && todaySlot.close > 1140);
   const hasLateNights = Object.values(sched).some(s => s && s.close > 1140) ||
     String(shop && shop.Vibes || "").toLowerCase().includes("open_late");
+  const todayDayName = COFFEE_DAY_LABELS[now.dayKey] || "";
+  const todayLabel = todaySlot
+    ? `${todayDayName} ${formatClockMins(todaySlot.open)}–${formatClockMins(todaySlot.close)}`
+    : `${todayDayName} Closed`;
 
   if (isOpen) {
     const closeLabel = formatClockMins(activeCloseMins);
@@ -7943,6 +7947,7 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
       minsLeft,
       openPast7Tonight,
       hasLateNights,
+      todayLabel,
       closeLabel,
       statusCls: closesSoon ? "coffee-status-soon" : "coffee-status-open",
       statusText: closesSoon
@@ -7970,6 +7975,7 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
     minsLeft: 0,
     openPast7Tonight,
     hasLateNights,
+    todayLabel,
     closeLabel: todaySlot ? formatClockMins(todaySlot.close) : "",
     statusCls: "coffee-status-closed",
     statusText: nextWhen ? t("coffee.closedOpens", { when: nextWhen }) : t("coffee.closedNow")
@@ -7979,6 +7985,8 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
 function findNearestCoffeeForCoords(lat, lng, maxMiles = 15, opts = {}) {
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || !allCoffeeShops.length) return null;
   const now = opts.refDate || new Date();
+  const orlNow = getOrlandoNow(now);
+  const isEveningNow = orlNow.minsNow >= 1020 || orlNow.minsNow < 240;
   const candidates = [];
   for (const shop of allCoffeeShops) {
     if (!Number.isFinite(shop.Lat) || !Number.isFinite(shop.Lng)) continue;
@@ -7997,10 +8005,17 @@ function findNearestCoffeeForCoords(lat, lng, maxMiles = 15, opts = {}) {
   const closest = candidates[0];
 
   if (opts.preferEvening) {
-    const eveningPick = candidates.find(c =>
-      (c.status.openPast7Tonight || c.status.isOpen) && c.miles <= Math.min(maxMiles, closest.miles + 4.5)
-    );
-    if (eveningPick) return eveningPick;
+    if (isEveningNow) {
+      const openNowPick = candidates.find(c =>
+        c.status.isOpen && c.miles <= Math.min(maxMiles, closest.miles + 8)
+      );
+      if (openNowPick) return openNowPick;
+    } else {
+      const eveningPick = candidates.find(c =>
+        c.status.openPast7Tonight && c.miles <= Math.min(maxMiles, closest.miles + 6)
+      );
+      if (eveningPick) return eveningPick;
+    }
   } else if (opts.preferOpen) {
     const openPick = candidates.find(c =>
       c.status.isOpen && c.miles <= Math.min(maxMiles, closest.miles + 2.5)
@@ -8169,7 +8184,7 @@ function renderCoffeeModal() {
 
   const filtered = enriched.filter(({ shop, status, vibesArr }) => {
     if (coffeeActiveFilters.has("open_now") && !status.isOpen) return false;
-    if (coffeeActiveFilters.has("open_late") && !status.openPast7Tonight && !status.hasLateNights) return false;
+    if (coffeeActiveFilters.has("open_late") && !status.openPast7Tonight) return false;
     if (coffeeActiveFilters.has("cozy_games") && !vibesArr.includes("cozy_games")) return false;
     if (coffeeActiveFilters.has("work_study") && !vibesArr.includes("work_study")) return false;
     if (coffeeActiveFilters.has("holiday_drinks") && !vibesArr.includes("holiday_drinks")) return false;
@@ -8182,6 +8197,9 @@ function renderCoffeeModal() {
 
   filtered.sort((a, b) => {
     if (origin && a.distMi !== null && b.distMi !== null) {
+      if (coffeeActiveFilters.has("open_late") && a.status.isOpen !== b.status.isOpen) {
+        return a.status.isOpen ? -1 : 1;
+      }
       return a.distMi - b.distMi;
     }
     if (coffeeActiveFilters.has("open_late")) {
@@ -8212,7 +8230,9 @@ function renderCoffeeModal() {
     const reviewsText = shop.Review_Count >= 1000
       ? `${(shop.Review_Count / 1000).toFixed(1)}k`
       : String(shop.Review_Count || "");
-    const vibePills = vibesArr.map(formatCoffeeVibeBadge).filter(Boolean)
+    const vibePills = vibesArr
+      .filter(v => v !== "open_late" || status.openPast7Tonight)
+      .map(formatCoffeeVibeBadge).filter(Boolean)
       .map(lbl => `<span class="coffee-vibe-tag">${esc(lbl)}</span>`).join("");
 
     return `
@@ -8227,13 +8247,13 @@ function renderCoffeeModal() {
           </div>
           <div class="coffee-card-badges">
             <span class="coffee-rating-pill" title="${esc(t("coffee.googleRatingTitle"))}">★ ${shop.Google_Rating.toFixed(1)}${reviewsText ? ` <span class="coffee-rev-cnt">(${reviewsText})</span>` : ""}</span>
-            <span class="coffee-status-pill ${status.statusCls}">${esc(status.statusText)}</span>
+            <span class="coffee-status-pill ${status.statusCls}" data-coffee-id="${esc(shop.Shop_ID)}">${esc(status.statusText)}</span>
           </div>
         </div>
         ${shop.Signature_Drink ? `<div class="coffee-sig-drink">✨ <strong>${esc(t("coffee.tryLabel"))}</strong> ${esc(shop.Signature_Drink)}</div>` : ""}
         ${shop.Insider_Note ? `<p class="coffee-card-note">${esc(shop.Insider_Note)}</p>` : ""}
         <div class="coffee-vibe-row">${vibePills}</div>
-        <div class="coffee-hours-line">🕒 ${esc(shop.Hours_Display)}</div>
+        <div class="coffee-hours-line">🕒 <span class="coffee-today-hours">Today (${esc(status.todayLabel)})</span> • ${esc(shop.Hours_Display)}</div>
         <div class="coffee-card-actions">
           <a class="btn btn-route coffee-act-btn" href="${esc(dirUrl)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
           <a class="btn btn-link coffee-act-btn" href="${esc(reviewsUrl)}" target="_blank" rel="noopener">${esc(t("coffee.reviewsBtn"))}</a>
@@ -8243,6 +8263,31 @@ function renderCoffeeModal() {
     `;
   }).join("");
 }
+
+function refreshLiveCoffeeStatuses() {
+  if (!allCoffeeShops.length) return;
+  const nowDate = new Date();
+  const byId = new Map(allCoffeeShops.map(s => [s.Shop_ID, s]));
+  document.querySelectorAll(".coffee-status-pill[data-coffee-id]").forEach(el => {
+    const shop = byId.get(el.getAttribute("data-coffee-id"));
+    if (!shop) return;
+    const st = getCoffeeOpenStatus(shop, nowDate);
+    el.className = `coffee-status-pill ${st.statusCls}`;
+    el.textContent = st.statusText;
+  });
+  const coffeeModal = document.getElementById("coffeeModal");
+  if (coffeeModal && coffeeModal.classList.contains("open")) {
+    renderCoffeeModal();
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshLiveCoffeeStatuses();
+});
+window.addEventListener("pageshow", () => refreshLiveCoffeeStatuses());
+setInterval(() => {
+  if (!document.hidden) refreshLiveCoffeeStatuses();
+}, 60000);
 
 function guideJump(target) {
   closeModal("guideModal");

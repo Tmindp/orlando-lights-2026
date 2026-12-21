@@ -5606,7 +5606,13 @@ body.day-mode .coffee-rating-pill {
 .coffee-hours-line {
   font-size: 0.77rem;
   color: var(--muted);
-  line-height: 1.35;
+  line-height: 1.4;
+}
+.coffee-today-hours {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 4px;
 }
 .coffee-card-actions {
   display: flex;
