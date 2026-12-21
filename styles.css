@@ -6565,6 +6565,145 @@ body.day-mode .storm-day-card.is-cold {
   }
 }
 
+/* ===== v10.28: My Lineup Tappable Event Title -> Full Event Card Modal ===== */
+.plan-event-title {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+.plan-title-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  margin: 0;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  border-radius: 6px;
+  transition: color 0.16s ease, opacity 0.16s ease;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 198, 92, 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.plan-title-btn:hover,
+.plan-title-btn:focus-visible {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+.plan-title-btn:active {
+  opacity: 0.78;
+}
+.plan-title-chevron {
+  color: var(--gold);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.05em;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+.plan-title-btn:hover .plan-title-chevron {
+  transform: translateX(2px);
+}
+body.day-mode .plan-title-btn {
+  text-decoration-color: rgba(15, 76, 58, 0.35);
+}
+body.day-mode .plan-title-btn:hover,
+body.day-mode .plan-title-btn:focus-visible {
+  color: var(--pine);
+  text-decoration-color: var(--pine);
+}
+body.day-mode .plan-title-chevron {
+  color: var(--pine);
+}
+
+.week-slot-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+}
+.week-slot-link:hover {
+  opacity: 0.85;
+}
+
+.event-detail-modal-box {
+  max-width: 560px;
+  padding: 0;
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.event-detail-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin-bottom: 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.event-detail-modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 14px;
+  flex: 1 1 auto;
+}
+.event-detail-modal-body .event-card {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  background: transparent;
+}
+.event-detail-modal-body .card-body {
+  padding-left: 2px;
+  padding-right: 2px;
+  padding-bottom: 4px;
+}
+/* Always reveal the FULL version card & all details inside #eventDetailModal even in Simple Mode */
+body.simple-mode #eventDetailModal .card-vibe-row {
+  display: flex !important;
+}
+body.simple-mode #eventDetailModal .btn-card-cal,
+body.simple-mode #eventDetailModal .btn-card-share,
+body.simple-mode #eventDetailModal .coffee-pair-all-btn {
+  display: inline-flex !important;
+}
+
+@media (max-width: 640px) {
+  .modal-bg.event-detail-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .event-detail-modal-box {
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    max-height: 92dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .event-detail-modal-body {
+    padding: 12px 12px 18px;
+  }
+}
+
 
 
 

@@ -4991,6 +4991,8 @@ function bindLightsAccordionEvents() {
 
 function jumpToLightCluster(clusterName, focusRouteId = "") {
   if (!clusterName) return;
+  const evModal = document.getElementById("eventDetailModal");
+  if (evModal && evModal.classList.contains("open")) closeModal("eventDetailModal");
   let rerenderLights = false;
   if (favLightsOnlyActive) {
     favLightsOnlyActive = false;
@@ -6030,7 +6032,12 @@ function renderPlan() {
       <div class="route-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div style="flex:1; min-width:210px;">
           <span class="price-badge ${badge.cls}" style="margin-bottom:6px; display:inline-block;">${esc(t("card.stopNum", { n: i + 1 }))} • ${esc(badge.text)}</span>
-          <h3 style="font-family:'Fraunces',serif; font-size:1.12rem;">${esc(e.Title)}</h3>
+          <h3 class="plan-event-title">
+            <button type="button" class="plan-title-btn" onclick="openEventDetailModal('${jsArg(e.ID)}', this)" aria-label="${esc(t("plan.viewFullCardAria", { title: e.Title }))}">
+              <span>${esc(e.Title)}</span>
+              <span class="plan-title-chevron" aria-hidden="true">›</span>
+            </button>
+          </h3>
           <div style="font-size:0.82rem; color:var(--pine); font-weight:700;">📍 ${esc(e.City)} • ${esc(formatFriendlyDateRange(e.Start_Date, e.End_Date))}</div>
           <div style="font-size:0.8rem; margin-top:4px;"><strong>${esc(t("card.priceLabel"))}</strong> ${esc(e.Admission_Cost)} • <strong>${esc(t("card.hoursLabel"))}</strong> ${esc(e.Best_Time)}</div>
           <div style="font-size:0.8rem; margin-top:2px; color:var(--muted);"><strong>${esc(t("card.parkingLabel"))}</strong> ${esc(e.Parking_Details)}</div>
@@ -6083,6 +6090,31 @@ function renderPlan() {
   }
 }
 
+let activeEventDetailId = null;
+
+function renderEventDetailModal() {
+  if (!activeEventDetailId) return false;
+  const ev = allEvents.find(e => e.ID === activeEventDetailId);
+  const body = document.getElementById("eventDetailModalBody");
+  if (!ev || !body) return false;
+  body.innerHTML = buildEventCardHtml(ev);
+  const drawer = body.querySelector(".insider-drawer");
+  if (drawer) drawer.open = true;
+  return true;
+}
+
+function openEventDetailModal(eventId, triggerEl = null) {
+  if (!eventId) return;
+  const ev = allEvents.find(e => e.ID === eventId);
+  if (!ev) return;
+  activeEventDetailId = ev.ID;
+  if (!renderEventDetailModal()) return;
+  const body = document.getElementById("eventDetailModalBody");
+  if (body) body.scrollTop = 0;
+  trackFeature("lineup-event-detail", "📌 Lineup: Opened Full Card");
+  openModal("eventDetailModal", triggerEl);
+}
+
 function toggleSave(id, btnEl = null) {
   if (!id) return;
   const wasEmpty = savedIds.length === 0;
@@ -6107,6 +6139,10 @@ function toggleSave(id, btnEl = null) {
   }
   updateBadges(adding);
   syncSaveButtons(id, adding);
+  const planView = document.getElementById("view-plan");
+  if (planView && !planView.classList.contains("hidden")) {
+    renderPlan();
+  }
 }
 
 // Update only the affected Save buttons (grid + map popups) so open drawers, photos and scroll position stay put.
@@ -8038,9 +8074,12 @@ function renderWeekPlanner() {
 
     const slotsHtml = slots.map((s, idx) => {
       const disp = getWeekSlotDisplay(s);
+      const labelHtml = s.type === "event"
+        ? `<button type="button" class="week-slot-link" onclick="openEventDetailModal('${jsArg(s.id)}', this)" aria-label="${esc(t("plan.viewFullCardAria", { title: disp.label }))}">${disp.icon} ${esc(disp.label)}</button>`
+        : `<span>${disp.icon} ${esc(disp.label)}</span>`;
       return `
         <div class="week-slot-pill ${disp.cls}">
-          <span>${disp.icon} ${esc(disp.label)}</span>
+          ${labelHtml}
           <button type="button" class="week-slot-remove" aria-label="${esc(t("plan.remove"))}" onclick="removeWeekSlot('${jsArg(day.iso)}', ${idx})">&times;</button>
         </div>
       `;
@@ -9348,6 +9387,8 @@ function refreshLocalizedUI() {
   if (weekModal && weekModal.classList.contains("open")) renderWeekAssignBody();
   const coffeeModal = document.getElementById("coffeeModal");
   if (coffeeModal && coffeeModal.classList.contains("open")) renderCoffeeModal();
+  const eventDetailModal = document.getElementById("eventDetailModal");
+  if (eventDetailModal && eventDetailModal.classList.contains("open")) renderEventDetailModal();
 }
 
 if (typeof I18N !== "undefined") {

@@ -486,7 +486,9 @@
     "wrappedBtn": "🏆 Retrospectiva 2026",
     "budgetMovieNights": "{count} noite(s) de filme grátis ($0)",
     "moreTools": "⋯ Mais Ferramentas ▾",
-    "lessTools": "⋯ Menos ▴"
+    "lessTools": "⋯ Menos ▴",
+    "eventDetailsTitle": "✨ Detalhes Completos do Evento",
+    "viewFullCardAria": "Abrir cartão completo de {title}"
   },
   "support": {
     "aria": "Apoiar este projeto",

@@ -486,7 +486,9 @@
     "wrappedBtn": "🏆 2026 Wrapped",
     "budgetMovieNights": "{count} free movie night(s) ($0)",
     "moreTools": "⋯ More Tools ▾",
-    "lessTools": "⋯ Less Tools ▴"
+    "lessTools": "⋯ Less Tools ▴",
+    "eventDetailsTitle": "✨ Full Event Details",
+    "viewFullCardAria": "Open full event card for {title}"
   },
   "support": {
     "aria": "Support this project",

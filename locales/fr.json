@@ -486,7 +486,9 @@
     "wrappedBtn": "🏆 Bilan 2026",
     "budgetMovieNights": "{count} soirée(s) ciné gratuite(s) (0$)",
     "moreTools": "⋯ Plus d’outils ▾",
-    "lessTools": "⋯ Moins ▴"
+    "lessTools": "⋯ Moins ▴",
+    "eventDetailsTitle": "✨ Détails Complets de l'Événement",
+    "viewFullCardAria": "Ouvrir la fiche complète de {title}"
   },
   "support": {
     "aria": "Soutenir ce projet",

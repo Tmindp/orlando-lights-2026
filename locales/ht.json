@@ -486,7 +486,9 @@
     "wrappedBtn": "🏆 Bilan 2026",
     "budgetMovieNights": "{count} sware fim gratis ($0)",
     "moreTools": "⋯ Plis Zouti ▾",
-    "lessTools": "⋯ Mwens ▴"
+    "lessTools": "⋯ Mwens ▴",
+    "eventDetailsTitle": "✨ Tout Detay Evènman an",
+    "viewFullCardAria": "Ouvri fich konplè pou {title}"
   },
   "support": {
     "aria": "Sipòte pwojè sa a",

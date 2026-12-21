@@ -486,7 +486,9 @@
     "wrappedBtn": "🏆 Resumen 2026",
     "budgetMovieNights": "{count} noche(s) de peli gratis ($0)",
     "moreTools": "⋯ Más Herramientas ▾",
-    "lessTools": "⋯ Menos ▴"
+    "lessTools": "⋯ Menos ▴",
+    "eventDetailsTitle": "✨ Detalles Completos del Evento",
+    "viewFullCardAria": "Abrir tarjeta completa de {title}"
   },
   "support": {
     "aria": "Apoyar este proyecto",
