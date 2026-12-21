@@ -627,7 +627,7 @@
       "card7Btn1": "Open Night In →",
       "card7Btn2": "Play Bingo",
       "card8Title": "☕ Indie Coffee & Cozy Hangouts",
-      "card8Desc": "Discover 37 top-rated local Central Florida coffee shops (zero chains!) with live Open Now & closing-time badges, board-game vibes, and auto-pairing near events & light drives.",
+      "card8Desc": "Discover 44 top-rated local Central Florida coffee shops (zero chains!) with live Open Now & closing-time badges, board-game vibes, and auto-pairing near events & light drives.",
       "card8Btn": "Browse Indie Coffee →"
     },
     "community": {
@@ -978,7 +978,7 @@
     "lightsBtn": "☕ Evening Coffee",
     "nightInBtn": "☕ Cozy Cafés",
     "modalTitle": "☕ Indie Coffee & Cozy Hangouts",
-    "modalSub": "37 top-rated independent Central Florida cafés (zero chains) with live closing times.",
+    "modalSub": "44 top-rated independent Central Florida cafés (zero chains) with live closing times.",
     "showAllAreas": "All Areas",
     "searchAria": "Search coffee shops, cities, or drinks",
     "searchPlaceholder": "Search Canon, Apopka, games, coquito, late...",
@@ -1009,14 +1009,16 @@
     "vibeHoliday": "🎄 Holiday Drinks",
     "vibeQuickStop": "🚗 Quick Stop",
     "emptyTitle": "No local coffee shops match those filters right now",
-    "emptySub": "Try turning off Open Now or clearing your search to browse all 37 independent cafés.",
-    "resetBtn": "Show All 37 Cafés",
+    "emptySub": "Try turning off Open Now or clearing your search to browse all 44 independent cafés.",
+    "resetBtn": "Show All 44 Cafés",
     "localFav": "★ Local Gem",
     "googleRatingTitle": "Verified Google Maps rating",
-    "tryLabel": "Try:",
+    "tryLabel": "Top Drinks:",
     "reviewsBtn": "⭐ Reviews ↗",
     "siteBtn": "🌐 Website ↗",
     "geoUnsupported": "Location is not available on this device — try searching your city.",
-    "geoDenied": "Location access declined — type your city in search instead!"
+    "geoDenied": "Location access declined — type your city in search instead!",
+    "igVibeBtn": "📸 IG Vibe ↗",
+    "tiktokVibeBtn": "🎵 TikTok ↗"
   }
 }

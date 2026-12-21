@@ -627,7 +627,7 @@
       "card7Btn1": "Ouvrir Ciné →",
       "card7Btn2": "Jouer au Bingo",
       "card8Title": "☕ Cafés Indépendants & Cosy",
-      "card8Desc": "Découvrez 37 cafés locaux de Floride centrale (zéro chaîne !) avec horaires de fermeture en direct, ambiance jeux de société et suggestions près des événements et circuits lumineux.",
+      "card8Desc": "Découvrez 44 cafés locaux de Floride centrale (zéro chaîne !) avec horaires de fermeture en direct, ambiance jeux de société et suggestions près des événements et circuits lumineux.",
       "card8Btn": "Voir les Cafés Locaux →"
     },
     "community": {
@@ -978,7 +978,7 @@
     "lightsBtn": "☕ Café en Soirée",
     "nightInBtn": "☕ Cafés Cosy",
     "modalTitle": "☕ Cafés Indépendants & Cosy",
-    "modalSub": "37 cafés locaux les mieux notés de Floride centrale (hors chaînes) avec fermetures en direct.",
+    "modalSub": "44 cafés locaux les mieux notés de Floride centrale (hors chaînes) avec fermetures en direct.",
     "showAllAreas": "Toutes Zones",
     "searchAria": "Rechercher un café, une ville ou une boisson",
     "searchPlaceholder": "Rechercher Canon, Apopka, jeux, tard...",
@@ -1009,14 +1009,16 @@
     "vibeHoliday": "🎄 Boissons de Fête",
     "vibeQuickStop": "🚗 Arrêt Rapide",
     "emptyTitle": "Aucun café local ne correspond à ces filtres",
-    "emptySub": "Essayez de désactiver Ouvert Maintenant ou d'effacer la recherche pour voir les 37 cafés.",
-    "resetBtn": "Voir les 37 Cafés",
+    "emptySub": "Essayez de désactiver Ouvert Maintenant ou d'effacer la recherche pour voir les 44 cafés.",
+    "resetBtn": "Voir les 44 Cafés",
     "localFav": "★ Pépite Locale",
     "googleRatingTitle": "Note Google Maps vérifiée",
-    "tryLabel": "À goûter :",
+    "tryLabel": "Boissons Top :",
     "reviewsBtn": "⭐ Avis ↗",
     "siteBtn": "🌐 Site Web ↗",
     "geoUnsupported": "Localisation indisponible sur cet appareil — recherchez votre ville.",
-    "geoDenied": "Localisation refusée — tapez votre ville dans la recherche !"
+    "geoDenied": "Localisation refusée — tapez votre ville dans la recherche !",
+    "igVibeBtn": "📸 IG Vibe ↗",
+    "tiktokVibeBtn": "🎵 TikTok ↗"
   }
 }

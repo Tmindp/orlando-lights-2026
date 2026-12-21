@@ -5603,6 +5603,28 @@ body.day-mode .coffee-rating-pill {
   border: 1px solid var(--border);
   color: var(--ink);
 }
+.coffee-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.coffee-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #BAE6FD;
+}
+body.day-mode .coffee-spec-pill {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E40AF;
+}
 .coffee-hours-line {
   font-size: 0.77rem;
   color: var(--muted);
@@ -5623,6 +5645,11 @@ body.day-mode .coffee-rating-pill {
 .coffee-act-btn {
   padding: 7px 12px !important;
   font-size: 0.8rem !important;
+  min-height: 36px;
+}
+.coffee-social-btn {
+  padding: 7px 11px !important;
+  font-size: 0.78rem !important;
   min-height: 36px;
 }
 .coffee-empty {

@@ -7814,7 +7814,12 @@ function normalizeCoffeeRow(rawObj, rowIndex) {
     Signature_Drink: lookup.signature_drink || lookup.highlight || "",
     Insider_Note: lookup.insider_note || lookup.notes || "",
     Website: lookup.website || lookup.url || "",
-    Featured: featured
+    Featured: featured,
+    Wifi: lookup.wifi || "",
+    Workspace: lookup.workspace || "",
+    Size: lookup.size || "",
+    Instagram: lookup.instagram || "",
+    TikTok: lookup.tiktok || ""
   };
 }
 
@@ -8189,7 +8194,7 @@ function renderCoffeeModal() {
     if (coffeeActiveFilters.has("work_study") && !vibesArr.includes("work_study")) return false;
     if (coffeeActiveFilters.has("holiday_drinks") && !vibesArr.includes("holiday_drinks")) return false;
     if (q) {
-      const hay = `${shop.Name} ${shop.Neighborhood} ${shop.City} ${shop.Address} ${shop.Signature_Drink} ${shop.Insider_Note} ${shop.Hours_Display} ${shop.Vibes}`.toLowerCase();
+      const hay = `${shop.Name} ${shop.Neighborhood} ${shop.City} ${shop.Address} ${shop.Signature_Drink} ${shop.Insider_Note} ${shop.Hours_Display} ${shop.Vibes} ${shop.Wifi} ${shop.Workspace} ${shop.Size}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -8227,6 +8232,8 @@ function renderCoffeeModal() {
     const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.Name}, ${shop.Address}`)}&travelmode=driving`;
     const reviewsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.Name} ${shop.Address}`)}`;
     const hasCustomSite = shop.Website && !shop.Website.includes("google.com/maps");
+    const igHref = shop.Instagram || `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(`${shop.Name} ${shop.City}`)}`;
+    const ttHref = shop.TikTok || `https://www.tiktok.com/search?q=${encodeURIComponent(`${shop.Name} ${shop.City} FL coffee`)}`;
     const reviewsText = shop.Review_Count >= 1000
       ? `${(shop.Review_Count / 1000).toFixed(1)}k`
       : String(shop.Review_Count || "");
@@ -8234,6 +8241,11 @@ function renderCoffeeModal() {
       .filter(v => v !== "open_late" || status.openPast7Tonight)
       .map(formatCoffeeVibeBadge).filter(Boolean)
       .map(lbl => `<span class="coffee-vibe-tag">${esc(lbl)}</span>`).join("");
+    const specPills = [
+      shop.Wifi ? `<span class="coffee-spec-pill">📶 ${esc(shop.Wifi)}</span>` : "",
+      shop.Workspace ? `<span class="coffee-spec-pill">💻 ${esc(shop.Workspace)}</span>` : "",
+      shop.Size ? `<span class="coffee-spec-pill">📐 ${esc(shop.Size)}</span>` : ""
+    ].filter(Boolean).join("");
 
     return `
       <article class="coffee-card ${status.isOpen ? 'is-open' : 'is-closed'} ${shop.Featured ? 'is-featured' : ''}">
@@ -8251,6 +8263,7 @@ function renderCoffeeModal() {
           </div>
         </div>
         ${shop.Signature_Drink ? `<div class="coffee-sig-drink">✨ <strong>${esc(t("coffee.tryLabel"))}</strong> ${esc(shop.Signature_Drink)}</div>` : ""}
+        ${specPills ? `<div class="coffee-specs-row">${specPills}</div>` : ""}
         ${shop.Insider_Note ? `<p class="coffee-card-note">${esc(shop.Insider_Note)}</p>` : ""}
         <div class="coffee-vibe-row">${vibePills}</div>
         <div class="coffee-hours-line">🕒 <span class="coffee-today-hours">Today (${esc(status.todayLabel)})</span> • ${esc(shop.Hours_Display)}</div>
@@ -8258,6 +8271,8 @@ function renderCoffeeModal() {
           <a class="btn btn-route coffee-act-btn" href="${esc(dirUrl)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
           <a class="btn btn-link coffee-act-btn" href="${esc(reviewsUrl)}" target="_blank" rel="noopener">${esc(t("coffee.reviewsBtn"))}</a>
           ${hasCustomSite ? `<a class="btn btn-link coffee-act-btn" href="${safeUrl(shop.Website)}" target="_blank" rel="noopener">${esc(t("coffee.siteBtn"))}</a>` : ""}
+          <a class="btn btn-link coffee-social-btn" href="${safeUrl(igHref)}" target="_blank" rel="noopener">${esc(t("coffee.igVibeBtn"))}</a>
+          <a class="btn btn-link coffee-social-btn" href="${safeUrl(ttHref)}" target="_blank" rel="noopener">${esc(t("coffee.tiktokVibeBtn"))}</a>
         </div>
       </article>
     `;

@@ -627,7 +627,7 @@
       "card7Btn1": "Ouvri Lakay →",
       "card7Btn2": "Jwe Bingo",
       "card8Title": "☕ Kafe Lokal ak Kote Konfòtab",
-      "card8Desc": "Dekouvri 37 kafe endepandan nan Santral Florid (pa gen chèn!) ak lè fèmti an dirèk, jwèt tab, ak sijesyon toupre chak evènman ak wout limyè.",
+      "card8Desc": "Dekouvri 44 kafe endepandan nan Santral Florid (pa gen chèn!) ak lè fèmti an dirèk, jwèt tab, ak sijesyon toupre chak evènman ak wout limyè.",
       "card8Btn": "Gade Kafe Lokal yo →"
     },
     "community": {
@@ -978,7 +978,7 @@
     "lightsBtn": "☕ Kafe Aswè",
     "nightInBtn": "☕ Kafe Konfòtab",
     "modalTitle": "☕ Kafe Lokal ak Kote Konfòtab",
-    "modalSub": "37 pi bon kafe endepandan nan Santral Florid (pa gen chèn) ak lè fèmti an dirèk.",
+    "modalSub": "44 pi bon kafe endepandan nan Santral Florid (pa gen chèn) ak lè fèmti an dirèk.",
     "showAllAreas": "Tout Zòn",
     "searchAria": "Chèche kafe, vil, oswa bwason",
     "searchPlaceholder": "Chèche Canon, Apopka, jwèt, aswè...",
@@ -1009,14 +1009,16 @@
     "vibeHoliday": "🎄 Bwason Fèt",
     "vibeQuickStop": "🚗 Kanpe Rapid",
     "emptyTitle": "Pa gen kafe lokal ki koresponn ak filtè sa yo",
-    "emptySub": "Eseye etenn Louvri Kounye a oswa efase rechèch ou pou wè tout 37 kafe yo.",
-    "resetBtn": "Montre Tout 37 Kafe yo",
+    "emptySub": "Eseye etenn Louvri Kounye a oswa efase rechèch ou pou wè tout 44 kafe yo.",
+    "resetBtn": "Montre Tout 44 Kafe yo",
     "localFav": "★ Bijou Lokal",
     "googleRatingTitle": "Nòt Google Maps verifye",
-    "tryLabel": "Eseye:",
+    "tryLabel": "Pi bon bwason:",
     "reviewsBtn": "⭐ Avi ↗",
     "siteBtn": "🌐 Sitwèb ↗",
     "geoUnsupported": "Lokalizasyon pa disponib sou aparèy sa a — chèche vil ou a.",
-    "geoDenied": "Lokalizasyon refize — tape vil ou a nan rechèch la!"
+    "geoDenied": "Lokalizasyon refize — tape vil ou a nan rechèch la!",
+    "igVibeBtn": "📸 IG Vibe ↗",
+    "tiktokVibeBtn": "🎵 TikTok ↗"
   }
 }

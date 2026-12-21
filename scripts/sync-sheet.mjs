@@ -263,6 +263,11 @@ function normalizeCoffeeRow(rawObj, rowIndex) {
     Insider_Note: lookup.insider_note || lookup.notes || "",
     Website: lookup.website || lookup.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + " " + (lookup.address || lookup.city || "FL"))}`,
     Featured: featured,
+    Wifi: lookup.wifi || "",
+    Workspace: lookup.workspace || "",
+    Size: lookup.size || "",
+    Instagram: lookup.instagram || "",
+    TikTok: lookup.tiktok || "",
   };
   if (lat !== null && lng !== null) {
     out.Lat = lat;

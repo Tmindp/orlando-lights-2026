@@ -627,7 +627,7 @@
       "card7Btn1": "Abrir Em Casa →",
       "card7Btn2": "Jogar Bingo",
       "card8Title": "☕ Cafeterias Locais e Aconchegantes",
-      "card8Desc": "Descubra 37 cafés independentes da Flórida Central (zero redes!) com horários de fechamento ao vivo, jogos de tabuleiro e sugestões perto de eventos e rotas de luzes.",
+      "card8Desc": "Descubra 44 cafés independentes da Flórida Central (zero redes!) com horários de fechamento ao vivo, jogos de tabuleiro e sugestões perto de eventos e rotas de luzes.",
       "card8Btn": "Ver Cafeterias Locais →"
     },
     "community": {
@@ -978,7 +978,7 @@
     "lightsBtn": "☕ Café à Noite",
     "nightInBtn": "☕ Cafés Locais",
     "modalTitle": "☕ Cafeterias Locais e Aconchegantes",
-    "modalSub": "37 cafés independentes mais bem avaliados da Flórida Central (sem redes) com fechamento ao vivo.",
+    "modalSub": "44 cafés independentes mais bem avaliados da Flórida Central (sem redes) com fechamento ao vivo.",
     "showAllAreas": "Todas as Áreas",
     "searchAria": "Buscar cafeterias, cidades ou bebidas",
     "searchPlaceholder": "Buscar Canon, Apopka, jogos, noite...",
@@ -1009,14 +1009,16 @@
     "vibeHoliday": "🎄 Bebidas de Natal",
     "vibeQuickStop": "🚗 Parada Rápida",
     "emptyTitle": "Nenhuma cafeteria corresponde a esses filtros agora",
-    "emptySub": "Tente desativar Aberto Agora ou limpar a busca para ver todos os 37 cafés locais.",
-    "resetBtn": "Mostrar Todos os 37 Cafés",
+    "emptySub": "Tente desativar Aberto Agora ou limpar a busca para ver todos os 44 cafés locais.",
+    "resetBtn": "Mostrar Todos os 44 Cafés",
     "localFav": "★ Joia Local",
     "googleRatingTitle": "Avaliação verificada do Google Maps",
-    "tryLabel": "Prove:",
+    "tryLabel": "Top Bebidas:",
     "reviewsBtn": "⭐ Avaliações ↗",
     "siteBtn": "🌐 Site ↗",
     "geoUnsupported": "Localização indisponível neste dispositivo — busque sua cidade.",
-    "geoDenied": "Localização recusada — digite sua cidade na busca!"
+    "geoDenied": "Localização recusada — digite sua cidade na busca!",
+    "igVibeBtn": "📸 IG Vibe ↗",
+    "tiktokVibeBtn": "🎵 TikTok ↗"
   }
 }

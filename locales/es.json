@@ -627,7 +627,7 @@
       "card7Btn1": "Abrir En Casa →",
       "card7Btn2": "Jugar Bingo",
       "card8Title": "☕ Cafeterías Locales y Acogedoras",
-      "card8Desc": "Descubre 37 cafeterías independientes de Florida Central (¡cero cadenas!) con horarios de cierre en vivo, juegos de mesa y sugerencias junto a cada evento y ruta de luces.",
+      "card8Desc": "Descubre 44 cafeterías independientes de Florida Central (¡cero cadenas!) con horarios de cierre en vivo, juegos de mesa y sugerencias junto a cada evento y ruta de luces.",
       "card8Btn": "Ver Cafeterías Locales →"
     },
     "community": {
@@ -978,7 +978,7 @@
     "lightsBtn": "☕ Café de Noche",
     "nightInBtn": "☕ Cafés Acogedores",
     "modalTitle": "☕ Cafeterías Locales y Acogedoras",
-    "modalSub": "37 cafés independientes mejor calificados de Florida Central (sin cadenas) con cierres en vivo.",
+    "modalSub": "44 cafés independientes mejor calificados de Florida Central (sin cadenas) con cierres en vivo.",
     "showAllAreas": "Todas las Zonas",
     "searchAria": "Buscar cafeterías, ciudades o bebidas",
     "searchPlaceholder": "Buscar Canon, Apopka, juegos, coquito, noche...",
@@ -1009,14 +1009,16 @@
     "vibeHoliday": "🎄 Bebidas Navideñas",
     "vibeQuickStop": "🚗 Parada Rápida",
     "emptyTitle": "Ninguna cafetería coincide con esos filtros ahora",
-    "emptySub": "Prueba quitar Abierto Ahora o borrar tu búsqueda para ver las 37 cafeterías locales.",
-    "resetBtn": "Ver los 37 Cafés",
+    "emptySub": "Prueba quitar Abierto Ahora o borrar tu búsqueda para ver las 44 cafeterías locales.",
+    "resetBtn": "Ver los 44 Cafés",
     "localFav": "★ Joya Local",
     "googleRatingTitle": "Calificación verificada de Google Maps",
-    "tryLabel": "Prueba:",
+    "tryLabel": "Bebidas Top:",
     "reviewsBtn": "⭐ Reseñas ↗",
     "siteBtn": "🌐 Sitio Web ↗",
     "geoUnsupported": "La ubicación no está disponible en este dispositivo — busca tu ciudad.",
-    "geoDenied": "Ubicación no permitida — ¡escribe tu ciudad en el buscador!"
+    "geoDenied": "Ubicación no permitida — ¡escribe tu ciudad en el buscador!",
+    "igVibeBtn": "📸 IG Vibe ↗",
+    "tiktokVibeBtn": "🎵 TikTok ↗"
   }
 }
