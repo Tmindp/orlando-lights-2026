@@ -2275,14 +2275,189 @@ body.day-mode .date-input {
   color: #FDE68A;
   border-color: rgba(252, 211, 77, 0.4);
 }
+.route-hero-pill.dist {
+  background: rgba(15, 118, 110, 0.88);
+  color: #ECFEFF;
+  border-color: rgba(94, 234, 212, 0.55);
+}
+.route-hero-pill.progress {
+  color: #BBF7D0;
+  border-color: rgba(134, 239, 172, 0.4);
+}
 .route-action-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 10px;
 }
+
+/* Light Drives Quick Bar (Near Me + Expand/Collapse All + Resume) */
+.lights-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.lights-expand-all-btn[aria-expanded="true"] .expand-label,
+.lights-expand-all-btn[aria-expanded="false"] .collapse-label {
+  display: none;
+}
+.lights-resume-btn {
+  border-color: var(--gold);
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--amber-text);
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Native <details> Collapsible Light Drive Accordions */
+details.route-accordion {
+  padding: 0;
+  overflow: hidden;
+}
+details.route-accordion > summary.route-summary {
+  list-style: none;
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+details.route-accordion > summary.route-summary::-webkit-details-marker {
+  display: none;
+}
+details.route-accordion > summary.route-summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.route-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.route-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: rgba(11, 22, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  transform: rotate(-90deg);
+}
+details.route-accordion:not(.has-hero) .route-chevron {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--ink);
+}
+details.route-accordion[open] > summary .route-chevron {
+  transform: rotate(0deg);
+}
+details.route-accordion.has-hero:not([open]) .route-hero {
+  height: 104px;
+}
+details.route-accordion:not(.has-hero) > summary.route-summary {
+  padding: 14px 16px;
+}
+details.route-accordion:not(.has-hero) .route-card-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.route-plain-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.route-plain-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.route-plain-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.route-plain-pill.dist {
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--pine);
+  border-color: rgba(15, 118, 110, 0.35);
+}
+
+/* Progressive slide animation for native details::details-content */
+details.route-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+details.route-accordion:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-chevron {
+    transition: transform 0.2s ease;
+  }
+  details.route-accordion.has-hero .route-hero {
+    transition: height 0.22s ease;
+  }
+  details.route-accordion::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s ease, display 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Per-stop Near Me distance & Last Opened indicator */
+.stop-dist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--pine);
+  border: 1px solid rgba(15, 118, 110, 0.3);
+}
+.stop-last-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.16);
+  color: var(--amber-text);
+  border: 1px solid rgba(217, 119, 6, 0.42);
+}
+.stop-row.is-last-stop {
+  background: rgba(217, 119, 6, 0.07);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 2px -10px;
+  border-left: 3px solid var(--gold);
+}
 @media (max-width: 520px) {
   .route-hero { height: 138px; }
+  details.route-accordion.has-hero:not([open]) .route-hero { height: 94px; }
   .route-hero-content { padding: 10px 12px; }
 }
 

@@ -364,7 +364,14 @@
     "socialPreviewBtn": "Preview on TikTok & IG",
     "socialPreviewHint": "See recent local reels & walkthrough clips before you drive:",
     "watchTikTok": "TikTok Clips ↗",
-    "watchIgReels": "IG Reels ↗"
+    "watchIgReels": "IG Reels ↗",
+    "quickBarAria": "Light drive controls",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "resumeStop": "Resume: {name}",
+    "lastOpenedBadge": "Last opened",
+    "awayMeta": "{miles} mi · ~{mins} min",
+    "milesShort": "{miles} mi"
   },
   "plan": {
     "sectionAria": "My Lineup",

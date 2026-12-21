@@ -364,7 +364,14 @@
     "socialPreviewBtn": "Gade sou TikTok ak IG",
     "socialPreviewHint": "Wè videyo lokal resan anvan ou kondwi ale:",
     "watchTikTok": "Videyo TikTok ↗",
-    "watchIgReels": "IG Reels ↗"
+    "watchIgReels": "IG Reels ↗",
+    "quickBarAria": "Kontwòl wout limyè yo",
+    "expandAll": "Ouvri tout",
+    "collapseAll": "Fèmen tout",
+    "resumeStop": "Kontinye: {name}",
+    "lastOpenedBadge": "Dènye arè",
+    "awayMeta": "{miles} mi · ~{mins} min",
+    "milesShort": "{miles} mi"
   },
   "plan": {
     "sectionAria": "Lis Mwen",

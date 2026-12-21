@@ -364,7 +364,14 @@
     "socialPreviewBtn": "Ver en TikTok e IG",
     "socialPreviewHint": "Mira reels y videos locales recientes antes de salir:",
     "watchTikTok": "Videos TikTok ↗",
-    "watchIgReels": "IG Reels ↗"
+    "watchIgReels": "IG Reels ↗",
+    "quickBarAria": "Controles de rutas de luces",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
+    "resumeStop": "Continuar: {name}",
+    "lastOpenedBadge": "Última parada",
+    "awayMeta": "{miles} mi · ~{mins} min",
+    "milesShort": "{miles} mi"
   },
   "plan": {
     "sectionAria": "Mi Plan",
