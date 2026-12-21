@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso de tormenta severa en Florida Central",
-    "badge": "❄️ FIN DE SEMANA SECO Y AVISOS DE VIENTO/RÍO • 18–24 DIC",
-    "body": "<strong>¡Excelente clima seco para ver luces todo el fin de semana!</strong> Vie. noche <strong>56°F</strong>; <strong>sáb. 19 dic.</strong> parcialmente soleado y ventoso (<strong>63°F</strong>, ráfagas NO de 25 mph — mín. fría de <strong>47°F</strong>); <strong>dom. (66°F)</strong> y <strong>lun. (69°F)</strong>. <strong>Semana de Navidad:</strong> sube a <strong>79–81°F</strong> con lluvias de vuelta <strong>mié.–jue. Nochebuena (50–60%)</strong>. <strong>Impactos activos:</strong> <strong>Desfile de Botes de Daytona Beach (sáb. 19 dic.) CANCELADO</strong> por vientos fuertes; las <strong>inundaciones del río St. Johns</strong> mantienen cerrados el <strong>Central FL Zoo y Asian Lantern Festival</strong> (<strong>extendido hasta el 14 feb. 2027</strong>) y cancelado el <strong>Desfile de Botes del St. Johns (19 dic.)</strong>; y <strong>Blizzard Beach</strong> cierra hasta el <strong>dom. 20 dic.</strong>",
+    "badge": "🌧️ LLUVIA EN NOCHEBUENA Y FRENTE FRÍO EN NAVIDAD • 21–26 DIC",
+    "body": "<strong>¡Mejores noches para luces al aire libre: lun.–mar. (21–22 dic.)!</strong> Templado (<strong>70°F lun. / 76°F mar.</strong>, solo 10–20% de lluvia de día; 50% de madrugada). <strong>Alerta mié.–jue. Nochebuena:</strong> cálido y ventoso (<strong>81°F mié. / 77°F jue.</strong>, ráfagas 25–30 mph) con <strong>60–80% de lluvias y posibles tormentas</strong> (despeja ~1 AM) — ¡ten plan bajo techo o en auto! <strong>Navidad (vie. 25 dic.):</strong> frente frío trae <strong>sol seco y frío (máx. 56°F, mín. 48°F — ¡abrígate!)</strong>; sáb. <strong>64°F</strong>. <strong>Actualizaciones:</strong> el <strong>río St. Johns</strong> mantiene cerrados <strong>Central FL Zoo y Asian Lantern Festival</strong> (<strong>extendido hasta el 14 feb. 2027</strong>); <strong>Blizzard Beach</strong> reabre el <strong>lun. 21 dic.</strong>",
     "btnAffected": "⛈️ Eventos Afectados",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "❄️ Fin de Semana Seco y Pronóstico de Navidad (18–24 Dic)",
-      "stormDesc": "¡Clima seco ideal para luces todo el fin de semana! Vie. noche 56°F; sáb. 19 dic. parcialmente soleado y ventoso (63°F, ráfagas NO 25 mph — mín. 47°F); dom. 66°F y lun. 69°F. Aviso navideño: sube a 79–81°F con lluvias regresando mié.–jue. Nochebuena (50–60%). Impactos activos: Desfile de Botes de Daytona Beach (sáb. 19) CANCELADO por viento fuerte; inundación del río St. Johns mantiene cerrados Central FL Zoo y Asian Lantern Festival (extendido hasta 14 feb. 2027) y cancelado el desfile del St. Johns (19 dic.); Blizzard Beach cierra hasta dom. 20 dic.",
+      "stormTitle": "🌧️ Lluvias en Nochebuena y Frente Frío de Navidad (21–26 Dic)",
+      "stormDesc": "Mejores noches para luces: lun.–mar. 21–22 dic. (70°F lun. / 76°F mar., 10–20% lluvia de día; 50% madrugada). Alerta mié.–jue. Nochebuena: cálido y ventoso (81°F mié. / 77°F jue., ráfagas 25–30 mph) con 60–80% lluvias y posibles tormentas (despeja ~1 AM) — ¡ten plan bajo techo o en auto! Día de Navidad (vie. 25 dic.): frente frío trae sol seco y frío — máx. 56°F, mín. 48°F (¡abrígate!); sáb. 64°F. Actualizaciones: inundación del río St. Johns mantiene cerrados Central FL Zoo y Asian Lantern Festival (extendido hasta 14 feb. 2027); Blizzard Beach reabre lun. 21 dic.",
       "showMovies": "🍿 Noche de Películas"
     },
     "calendar": {

@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "❄️ FIM DE SEMANA SECO E ALERTAS DE VENTO/RIO • 18–24 DEZ",
-    "body": "<strong>Ótimo tempo seco para ver luzes todo o fim de semana!</strong> Sex. à noite <strong>56°F</strong>; <strong>sáb., 19 dez.</strong> sol entre nuvens e vento forte (<strong>63°F</strong>, rajadas NO de 25 mph — mín. fria de <strong>47°F</strong>); <strong>dom. (66°F)</strong> e <strong>seg. (69°F)</strong>. <strong>Semana de Natal:</strong> aquece para <strong>79–81°F</strong> com chance de chuva voltando <strong>qua.–qui. Véspera de Natal (50–60%)</strong>. <strong>Impactos ativos:</strong> <strong>Desfile de Barcos de Daytona Beach (sáb., 19 dez.) CANCELADO</strong> por ventos fortes; a <strong>cheia do rio St. Johns</strong> mantém fechados o <strong>Central FL Zoo e o Asian Lantern Festival</strong> (<strong>estendido até 14 fev. 2027</strong>) e cancelado o <strong>Desfile de Barcos do St. Johns (19 dez.)</strong>; e o <strong>Blizzard Beach</strong> segue fechado até <strong>dom., 20 dez.</strong>",
+    "badge": "🌧️ CHUVA NA VÉSPERA E FRENTE FRIA NO NATAL • 21–26 DEZ",
+    "body": "<strong>Melhores noites para luzes ao ar livre: seg.–ter. (21–22 dez.)!</strong> Ameno (<strong>70°F seg. / 76°F ter.</strong>, só 10–20% de chuva de dia; 50% de madrugada). <strong>Alerta qua.–qui. Véspera de Natal:</strong> quente e ventoso (<strong>81°F qua. / 77°F qui.</strong>, rajadas 25–30 mph) com <strong>60–80% de chuva e possíveis trovoadas</strong> (limpa ~1h da manhã) — tenha plano indoor ou drive-thru! <strong>Dia de Natal (sex., 25 dez.):</strong> frente fria traz <strong>sol seco e frio (máx. 56°F, mín. 48°F — agasalhe-se!)</strong>; sáb. <strong>64°F</strong>. <strong>Atualizações:</strong> a <strong>cheia do St. Johns</strong> mantém fechados <strong>Central FL Zoo e Asian Lantern Festival</strong> (<strong>estendido até 14 fev. 2027</strong>); <strong>Blizzard Beach</strong> reabre <strong>seg., 21 dez.</strong>",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% de chance de chuva hoje — recomendamos locais fechados.",
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
       "showIndoor": "☔ Ver locais fechados",
-      "stormTitle": "❄️ Fim de Semana Seco e Previsão de Natal (18–24 Dez)",
-      "stormDesc": "Ótimo tempo seco para luzes todo o fim de semana! Sex. à noite 56°F; sáb. 19 dez. sol entre nuvens e vento forte (63°F, rajadas NO 25 mph — mín. 47°F); dom. 66°F e seg. 69°F. Semana de Natal: aquece para 79–81°F com chuvas voltando qua.–qui. Véspera de Natal (50–60%). Impactos ativos: Desfile de Barcos de Daytona Beach (sáb. 19) CANCELADO por ventos fortes; cheia do rio St. Johns mantém fechados Central FL Zoo e Asian Lantern Festival (estendido até 14 fev. 2027) e cancelado o desfile do St. Johns (19 dez.); Blizzard Beach fechado até dom. 20 dez.",
+      "stormTitle": "🌧️ Chuva na Véspera e Frente Fria de Natal (21–26 Dez)",
+      "stormDesc": "Melhores noites para luzes: seg.–ter. 21–22 dez. (70°F seg. / 76°F ter., 10–20% chuva de dia; 50% de madrugada). Alerta qua.–qui. Véspera de Natal: quente e ventoso (81°F qua. / 77°F qui., rajadas 25–30 mph) com 60–80% de chuva e possíveis trovoadas (limpa ~1h da manhã) — tenha plano indoor ou drive-thru! Dia de Natal (sex. 25 dez.): frente fria traz sol seco e frio — máx. 56°F, mín. 48°F (agasalhe-se!); sáb. 64°F. Atualizações: cheia do rio St. Johns mantém fechados Central FL Zoo e Asian Lantern Festival (estendido até 14 fev. 2027); Blizzard Beach reabre seg. 21 dez.",
       "showMovies": "🍿 Noite de Filmes"
     },
     "calendar": {

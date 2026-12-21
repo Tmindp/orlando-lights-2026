@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "❄️ WEEK-END SEC & POINTS VENT/CRUE • 18–24 DÉC",
-    "body": "<strong>Temps sec idéal pour les illuminations tout le week-end !</strong> Ven. soir <strong>56°F</strong> ; <strong>sam. 19 déc.</strong> partiellement ensoleillé et venteux (<strong>63°F</strong>, rafales NO 25 mph — nuit fraîche à <strong>47°F</strong>) ; <strong>dim. (66°F)</strong> et <strong>lun. (69°F)</strong>. <strong>Semaine de Noël :</strong> redoux à <strong>79–81°F</strong> avec retour des averses <strong>mer.–jeu. réveillon (50–60 %)</strong>. <strong>Impacts en cours :</strong> <strong>Parade nautique de Daytona Beach (sam. 19 déc.) ANNULÉE</strong> (vents forts) ; la <strong>crue du fleuve St. Johns</strong> maintient fermés le <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> (<strong>prolongé jusqu’au 14 fév. 2027</strong>) et la <strong>parade nautique St. Johns (19 déc.)</strong> annulée ; <strong>Blizzard Beach</strong> reste fermé jusqu’au <strong>dim. 20 déc.</strong>",
+    "badge": "🌧️ PLUIE AU RÉVEILLON & COUP DE FROID À NOËL • 21–26 DÉC",
+    "body": "<strong>Meilleures soirées pour les lumières : lun.–mar. (21–22 déc.) !</strong> Doux et nuageux (<strong>70°F lun. / 76°F mar.</strong>, 10–20 % d’averses en journée ; 50 % tard dans la nuit). <strong>Alerte pluie mer.–jeu. réveillon :</strong> chaud et venteux (<strong>81°F mer. / 77°F jeu.</strong>, rafales 25–30 mph) avec <strong>60–80 % d’averses et orages possibles</strong> (éclaircie vers 1 h) — prévoyez un plan intérieur ou en voiture ! <strong>Jour de Noël (ven. 25 déc.) :</strong> front froid apportant <strong>soleil sec et fraîcheur (max. 56°F, min. 48°F — couvrez-vous !)</strong> ; sam. <strong>64°F</strong>. <strong>Points lieux :</strong> la <strong>crue du St. Johns</strong> maintient fermés <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> (<strong>prolongé jusqu’au 14 fév. 2027</strong>) ; <strong>Blizzard Beach</strong> rouvre <strong>lun. 21 déc.</strong>",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -568,8 +568,8 @@
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
-      "stormTitle": "❄️ Week-End Frais & Sec et Météo de Noël (18–24 Déc)",
-      "stormDesc": "Temps sec idéal pour les illuminations tout le week-end ! Ven. soir 56°F ; sam. 19 déc. partiellement ensoleillé et venteux (63°F, rafales NO 25 mph — min. 47°F) ; dim. 66°F et lun. 69°F. Semaine de Noël : redoux à 79–81°F avec averses de retour mer.–jeu. réveillon (50–60 %). Impacts en cours : Parade nautique de Daytona Beach (sam. 19) ANNULÉE pour vents forts ; crue du fleuve St. Johns maintenant fermés Central FL Zoo et Asian Lantern Festival (prolongé jusqu’au 14 fév. 2027) et parade St. Johns (19 déc.) annulée ; Blizzard Beach fermé jusqu’au dim. 20 déc.",
+      "stormTitle": "🌧️ Pluie au Réveillon & Front Froid de Noël (21–26 Déc)",
+      "stormDesc": "Meilleures soirées pour les lumières : lun.–mar. 21–22 déc. (70°F lun. / 76°F mar., 10–20 % d’averses en journée ; 50 % tard dans la nuit). Alerte pluie mer.–jeu. réveillon : chaud et venteux (81°F mer. / 77°F jeu., rafales 25–30 mph) avec 60–80 % d’averses et orages possibles (éclaircie ~1 h) — prévoyez un plan intérieur ou en voiture ! Jour de Noël (ven. 25 déc.) : front froid apportant soleil sec et frais — max. 56°F, min. 48°F (couvrez-vous !) ; sam. 64°F. Points lieux : la crue du St. Johns maintient fermés Central FL Zoo et Asian Lantern Festival (prolongé jusqu’au 14 fév. 2027) ; Blizzard Beach rouvre lun. 21 déc.",
       "showMovies": "🍿 Soirée Ciné Douillette"
     },
     "calendar": {
