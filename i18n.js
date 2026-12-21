@@ -9,7 +9,7 @@
       const v = s ? new URL(s, global.location.href).searchParams.get("v") : "";
       if (v) return v;
     } catch (e) {}
-    return "10.24";
+    return "10.25";
   })();
 
   const LANGUAGES = [

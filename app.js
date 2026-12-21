@@ -4063,18 +4063,24 @@ const MULTI_STOP_LIGHTS = {
   ],
   "LGT-62": [
     { label: "Neely Nights • 1003 McKinnon Ave", addr: "1003 McKinnon Ave, Oviedo, FL 32765" },
+    { label: "1039 Gore Dr (Santa Letters)", addr: "1039 Gore Dr, Oviedo, FL 32765" },
     { label: "1009 Cutoff Branch Ct", addr: "1009 Cutoff Branch Ct, Oviedo, FL 32765" },
     { label: "517 Oak St (90.1 FM)", addr: "517 Oak St, Oviedo, FL 32765", fm: true },
     { label: "726 S Lake Claire Cir", addr: "726 S Lake Claire Cir, Oviedo, FL 32765" },
-    { label: "Williams Show • 1037 Brielle Ave", addr: "1037 Brielle Ave, Oviedo, FL 32765" }
+    { label: "749 S Lake Claire Cir", addr: "749 S Lake Claire Cir, Oviedo, FL 32765" },
+    { label: "Williams Show • 1037 Brielle Ave", addr: "1037 Brielle Ave, Oviedo, FL 32765" },
+    { label: "1018 Corbin Ct", addr: "1018 Corbin Ct, Oviedo, FL 32765" }
   ],
   "LGT-64": [
     { label: "1502 Oakley St", addr: "1502 Oakley St, Orlando, FL 32806" },
     { label: "1204 Angeline Ave", addr: "1204 Angeline Ave, Orlando, FL 32807" },
+    { label: "713 Adirondack Ave", addr: "713 Adirondack Ave, Orlando, FL 32807" },
+    { label: "4700 Cranston Pl", addr: "4700 Cranston Pl, Orlando, FL 32812" },
+    { label: "3727 Sarasota Ct (Rudolph Screen)", addr: "3727 Sarasota Ct, Orlando, FL 32812" },
     { label: "4502 Wheelhouse Ct", addr: "4502 Wheelhouse Ct, Orlando, FL 32812" },
-    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Orlando, FL 32812" },
-    { label: "2643 Vine St", addr: "2643 Vine St, Orlando, FL 32806" },
-    { label: "4509 Blonigen Ave", addr: "4509 Blonigen Ave, Orlando, FL 32812" }
+    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Belle Isle, FL 32812" },
+    { label: "3028 Crystal Oak Ct", addr: "3028 Crystal Oak Ct, Orlando, FL 32806" },
+    { label: "2643 Vine St", addr: "2643 Vine St, Orlando, FL 32806" }
   ],
   "LGT-30": [
     { label: "1104 Celebration Ave (Radio)", addr: "1104 Celebration Ave, Celebration, FL 34747", fm: true },
@@ -4086,13 +4092,21 @@ const MULTI_STOP_LIGHTS = {
     { label: "4320 Meadowood St", addr: "4320 Meadowood St, Orlando, FL 32812" },
     { label: "4321 Meadowood St", addr: "4321 Meadowood St, Orlando, FL 32812" },
     { label: "4101 Summerwood Ave (91.3 FM)", addr: "4101 Summerwood Ave, Orlando, FL 32812", fm: true },
-    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Orlando, FL 32812" }
+    { label: "4441 Tidewater Dr", addr: "4441 Tidewater Dr, Orlando, FL 32812" },
+    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Belle Isle, FL 32812" },
+    { label: "5115 Monet Ave", addr: "5115 Monet Ave, Belle Isle, FL 32812" },
+    { label: "3625 St Moritz St", addr: "3625 St Moritz St, Belle Isle, FL 32812" },
+    { label: "3100 Cullen Lake Shore Dr", addr: "3100 Cullen Lake Shore Dr, Belle Isle, FL 32812" }
   ],
   "LGT-50": [
     { label: "6826 Forkmead Ln", addr: "6826 Forkmead Ln, Port Orange, FL 32128" },
     { label: "6854 Forkmead Ln", addr: "6854 Forkmead Ln, Port Orange, FL 32128" },
     { label: "6857 Forkmead Ln", addr: "6857 Forkmead Ln, Port Orange, FL 32128" },
     { label: "3539 Red Pontiac Dr", addr: "3539 Red Pontiac Dr, Port Orange, FL 32128" }
+  ],
+  "LGT-11": [
+    { label: "659 Greene Dr", addr: "659 Greene Dr, Winter Park, FL 32792" },
+    { label: "2437 Whitehall Cir", addr: "2437 Whitehall Cir, Winter Park, FL 32792" }
   ],
   "LGT-12": [
     { label: "3640 Oak Vista Ln", addr: "3640 Oak Vista Ln, Winter Park, FL 32792" },
@@ -4102,7 +4116,10 @@ const MULTI_STOP_LIGHTS = {
   ],
   "LGT-15": [
     { label: "9659 Castle Way Dr", addr: "9659 Castle Way Dr, Windermere, FL 34786" },
-    { label: "2746 Park Royal Dr", addr: "2746 Park Royal Dr, Windermere, FL 34786" }
+    { label: "2746 Park Royal Dr", addr: "2746 Park Royal Dr, Windermere, FL 34786" },
+    { label: "2807 Windsor Hill Dr", addr: "2807 Windsor Hill Dr, Windermere, FL 34786" },
+    { label: "2536 Park Royal Dr", addr: "2536 Park Royal Dr, Windermere, FL 34786" },
+    { label: "9561 Crown Prince Ln", addr: "9561 Crown Prince Ln, Windermere, FL 34786" }
   ],
   "LGT-22": [
     { label: "680 Neile Ct", addr: "680 Neile Ct, Oviedo, FL 32765" },
@@ -4110,11 +4127,18 @@ const MULTI_STOP_LIGHTS = {
   ],
   "LGT-60": [
     { label: "Elf'N Edwards • 7324 Blue Jacket Pl W", addr: "7324 Blue Jacket Pl W, Winter Park, FL 32792" },
-    { label: "659 Greene Dr", addr: "659 Greene Dr, Winter Park, FL 32792" }
+    { label: "659 Greene Dr", addr: "659 Greene Dr, Winter Park, FL 32792" },
+    { label: "2437 Whitehall Cir", addr: "2437 Whitehall Cir, Winter Park, FL 32792" }
   ],
   "LGT-63": [
     { label: "274 Clearview Rd", addr: "274 Clearview Rd, Chuluota, FL 32766" },
-    { label: "1200 Enderby Ct", addr: "1200 Enderby Ct, Chuluota, FL 32766" }
+    { label: "1200 Enderby Ct", addr: "1200 Enderby Ct, Chuluota, FL 32766" },
+    { label: "252 Overlook Dr", addr: "252 Overlook Dr, Chuluota, FL 32766" }
+  ],
+  "LGT-91": [
+    { label: "Twisted Show • 5155 Cape Hatteras Dr (91.3 FM)", addr: "5155 Cape Hatteras Dr, Clermont, FL 34714", fm: true },
+    { label: "4911 Cape Hatteras Dr", addr: "4911 Cape Hatteras Dr, Clermont, FL 34714" },
+    { label: "5508 Cape Hatteras Dr", addr: "5508 Cape Hatteras Dr, Clermont, FL 34714" }
   ],
   "LGT-09": [
     { label: "4424 New Broad St", addr: "4424 New Broad St, Orlando, FL 32814" },
