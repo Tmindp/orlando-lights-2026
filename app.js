@@ -3533,15 +3533,17 @@ function buildEventCardHtml(ev) {
   ` : "";
 
   const [evLat, evLng] = getEventCoords(ev);
-  const nearCoffee = findNearestCoffeeForCoords(evLat, evLng, 15, { preferOpen: true });
+  const nearCoffee = findNearestCoffeeForCoords(evLat, evLng, 12, { preferOpen: true });
   const nearCoffeeHtml = nearCoffee ? (() => {
     const cs = nearCoffee.shop;
     const st = nearCoffee.status;
+    const areaText = getCoffeeAreaBadgeText(cs);
+    const areaHtml = areaText ? ` <span class="light-pair-dist">· ${esc(areaText)}</span>` : "";
     const cDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((cs.Name ? cs.Name + ", " : "") + (cs.Address || cs.City))}&travelmode=driving`;
     return `
       <div class="coffee-pair-box">
         <div class="coffee-pair-info">
-          <span>☕ <strong>${esc(t("coffee.pairEventLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${nearCoffee.miles.toFixed(1)} mi)</span></span>
+          <span>☕ <strong>${esc(t("coffee.pairEventLabel"))}</strong> ${esc(cs.Name)}${areaHtml} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${nearCoffee.miles.toFixed(1)} mi)</span></span>
           <span class="coffee-status-pill ${st.statusCls}" data-coffee-id="${esc(cs.Shop_ID)}">${esc(st.statusText)}</span>
         </div>
         <div class="coffee-pair-actions">
@@ -4717,24 +4719,22 @@ function renderLights(opts = {}) {
       ? `<a class="btn btn-next-stop" href="${esc(nextStopUrl)}" target="_blank" rel="noopener" title="${esc(t("lights.nextStopTitle", { name: nextStop.Display_Name }))}" onclick="rememberLastLightStop('${jsArg(cluster)}', '${jsArg(nextStop.Route_ID)}', '${jsArg(nextStop.Display_Name)}')">${esc(t("lights.nextStop", { n: nextStopIdx + 1 }))}</a>`
       : "";
 
-    const leadStop = stops[0];
-    const [leadLat, leadLng] = leadStop ? getLightCoords(leadStop) : [null, null];
-    const routeCoffee = (leadLat !== null && leadLng !== null)
-      ? findNearestCoffeeForCoords(leadLat, leadLng, 18, { preferEvening: true })
-      : null;
+    const routeCoffee = findCoffeeForLightRoute(cluster, stops);
     const routeCoffeeHtml = routeCoffee ? (() => {
       const cs = routeCoffee.shop;
       const st = routeCoffee.status;
+      const areaText = getCoffeeAreaBadgeText(cs);
+      const areaHtml = areaText ? ` <span class="light-pair-dist">· ${esc(areaText)}</span>` : "";
       const cDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((cs.Name ? cs.Name + ", " : "") + (cs.Address || cs.City))}&travelmode=driving`;
       return `
         <div class="route-coffee-box">
           <div class="coffee-pair-info">
-            <span>☕ <strong>${esc(t("coffee.pairLightsLabel"))}</strong> ${esc(cs.Name)} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${routeCoffee.miles.toFixed(1)} mi)</span></span>
+            <span>☕ <strong>${esc(t("coffee.pairLightsLabel"))}</strong> ${esc(cs.Name)}${areaHtml} <span class="coffee-pair-rating">★ ${cs.Google_Rating.toFixed(1)}</span> <span class="light-pair-dist">(~${routeCoffee.miles.toFixed(1)} mi)</span></span>
             <span class="coffee-status-pill ${st.statusCls}" data-coffee-id="${esc(cs.Shop_ID)}">${esc(st.statusText)}</span>
           </div>
           <div class="coffee-pair-actions">
             <a class="coffee-pair-link" href="${esc(cDir)}" target="_blank" rel="noopener">${esc(t("card.directions"))}</a>
-            <button type="button" class="coffee-pair-all-btn" onclick="openCoffeeModal({ nearLat: ${leadLat}, nearLng: ${leadLng}, nearLabel: '${jsArg(cluster)}', filter: 'open_late', triggerEl: this })">${esc(t("coffee.moreCoffeeBtn"))}</button>
+            <button type="button" class="coffee-pair-all-btn" onclick="openCoffeeModal({ nearLat: ${routeCoffee.nearLat}, nearLng: ${routeCoffee.nearLng}, nearLabel: '${jsArg(cluster)}', triggerEl: this })">${esc(t("coffee.moreCoffeeBtn"))}</button>
           </div>
         </div>
       `;
@@ -7936,6 +7936,7 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
   }
 
   const openPast7Tonight = Boolean(todaySlot && todaySlot.close > 1140);
+  const openUntil7OrLater = Boolean(todaySlot && todaySlot.close >= 1140);
   const hasLateNights = Object.values(sched).some(s => s && s.close > 1140) ||
     String(shop && shop.Vibes || "").toLowerCase().includes("open_late");
   const todayDayName = COFFEE_DAY_LABELS[now.dayKey] || "";
@@ -7951,6 +7952,7 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
       closesSoon,
       minsLeft,
       openPast7Tonight,
+      openUntil7OrLater,
       hasLateNights,
       todayLabel,
       closeLabel,
@@ -7979,6 +7981,7 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
     closesSoon: false,
     minsLeft: 0,
     openPast7Tonight,
+    openUntil7OrLater,
     hasLateNights,
     todayLabel,
     closeLabel: todaySlot ? formatClockMins(todaySlot.close) : "",
@@ -8012,12 +8015,12 @@ function findNearestCoffeeForCoords(lat, lng, maxMiles = 15, opts = {}) {
   if (opts.preferEvening) {
     if (isEveningNow) {
       const openNowPick = candidates.find(c =>
-        c.status.isOpen && c.miles <= Math.min(maxMiles, closest.miles + 8)
+        c.status.isOpen && c.miles <= Math.min(maxMiles, closest.miles + 3.5)
       );
       if (openNowPick) return openNowPick;
     } else {
       const eveningPick = candidates.find(c =>
-        c.status.openPast7Tonight && c.miles <= Math.min(maxMiles, closest.miles + 6)
+        c.status.openUntil7OrLater && c.miles <= Math.min(maxMiles, closest.miles + 3)
       );
       if (eveningPick) return eveningPick;
     }
@@ -8027,6 +8030,132 @@ function findNearestCoffeeForCoords(lat, lng, maxMiles = 15, opts = {}) {
     );
     if (openPick) return openPick;
   }
+  return closest;
+}
+
+function getCoffeeAreaBadgeText(shop) {
+  if (!shop) return "";
+  const city = String(shop.City || "").trim();
+  const hood = String(shop.Neighborhood || "").trim();
+  const preferHood = /horizon west|lake nona|dr\.?\s*phillips|baldwin park|conway/i.test(hood);
+  const raw = (!preferHood && city && city.toLowerCase() !== "orlando") ? city : (hood || city);
+  if (!raw) return "";
+  const clean = raw.replace(/^Downtown\s+/i, "").split("/")[0].trim();
+  if (String(shop.Name || "").toLowerCase().includes(clean.toLowerCase())) return "";
+  return clean;
+}
+
+function getLightRouteAreaTokens(clusterName, stops) {
+  const tokens = new Set();
+  const addToken = (raw) => {
+    const t = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (!t || t.length < 3) return;
+    if (["north", "south", "east", "west", "orlando", "volusia", "volusia coast", "north lake", "west orange", "central florida"].includes(t)) return;
+    tokens.add(t);
+  };
+
+  const cleanCluster = String(clusterName || "").replace(/^route\s+[a-z0-9]+\s*:\s*/i, "");
+  cleanCluster.split(/[,&/()•]+/).forEach(part => {
+    const p = part.trim().toLowerCase();
+    addToken(p);
+    if (p === "nsb") addToken("new smyrna beach");
+    if (p === "daytona") addToken("daytona beach");
+    if (p === "east orlando") {
+      ["east orlando", "waterford lakes", "avalon park", "ucf", "curry ford", "conway"].forEach(addToken);
+    }
+    if (p === "winter park") addToken("baldwin park");
+    if (p === "horizon west") addToken("hamlin");
+    if (p === "dr. phillips" || p === "bay hill") addToken("dr. phillips");
+    if (p === "west orange") {
+      ["winter garden", "windermere", "oakland", "minneola", "clermont"].forEach(addToken);
+    }
+  });
+
+  (stops || []).forEach(s => {
+    const m = String(s.Street_Address || "").match(/,\s*([^,]+),\s*FL\b/i);
+    if (m) addToken(m[1]);
+  });
+
+  return [...tokens];
+}
+
+function shopMatchesAreaTokens(shop, tokens) {
+  if (!tokens.length) return false;
+  const hay = `${shop.Neighborhood || ""} | ${shop.City || ""}`.toLowerCase();
+  return tokens.some(tok => {
+    const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(hay);
+  });
+}
+
+function findCoffeeForLightRoute(clusterName, stops, opts = {}) {
+  if (!Array.isArray(stops) || !stops.length || !allCoffeeShops.length) return null;
+  const stopCoords = stops
+    .map(s => {
+      const [lat, lng] = getLightCoords(s);
+      return (Number.isFinite(lat) && Number.isFinite(lng)) ? { lat, lng, stop: s } : null;
+    })
+    .filter(Boolean);
+  if (!stopCoords.length) return null;
+
+  const lead = stopCoords[0];
+  const now = opts.refDate || new Date();
+  const orlNow = getOrlandoNow(now);
+  const isEveningNow = orlNow.minsNow >= 1020 || orlNow.minsNow < 240;
+  const areaTokens = getLightRouteAreaTokens(clusterName, stops);
+
+  const candidates = [];
+  for (const shop of allCoffeeShops) {
+    if (!Number.isFinite(shop.Lat) || !Number.isFinite(shop.Lng)) continue;
+    let minStopMiles = Infinity;
+    let nearestStopCoord = lead;
+    for (const sc of stopCoords) {
+      const d = haversineMiles(sc.lat, sc.lng, shop.Lat, shop.Lng);
+      if (d < minStopMiles) {
+        minStopMiles = d;
+        nearestStopCoord = sc;
+      }
+    }
+    if (minStopMiles > 12) continue;
+    const leadMiles = haversineMiles(lead.lat, lead.lng, shop.Lat, shop.Lng);
+    candidates.push({
+      shop,
+      miles: minStopMiles,
+      leadMiles,
+      nearLat: nearestStopCoord.lat,
+      nearLng: nearestStopCoord.lng,
+      mins: estimateDriveMinutes(minStopMiles),
+      inRouteArea: shopMatchesAreaTokens(shop, areaTokens),
+      status: getCoffeeOpenStatus(shop, now)
+    });
+  }
+  if (!candidates.length) return null;
+
+  const localPool = candidates.filter(c => c.inRouteArea && c.miles <= 10);
+  const pool = localPool.length ? localPool : candidates.filter(c => c.miles <= 8);
+  if (!pool.length) return null;
+
+  // Prefer shops closest to the route (with distance to lead stop breaking ties so top-of-route areas win)
+  pool.sort((a, b) => (a.miles + a.leadMiles * 0.15) - (b.miles + b.leadMiles * 0.15));
+  const closest = pool[0];
+
+  // Keep evening preference strictly within the local route corridor (never jumping to a distant end of a coastal route)
+  const nearPool = pool.filter(c =>
+    c.miles <= Math.min(8, closest.miles + 4) &&
+    c.leadMiles <= Math.max(10, closest.leadMiles + 4)
+  );
+  const pickPool = nearPool.length ? nearPool : pool;
+
+  if (isEveningNow) {
+    const openNowPick = pickPool.find(c => c.status.isOpen);
+    if (openNowPick) return openNowPick;
+  } else {
+    const eveningPick = pickPool.find(c => c.status.openUntil7OrLater);
+    if (eveningPick) return eveningPick;
+    const openNowPick = pickPool.find(c => c.status.isOpen);
+    if (openNowPick) return openNowPick;
+  }
+
   return closest;
 }
 

@@ -7,8 +7,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Disney+, Live TV / Cable",
     "Premiere_Or_Airing": "2026 Hit • Filmed at Walt Disney World! (Nov 28)",
-    "Release_Date": "2026-11-28",
-    "Broadcast_Time": "",
     "Rating": 7.3,
     "Verdict_Badge": "Orlando 2026 Must-Watch",
     "Runtime_Mins": 84,
@@ -19,7 +17,8 @@
     "Cozy_Twist": "Spot every Walt Disney World & Magic Kingdom landmark right in your backyard—plus count Disney Easter eggs with the kids!",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=Holiday+Ever+After+A+Disney+World+Wish+Come+True",
-    "Icon": "🏰✨"
+    "Icon": "🏰✨",
+    "Release_Date": "2026-11-28"
   },
   {
     "ID": "MOV-066",
@@ -29,8 +28,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Live TV / Cable, Hallmark+",
     "Premiere_Or_Airing": "Live Premiere Fri Dec 18 • 8:00 PM ET (Hallmark+ Dec 19)",
-    "Release_Date": "2026-12-18",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.8,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 84,
@@ -41,7 +38,9 @@
     "Cozy_Twist": "Put Nat King Cole's 'The Christmas Song' on while making hot cocoa before the 8 PM ET live broadcast!",
     "Outing_Vibe": "CONCERT",
     "IMDb_URL": "https://www.imdb.com/find/?q=Hearts+All+Aglow+Hallmark+2026",
-    "Icon": "🎹✨"
+    "Icon": "🎹✨",
+    "Release_Date": "2026-12-18",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-067",
@@ -51,8 +50,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Live TV / Cable, Hallmark+",
     "Premiere_Or_Airing": "Live Premiere Sat Dec 19 • 8:00 PM ET (Hallmark+ Dec 20)",
-    "Release_Date": "2026-12-19",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.8,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 84,
@@ -63,7 +60,9 @@
     "Cozy_Twist": "Dog-lover heaven—bring the family pup onto the couch and see how fast you hit Couch Trope Bingo!",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=Barking+All+the+Way+Hallmark+2026",
-    "Icon": "🐶🎄"
+    "Icon": "🐶🎄",
+    "Release_Date": "2026-12-19",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-068",
@@ -73,8 +72,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Live TV / Cable, Hallmark+",
     "Premiere_Or_Airing": "2026 Finale! Live Sun Dec 20 • 8:00 PM ET (Hallmark+ Dec 21)",
-    "Release_Date": "2026-12-20",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.9,
     "Verdict_Badge": "Hallmark 2026 Finale",
     "Runtime_Mins": 84,
@@ -85,7 +82,9 @@
     "Cozy_Twist": "Hallmark's big Countdown to Christmas 2026 finale! Make holiday popcorn mix and watch live Sunday night.",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=Save+the+Date+for+Christmas+Hallmark+2026",
-    "Icon": "💍🎄"
+    "Icon": "💍🎄",
+    "Release_Date": "2026-12-20",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-069",
@@ -95,8 +94,6 @@
     "Network": "GAF",
     "Streaming_Services": "Live TV / Cable, GAF / Pure Flix",
     "Premiere_Or_Airing": "Live GAF Premiere Sat Dec 19 • 8:00 PM ET (Pure Flix Dec 17)",
-    "Release_Date": "2026-12-19",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.7,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 84,
@@ -107,7 +104,9 @@
     "Cozy_Twist": "Great background watch while wrapping your own Christmas gifts on the living room floor!",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=Christmas+Wrapped+in+Love+2026",
-    "Icon": "🎁💝"
+    "Icon": "🎁💝",
+    "Release_Date": "2026-12-19",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-070",
@@ -117,8 +116,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "Live Lifetime Premiere Sat Dec 19 • 8:00 PM ET",
-    "Release_Date": "2026-12-19",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.5,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 87,
@@ -129,7 +126,9 @@
     "Cozy_Twist": "Gives fun Jingle All the Way rom-com vibes—pair with hot spiced cider on Saturday night.",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=Love+on+the+Christmas+List+Lifetime+2026",
-    "Icon": "🧸📝"
+    "Icon": "🧸📝",
+    "Release_Date": "2026-12-19",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-071",
@@ -139,8 +138,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "Live Lifetime Finale Sun Dec 20 • 8:00 PM ET",
-    "Release_Date": "2026-12-20",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.5,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 87,
@@ -151,7 +148,9 @@
     "Cozy_Twist": "Light a pine or cinnamon candle for full cozy-manor vibes during Lifetime's Sunday finale.",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=Christmas+at+Mistletoe+Hall+Lifetime+2026",
-    "Icon": "🏛️🎄"
+    "Icon": "🏛️🎄",
+    "Release_Date": "2026-12-20",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-072",
@@ -161,8 +160,6 @@
     "Network": "UPtv",
     "Streaming_Services": "Live TV / Cable",
     "Premiere_Or_Airing": "Live UPtv Premiere Thu Dec 17 • 8:00 PM ET",
-    "Release_Date": "2026-12-17",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 6.5,
     "Verdict_Badge": "Upcoming Live Premiere",
     "Runtime_Mins": 84,
@@ -173,7 +170,9 @@
     "Cozy_Twist": "Easy Thursday-night watch—build a quick blanket fort with the kids before the 8 PM ET airing.",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Christmas+Treehouse+UPtv+2026",
-    "Icon": "🌳🎄"
+    "Icon": "🌳🎄",
+    "Release_Date": "2026-12-17",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-073",
@@ -183,8 +182,6 @@
     "Network": "GAF",
     "Streaming_Services": "GAF / Pure Flix, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Candace Cameron Bure (Premiered Nov 27)",
-    "Release_Date": "2026-11-27",
-    "Broadcast_Time": "",
     "Rating": 7,
     "Verdict_Badge": "Candace Bure 2026 Hit",
     "Runtime_Mins": 84,
@@ -195,7 +192,8 @@
     "Cozy_Twist": "Zero-stress, completely clean comfort watch—pair with warm cinnamon rolls or peppermint mocha.",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=A+Sweet+Christmas+Anniversary+2026",
-    "Icon": "👑❤️"
+    "Icon": "👑❤️",
+    "Release_Date": "2026-11-27"
   },
   {
     "ID": "MOV-074",
@@ -205,8 +203,6 @@
     "Network": "GAF",
     "Streaming_Services": "GAF / Pure Flix, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Candace Cameron Bure (Premiered Oct 10)",
-    "Release_Date": "2026-10-10",
-    "Broadcast_Time": "",
     "Rating": 6.9,
     "Verdict_Badge": "Candace Bure 2026 Hit",
     "Runtime_Mins": 86,
@@ -217,7 +213,8 @@
     "Cozy_Twist": "Snowed-in Smoky Mountain cabin vibes—turn on a YouTube fireplace crackle before pressing play.",
     "Outing_Vibe": "FAITH",
     "IMDb_URL": "https://www.imdb.com/find/?q=A+Second+Chance+Christmas+Candace+Cameron+Bure+2026",
-    "Icon": "🏔️❄️"
+    "Icon": "🏔️❄️",
+    "Release_Date": "2026-10-10"
   },
   {
     "ID": "MOV-075",
@@ -227,8 +224,6 @@
     "Network": "GAF",
     "Streaming_Services": "GAF / Pure Flix, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 13 (Streaming now)",
-    "Release_Date": "2026-12-13",
-    "Broadcast_Time": "",
     "Rating": 6.7,
     "Verdict_Badge": "New 2026 Cozy",
     "Runtime_Mins": 84,
@@ -239,7 +234,8 @@
     "Cozy_Twist": "Classic tree-farm Hallmark/GAF perfection—check off 'Struggling tree farm' on Couch Trope Bingo!",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=A+Very+Evergreen+Christmas+2026",
-    "Icon": "🌲🏡"
+    "Icon": "🌲🏡",
+    "Release_Date": "2026-12-13"
   },
   {
     "ID": "MOV-076",
@@ -249,8 +245,6 @@
     "Network": "GAF",
     "Streaming_Services": "GAF / Pure Flix, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Danica McKellar (Premiered Nov 14)",
-    "Release_Date": "2026-11-14",
-    "Broadcast_Time": "",
     "Rating": 6.7,
     "Verdict_Badge": "Clean & Cozy",
     "Runtime_Mins": 84,
@@ -261,7 +255,8 @@
     "Cozy_Twist": "Write down 3 spontaneous holiday 'Yes List' ideas for your own family this week during the credits!",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Christmas+Yes+List+2026",
-    "Icon": "✅🎄"
+    "Icon": "✅🎄",
+    "Release_Date": "2026-11-14"
   },
   {
     "ID": "MOV-077",
@@ -271,8 +266,6 @@
     "Network": "GAF",
     "Streaming_Services": "GAF / Pure Flix, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Nov 8 (Streaming now)",
-    "Release_Date": "2026-11-08",
-    "Broadcast_Time": "",
     "Rating": 6.5,
     "Verdict_Badge": "Clean & Cozy",
     "Runtime_Mins": 84,
@@ -283,7 +276,8 @@
     "Cozy_Twist": "Brew warm apple cider with a cinnamon stick for cozy Ozark cabin comfort.",
     "Outing_Vibe": "FAITH",
     "IMDb_URL": "https://www.imdb.com/find/?q=An+Ozark+Mountain+Christmas+2026",
-    "Icon": "⛰️✨"
+    "Icon": "⛰️✨",
+    "Release_Date": "2026-11-08"
   },
   {
     "ID": "MOV-078",
@@ -293,8 +287,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "2026 Sequel! Live Encore Tue Dec 15 • 8 PM ET + Hallmark+",
-    "Release_Date": "2026-12-15",
-    "Broadcast_Time": "8:00 PM ET",
     "Rating": 7.4,
     "Verdict_Badge": "Top-Rated 2026 Hallmark",
     "Runtime_Mins": 84,
@@ -305,7 +297,9 @@
     "Cozy_Twist": "Encore airs LIVE Tue Dec 15 at 8 PM ET on Hallmark Channel (and streams now on Hallmark+)—double feature with 2023's A Biltmore Christmas!",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=A+Grand+Biltmore+Christmas+2026",
-    "Icon": "🏰⏳"
+    "Icon": "🏰⏳",
+    "Release_Date": "2026-12-15",
+    "Broadcast_Time": "8:00 PM ET"
   },
   {
     "ID": "MOV-079",
@@ -315,8 +309,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 12 (Streaming on Hallmark+)",
-    "Release_Date": "2026-12-12",
-    "Broadcast_Time": "",
     "Rating": 7,
     "Verdict_Badge": "2026 Hallmark Favorite",
     "Runtime_Mins": 84,
@@ -327,7 +319,8 @@
     "Cozy_Twist": "Pure snow-globe escapism—serve hot chocolate with extra whipped cream and play Couch Trope Bingo!",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=Snow+Globe+Town+Hallmark+2026",
-    "Icon": "🔮❄️"
+    "Icon": "🔮❄️",
+    "Release_Date": "2026-12-12"
   },
   {
     "ID": "MOV-080",
@@ -337,8 +330,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 13 (Streaming on Hallmark+)",
-    "Release_Date": "2026-12-13",
-    "Broadcast_Time": "",
     "Rating": 6.9,
     "Verdict_Badge": "New 2026 Hallmark",
     "Runtime_Mins": 84,
@@ -349,7 +340,8 @@
     "Cozy_Twist": "Make quick microwave s'mores at home for campground-meets-Christmas cozy vibes!",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=Noelle+Nomads+Hallmark+2026",
-    "Icon": "🚐🎄"
+    "Icon": "🚐🎄",
+    "Release_Date": "2026-12-13"
   },
   {
     "ID": "MOV-081",
@@ -359,8 +351,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 11 (Streaming on Hallmark+)",
-    "Release_Date": "2026-12-11",
-    "Broadcast_Time": "",
     "Rating": 6.8,
     "Verdict_Badge": "New 2026 Hallmark",
     "Runtime_Mins": 84,
@@ -371,7 +361,8 @@
     "Cozy_Twist": "English Christmas carols + cozy village charm—pair with tea and shortbread cookies.",
     "Outing_Vibe": "CONCERT",
     "IMDb_URL": "https://www.imdb.com/find/?q=Christmas+in+Canterbury+Hallmark+2026",
-    "Icon": "🎶⛪"
+    "Icon": "🎶⛪",
+    "Release_Date": "2026-12-11"
   },
   {
     "ID": "MOV-082",
@@ -381,8 +372,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 4 (Streaming on Hallmark+)",
-    "Release_Date": "2026-12-04",
-    "Broadcast_Time": "",
     "Rating": 6.9,
     "Verdict_Badge": "New 2026 Hallmark",
     "Runtime_Mins": 84,
@@ -393,7 +382,8 @@
     "Cozy_Twist": "Fold quick paper snowflakes with the kids (or sip peppermint mocha) while watching.",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Snowflake+Effect+Hallmark+2026",
-    "Icon": "❄️✨"
+    "Icon": "❄️✨",
+    "Release_Date": "2026-12-04"
   },
   {
     "ID": "MOV-083",
@@ -403,8 +393,6 @@
     "Network": "Hallmark",
     "Streaming_Services": "Hallmark+, Live TV / Cable",
     "Premiere_Or_Airing": "New 2026 • Premiered Dec 6 (Streaming on Hallmark+)",
-    "Release_Date": "2026-12-06",
-    "Broadcast_Time": "",
     "Rating": 6.8,
     "Verdict_Badge": "New 2026 Hallmark",
     "Runtime_Mins": 84,
@@ -415,7 +403,8 @@
     "Cozy_Twist": "Classic snowed-in second-chance romance—great after-bedtime date-night watch.",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=An+Angel+in+My+Stocking+Hallmark+2026",
-    "Icon": "👼🧦"
+    "Icon": "👼🧦",
+    "Release_Date": "2026-12-06"
   },
   {
     "ID": "MOV-084",
@@ -425,8 +414,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Netflix Hit • Released Dec 2",
-    "Release_Date": "2026-12-02",
-    "Broadcast_Time": "",
     "Rating": 6.8,
     "Verdict_Badge": "2026 Netflix Rom-Com",
     "Runtime_Mins": 98,
@@ -437,7 +424,8 @@
     "Cozy_Twist": "Book-club favorite turned cozy Netflix hit—serve warm hot chocolate and cookies with moms or teens!",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=In+a+Holidaze+2026+Netflix",
-    "Icon": "🔁🏡"
+    "Icon": "🔁🏡",
+    "Release_Date": "2026-12-02"
   },
   {
     "ID": "MOV-085",
@@ -447,8 +435,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Netflix • Released Nov 18",
-    "Release_Date": "2026-11-18",
-    "Broadcast_Time": "",
     "Rating": 6.7,
     "Verdict_Badge": "2026 Netflix Hit",
     "Runtime_Mins": 96,
@@ -459,7 +445,8 @@
     "Cozy_Twist": "Peak fake-dating rom-com energy—practically custom-made for Couch Trope Bingo!",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=Guarding+Stars+2026+Netflix",
-    "Icon": "🕶️⭐"
+    "Icon": "🕶️⭐",
+    "Release_Date": "2026-11-18"
   },
   {
     "ID": "MOV-086",
@@ -469,8 +456,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Family Film • Released Nov 4",
-    "Release_Date": "2026-11-04",
-    "Broadcast_Time": "",
     "Rating": 6.9,
     "Verdict_Badge": "2026 Family Heartwarmer",
     "Runtime_Mins": 98,
@@ -481,7 +466,8 @@
     "Cozy_Twist": "Keep a box of tissues handy—wonderful multi-generational family watch with grandparents and kids.",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=A+Dogs+Perfect+Christmas+2026",
-    "Icon": "🐶❤️"
+    "Icon": "🐶❤️",
+    "Release_Date": "2026-11-04"
   },
   {
     "ID": "MOV-087",
@@ -491,8 +477,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Netflix • Released Nov 11",
-    "Release_Date": "2026-11-11",
-    "Broadcast_Time": "",
     "Rating": 6.4,
     "Verdict_Badge": "2026 Faith & Soul",
     "Runtime_Mins": 105,
@@ -503,7 +487,8 @@
     "Cozy_Twist": "Warm peach cobbler or sweet potato pie makes this a cozy Sunday-evening watch.",
     "Outing_Vibe": "FAITH",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Gospel+of+Christmas+2026+Netflix",
-    "Icon": "⛪🎵"
+    "Icon": "⛪🎵",
+    "Release_Date": "2026-11-11"
   },
   {
     "ID": "MOV-088",
@@ -513,8 +498,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Netflix • Released Nov 12",
-    "Release_Date": "2026-11-12",
-    "Broadcast_Time": "",
     "Rating": 6.2,
     "Verdict_Badge": "New 2026 Rom-Com",
     "Runtime_Mins": 94,
@@ -525,7 +508,8 @@
     "Cozy_Twist": "Grab cinnamon buns (kanelbullar!) and hot cocoa for full Swedish winter-cozy vibes.",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Christmas+Switch+2026+Netflix",
-    "Icon": "👯‍♀️❄️"
+    "Icon": "👯‍♀️❄️",
+    "Release_Date": "2026-11-12"
   },
   {
     "ID": "MOV-089",
@@ -535,8 +519,6 @@
     "Network": "Netflix",
     "Streaming_Services": "Netflix",
     "Premiere_Or_Airing": "New 2026 Kids Special • Released Dec 9",
-    "Release_Date": "2026-12-09",
-    "Broadcast_Time": "",
     "Rating": 7,
     "Verdict_Badge": "2026 Toddler Hit",
     "Runtime_Mins": 28,
@@ -547,7 +529,8 @@
     "Cozy_Twist": "Under 30 minutes! Let little ones decorate a graham cracker with frosting right after dinner.",
     "Outing_Vibe": "SANTA",
     "IMDb_URL": "https://www.imdb.com/find/?q=Gabbys+Dollhouse+Makers+and+Bakers+Holiday+2026",
-    "Icon": "🐱🧁"
+    "Icon": "🐱🧁",
+    "Release_Date": "2026-12-09"
   },
   {
     "ID": "MOV-090",
@@ -557,8 +540,6 @@
     "Network": "Prime Video",
     "Streaming_Services": "Prime Video",
     "Premiere_Or_Airing": "New 2026 #1 Prime Hit • Released Dec 2",
-    "Release_Date": "2026-12-02",
-    "Broadcast_Time": "",
     "Rating": 6,
     "Verdict_Badge": "2026 Action-Comedy",
     "Runtime_Mins": 108,
@@ -569,7 +550,8 @@
     "Cozy_Twist": "Popcorn-movie fun for dads, teens, and kids who loved Jingle All the Way!",
     "Outing_Vibe": "SANTA",
     "IMDb_URL": "https://www.imdb.com/find/?q=The+Man+with+the+Bag+2026",
-    "Icon": "🎅💪"
+    "Icon": "🎅💪",
+    "Release_Date": "2026-12-02"
   },
   {
     "ID": "MOV-091",
@@ -579,8 +561,6 @@
     "Network": "Prime Video",
     "Streaming_Services": "Prime Video",
     "Premiere_Or_Airing": "New 2026 Prime Rom-Com • Released Nov 23",
-    "Release_Date": "2026-11-23",
-    "Broadcast_Time": "",
     "Rating": 6.5,
     "Verdict_Badge": "2026 Prime Rom-Com",
     "Runtime_Mins": 96,
@@ -591,7 +571,8 @@
     "Cozy_Twist": "Great teen & mom rom-com night—pair with hot cocoa and road-trip snacks.",
     "Outing_Vibe": "SNOW",
     "IMDb_URL": "https://www.imdb.com/find/?q=Clashing+Through+the+Snow+2026",
-    "Icon": "🚗❄️"
+    "Icon": "🚗❄️",
+    "Release_Date": "2026-11-23"
   },
   {
     "ID": "MOV-092",
@@ -601,8 +582,6 @@
     "Network": "Disney+",
     "Streaming_Services": "Disney+",
     "Premiere_Or_Airing": "New 2026 Disney+ Animated • Released Dec 4",
-    "Release_Date": "2026-12-04",
-    "Broadcast_Time": "",
     "Rating": 6.6,
     "Verdict_Badge": "2026 Kids Hit",
     "Runtime_Mins": 64,
@@ -613,7 +592,8 @@
     "Cozy_Twist": "Short 64-minute runtime & tropical Christmas chaos Florida kids instantly relate to!",
     "Outing_Vibe": "LIGHTS",
     "IMDb_URL": "https://www.imdb.com/find/?q=Diary+of+a+Wimpy+Kid+Christmas+The+Getaway+2026",
-    "Icon": "🌴🎒"
+    "Icon": "🌴🎒",
+    "Release_Date": "2026-12-04"
   },
   {
     "ID": "MOV-093",
@@ -623,8 +603,6 @@
     "Network": "Apple TV+",
     "Streaming_Services": "Apple TV+",
     "Premiere_Or_Airing": "New 2026 Short Special • Released Nov 13",
-    "Release_Date": "2026-11-13",
-    "Broadcast_Time": "",
     "Rating": 7.4,
     "Verdict_Badge": "2026 School-Night Gem",
     "Runtime_Mins": 38,
@@ -635,7 +613,8 @@
     "Cozy_Twist": "Only 38 minutes—perfect calm weeknight double-feature with A Charlie Brown Christmas!",
     "Outing_Vibe": "SANTA",
     "IMDb_URL": "https://www.imdb.com/find/?q=12+Days+of+Snoopy+2026",
-    "Icon": "🐶🎄"
+    "Icon": "🐶🎄",
+    "Release_Date": "2026-11-13"
   },
   {
     "ID": "MOV-094",
@@ -645,8 +624,6 @@
     "Network": "Apple TV+",
     "Streaming_Services": "Apple TV+",
     "Premiere_Or_Airing": "New 2026 Musical Special • Released Dec 4",
-    "Release_Date": "2026-12-04",
-    "Broadcast_Time": "",
     "Rating": 7.2,
     "Verdict_Badge": "2026 School-Night Gem",
     "Runtime_Mins": 35,
@@ -657,7 +634,8 @@
     "Cozy_Twist": "Nostalgic for 80s/90s parents and magical for toddlers—done in 35 minutes before bedtime!",
     "Outing_Vibe": "CONCERT",
     "IMDb_URL": "https://www.imdb.com/find/?q=Fraggle+Rock+A+Holiday+Gift+2026",
-    "Icon": "🎶🎁"
+    "Icon": "🎶🎁",
+    "Release_Date": "2026-12-04"
   },
   {
     "ID": "MOV-095",
@@ -667,8 +645,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "New 2026 Lifetime • Premiered Dec 12",
-    "Release_Date": "2026-12-12",
-    "Broadcast_Time": "",
     "Rating": 6.6,
     "Verdict_Badge": "2026 Latino Rom-Com",
     "Runtime_Mins": 87,
@@ -679,7 +655,8 @@
     "Cozy_Twist": "Serve warm churros, buñuelos, or Mexican hot chocolate (Abuelita!) for a fun bilingual movie night.",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=Mistletoe+in+Mexico+Lifetime+2026",
-    "Icon": "🇲🇽🎄"
+    "Icon": "🇲🇽🎄",
+    "Release_Date": "2026-12-12"
   },
   {
     "ID": "MOV-096",
@@ -689,8 +666,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "New 2026 Lifetime • Brandy Norwood (Nov 28)",
-    "Release_Date": "2026-11-28",
-    "Broadcast_Time": "",
     "Rating": 6.8,
     "Verdict_Badge": "2026 Lifetime Hit",
     "Runtime_Mins": 88,
@@ -701,7 +676,8 @@
     "Cozy_Twist": "Big family warmth and music—great weekend watch with warm apple cobbler or cookies.",
     "Outing_Vibe": "CONCERT",
     "IMDb_URL": "https://www.imdb.com/find/?q=Christmas+Everyday+Married+and+Bright+2026",
-    "Icon": "💍🎵"
+    "Icon": "💍🎵",
+    "Release_Date": "2026-11-28"
   },
   {
     "ID": "MOV-097",
@@ -711,8 +687,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "New 2026 Lifetime • Tia Mowry (Dec 5)",
-    "Release_Date": "2026-12-05",
-    "Broadcast_Time": "",
     "Rating": 6.7,
     "Verdict_Badge": "2026 Lifetime Hit",
     "Runtime_Mins": 87,
@@ -723,7 +697,8 @@
     "Cozy_Twist": "Keep tissues nearby—sweet, heartfelt watch with chamomile tea or cocoa.",
     "Outing_Vibe": "FAITH",
     "IMDb_URL": "https://www.imdb.com/find/?q=Christmas+from+the+Heart+Tia+Mowry+2026",
-    "Icon": "❤️✨"
+    "Icon": "❤️✨",
+    "Release_Date": "2026-12-05"
   },
   {
     "ID": "MOV-098",
@@ -733,8 +708,6 @@
     "Network": "Lifetime",
     "Streaming_Services": "Live TV / Cable, Hulu",
     "Premiere_Or_Airing": "New 2026 Lifetime • Vivica A. Fox & Jackée Harry (Nov 28)",
-    "Release_Date": "2026-11-28",
-    "Broadcast_Time": "",
     "Rating": 6.5,
     "Verdict_Badge": "2026 Cozy Comedy",
     "Runtime_Mins": 87,
@@ -745,7 +718,8 @@
     "Cozy_Twist": "Hilarious banter between Vivica and Jackée—great mom-night popcorn movie!",
     "Outing_Vibe": "SMALLTOWN",
     "IMDb_URL": "https://www.imdb.com/find/?q=Checking+Inn+for+Christmas+2026",
-    "Icon": "🏨🎄"
+    "Icon": "🏨🎄",
+    "Release_Date": "2026-11-28"
   },
   {
     "ID": "MOV-001",
@@ -764,7 +738,7 @@
     "Short_Blurb": "A screenwriter hired to remake a 1947 holiday classic touches an hourglass at Biltmore Estate and lands right on the original film set.",
     "Cozy_Twist": "Make peppermint hot cocoa, dim the lamps, and see how many Hallmark Trope Bingo squares you spot.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt26442862/",
+    "IMDb_URL": "https://www.imdb.com/title/tt24822574/",
     "Icon": "⏳🎄"
   },
   {
@@ -784,7 +758,7 @@
     "Short_Blurb": "Three wildly different brothers get surprise-tasked with caring for a baby dropped off at a firehouse before Christmas—genuinely hilarious.",
     "Cozy_Twist": "Pop a giant bowl of kettle corn—even dads and teens usually laugh out loud at the brothers' dance scene.",
     "Outing_Vibe": "LIGHTS",
-    "IMDb_URL": "https://www.imdb.com/title/tt21968592/",
+    "IMDb_URL": "https://www.imdb.com/title/tt22247482/",
     "Icon": "🚒👶"
   },
   {
@@ -804,7 +778,7 @@
     "Short_Blurb": "A die-hard football family competes for Fan of the Year while sparks fly with the team's director of fan engagement.",
     "Cozy_Twist": "Pair with tailgate-style snacks (nachos or pigs-in-a-blanket) so the whole family watches together.",
     "Outing_Vibe": "LIGHTS",
-    "IMDb_URL": "https://www.imdb.com/title/tt32746794/",
+    "IMDb_URL": "https://www.imdb.com/title/tt32752472/",
     "Icon": "🏈❤️"
   },
   {
@@ -824,7 +798,7 @@
     "Short_Blurb": "Three best friends dress up for a citywide Santa crawl and end up on a charming, funny Christmas adventure—smart writing and zero cringe.",
     "Cozy_Twist": "Great moms-night or date-night pick with spiced cider and Couch Trope Bingo.",
     "Outing_Vibe": "SANTA",
-    "IMDb_URL": "https://www.imdb.com/title/tt29246144/",
+    "IMDb_URL": "https://www.imdb.com/title/tt29381717/",
     "Icon": "🎅🎶"
   },
   {
@@ -844,7 +818,7 @@
     "Short_Blurb": "A woman visits her parents' hyper-festive HOA neighborhood where skipping Christmas decorations is practically illegal.",
     "Cozy_Twist": "Warm up before planning a neighborhood light drive—rate whose yard is the most over-the-top.",
     "Outing_Vibe": "LIGHTS",
-    "IMDb_URL": "https://www.imdb.com/title/tt21968632/",
+    "IMDb_URL": "https://www.imdb.com/title/tt21359036/",
     "Icon": "💡🏡"
   },
   {
@@ -864,7 +838,7 @@
     "Short_Blurb": "Stuck reliving her family's chaotic 7th night of Hanukkah party, Rachel teams up with a sweet nerdy stranger to break the loop.",
     "Cozy_Twist": "Break out a quick board game or trivia round during snacks—clever, heartfelt, and super witty.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt29246188/",
+    "IMDb_URL": "https://www.imdb.com/title/tt29244163/",
     "Icon": "🕯️🔁"
   },
   {
@@ -884,7 +858,7 @@
     "Short_Blurb": "In 1958 New York, a young heiress sneaks off to audition for the Radio City Rockettes Christmas Spectacular.",
     "Cozy_Twist": "Put on cozy slippers and sip tea or cocoa—gorgeous vintage costumes and big musical numbers.",
     "Outing_Vibe": "CONCERT",
-    "IMDb_URL": "https://www.imdb.com/title/tt21850892/",
+    "IMDb_URL": "https://www.imdb.com/title/tt18361702/",
     "Icon": "💃🎭"
   },
   {
@@ -1084,7 +1058,7 @@
     "Short_Blurb": "A woman fights to save her grandmother's beloved Dutch bakery and historic windmill before the town's Christmas festival.",
     "Cozy_Twist": "Peak cozy bakery vibes—warm up store-bought pastries or cinnamon sugar toast right before pressing play.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt28768620/",
+    "IMDb_URL": "https://www.imdb.com/title/tt28152535/",
     "Icon": "🥐🎄"
   },
   {
@@ -1104,7 +1078,7 @@
     "Short_Blurb": "A chart-topping pop singer and a pro football star navigate whirlwind holiday fame—playful, glossy fun for moms and teens.",
     "Cozy_Twist": "Make friendship bracelets or paint nails while watching—pure fun with teens.",
     "Outing_Vibe": "CONCERT",
-    "IMDb_URL": "https://www.imdb.com/title/tt33765359/",
+    "IMDb_URL": "https://www.imdb.com/title/tt33338383/",
     "Icon": "🎤🏈"
   },
   {
@@ -1484,7 +1458,7 @@
     "Short_Blurb": "An overwhelmed mom wishes her Christmas looked like a TV movie—and the fictional town's overly cheerful heroine steps right out of her TV.",
     "Cozy_Twist": "A total must-watch for busy moms—grab a cozy blanket and laugh at every Hallmark cliché it pokes fun at.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt33379497/",
+    "IMDb_URL": "https://www.imdb.com/title/tt33900751/",
     "Icon": "📺✨"
   },
   {
@@ -1504,7 +1478,7 @@
     "Short_Blurb": "Honoring her dad's legacy, a musher travels to Lapland, Finland for a Christmas sled-dog race and finds snowy romance under the northern lights.",
     "Cozy_Twist": "Make spiced hot chocolate with cinnamon sticks—gorgeous real snowy Lapland scenery and adorable huskies.",
     "Outing_Vibe": "SNOW",
-    "IMDb_URL": "https://www.imdb.com/title/tt33379532/",
+    "IMDb_URL": "https://www.imdb.com/title/tt31841975/",
     "Icon": "🐕❄️"
   },
   {
@@ -1524,7 +1498,7 @@
     "Short_Blurb": "An old letter from Santa promises an interior designer she'll meet her soulmate named Nick by Christmas—and suddenly three different Nicks appear.",
     "Cozy_Twist": "Play Couch Trope Bingo and bet in the first 10 minutes which Nick she's actually going to pick!",
     "Outing_Vibe": "SANTA",
-    "IMDb_URL": "https://www.imdb.com/title/tt33379518/",
+    "IMDb_URL": "https://www.imdb.com/title/tt33829315/",
     "Icon": "💌🎅"
   },
   {
@@ -1544,7 +1518,7 @@
     "Short_Blurb": "A Type-A astronomy professor reluctantly teams up with the school's laid-back football coach to win a snowy Vermont Christmas trivia tournament.",
     "Cozy_Twist": "Shout out answers along with the trivia scenes—bonus points if you keep score on the couch.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt33379511/",
+    "IMDb_URL": "https://www.imdb.com/title/tt33425050/",
     "Icon": "🧠🎄"
   },
   {
@@ -1564,7 +1538,7 @@
     "Short_Blurb": "A Chicago designer returns home to help her brother flip a charity Christmas house alongside his charming contractor best friend.",
     "Cozy_Twist": "HGTV meets Hallmark—great background watch while wrapping presents or decorating cookies.",
     "Outing_Vibe": "LIGHTS",
-    "IMDb_URL": "https://www.imdb.com/title/tt33379526/",
+    "IMDb_URL": "https://www.imdb.com/title/tt33885024/",
     "Icon": "🔨🏡"
   },
   {
@@ -1584,7 +1558,7 @@
     "Short_Blurb": "A writer convinces his ex-girlfriend to pretend they're still together for his family's Christmas weekend—genuinely sharp banter and heart.",
     "Cozy_Twist": "Top-tier fake-dating banter—brew peppermint tea and see how fast you hit Couch Trope Bingo.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt15437952/",
+    "IMDb_URL": "https://www.imdb.com/title/tt15766640/",
     "Icon": "💍😂"
   },
   {
@@ -1604,7 +1578,7 @@
     "Short_Blurb": "A stray orange tabby cat adopts a commitment-shy firefighter and keeps steering him straight into the path of a kind veterinary student.",
     "Cozy_Twist": "Pet lovers' dream watch—snuggle up with your cat or dog and warm cookies.",
     "Outing_Vibe": "LIGHTS",
-    "IMDb_URL": "https://www.imdb.com/title/tt3904078/",
+    "IMDb_URL": "https://www.imdb.com/title/tt3889642/",
     "Icon": "🐱🚒"
   },
   {
@@ -1624,7 +1598,7 @@
     "Short_Blurb": "A Ghost of Christmas Present discovers this year's Scrooge assignment isn't grumpy at all—and maybe she's the one who needs saving.",
     "Cozy_Twist": "Clever, heartfelt twist on Dickens—great for moms who want something smarter than the usual formula.",
     "Outing_Vibe": "CONCERT",
-    "IMDb_URL": "https://www.imdb.com/title/tt21968576/",
+    "IMDb_URL": "https://www.imdb.com/title/tt20193354/",
     "Icon": "👻✨"
   },
   {
@@ -1644,7 +1618,7 @@
     "Short_Blurb": "Racing across NYC on Christmas Eve to score sold-out Pentatonix concert tickets, Layla gets swept up in a musical holiday scavenger hunt.",
     "Cozy_Twist": "Turn up the sound for the Pentatonix a cappella songs—fun, breezy watch with teens.",
     "Outing_Vibe": "CONCERT",
-    "IMDb_URL": "https://www.imdb.com/title/tt27331465/",
+    "IMDb_URL": "https://www.imdb.com/title/tt20502488/",
     "Icon": "🎤🗽"
   },
   {
@@ -1764,7 +1738,7 @@
     "Short_Blurb": "A hyper-scheduled realtor spends Christmas with her widowed brother and discovers how to slow down and be truly present with family.",
     "Cozy_Twist": "Put phones face-down in a basket for 90 minutes and enjoy zero-stress family cocoa night.",
     "Outing_Vibe": "FAITH",
-    "IMDb_URL": "https://www.imdb.com/title/tt21995674/",
+    "IMDb_URL": "https://www.imdb.com/title/tt22050856/",
     "Icon": "🎁❤️"
   },
   {
@@ -1784,7 +1758,7 @@
     "Short_Blurb": "A travel blogger is invited to review a struggling family bed-and-breakfast at Christmas and finds way more charm than expected.",
     "Cozy_Twist": "Whip up quick breakfast-for-dinner (waffles or pancakes!) to match the cozy B&B vibe.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt22488740/",
+    "IMDb_URL": "https://www.imdb.com/title/tt22333954/",
     "Icon": "🏨🥞"
   },
   {
@@ -1804,7 +1778,7 @@
     "Short_Blurb": "A military history professor and an antique shop owner team up to trace the true owner of a WWII dress uniform and love letters before Christmas.",
     "Cozy_Twist": "Great multi-generational pick—grandparents and parents love the heartfelt historical mystery.",
     "Outing_Vibe": "SMALLTOWN",
-    "IMDb_URL": "https://www.imdb.com/title/tt29364041/",
+    "IMDb_URL": "https://www.imdb.com/title/tt29484424/",
     "Icon": "✉️🎖️"
   },
   {
@@ -1824,7 +1798,7 @@
     "Short_Blurb": "Sent to snowy Garland, Alaska to acquire a charming inn, a real-estate exec discovers her ex-boyfriend is the one running it.",
     "Cozy_Twist": "Extra-cozy snowy Alaska escape when Orlando is still 75°F outside!",
     "Outing_Vibe": "SNOW",
-    "IMDb_URL": "https://www.imdb.com/title/tt21968558/",
+    "IMDb_URL": "https://www.imdb.com/title/tt19394150/",
     "Icon": "🏔️🎄"
   },
   {
