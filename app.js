@@ -379,7 +379,7 @@ function updateCountdown() {
 const TWELVE_DAYS_DATA = [
   { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", stormDrive: true, filter: { type: "fmLights" } },
   { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-203", lightId: "LGT-34", stormDrive: true, filter: { type: "indoor" } },
-  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-07", stormDrive: true, filter: { type: "vibe", value: "CONCERTS" } },
+  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-35", stormDrive: true, filter: { type: "vibe", value: "CONCERTS" } },
   { day:  9, date: "2026-12-16", icon: "✨", eventId: "EVT-009", lightId: "LGT-20", filter: { type: "flag", value: "free" } },
   { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
   { day:  7, date: "2026-12-18", icon: "🎅", eventId: "EVT-114", lightId: "LGT-13", filter: { type: "vibe", value: "SANTA" } },
@@ -4011,20 +4011,32 @@ function sortStops(stops) {
 //   "Wekiva Blvd & Fox Hunt Trl, Longwood, FL"         -> unchanged (Google resolves intersections)
 // Multi-street light crawl sub-stops so drivers get 1-tap multi-waypoint routes & individual street chips
 const MULTI_STOP_LIGHTS = {
+  "LGT-83": [
+    { label: "House 1 • 11217 Rose Down Ct", addr: "11217 Rose Down Ct, Windermere, FL 34786" },
+    { label: "House 2 • 2539 Carter Grove Cir", addr: "2539 Carter Grove Cir, Windermere, FL 34786" },
+    { label: "House 3 • 2718 Carter Grove Cir", addr: "2718 Carter Grove Cir, Windermere, FL 34786" },
+    { label: "House 4 • 1108 Main St", addr: "1108 Main St, Windermere, FL 34786" },
+    { label: "House 5 • 808 Main St", addr: "808 Main St, Windermere, FL 34786" },
+    { label: "House 6 • 406 Oakdale St", addr: "406 Oakdale St, Windermere, FL 34786" },
+    { label: "House 7 • 511 Magnolia St", addr: "511 Magnolia St, Windermere, FL 34786" },
+    { label: "House 8 • 620 Ridgewood Dr", addr: "620 Ridgewood Dr, Windermere, FL 34786" },
+    { label: "House 9 • 7005 Horizon Cir", addr: "7005 Horizon Cir, Windermere, FL 34786" },
+    { label: "House 10 • 2746 Park Royal Dr", addr: "2746 Park Royal Dr, Windermere, FL 34786" }
+  ],
   "LGT-62": [
     { label: "Neely Nights • 1003 McKinnon Ave", addr: "1003 McKinnon Ave, Oviedo, FL 32765" },
     { label: "1009 Cutoff Branch Ct", addr: "1009 Cutoff Branch Ct, Oviedo, FL 32765" },
     { label: "517 Oak St (90.1 FM)", addr: "517 Oak St, Oviedo, FL 32765", fm: true },
-    { label: "Lake Claire Cir", addr: "Lake Claire Cir, Oviedo, FL 32765" },
+    { label: "726 S Lake Claire Cir", addr: "726 S Lake Claire Cir, Oviedo, FL 32765" },
     { label: "Williams Show • 1037 Brielle Ave", addr: "1037 Brielle Ave, Oviedo, FL 32765" }
   ],
   "LGT-64": [
     { label: "1502 Oakley St", addr: "1502 Oakley St, Orlando, FL 32806" },
-    { label: "1204 Angeline Ave", addr: "1204 Angeline Ave, Orlando, FL 32806" },
-    { label: "Wheelhouse Ct", addr: "Wheelhouse Ct, Orlando, FL 32806" },
+    { label: "1204 Angeline Ave", addr: "1204 Angeline Ave, Orlando, FL 32807" },
+    { label: "4502 Wheelhouse Ct", addr: "4502 Wheelhouse Ct, Orlando, FL 32812" },
     { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Orlando, FL 32812" },
     { label: "2643 Vine St", addr: "2643 Vine St, Orlando, FL 32806" },
-    { label: "Hoffner Ave", addr: "Hoffner Ave, Orlando, FL 32812" }
+    { label: "4509 Blonigen Ave", addr: "4509 Blonigen Ave, Orlando, FL 32812" }
   ],
   "LGT-30": [
     { label: "1104 Celebration Ave (Radio)", addr: "1104 Celebration Ave, Celebration, FL 34747", fm: true },
@@ -4033,10 +4045,10 @@ const MULTI_STOP_LIGHTS = {
     { label: "618 Golfpark Dr", addr: "618 Golfpark Dr, Celebration, FL 34747" }
   ],
   "LGT-37": [
-    { label: "Lake Conway Woods Blvd", addr: "Lake Conway Woods Blvd, Orlando, FL 32812" },
-    { label: "4320 Meadowood Ave", addr: "4320 Meadowood Ave, Orlando, FL 32812" },
+    { label: "4320 Meadowood St", addr: "4320 Meadowood St, Orlando, FL 32812" },
+    { label: "4321 Meadowood St", addr: "4321 Meadowood St, Orlando, FL 32812" },
     { label: "4101 Summerwood Ave (91.3 FM)", addr: "4101 Summerwood Ave, Orlando, FL 32812", fm: true },
-    { label: "Dorian & Monet Ave", addr: "Dorian Ave & Monet Ave, Orlando, FL 32812" }
+    { label: "4901 Dorian Ave", addr: "4901 Dorian Ave, Orlando, FL 32812" }
   ],
   "LGT-50": [
     { label: "6826 Forkmead Ln", addr: "6826 Forkmead Ln, Port Orange, FL 32128" },
@@ -4046,11 +4058,17 @@ const MULTI_STOP_LIGHTS = {
   ],
   "LGT-12": [
     { label: "3640 Oak Vista Ln", addr: "3640 Oak Vista Ln, Winter Park, FL 32792" },
-    { label: "1752 W Cheryl Dr", addr: "1752 W Cheryl Dr, Winter Park, FL 32792" }
+    { label: "3681 Oak Vista Ln", addr: "3681 Oak Vista Ln, Winter Park, FL 32792" },
+    { label: "1752 W Cheryl Dr", addr: "1752 W Cheryl Dr, Winter Park, FL 32792" },
+    { label: "1760 W Cheryl Dr", addr: "1760 W Cheryl Dr, Winter Park, FL 32792" }
   ],
   "LGT-15": [
     { label: "9659 Castle Way Dr", addr: "9659 Castle Way Dr, Windermere, FL 34786" },
     { label: "2746 Park Royal Dr", addr: "2746 Park Royal Dr, Windermere, FL 34786" }
+  ],
+  "LGT-22": [
+    { label: "680 Neile Ct", addr: "680 Neile Ct, Oviedo, FL 32765" },
+    { label: "2754 Running Springs Loop", addr: "2754 Running Springs Loop, Oviedo, FL 32765" }
   ],
   "LGT-60": [
     { label: "Elf'N Edwards • 7324 Blue Jacket Pl W", addr: "7324 Blue Jacket Pl W, Winter Park, FL 32792" },
@@ -4064,13 +4082,19 @@ const MULTI_STOP_LIGHTS = {
     { label: "4424 New Broad St", addr: "4424 New Broad St, Orlando, FL 32814" },
     { label: "4564 New Broad St", addr: "4564 New Broad St, Orlando, FL 32814" }
   ],
+  "LGT-77": [
+    { label: "5234 Hammock Cir", addr: "5234 Hammock Cir, St. Cloud, FL 34771" },
+    { label: "5409 Dove Cottage Ln", addr: "5409 Dove Cottage Ln, St. Cloud, FL 34771" }
+  ],
   "LGT-53": [
-    { label: "Berkshire Ln", addr: "Berkshire Ln, Palm Coast, FL 32137" },
-    { label: "Boston Ln", addr: "Boston Ln, Palm Coast, FL 32137" }
+    { label: "European Village • 101 Palm Harbor Pkwy", addr: "101 Palm Harbor Pkwy, Palm Coast, FL 32137" },
+    { label: "Berkshire Ln (B-Section)", addr: "Berkshire Ln, Palm Coast, FL 32137" },
+    { label: "Boston Ln (B-Section)", addr: "Boston Ln, Palm Coast, FL 32137" }
   ],
   "LGT-54": [
-    { label: "Freeport Ln", addr: "Freeport Ln, Palm Coast, FL 32137" },
-    { label: "Fulton Pl", addr: "Fulton Pl, Palm Coast, FL 32137" }
+    { label: "St. Augustine Beach Pier • 350 A1A Beach Blvd", addr: "350 A1A Beach Blvd, St. Augustine, FL 32080" },
+    { label: "Freeport Ln (Palm Coast)", addr: "Freeport Ln, Palm Coast, FL 32137" },
+    { label: "Fulton Pl (Palm Coast)", addr: "Fulton Pl, Palm Coast, FL 32137" }
   ],
   "LGT-55": [
     { label: "Central Park • 975 Central Ave", addr: "975 Central Ave, Palm Coast, FL 32164" },
