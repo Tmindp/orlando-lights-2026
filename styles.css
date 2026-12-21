@@ -5107,17 +5107,16 @@ body.day-mode .simple-unlock-banner {
   line-height: 1.42;
 }
 
-/* ===== SIMPLE MODE: Calm, spacious, larger text, essentials only ===== */
+/* ===== SIMPLE MODE: Calm, spacious, larger text, essentials + Season Tabs & Indie Coffee ===== */
 body.simple-mode #countdownPill,
 body.simple-mode .hero-coffee-btn,
 body.simple-mode #utilityToggle,
 body.simple-mode #utilityDrawer,
 body.simple-mode #openGuideBtn,
 body.simple-mode #twelveDaysStrip,
-body.simple-mode .season-audience-bar,
+body.simple-mode .audience-mode-group,
 body.simple-mode #seasonSubBar,
-body.simple-mode #reyesTraditionBanner,
-body.simple-mode .explore-toolbar .toolbar-actions,
+body.simple-mode .explore-toolbar .surprise-toolbar-btn,
 body.simple-mode #view-events .chip-scroller .vibe-chip:not([data-simple-keep]),
 body.simple-mode .feed-head-controls,
 body.simple-mode .quick-meta-row,
@@ -5146,6 +5145,12 @@ body.simple-mode #planMapWrap {
 
 body.simple-mode .simple-dir-btn { display: inline-flex; }
 body.simple-mode .simple-unlock-banner { display: flex; }
+body.simple-mode .explore-toolbar .coffee-toolbar-btn,
+body.simple-mode .explore-toolbar .filters-open-btn {
+  min-height: 44px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
 
 /* Comfortable wrapping 4-button chip row & larger readable text in Simple Mode */
 body.simple-mode #view-events .chip-scroller {
@@ -5383,6 +5388,7 @@ body.day-mode .coffee-status-closed {
 }
 .coffee-scroll-body {
   flex: 1 1 auto;
+  overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -5942,6 +5948,623 @@ body.day-mode .light-vibe-drawer[open] {
   padding: 6px 12px;
   font-size: 0.78rem;
 }
+
+/* ===== v10.26: HOLIDAY WELCOME ROADMAP DIALOG, WHAT'S OPEN BAR, CLOSURE BADGES & WEATHER STRIP ===== */
+
+/* Mandatory Modern Web Guidance modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.holiday-welcome-dialog {
+  border: 1px solid rgba(252, 211, 77, 0.42);
+  border-radius: 22px;
+  padding: 0;
+  width: min(94vw, 540px);
+  max-height: min(90dvh, 760px);
+  margin: auto;
+  background: linear-gradient(160deg, #0E231C 0%, #0A1713 58%, #13221C 100%);
+  color: var(--ink);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(252, 211, 77, 0.14);
+}
+.holiday-welcome-dialog[open] {
+  display: block;
+}
+.holiday-welcome-dialog::backdrop {
+  background: rgba(4, 11, 9, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+body.day-mode .holiday-welcome-dialog {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F7FDF9 60%, #FEFCE8 100%);
+  border-color: #D97706;
+  color: #0F172A;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
+}
+body.day-mode .holiday-welcome-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.hw-card {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hw-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hw-phase-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(251, 191, 36, 0.16);
+  color: #FCD34D;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+}
+body.day-mode .hw-phase-kicker {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+.hw-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.24rem, 4.4vw, 1.52rem);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+.hw-thanks {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.46;
+  color: var(--muted);
+}
+.hw-thanks strong {
+  color: var(--ink);
+}
+
+.hw-roadmap {
+  display: grid;
+  gap: 8px;
+}
+.hw-phase-item {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.hw-phase-item:hover {
+  border-color: rgba(252, 211, 77, 0.45);
+}
+.hw-phase-item:active {
+  transform: scale(0.99);
+}
+.hw-phase-item.is-current {
+  border-color: #FBBF24;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25);
+}
+.hw-phase-item.is-past {
+  opacity: 0.72;
+}
+body.day-mode .hw-phase-item {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+body.day-mode .hw-phase-item.is-current {
+  background: linear-gradient(135deg, #FEF9C3 0%, #ECFDF5 100%);
+  border-color: #D97706;
+}
+.hw-phase-icon {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+.hw-phase-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hw-phase-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.hw-phase-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hw-phase-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--muted);
+}
+.hw-phase-item.is-current .hw-phase-pill {
+  background: #F59E0B;
+  color: #111827;
+}
+.hw-phase-desc {
+  font-size: 0.77rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.hw-quick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hw-quick-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.hw-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hw-quick-btn {
+  flex: 1 1 calc(50% - 4px);
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+.hw-quick-btn:hover {
+  border-color: rgba(252, 211, 77, 0.55);
+}
+.hw-quick-btn:active {
+  transform: scale(0.98);
+}
+.hw-quick-btn.is-highlight {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: #FDE68A;
+}
+body.day-mode .hw-quick-btn.is-highlight {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.hw-cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+}
+.hw-continue-btn {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border-radius: 13px;
+}
+.hw-foot-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Hero Re-open Pill */
+.hero-welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.42);
+  background: rgba(251, 191, 36, 0.13);
+  color: #FDE68A;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.hero-welcome-pill:hover {
+  background: rgba(251, 191, 36, 0.22);
+}
+.hero-welcome-pill:active {
+  transform: scale(0.97);
+}
+body.day-mode .hero-welcome-pill {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+/* Prominent What's Open Holiday Quick Bar */
+.holiday-open-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(16, 185, 129, 0.09) 100%);
+}
+body.day-mode .holiday-open-bar {
+  background: linear-gradient(135deg, #FFFBEB 0%, #ECFDF5 100%);
+  border-color: #F59E0B;
+}
+.holiday-open-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.holiday-open-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #FDE68A;
+}
+body.day-mode .holiday-open-kicker {
+  color: #92400E;
+}
+.holiday-open-coffee-link {
+  border: none;
+  background: transparent;
+  color: var(--gold, #FCD34D);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+body.day-mode .holiday-open-coffee-link {
+  color: #047857;
+}
+.holiday-open-scroller {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+.holiday-open-scroller::-webkit-scrollbar {
+  display: none;
+}
+.holiday-open-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.holiday-open-btn:active {
+  transform: scale(0.97);
+}
+.holiday-open-btn.is-featured {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.17), rgba(19, 38, 30, 0.92));
+}
+body.day-mode .holiday-open-btn.is-featured {
+  background: linear-gradient(135deg, #FEF3C7, #FFFFFF);
+  border-color: #D97706;
+}
+.holiday-open-btn.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  border-color: #FCD34D;
+  color: #111827;
+}
+body.day-mode .holiday-open-btn.active {
+  background: linear-gradient(135deg, #047857 0%, #065F46 100%);
+  border-color: #047857;
+  color: #FFFFFF;
+}
+.holiday-open-cnt {
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+}
+body.day-mode .holiday-open-cnt {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+.holiday-open-btn.active .holiday-open-cnt {
+  background: rgba(17, 24, 39, 0.18);
+  color: inherit;
+}
+body.day-mode .holiday-open-btn.active .holiday-open-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Holiday Day Callout above Events Grid */
+.holiday-day-callout {
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  border-radius: 15px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(251, 191, 36, 0.1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.day-mode .holiday-day-callout {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FEF9C3 100%);
+  border-color: #10B981;
+}
+.holiday-day-callout-text {
+  flex: 1 1 240px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.holiday-day-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Event Card Holiday Open / Closure Warning Badges (Visible in BOTH Simple & Full Mode!) */
+.event-holiday-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.event-holiday-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.28;
+}
+.event-holiday-badge.is-closed {
+  background: rgba(239, 68, 68, 0.17);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #FCA5A5;
+}
+body.day-mode .event-holiday-badge.is-closed {
+  background: #FEE2E2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+.event-holiday-badge.is-early,
+.event-holiday-badge.is-warn {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #FDE68A;
+}
+body.day-mode .event-holiday-badge.is-early,
+body.day-mode .event-holiday-badge.is-warn {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
+.event-holiday-badge.is-open {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+body.day-mode .event-holiday-badge.is-open {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #065F46;
+}
+
+/* Coffee Modal Holiday Advisory & Per-Card Holiday Pill */
+.coffee-holiday-banner {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: rgba(245, 158, 11, 0.13);
+  font-size: 0.79rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+body.day-mode .coffee-holiday-banner {
+  background: #FFFBEB;
+  border-color: #D97706;
+  color: #78350F;
+}
+.coffee-holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.coffee-holiday-pill.is-closed {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #FCA5A5;
+}
+body.day-mode .coffee-holiday-pill.is-closed {
+  background: #FEE2E2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+.coffee-holiday-pill.is-warn {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  color: #FDE68A;
+}
+body.day-mode .coffee-holiday-pill.is-warn {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
+
+/* Light Drives Post-Christmas Still-Lit Badge */
+.light-end-badge.still-lit {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.46);
+  color: #6EE7B7;
+  font-weight: 800;
+}
+body.day-mode .light-end-badge.still-lit {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #065F46;
+}
+
+/* 5-Day Traveler Forecast Strip inside Storm / Weather Banner */
+.storm-forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.storm-day-card {
+  padding: 7px 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.74rem;
+}
+.storm-day-card.is-alert {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(245, 158, 11, 0.15);
+}
+.storm-day-card.is-cold {
+  border-color: rgba(96, 165, 250, 0.52);
+  background: rgba(59, 130, 246, 0.15);
+}
+body.day-mode .storm-day-card {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+body.day-mode .storm-day-card.is-alert {
+  background: #FEF3C7;
+  border-color: #D97706;
+}
+body.day-mode .storm-day-card.is-cold {
+  background: #EFF6FF;
+  border-color: #3B82F6;
+}
+.storm-day-lbl {
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.storm-day-temps {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+.storm-day-note-mini {
+  font-size: 0.69rem;
+  color: var(--muted);
+  line-height: 1.24;
+}
+
+@media (max-width: 600px) {
+  .hw-card {
+    padding: 15px 14px 14px;
+    gap: 10px;
+  }
+  .hw-quick-btn {
+    flex: 1 1 calc(50% - 4px);
+    font-size: 0.76rem;
+    padding: 7px 8px;
+  }
+  .storm-forecast-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .storm-forecast-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .storm-day-card {
+    flex: 0 0 112px;
+  }
+  .holiday-day-callout-actions {
+    width: 100%;
+  }
+  .holiday-day-callout-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 
 
 

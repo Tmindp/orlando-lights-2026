@@ -2095,8 +2095,12 @@ function renderReyesTraditionBanner() {
 
 function setSeason(season) {
   const next = ["ALL", "CHRISTMAS", "NYE", "REYES"].includes(season) ? season : "ALL";
+  const changed = next !== activeSeason;
   activeSeason = next;
   activeSeasonSub = "ALL";
+  if (changed) {
+    trackFeature("season-" + next.toLowerCase(), "🗓️ Season Tab: " + next);
+  }
   applySeasonHeroClass();
   renderSeasonSubBar();
   renderReyesTraditionBanner();
@@ -2232,24 +2236,195 @@ function renderDatePresets() {
   };
   pushPreset(t("dates.today"), base);
   pushPreset(t("dates.tomorrow"), addDays(1));
-  for (let i = 0; i <= 7; i++) {
-    const d = addDays(i);
-    const dow = d.getDay();
-    if (dow === 5 || dow === 6 || dow === 0) pushPreset(`${weekdays[dow]} ${d.getMonth() + 1}/${d.getDate()}`, d);
-    if (presets.length >= 4) break;
-  }
-  const todayIso = toLocalIsoDate(base);
+  const todayIso = getOrlandoNow().isoDate || toLocalIsoDate(base);
   [
+    ["2026-12-24", tDef("holidayOpen.presetXmasEve", "Christmas Eve (Dec 24)")],
+    ["2026-12-25", tDef("holidayOpen.presetXmasDay", "Christmas Day (Dec 25)")],
     ["2026-12-31", t("dates.presetNye")],
+    ["2027-01-01", tDef("holidayOpen.presetNewYearsDay", "New Year's Day (Jan 1)")],
     ["2027-01-05", t("dates.presetVispera")],
     ["2027-01-06", t("dates.presetReyes")]
   ].forEach(([iso, label]) => {
     if (iso >= todayIso) pushPreset(label, iso);
   });
+  for (let i = 0; i <= 7; i++) {
+    const d = addDays(i);
+    const dow = d.getDay();
+    if (dow === 5 || dow === 6 || dow === 0) pushPreset(`${weekdays[dow]} ${d.getMonth() + 1}/${d.getDate()}`, d);
+    if (presets.length >= 8) break;
+  }
   row.innerHTML = presets.map(p => {
     const active = selectedDate === p.iso;
     return `<button type="button" class="sheet-chip toggle-chip ${active ? 'active' : ''}" data-date-preset="${p.iso}" aria-pressed="${active}" onclick="onDateFilterChange('${p.iso}')">📅 ${esc(p.label)}</button>`;
   }).join("");
+}
+
+function selectHolidayOpenDay(isoStr) {
+  const val = String(isoStr || "").trim();
+  switchView("events", document.getElementById("dock-events"));
+  if (!val) return;
+  if (val === "REYES") {
+    selectedDate = "";
+    filterFlags.tonight = false;
+    filterFlags.weekend = false;
+    setSeason(activeSeason === "REYES" ? "ALL" : "REYES");
+    return;
+  }
+  const turningOff = selectedDate === val;
+  selectedDate = turningOff ? "" : val;
+  if (selectedDate) {
+    filterFlags.tonight = false;
+    filterFlags.weekend = false;
+    stormOnly = false;
+    if (activeSeason !== "ALL") {
+      activeSeason = "ALL";
+      activeSeasonSub = "ALL";
+      applySeasonHeroClass();
+      renderSeasonSubBar();
+      renderReyesTraditionBanner();
+    }
+    trackFeature("holiday-open-" + val, "🎁 Holiday Open Filter: " + val);
+  }
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+}
+
+function countVerifiedOpenOnIso(iso) {
+  const dObj = parseLocalDate(iso);
+  if (!dObj || !allEvents.length) return 0;
+  return allEvents.filter(ev => !isCanceledEvent(ev) && !isPausedEvent(ev) && isHappeningOnDate(ev, dObj)).length;
+}
+
+function renderHolidayOpenBar() {
+  const bar = document.getElementById("holidayOpenBar");
+  if (!bar) return;
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-21";
+  if (orlIso > "2027-01-12") {
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    return;
+  }
+  const items = [];
+  if (orlIso <= "2026-12-24") {
+    items.push({
+      id: "2026-12-24",
+      icon: "🎄",
+      label: tDef("holidayOpen.chipXmasEve", "Open Christmas Eve (Dec 24)"),
+      count: countVerifiedOpenOnIso("2026-12-24"),
+      active: selectedDate === "2026-12-24",
+      featured: orlIso === "2026-12-24"
+    });
+  }
+  if (orlIso <= "2026-12-25") {
+    items.push({
+      id: "2026-12-25",
+      icon: "🎁",
+      label: tDef("holidayOpen.chipXmasDay", "Open Christmas Day (Dec 25)"),
+      count: countVerifiedOpenOnIso("2026-12-25"),
+      active: selectedDate === "2026-12-25",
+      featured: true
+    });
+  }
+  if (orlIso <= "2026-12-31") {
+    items.push({
+      id: "2026-12-31",
+      icon: "🎆",
+      label: tDef("holidayOpen.chipNye", "New Year's Eve (Dec 31)"),
+      count: countVerifiedOpenOnIso("2026-12-31"),
+      active: selectedDate === "2026-12-31",
+      featured: orlIso >= "2026-12-26" && orlIso <= "2026-12-31"
+    });
+  }
+  if (orlIso <= "2027-01-01") {
+    items.push({
+      id: "2027-01-01",
+      icon: "🥂",
+      label: tDef("holidayOpen.chipNewYearsDay", "Open New Year's Day (Jan 1)"),
+      count: countVerifiedOpenOnIso("2027-01-01"),
+      active: selectedDate === "2027-01-01",
+      featured: orlIso === "2027-01-01"
+    });
+  }
+  const reyesCount = allEvents.filter(ev => !isCanceledEvent(ev) && getEventSeasons(ev).includes("reyes")).length;
+  items.push({
+    id: "REYES",
+    icon: "👑",
+    label: tDef("holidayOpen.chipReyes", "Three Kings (Thru Jan 6)"),
+    count: reyesCount,
+    active: activeSeason === "REYES" && !selectedDate,
+    featured: orlIso >= "2027-01-02"
+  });
+
+  bar.classList.remove("hidden");
+  bar.innerHTML = `
+    <div class="holiday-open-head">
+      <span class="holiday-open-kicker">${esc(tDef("holidayOpen.kicker", "🕒 WHAT'S OPEN ON THE HOLIDAYS (CLOSED VENUES FILTERED OUT)"))}</span>
+      <button type="button" class="holiday-open-coffee-link" onclick="openCoffeeModal({ triggerEl: this })">${esc(tDef("holidayOpen.coffeeLink", "☕ Café Holiday Closures →"))}</button>
+    </div>
+    <div class="holiday-open-scroller" role="group" aria-label="${esc(tDef("holidayOpen.barAria", "What's open on holiday dates"))}">
+      ${items.map(it => `
+        <button type="button" class="holiday-open-btn ${it.featured ? 'is-featured' : ''} ${it.active ? 'active' : ''}" aria-pressed="${it.active}" onclick="selectHolidayOpenDay('${it.id}')">
+          <span aria-hidden="true">${it.icon}</span>
+          <span>${esc(it.label)}</span>
+          ${it.count ? `<span class="holiday-open-cnt">${it.count}</span>` : ""}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function getActiveLightDrivesCount() {
+  if (!allLights.length) return 88;
+  return allLights.filter(s => !getLightEndInfo(s).ended).length || allLights.length;
+}
+
+function renderHolidayDayCallout() {
+  const el = document.getElementById("holidayDayCallout");
+  if (!el) return;
+  const activeLights = getActiveLightDrivesCount();
+  if (selectedDate === "2026-12-25") {
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="holiday-day-callout-text">
+        🎁 <strong>${esc(tDef("holidayOpen.xmasDayCalloutTitle", "After Opening Gifts — Verified Open Dec 25:"))}</strong>
+        ${esc(tDef("holidayOpen.xmasDayCalloutBody", "Closed venues (Orlando Science Center, Kennedy Space Center, Bonnet Springs, Bok Tower, Crayola, Brevard Zoo & most indie cafés) are hidden below. Bonus: {lights} Neighborhood Light Drives are FREE & lit Christmas Night!", { lights: activeLights }))}
+      </div>
+      <div class="holiday-day-callout-actions">
+        <button type="button" class="btn btn-gold" onclick="switchView('lights', document.getElementById('dock-lights'))">${esc(tDef("holidayOpen.driveLightsBtn", "🚗 {lights} Free Light Drives →", { lights: activeLights }))}</button>
+      </div>
+    `;
+    return;
+  }
+  if (selectedDate === "2026-12-24") {
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="holiday-day-callout-text">
+        🎄 <strong>${esc(tDef("holidayOpen.xmasEveCalloutTitle", "Christmas Eve Heads-Up (Thu, Dec 24):"))}</strong>
+        ${esc(tDef("holidayOpen.xmasEveCalloutBody", "80%+ rain/storms expected ahead of the cold front, and malls, Santa stops & indie coffee shops close early (1–5 PM). Check card badges below or cruise stay-in-car Light Drives once rain clears!"))}
+      </div>
+      <div class="holiday-day-callout-actions">
+        <button type="button" class="btn btn-link" onclick="if(!filterFlags.indoor) toggleFilterFlag('indoor');">${esc(t("storm.btnIndoor"))}</button>
+        <button type="button" class="btn btn-gold" onclick="switchView('lights', document.getElementById('dock-lights'))">${esc(tDef("holidayOpen.driveLightsBtn", "🚗 {lights} Free Light Drives →", { lights: activeLights }))}</button>
+      </div>
+    `;
+    return;
+  }
+  if (selectedDate === "2027-01-01") {
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="holiday-day-callout-text">
+        🥂 <strong>${esc(tDef("holidayOpen.nydCalloutTitle", "Happy New Year's Day (Jan 1):"))}</strong>
+        ${esc(tDef("holidayOpen.nydCalloutBody", "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!", { lights: activeLights }))}
+      </div>
+      <div class="holiday-day-callout-actions">
+        <button type="button" class="btn btn-gold" onclick="selectHolidayOpenDay('REYES')">${esc(tDef("holidayOpen.seeReyesBtn", "👑 Preview Three Kings →"))}</button>
+      </div>
+    `;
+    return;
+  }
+  el.classList.add("hidden");
+  el.innerHTML = "";
 }
 
 function onDateFilterChange(isoStr) {
@@ -2540,8 +2715,135 @@ function isBedtimeFriendly(ev) {
   return closeM !== null && closeM >= 600 && closeM <= 20 * 60 + 30;
 }
 
+function tDef(key, fallback, vars) {
+  const out = typeof t === "function" ? t(key, vars) : key;
+  if (!out || out === key) {
+    let s = String(fallback || "");
+    if (vars && typeof vars === "object") {
+      Object.entries(vars).forEach(([k, v]) => {
+        s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+      });
+    }
+    return s;
+  }
+  return out;
+}
+
+// Verified Holiday Operating & Closure Rules (Dec 24, Dec 25, Dec 31 & Jan 1)
+const EVENT_HOLIDAY_RULES = {
+  // Confirmed CLOSED on Christmas Day (and/or Christmas Eve / NYE / Jan 1)
+  "EVT-015": { closed: ["2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 Closed Christmas Day" } },
+  "EVT-020": { closed: ["2026-12-24", "2026-12-25"] },
+  "EVT-022": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Closed Dec 24 & Christmas Day" } },
+  "EVT-050": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.noShowsDec2425", fb: "🚫 No Shows Dec 24–25" } },
+  "EVT-081": { closed: ["2026-12-25"], early24: { key: "holidayBadge.matineeOnly24", fb: "⏰ 2 PM Matinee Only Dec 24" }, badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 No Show Christmas Day" } },
+  "EVT-100": { closed: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Closed Dec 24 & Christmas Day" }, badgeNye: { cls: "is-closed", key: "holidayBadge.closedDec31Jan1", fb: "🚫 Closed Dec 31 & Jan 1" } },
+  "EVT-139": { closed: ["2026-12-25"], early24: { key: "holidayBadge.gateCutoff24", fb: "⏰ Open Dec 24 (Gate Closes 8 PM)" }, badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 Closed Christmas Day" } },
+  "EVT-153": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Library Closed Dec 24–25" } },
+  "EVT-155": { closed: ["2026-12-24", "2026-12-25", "2027-01-01"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Closed Dec 24–25" }, badgeNye: { cls: "is-closed", key: "holidayBadge.closedJan1", fb: "🚫 Closed New Year's Day" } },
+  "EVT-189": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.lighthouseXmas", fb: "🚫 Closes 3 PM Dec 24 • Closed Dec 25" } },
+  "EVT-190": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 Closed Christmas Day" } },
+  "EVT-200": { closed: ["2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 Closed Christmas Day" } },
+  "EVT-201": { closed: ["2026-12-24", "2026-12-25", "2026-12-31"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Closed Dec 24 & Christmas Day" }, badgeNye: { cls: "is-early", key: "holidayBadge.brevardNye", fb: "⏰ No Evening Lights Dec 31 (Noon Year's Daytime)" } },
+  "EVT-203": { closed: ["2026-12-24", "2026-12-25"], badgeXmas: { cls: "is-closed", key: "holidayBadge.closedDec2425", fb: "🚫 Closed Dec 24 & Christmas Day" } },
+  "EVT-204": { closed: ["2026-12-25"], early24: { key: "holidayBadge.crayola24", fb: "⏰ Closes Early Dec 24" }, badgeXmas: { cls: "is-closed", key: "holidayBadge.closedXmasDay", fb: "🚫 Closed Christmas Day" } },
+
+  // Christmas Eve Early Close / Final Santa Day Alerts
+  "EVT-049": { early24: { key: "holidayBadge.finalShow24", fb: "⏰ Final Matinee Dec 24" } },
+  "EVT-106": { early24: { key: "holidayBadge.santaEarly24", fb: "⏰ Final Santa Day — Closes Early Dec 24 (~5 PM)" } },
+  "EVT-108": { early24: { key: "holidayBadge.santaFinal24", fb: "⏰ Final Santa Day Dec 24" } },
+  "EVT-109": { early24: { key: "holidayBadge.mallEarly24", fb: "⏰ Mall Closes Early Dec 24 (~5–6 PM)" } },
+  "EVT-110": { early24: { key: "holidayBadge.mallEarly24", fb: "⏰ Mall Closes Early Dec 24 (~5–6 PM)" } },
+  "EVT-111": { early24: { key: "holidayBadge.mallEarly24", fb: "⏰ Mall Closes Early Dec 24 (~5–6 PM)" } },
+  "EVT-112": { early24: { key: "holidayBadge.santaEarly24", fb: "⏰ Final Santa Day — Closes Early Dec 24" } },
+
+  // Select-night venues where Dec 25 ticket availability should be checked first
+  "EVT-248": { unconfirmed25: true, badgeXmas: { cls: "is-warn", key: "holidayBadge.checkCalendar25", fb: "⚠️ Check Dec 25 Ticket Calendar Before Driving" } },
+  "EVT-251": { unconfirmed25: true, badgeXmas: { cls: "is-warn", key: "holidayBadge.checkCalendar25", fb: "⚠️ Check Dec 25 Ticket Calendar Before Driving" } },
+
+  // Verified OPEN on Christmas Day (Dec 25)
+  "EVT-001": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasFree", fb: "✅ Open Christmas Day (Free Walk)" } },
+  "EVT-003": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openCelebration25", fb: "✅ Open Christmas Night (Free Snow • No Santa)" } },
+  "EVT-009": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openLeu25", fb: "✅ Evening Lights Open Dec 25 (Timed Ticket)" } },
+  "EVT-010": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openIce25", fb: "✅ Open Christmas Day (Indoor • Timed Ticket)" } },
+  "EVT-012": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openDrive25", fb: "✅ Drive-Thru Open Christmas Night (6–10 PM)" } },
+  "EVT-014": { open25: true, priority25: 2 },
+  "EVT-018": { open25: true, priority25: 2, openBadge: { key: "holidayBadge.openStAug25", fb: "✅ Lights On Dec 25 (No Free Shuttle Dec 25)" } },
+  "EVT-023": { open25: true, priority25: 2 },
+  "EVT-024": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Lights On Christmas Night" } },
+  "EVT-033": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openWekiva25", fb: "✅ Open Christmas Day (Special Hours 12–5 PM)" } },
+  "EVT-040": { open25: true, priority25: 2 },
+  "EVT-041": { open25: true, priority25: 2 },
+  "EVT-042": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openIcon25", fb: "✅ Open Christmas Day at ICON Park" } },
+  "EVT-051": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Lights On Christmas Night" } },
+  "EVT-056": { open25: true, priority25: 3 },
+  "EVT-065": { open25: true, priority25: 2 },
+  "EVT-066": { open25: true, priority25: 2 },
+  "EVT-067": { open25: true, priority25: 2 },
+  "EVT-096": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Lights On Christmas Night" } },
+  "EVT-103": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openResort25", fb: "✅ Resort Lobbies Open Christmas Day (Free)" } },
+  "EVT-104": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openResort25", fb: "✅ Resort Lobbies Open Christmas Day (Free)" } },
+  "EVT-105": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Lights On Christmas Night" } },
+  "EVT-116": { open25: true, priority25: 2 },
+  "EVT-141": { open25: true, priority25: 3 },
+  "EVT-142": { open25: true, priority25: 2 },
+  "EVT-161": { open25: true, priority25: 2, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Drive-In Lights On Christmas Night" } },
+  "EVT-162": { open25: true, priority25: 2 },
+  "EVT-172": { open25: true, priority25: 2 },
+  "EVT-180": { open25: true, priority25: 2 },
+  "EVT-188": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openCircus25", fb: "✅ 4:00 PM Christmas Day Show" } },
+  "EVT-205": { open25: true, priority25: 2 },
+  "EVT-206": { open25: true, priority25: 2, openBadge: { key: "holidayBadge.openHistory25", fb: "✅ Exterior Projection Runs Dec 25 (Museum Closed)" } },
+  "EVT-210": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Park Lights On Christmas Night" } },
+  "EVT-230": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openEola25", fb: "✅ Open Christmas Night (Tree Show 5:45–9:45 PM)" } },
+  "EVT-244": { open25: true, priority25: 2 },
+  "EVT-246": { open25: true, priority25: 2, openBadge: { key: "holidayBadge.openDrive25", fb: "✅ Drive-Thru Open Christmas Night" } },
+  "EVT-250": { open25: true, priority25: 1, openBadge: { key: "holidayBadge.openXmasNight", fb: "✅ Park Lights On Christmas Day & Night" } }
+};
+
+function isEventClosedOnHolidayIso(ev, iso) {
+  if (!ev || !iso) return false;
+  const r = EVENT_HOLIDAY_RULES[ev.ID];
+  if (!r) return false;
+  if (Array.isArray(r.closed) && r.closed.includes(iso)) return true;
+  if (iso === "2026-12-25" && r.unconfirmed25) return true;
+  return false;
+}
+
+function getEventHolidayBadgesHtml(ev) {
+  if (!ev || isCanceledEvent(ev) || isPausedEvent(ev)) return "";
+  const r = EVENT_HOLIDAY_RULES[ev.ID];
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-21";
+  const badges = [];
+  const viewIso = selectedDate || "";
+
+  const inXmasWindow = (orlIso >= "2026-12-20" && orlIso <= "2026-12-25") || viewIso === "2026-12-24" || viewIso === "2026-12-25";
+  const inNyeWindow = (orlIso >= "2026-12-27" && orlIso <= "2027-01-01") || viewIso === "2026-12-31" || viewIso === "2027-01-01";
+
+  if (r && inXmasWindow) {
+    if ((orlIso <= "2026-12-24" || viewIso === "2026-12-24") && r.early24) {
+      badges.push(`<span class="event-holiday-badge is-early">${esc(tDef(r.early24.key, r.early24.fb))}</span>`);
+    }
+    if (r.badgeXmas && viewIso !== "2026-12-25") {
+      badges.push(`<span class="event-holiday-badge ${r.badgeXmas.cls}">${esc(tDef(r.badgeXmas.key, r.badgeXmas.fb))}</span>`);
+    } else if (r.open25 && (viewIso === "2026-12-25" || orlIso === "2026-12-24" || orlIso === "2026-12-25" || r.openBadge)) {
+      const ob = r.openBadge || { key: "holidayBadge.openXmasDay", fb: "✅ Open Christmas Day" };
+      badges.push(`<span class="event-holiday-badge is-open">${esc(tDef(ob.key, ob.fb))}</span>`);
+    }
+  }
+  if (r && inNyeWindow && r.badgeNye) {
+    badges.push(`<span class="event-holiday-badge ${r.badgeNye.cls}">${esc(tDef(r.badgeNye.key, r.badgeNye.fb))}</span>`);
+  }
+  if (!badges.length && viewIso === "2027-01-01") {
+    badges.push(`<span class="event-holiday-badge is-open">${esc(tDef("holidayBadge.openNewYearsDay", "✅ Open New Year's Day"))}</span>`);
+  }
+  return badges.length ? `<div class="event-holiday-row">${badges.join("")}</div>` : "";
+}
+
 function isHappeningOnDate(ev, dateObj) {
   if (!dateObj || isCanceledEvent(ev)) return false;
+  const iso = toLocalIsoDate(dateObj);
+  if (isEventClosedOnHolidayIso(ev, iso)) return false;
   const dayStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0);
   const dayEnd = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 23, 59, 59);
   const start = parseLocalDate(ev.Start_Date);
@@ -2736,7 +3038,7 @@ let isRainingNow = false;
 let weatherLoadFailed = false;
 
 const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
-const STORM_ADVISORY_EXPIRES_MS = Date.parse("2026-12-15T19:00:00-05:00");
+const STORM_ADVISORY_EXPIRES_MS = Date.parse("2026-12-27T23:59:59-05:00");
 window._dailyForecast = window._dailyForecast || {};
 
 function wmoIcon(code, rainPct = 0) {
@@ -2745,11 +3047,55 @@ function wmoIcon(code, rainPct = 0) {
   return "✨";
 }
 
+const XMAS_WEEK_FALLBACK_FORECAST = [
+  { iso: "2026-12-21", dayFb: "Mon 12/21", high: 68, low: 57, rainPct: 30, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mild & dry eve" },
+  { iso: "2026-12-22", dayFb: "Tue 12/22", high: 75, low: 61, rainPct: 25, icon: "✨", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Best walk night" },
+  { iso: "2026-12-23", dayFb: "Wed 12/23", high: 81, low: 65, rainPct: 48, icon: "⛅", cls: "", noteKey: "storm.dayNoteWed", noteFb: "Warm • stray shower" },
+  { iso: "2026-12-24", dayFb: "Xmas Eve", high: 81, low: 54, rainPct: 83, icon: "⛈️", cls: "is-alert", noteKey: "storm.dayNoteThu", noteFb: "80%+ storms → front" },
+  { iso: "2026-12-25", dayFb: "Xmas Day", high: 57, low: 47, rainPct: 18, icon: "🧥", cls: "is-cold", noteKey: "storm.dayNoteFri", noteFb: "Cold drop! Pack coat" },
+  { iso: "2026-12-26", dayFb: "Sat 12/26", high: 70, low: 54, rainPct: 10, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" }
+];
+
+function renderStormForecastStrip() {
+  const strip = document.getElementById("stormForecastStrip");
+  if (!strip) return;
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-21";
+  const dMap = window._dailyForecast || {};
+  const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
+  if (!visibleDays.length) {
+    strip.innerHTML = "";
+    return;
+  }
+  strip.innerHTML = visibleDays.map(d => {
+    const live = dMap[d.iso];
+    const high = live ? live.high : d.high;
+    const low = live ? live.low : d.low;
+    const rainPct = live ? (live.outingRainPct ?? live.rainPct) : d.rainPct;
+    const icon = d.iso === "2026-12-25" && high <= 62 ? "🧥" : (live ? wmoIcon(live.code, rainPct) : d.icon);
+    const lbl = d.iso === "2026-12-24"
+      ? tDef("storm.lblXmasEve", "Thu • Xmas Eve")
+      : d.iso === "2026-12-25"
+      ? tDef("storm.lblXmasDay", "Fri • Xmas Day")
+      : formatShortDateLabel(d.iso);
+    return `
+      <div class="storm-day-card ${d.cls}">
+        <div class="storm-day-lbl"><span>${esc(lbl)}</span><span aria-hidden="true">${icon}</span></div>
+        <div class="storm-day-temps">${high}° / ${low}°F <span style="font-weight:600; font-size:0.71rem; color:var(--muted);">• ${rainPct}%💧</span></div>
+        <div class="storm-day-note-mini">${esc(tDef(d.noteKey, d.noteFb))}</div>
+      </div>
+    `;
+  }).join("");
+}
+
 function syncWeatherBanners() {
   const stormEl = document.getElementById("stormDisclaimerBanner");
   const planBEl = document.getElementById("rainPlanBBanner");
-  const advisoryActive = Date.now() <= STORM_ADVISORY_EXPIRES_MS;
-  if (stormEl) stormEl.classList.toggle("hidden", !advisoryActive);
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const advisoryActive = orlIso ? (orlIso <= "2026-12-27") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  if (stormEl) {
+    stormEl.classList.toggle("hidden", !advisoryActive);
+    if (advisoryActive) renderStormForecastStrip();
+  }
   if (planBEl) {
     const showPlanB = !advisoryActive && (isRainingNow || tonightRainChance >= 55);
     planBEl.classList.toggle("hidden", !showPlanB);
@@ -2797,15 +3143,25 @@ async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orland
     const sm = String(sunsetIso || "").match(/T(\d{2}):(\d{2})/);
     if (sm && !themeChosenManually) applyTheme(isDaylightNow(+sm[1] + +sm[2] / 60));
 
-    // Store 7-day forecast map for Holiday Week Planner
+    // Store 7-day forecast map for Holiday Week Planner & Storm Strip
     const dMap = {};
+    const hProbs = (data.hourly && data.hourly.precipitation_probability) || [];
     if (data.daily && Array.isArray(data.daily.time)) {
       data.daily.time.forEach((iso, i) => {
         const high = Math.round((data.daily.temperature_2m_max || [])[i] ?? 72);
         const low = Math.round((data.daily.temperature_2m_min || [])[i] ?? 54);
         const rainPct = Math.round((data.daily.precipitation_probability_max || [])[i] ?? 0);
         const code = (data.daily.weather_code || [])[i] ?? 0;
-        dMap[iso] = { high, low, rainPct, code, icon: wmoIcon(code, rainPct) };
+        let outingPeak = 0;
+        let hasHourly = false;
+        for (let h = i * 24 + 9; h <= Math.min(i * 24 + 22, hProbs.length - 1); h++) {
+          if (Number.isFinite(hProbs[h])) {
+            hasHourly = true;
+            if (hProbs[h] > outingPeak) outingPeak = hProbs[h];
+          }
+        }
+        const outingRainPct = hasHourly ? Math.round(outingPeak) : rainPct;
+        dMap[iso] = { high, low, rainPct, outingRainPct, code, icon: wmoIcon(code, outingRainPct) };
       });
     }
     window._dailyForecast = dMap;
@@ -2832,10 +3188,12 @@ async function loadEveningWeather(lat = 28.5383, lon = -81.3792, label = "Orland
     tonightRainChance = Math.round(peakRain);
     weatherLoadFailed = false;
     updateWeatherPill();
+    renderStormForecastStrip();
     if (typeof renderWeekPlanner === "function") renderWeekPlanner();
   } catch (e) {
     weatherLoadFailed = true;
     updateWeatherPill();
+    renderStormForecastStrip();
   }
 }
 
@@ -3581,6 +3939,7 @@ function buildEventCardHtml(ev) {
         ${visibleMetaPills.length ? `<div class="quick-meta-row">${visibleMetaPills.join("")}</div>` : ''}
         <h3 class="event-title">${esc(ev.Title)}</h3>
         <div class="event-city-date">📍 ${esc(ev.City)} • ${esc(friendlyDates)}</div>
+        ${getEventHolidayBadgesHtml(ev)}
         ${statusNoticeHtml}
 
         <div class="price-hours-box">
@@ -3727,6 +4086,8 @@ function renderEvents(preserveLimit = false) {
 
   const hasActiveFilter = activeSeason !== "ALL" || activeSeasonSub !== "ALL" || activeAudience !== "ALL" || activeVibe !== "ALL" || Object.values(filterFlags).some(Boolean) || !!selectedDate || nearMeActive || q !== "" || zone !== "ALL" || showPast || showCanceled || stormOnly;
   syncFilterControlsUI();
+  renderHolidayOpenBar();
+  renderHolidayDayCallout();
   renderActiveFiltersStrip(q, zone);
 
   let hiddenCanceledCount = 0;
@@ -3802,6 +4163,10 @@ function renderEvents(preserveLimit = false) {
   document.getElementById("mainFeedHeading").textContent =
     stacked ? t("explore.headingMatching") :
     stormOnly ? t("storm.headingAffected") :
+    selectedDate === "2026-12-25" ? tDef("holidayOpen.headingXmasDay", "🎁 Verified Open on Christmas Day (Fri, Dec 25)") :
+    selectedDate === "2026-12-24" ? tDef("holidayOpen.headingXmasEve", "🎄 Open on Christmas Eve (Thu, Dec 24)") :
+    selectedDate === "2026-12-31" ? tDef("holidayOpen.headingNyeDate", "🎆 Happening on New Year's Eve (Thu, Dec 31)") :
+    selectedDate === "2027-01-01" ? tDef("holidayOpen.headingNewYearsDay", "🥂 Open on New Year's Day (Fri, Jan 1)") :
     selectedDate ? t("explore.headingOnDate", { date: formatShortDateLabel(selectedDate) }) :
     activeSeason === "NYE" && activeSeasonSub === "NOON" ? t("explore.headingNyeNoon") :
     activeSeason === "NYE" && activeSeasonSub === "MIDNIGHT" ? t("explore.headingNyeMidnight") :
@@ -3846,7 +4211,11 @@ function renderEvents(preserveLimit = false) {
   }
 
   const seasonPriorityCmp = (a, b) => {
-    if (activeSeason === "NYE") {
+    if (selectedDate === "2026-12-25") {
+      const pa = (EVENT_HOLIDAY_RULES[a.ID] && EVENT_HOLIDAY_RULES[a.ID].priority25) || 4;
+      const pb = (EVENT_HOLIDAY_RULES[b.ID] && EVENT_HOLIDAY_RULES[b.ID].priority25) || 4;
+      if (pa !== pb) return pa - pb;
+    } else if (selectedDate === "2026-12-31" || activeSeason === "NYE") {
       const ad = isDedicatedNyeEvent(a) ? 0 : 1;
       const bd = isDedicatedNyeEvent(b) ? 0 : 1;
       if (ad !== bd) return ad - bd;
@@ -4363,8 +4732,11 @@ function getFilteredLights() {
 function getLightEndInfo(s) {
   const end = parseLocalDate(String((s && s.End_Date) || "").trim());
   if (!end) return { known: false, ended: false, daysLeft: null, end: null };
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const today = (orlIso && parseLocalDate(orlIso)) || (() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  })();
   const daysLeft = Math.round((end - today) / 86400000);
   return { known: true, ended: daysLeft < 0, daysLeft, end };
 }
@@ -4378,10 +4750,19 @@ function formatLightEndDate(d) {
 
 function lightEndBadgeHtml(s) {
   const info = getLightEndInfo(s);
-  if (!info.known) return "";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-21";
+  if (!info.known) {
+    if (orlIso >= "2026-12-26" && orlIso <= "2027-01-03") {
+      return `<span class="light-end-badge still-lit">${esc(tDef("lights.stillLitWeek", "✨ Still lit this week"))}</span>`;
+    }
+    return "";
+  }
   const date = formatLightEndDate(info.end);
   if (info.ended) return `<span class="light-end-badge ended">${esc(t("lights.endedBadge"))}</span>`;
   if (info.daysLeft === 0) return `<span class="light-end-badge last">${esc(t("lights.lastNight"))}</span>`;
+  if (orlIso >= "2026-12-26" && info.daysLeft >= 2) {
+    return `<span class="light-end-badge still-lit">${esc(tDef("lights.stillLitThru", "✨ Still lit thru {date}", { date }))}</span>`;
+  }
   if (info.daysLeft <= 3) return `<span class="light-end-badge soon">${esc(t("lights.endsSoon", { date }))}</span>`;
   return `<span class="light-end-badge">${esc(t("lights.endsThru", { date }))}</span>`;
 }
@@ -4392,13 +4773,13 @@ function toggleShowEndedLights() {
   if (lightsViewMode === "map") renderLightsMap();
 }
 
-// Storm window note for drives — auto-hides once the window has passed.
-const LIGHTS_STORM_WINDOW = { start: "2026-12-13", end: "2026-12-15" };
+// Christmas Week Weather note for drives — auto-hides once Dec 25 passes.
+const LIGHTS_STORM_WINDOW = { start: "2026-12-21", end: "2026-12-25" };
 function renderLightsStormNote() {
   const el = document.getElementById("lightsStormNote");
   if (!el) return;
-  const end = parseLocalDate(LIGHTS_STORM_WINDOW.end, true);
-  if (!end || new Date() > end) {
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
+  if (orlIso > LIGHTS_STORM_WINDOW.end) {
     el.classList.add("hidden");
     el.innerHTML = "";
     return;
@@ -7870,15 +8251,36 @@ function parseCoffeeCsv(csvText) {
 const COFFEE_DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const COFFEE_DAY_LABELS = { sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat" };
 
-function getOrlandoNow(refDate = new Date()) {
+// Verified Coffee Shop Holiday Closures & Early-Close Overrides (Dec 24 – Jan 1)
+const COFFEE_HOLIDAY_OVERRIDES = {
+  "COF-39": { closed25: true, early24: true }, // True Coffee (Apopka) — confirmed closed Christmas Day
+  "COF-25": { closed24: true, closed25: true }, // Orlando Cat Café & Minch Coffee (Clermont) — closed Dec 24 & Dec 25
+  "COF-56": { closed24: true, closed31: true }  // Chiffon Culture Bakery Cafe (Sanford) — closed Thursdays (Dec 24 & Dec 31)
+};
+
+function getOrlandoNow(refDate = null) {
+  let targetDate = refDate;
+  if (!targetDate) {
+    const sim = (typeof urlParams !== "undefined" && urlParams.get("simdate") || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(sim)) {
+      const simTime = (typeof urlParams !== "undefined" && urlParams.get("simtime") || "15:30").trim();
+      const cleanTime = /^\d{2}:\d{2}$/.test(simTime) ? simTime : "15:30";
+      targetDate = new Date(`${sim}T${cleanTime}:00-05:00`);
+    } else {
+      targetDate = new Date();
+    }
+  }
   try {
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
       weekday: "short",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false
-    }).formatToParts(refDate);
+    }).formatToParts(targetDate);
     const map = {};
     parts.forEach(p => { map[p.type] = p.value; });
     const wk = String(map.weekday || "Mon").slice(0, 3).toLowerCase();
@@ -7889,20 +8291,23 @@ function getOrlandoNow(refDate = new Date()) {
     const minsNow = hr * 60 + min;
     const h12 = hr % 12 === 0 ? 12 : hr % 12;
     const ampm = hr >= 12 ? "PM" : "AM";
+    const isoDate = `${map.year || "2026"}-${map.month || "12"}-${map.day || "21"}`;
     const formattedTime = `${COFFEE_DAY_LABELS[COFFEE_DAY_KEYS[dayIdx]]} ${h12}:${String(min).padStart(2, "0")} ${ampm}`;
-    return { dayIdx, dayKey: COFFEE_DAY_KEYS[dayIdx], minsNow, formattedTime };
+    return { dayIdx, dayKey: COFFEE_DAY_KEYS[dayIdx], minsNow, formattedTime, isoDate };
   } catch (e) {
-    const d = refDate;
+    const d = targetDate;
     const dayIdx = d.getDay();
     const hr = d.getHours();
     const min = d.getMinutes();
     const h12 = hr % 12 === 0 ? 12 : hr % 12;
     const ampm = hr >= 12 ? "PM" : "AM";
+    const isoDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     return {
       dayIdx,
       dayKey: COFFEE_DAY_KEYS[dayIdx],
       minsNow: hr * 60 + min,
-      formattedTime: `${COFFEE_DAY_LABELS[COFFEE_DAY_KEYS[dayIdx]]} ${h12}:${String(min).padStart(2, "0")} ${ampm}`
+      formattedTime: `${COFFEE_DAY_LABELS[COFFEE_DAY_KEYS[dayIdx]]} ${h12}:${String(min).padStart(2, "0")} ${ampm}`,
+      isoDate
     };
   }
 }
@@ -7937,12 +8342,91 @@ function formatClockMins(totalMins) {
   return min === 0 ? `${h12} ${ampm}` : `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
 }
 
-function getCoffeeOpenStatus(shop, refDate = new Date()) {
+function getCoffeeHolidayPillHtml(shop, orlIso) {
+  if (!shop || !orlIso) return "";
+  const ov = COFFEE_HOLIDAY_OVERRIDES[shop.Shop_ID] || {};
+  if (orlIso >= "2026-12-20" && orlIso <= "2026-12-24") {
+    if (ov.closed24 && ov.closed25) {
+      return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed2425", "🚫 Closed Dec 24 & Christmas Day"))}</span></div>`;
+    }
+    if (ov.closed25) {
+      return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed25", "🚫 Closed Christmas Day (Dec 25) • Check IG for Dec 24"))}</span></div>`;
+    }
+    if (ov.closed24) {
+      return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed24", "🚫 Closed Christmas Eve (Thu) • Check IG for Dec 25"))}</span></div>`;
+    }
+    return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-warn">${esc(tDef("coffee.pillHolidayWarn", "⚠️ Dec 24–25 Holiday Hours: Early close / closed likely — check IG Story"))}</span></div>`;
+  }
+  if (orlIso >= "2026-12-28" && orlIso <= "2026-12-30") {
+    if (ov.closed31) {
+      return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed31", "🚫 Closed New Year's Eve (Thu) • Check IG for Jan 1"))}</span></div>`;
+    }
+    return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-warn">${esc(tDef("coffee.pillNyeWarn", "⚠️ Dec 31–Jan 1: Many cafés close early NYE — check IG Story"))}</span></div>`;
+  }
+  return "";
+}
+
+function getCoffeeOpenStatus(shop, refDate = null) {
   const now = getOrlandoNow(refDate);
   const sched = parseCoffeeSchedule(shop && shop.Hours_Spec);
   const todaySlot = sched[now.dayKey] || null;
   const prevIdx = (now.dayIdx + 6) % 7;
   const prevSlot = sched[COFFEE_DAY_KEYS[prevIdx]] || null;
+  const ov = COFFEE_HOLIDAY_OVERRIDES[shop && shop.Shop_ID] || {};
+  const hasLateNights = Object.values(sched).some(s => s && s.close > 1140) ||
+    String(shop && shop.Vibes || "").toLowerCase().includes("open_late");
+
+  // Holiday Safety Guardrail 1: Christmas Day (Fri, Dec 25, 2026)
+  // Never falsely show regular Friday "Open Now" unless explicitly confirmed open on Christmas Day!
+  if (now.isoDate === "2026-12-25") {
+    if (ov.closed25 || !todaySlot) {
+      return {
+        isOpen: false,
+        closesSoon: false,
+        minsLeft: 0,
+        openPast7Tonight: false,
+        openUntil7OrLater: false,
+        hasLateNights,
+        todayLabel: tDef("coffee.todayClosedXmas", "Dec 25 Closed"),
+        closeLabel: "",
+        statusCls: "coffee-status-closed",
+        statusText: tDef("coffee.closedXmasDay", "🚫 Closed Christmas Day")
+      };
+    }
+    if (!ov.open25) {
+      return {
+        isOpen: false,
+        closesSoon: false,
+        minsLeft: 0,
+        openPast7Tonight: false,
+        openUntil7OrLater: false,
+        hasLateNights,
+        todayLabel: tDef("coffee.todayCheckIgXmas", "Dec 25 Holiday Hours — Check IG"),
+        closeLabel: "",
+        statusCls: "coffee-status-soon",
+        statusText: tDef("coffee.unconfirmedXmasDay", "⚠️ Christmas Day — Likely Closed (Check IG)")
+      };
+    }
+  }
+
+  // Holiday Safety Guardrail 2: Christmas Eve (Thu, Dec 24) & New Year's Eve (Thu, Dec 31)
+  if ((now.isoDate === "2026-12-24" && ov.closed24) || (now.isoDate === "2026-12-31" && ov.closed31)) {
+    const isXmasEve = now.isoDate === "2026-12-24";
+    return {
+      isOpen: false,
+      closesSoon: false,
+      minsLeft: 0,
+      openPast7Tonight: false,
+      openUntil7OrLater: false,
+      hasLateNights,
+      todayLabel: isXmasEve ? "Dec 24 Closed" : "Dec 31 Closed",
+      closeLabel: "",
+      statusCls: "coffee-status-closed",
+      statusText: isXmasEve
+        ? tDef("coffee.closedXmasEve", "🚫 Closed Christmas Eve")
+        : tDef("coffee.closedNye", "🚫 Closed New Year's Eve")
+    };
+  }
 
   let isOpen = false;
   let activeCloseMins = null;
@@ -7959,10 +8443,61 @@ function getCoffeeOpenStatus(shop, refDate = new Date()) {
     minsLeft = todaySlot.close - now.minsNow;
   }
 
+  const isEarlyCloseHoliday = (now.isoDate === "2026-12-24" && !ov.openLate24) || (now.isoDate === "2026-12-31" && !ov.openLate31);
+  if (isEarlyCloseHoliday && todaySlot) {
+    const holidayLabel = now.isoDate === "2026-12-24"
+      ? tDef("coffee.todayEarlyXmasEve", "Dec 24 Early Close Likely")
+      : tDef("coffee.todayEarlyNye", "Dec 31 Early Close Likely");
+    if (now.minsNow >= 14 * 60) {
+      return {
+        isOpen: false,
+        closesSoon: true,
+        minsLeft: 0,
+        openPast7Tonight: false,
+        openUntil7OrLater: false,
+        hasLateNights,
+        todayLabel: holidayLabel,
+        closeLabel: "",
+        statusCls: "coffee-status-soon",
+        statusText: now.isoDate === "2026-12-24"
+          ? tDef("coffee.earlyCloseXmasEveAftern", "⚠️ Christmas Eve — Most Closed by 2–3 PM (Check IG)")
+          : tDef("coffee.earlyCloseNyeAftern", "⚠️ NYE — Check IG for Early Close")
+      };
+    }
+    if (isOpen) {
+      return {
+        isOpen: true,
+        closesSoon: true,
+        minsLeft,
+        openPast7Tonight: false,
+        openUntil7OrLater: false,
+        hasLateNights,
+        todayLabel: holidayLabel,
+        closeLabel: formatClockMins(activeCloseMins),
+        statusCls: "coffee-status-soon",
+        statusText: tDef("coffee.openEarlyCloseWarn", "⚠️ Open Morning • Early Close Likely (Check IG)")
+      };
+    }
+  }
+
+  // New Year's Day (Fri, Jan 1, 2027) morning caution
+  if (now.isoDate === "2027-01-01" && isOpen && !ov.openJan1) {
+    return {
+      isOpen: true,
+      closesSoon: true,
+      minsLeft,
+      openPast7Tonight: Boolean(todaySlot && todaySlot.close > 1140),
+      openUntil7OrLater: Boolean(todaySlot && todaySlot.close >= 1140),
+      hasLateNights,
+      todayLabel: tDef("coffee.todayJan1Warn", "Jan 1 Holiday Hours — Check IG"),
+      closeLabel: formatClockMins(activeCloseMins),
+      statusCls: "coffee-status-soon",
+      statusText: tDef("coffee.jan1VerifyIg", "⚠️ Jan 1 Hours May Vary (Check IG)")
+    };
+  }
+
   const openPast7Tonight = Boolean(todaySlot && todaySlot.close > 1140);
   const openUntil7OrLater = Boolean(todaySlot && todaySlot.close >= 1140);
-  const hasLateNights = Object.values(sched).some(s => s && s.close > 1140) ||
-    String(shop && shop.Vibes || "").toLowerCase().includes("open_late");
   const todayDayName = COFFEE_DAY_LABELS[now.dayKey] || "";
   const todayLabel = todaySlot
     ? `${todayDayName} ${formatClockMins(todaySlot.open)}–${formatClockMins(todaySlot.close)}`
@@ -8300,15 +8835,34 @@ function renderCoffeeModal() {
   const clockEl = document.getElementById("coffeeClockPill");
   const refPill = document.getElementById("coffeeRefPill");
   const clearRefBtn = document.getElementById("coffeeClearRefBtn");
+  const holidayBannerEl = document.getElementById("coffeeHolidayBanner");
   if (!listEl) return;
 
-  const nowDate = new Date();
-  const orlNow = getOrlandoNow(nowDate);
+  const orlNow = getOrlandoNow();
   const q = String((document.getElementById("coffeeSearchInput") || {}).value || "").trim().toLowerCase();
   const origin = coffeeRefCoords || (coffeeNearMeActive && userLocation ? userLocation : null);
 
+  if (holidayBannerEl) {
+    if (orlNow.isoDate >= "2026-12-20" && orlNow.isoDate <= "2026-12-25") {
+      holidayBannerEl.classList.remove("hidden");
+      holidayBannerEl.innerHTML = tDef(
+        "coffee.holidayBannerXmas",
+        "🎄 <strong>Christmas Eve &amp; Day Heads-Up:</strong> Most local independent cafés (including <strong>True Coffee</strong> &amp; <strong>Orlando Cat Café</strong>) are <strong>closed Christmas Day (Dec 25)</strong> and close early (<strong>1–3 PM</strong>) on <strong>Christmas Eve (Dec 24)</strong>. Indie shops post holiday hours on Instagram Stories — tap <strong>📸 IG Vibe ↗</strong> before driving!"
+      );
+    } else if (orlNow.isoDate >= "2026-12-28" && orlNow.isoDate <= "2027-01-01") {
+      holidayBannerEl.classList.remove("hidden");
+      holidayBannerEl.innerHTML = tDef(
+        "coffee.holidayBannerNye",
+        "🥂 <strong>New Year's Eve &amp; Day Heads-Up:</strong> Many local cafés close early on <strong>Dec 31</strong> or open late on <strong>Jan 1</strong>. Tap <strong>📸 IG Vibe ↗</strong> to check their latest Instagram Story before heading out!"
+      );
+    } else {
+      holidayBannerEl.classList.add("hidden");
+      holidayBannerEl.innerHTML = "";
+    }
+  }
+
   const enriched = allCoffeeShops.map(shop => {
-    const status = getCoffeeOpenStatus(shop, nowDate);
+    const status = getCoffeeOpenStatus(shop);
     const distMi = (origin && Number.isFinite(shop.Lat) && Number.isFinite(shop.Lng))
       ? haversineMiles(origin.lat, origin.lon, shop.Lat, shop.Lng)
       : null;
@@ -8399,6 +8953,7 @@ function renderCoffeeModal() {
       shop.Workspace ? `<span class="coffee-spec-pill">💻 ${esc(shop.Workspace)}</span>` : "",
       shop.Size ? `<span class="coffee-spec-pill">📐 ${esc(shop.Size)}</span>` : ""
     ].filter(Boolean).join("");
+    const holidayPillHtml = getCoffeeHolidayPillHtml(shop, orlNow.isoDate);
 
     return `
       <article class="coffee-card ${status.isOpen ? 'is-open' : 'is-closed'} ${shop.Featured ? 'is-featured' : ''}">
@@ -8415,6 +8970,7 @@ function renderCoffeeModal() {
             <span class="coffee-status-pill ${status.statusCls}" data-coffee-id="${esc(shop.Shop_ID)}">${esc(status.statusText)}</span>
           </div>
         </div>
+        ${holidayPillHtml}
         ${shop.Signature_Drink ? `<div class="coffee-sig-drink">✨ <strong>${esc(t("coffee.tryLabel"))}</strong> ${esc(shop.Signature_Drink)}</div>` : ""}
         ${specPills ? `<div class="coffee-specs-row">${specPills}</div>` : ""}
         ${shop.Insider_Note ? `<p class="coffee-card-note">${esc(shop.Insider_Note)}</p>` : ""}
@@ -8434,12 +8990,11 @@ function renderCoffeeModal() {
 
 function refreshLiveCoffeeStatuses() {
   if (!allCoffeeShops.length) return;
-  const nowDate = new Date();
   const byId = new Map(allCoffeeShops.map(s => [s.Shop_ID, s]));
   document.querySelectorAll(".coffee-status-pill[data-coffee-id]").forEach(el => {
     const shop = byId.get(el.getAttribute("data-coffee-id"));
     if (!shop) return;
-    const st = getCoffeeOpenStatus(shop, nowDate);
+    const st = getCoffeeOpenStatus(shop);
     el.className = `coffee-status-pill ${st.statusCls}`;
     el.textContent = st.statusText;
   });
@@ -8481,6 +9036,226 @@ function guideJump(target) {
     openCommunityModal("display");
   }
 }
+
+// --- Phase-Aware Holiday Thank-You & Three Kings Day Roadmap (<dialog>) ---
+const WELCOME_PHASE_STORAGE_KEY = "cfl_welcome_phase_2026";
+
+function getActiveHolidayPhase() {
+  const forced = (typeof urlParams !== "undefined" && urlParams.get("phase") || "").trim().toLowerCase();
+  if (["xmas_week", "nye_week", "reyes_week"].includes(forced)) return forced;
+  const iso = getOrlandoNow().isoDate || "2026-12-21";
+  if (iso <= "2026-12-25") return "xmas_week";
+  if (iso <= "2027-01-01") return "nye_week";
+  return "reyes_week";
+}
+
+function markHolidayWelcomePhaseSeen() {
+  store.set(WELCOME_PHASE_STORAGE_KEY, getActiveHolidayPhase());
+}
+
+function renderHolidayWelcomeDialog() {
+  const dlg = document.getElementById("holidayWelcomeDialog");
+  if (!dlg) return;
+  const phase = getActiveHolidayPhase();
+  const activeLights = getActiveLightDrivesCount();
+
+  const kickerEl = document.getElementById("holidayWelcomeKicker");
+  const titleEl = document.getElementById("holidayWelcomeTitle");
+  const bodyEl = document.getElementById("holidayWelcomeBody");
+  const roadmapEl = document.getElementById("holidayWelcomeRoadmap");
+  const quickLabelEl = document.getElementById("holidayWelcomeQuickLabel");
+  const quickRowEl = document.getElementById("holidayWelcomeQuickJumps");
+  const continueBtn = document.getElementById("holidayWelcomeContinueBtn");
+  const footEl = document.getElementById("holidayWelcomeFootNote");
+
+  const kickers = {
+    xmas_week: tDef("welcome.kickerXmas", "🎄 CHRISTMAS WEEK • GUIDE RUNS THRU JAN 6"),
+    nye_week: tDef("welcome.kickerNye", "🎆 POST-CHRISTMAS & NYE WEEK • THRU JAN 6"),
+    reyes_week: tDef("welcome.kickerReyes", "👑 THREE KINGS WEEK (DÍA DE LOS REYES) • THRU JAN 6+")
+  };
+  if (kickerEl) kickerEl.textContent = kickers[phase] || kickers.xmas_week;
+  if (titleEl) titleEl.textContent = tDef("welcome.title", "Thank You for Lighting Up Orlando With Us!");
+  if (bodyEl) {
+    bodyEl.innerHTML = tDef(
+      "welcome.body",
+      "Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! Don't put the holiday spirit away yet: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>."
+    );
+  }
+  if (quickLabelEl) quickLabelEl.textContent = tDef("welcome.quickLabel", "Jump straight to:");
+  if (continueBtn) {
+    const sp = continueBtn.querySelector("span");
+    if (sp) sp.textContent = tDef("welcome.tapContinue", "✨ Tap to Continue →");
+  }
+  if (footEl) footEl.textContent = tDef("welcome.footNote", "Shown once per holiday phase • Re-open anytime at the top of the page");
+
+  const phaseOrder = ["xmas_week", "nye_week", "reyes_week"];
+  const curIdx = phaseOrder.indexOf(phase);
+  const steps = [
+    {
+      id: "xmas_week",
+      icon: "🎄",
+      name: tDef("welcome.p1Title", "Dec 21–25 • Christmas Week & What's Open"),
+      desc: tDef("welcome.p1Desc", "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 47°F cold-front alert & {lights} free Light Drives.", { lights: activeLights }),
+      jump: "open_xmas"
+    },
+    {
+      id: "nye_week",
+      icon: "🎆",
+      name: tDef("welcome.p2Title", "Dec 26 – Jan 1 • Still-Lit Nights & NYE"),
+      desc: tDef("welcome.p2Desc", "Displays still glowing after Christmas, kid-friendly Noon Year's Eve parties, midnight fireworks & What's Open Jan 1."),
+      jump: "nye"
+    },
+    {
+      id: "reyes_week",
+      icon: "👑",
+      name: tDef("welcome.p3Title", "Jan 2–6+ • Three Kings Day (Día de los Reyes)"),
+      desc: tDef("welcome.p3Desc", "Free Reyes festivals & toy giveaways, Víspera shoebox tradition (Jan 5), local Rosca de Reyes bakeries & Octavitas."),
+      jump: "reyes"
+    }
+  ];
+
+  if (roadmapEl) {
+    roadmapEl.innerHTML = steps.map((st, idx) => {
+      const isCur = idx === curIdx;
+      const isPast = idx < curIdx;
+      const pillText = isCur
+        ? tDef("welcome.pillNow", "Active Now")
+        : isPast
+        ? tDef("welcome.pillDone", "Wrapped")
+        : tDef("welcome.pillNext", "Coming Up");
+      return `
+        <button type="button" class="hw-phase-item ${isCur ? 'is-current' : ''} ${isPast ? 'is-past' : ''}" onclick="holidayWelcomeJump('${st.jump}')">
+          <span class="hw-phase-icon" aria-hidden="true">${st.icon}</span>
+          <div class="hw-phase-main">
+            <div class="hw-phase-head">
+              <span class="hw-phase-name">${esc(st.name)}</span>
+              <span class="hw-phase-pill">${esc(pillText)}</span>
+            </div>
+            <div class="hw-phase-desc">${esc(st.desc)}</div>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  if (quickRowEl) {
+    const primaryJump = phase === "xmas_week"
+      ? { act: "open_xmas", cls: "is-highlight", lbl: tDef("welcome.jumpXmasDay", "🎁 Open Christmas Day") }
+      : phase === "nye_week"
+      ? { act: "nye", cls: "is-highlight", lbl: tDef("welcome.jumpNye", "🎆 NYE & Open Jan 1") }
+      : { act: "reyes", cls: "is-highlight", lbl: tDef("welcome.jumpReyes", "👑 Three Kings Picks") };
+    const secondaryJump = phase === "reyes_week"
+      ? { act: "reyes_kit", cls: "", lbl: tDef("welcome.jumpReyesKit", "🌿 Reyes Panadería Trail") }
+      : { act: "reyes", cls: "", lbl: tDef("welcome.jumpReyes", "👑 Three Kings (Jan 6)") };
+    const jumps = [
+      primaryJump,
+      { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) },
+      secondaryJump,
+      { act: "coffee", cls: "", lbl: tDef("welcome.jumpCoffee", "☕ Café Holiday Hours") }
+    ];
+    quickRowEl.innerHTML = jumps.map(j =>
+      `<button type="button" class="hw-quick-btn ${j.cls}" onclick="holidayWelcomeJump('${j.act}')">${esc(j.lbl)}</button>`
+    ).join("");
+  }
+}
+
+function openHolidayWelcomeDialog(manual = false) {
+  const dlg = document.getElementById("holidayWelcomeDialog");
+  if (!dlg) return;
+  renderHolidayWelcomeDialog();
+  if (manual) {
+    trackFeature("welcome-reopen", "💌 Welcome: Re-opened Holiday Roadmap");
+    const util = document.getElementById("utilityDrawer");
+    const utilBtn = document.getElementById("utilityToggle");
+    if (util && !util.classList.contains("hidden")) util.classList.add("hidden");
+    if (utilBtn) utilBtn.setAttribute("aria-expanded", "false");
+  } else {
+    trackFeature("welcome-shown-" + getActiveHolidayPhase(), "💌 Welcome: Shown (" + getActiveHolidayPhase() + ")");
+  }
+  if (!dlg.open) {
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+}
+
+function dismissHolidayWelcomeDialog() {
+  const dlg = document.getElementById("holidayWelcomeDialog");
+  markHolidayWelcomePhaseSeen();
+  if (dlg && dlg.open) {
+    if (typeof dlg.close === "function") dlg.close("dismiss");
+    else dlg.removeAttribute("open");
+  }
+}
+
+function holidayWelcomeJump(action) {
+  markHolidayWelcomePhaseSeen();
+  const dlg = document.getElementById("holidayWelcomeDialog");
+  if (dlg && dlg.open) {
+    if (typeof dlg.close === "function") dlg.close("jump:" + action);
+    else dlg.removeAttribute("open");
+  }
+  trackFeature("welcome-jump-" + action, "💌 Welcome Jump: " + action);
+  if (action === "open_xmas") {
+    selectHolidayOpenDay("2026-12-25");
+  } else if (action === "nye") {
+    const orlIso = getOrlandoNow().isoDate || "";
+    if (orlIso === "2027-01-01") selectHolidayOpenDay("2027-01-01");
+    else {
+      switchView("events", document.getElementById("dock-events"));
+      selectedDate = "";
+      setSeason("NYE");
+    }
+  } else if (action === "reyes") {
+    switchView("events", document.getElementById("dock-events"));
+    selectedDate = "";
+    setSeason("REYES");
+  } else if (action === "reyes_kit") {
+    switchView("events", document.getElementById("dock-events"));
+    setSeason("REYES");
+    if (typeof openReyesKitModal === "function") openReyesKitModal();
+  } else if (action === "lights") {
+    switchView("lights", document.getElementById("dock-lights"));
+  } else if (action === "coffee") {
+    openCoffeeModal();
+  }
+}
+
+function initHolidayWelcomeDialog() {
+  const dlg = document.getElementById("holidayWelcomeDialog");
+  if (!dlg) return;
+
+  // Modern Web Guidance close hook: inspect & reset returnValue, persist dismissed phase
+  dlg.addEventListener("close", () => {
+    const rv = dlg.returnValue || "";
+    dlg.returnValue = "";
+    markHolidayWelcomePhaseSeen();
+    if (rv === "continue") {
+      trackFeature("welcome-continue", "💌 Welcome: Tap to Continue");
+    }
+  });
+
+  // Modern Web Guidance Safari fallback for dialog[closedby="any"] light-dismiss
+  if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dlg); });
+    dlg.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e, dlg)) dlg.close();
+    });
+  }
+
+  if (typeof urlParams !== "undefined" && urlParams.get("nolanding") === "1") return;
+  const forceOpen = typeof urlParams !== "undefined" && urlParams.get("welcome") === "1";
+  const currentPhase = getActiveHolidayPhase();
+  const seenPhase = store.get(WELCOME_PHASE_STORAGE_KEY, "");
+  if (forceOpen || seenPhase !== currentPhase) {
+    openHolidayWelcomeDialog(false);
+  }
+}
+
 // --- Offline PWA Service Worker & One-Tap Native Install ---
 let deferredInstallPrompt = null;
 
@@ -8521,12 +9296,16 @@ if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol))
 function refreshLocalizedUI() {
   updateCountdown();
   updateWeatherPill();
+  renderStormForecastStrip();
   applyTheme(document.body.classList.contains("day-mode"));
   updateSyncStatus();
   renderDatePresets();
+  renderHolidayOpenBar();
+  renderHolidayDayCallout();
   renderSeasonSubBar();
   renderReyesTraditionBanner();
   renderTwelveDaysStrip();
+  renderHolidayWelcomeDialog();
   const stormToggleBtn = document.getElementById("stormToggleBtn");
   if (stormToggleBtn) {
     const isOpen = stormToggleBtn.getAttribute("aria-expanded") === "true";
@@ -8573,4 +9352,5 @@ if (typeof I18N !== "undefined") {
   updateBadges();
   loadEveningWeather();
   fetchSheetData();
+  initHolidayWelcomeDialog();
 })();

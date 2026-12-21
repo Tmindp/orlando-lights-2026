@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.25" />
+  <link rel="stylesheet" href="/styles.css?v=10.26" />
 </head>
 <body class="simple-mode">
 
@@ -84,7 +84,10 @@
               <span aria-hidden="true">✨</span> <span data-i18n="mode.full">Full Mode</span>
             </button>
           </div>
-          <span class="simple-mode-hint" id="simpleModeHint" data-i18n="mode.simpleHint">Essentials only • Tap Full Mode for maps, 12 Days, Bingo &amp; more</span>
+          <span class="simple-mode-hint" id="simpleModeHint" data-i18n="mode.simpleHint">Essentials • Season tabs &amp; Indie Coffee included • Tap Full Mode for maps, Bingo &amp; more</span>
+          <button type="button" class="hero-welcome-pill" id="openWelcomePillBtn" onclick="openHolidayWelcomeDialog(true)">
+            <span aria-hidden="true">💌</span> <span data-i18n="welcome.reopenPill">Thru Three Kings (Jan 6)</span>
+          </button>
           <button type="button" class="hero-guide-btn" id="openGuideBtn" onclick="openModal('guideModal', this)" aria-haspopup="dialog" aria-controls="guideModal">
             <span data-i18n="hero.guideCta">✨ See everything you can do</span> <span aria-hidden="true">→</span>
           </button>
@@ -98,6 +101,7 @@
         <span id="syncText" data-i18n="hero.syncing">Syncing 2026 events...</span>
       </div>
       <div class="utility-actions">
+        <button class="util-btn" onclick="openHolidayWelcomeDialog(true)" data-i18n="welcome.utilBtn">💌 Holiday Note &amp; Jan 6 Roadmap</button>
         <button class="util-btn" onclick="openModal('guideModal', this)" data-i18n="hero.utilGuide">✨ Feature Guide</button>
         <button class="util-btn" onclick="openCommunityModal('event', this)" data-i18n="hero.utilSuggest">📬 Suggest / Report</button>
         <button class="util-btn" onclick="openModal('installModal', this)" data-i18n="hero.utilInstall">📲 Save App</button>
@@ -114,27 +118,31 @@
     <span id="offlineBannerText" data-i18n="offline.banner">No signal right now — showing your saved copy.</span>
     <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
-  <div class="storm-disclaimer-banner is-collapsed" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida severe weather advisory">
+  <div class="storm-disclaimer-banner is-collapsed" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida Christmas week weather advisory">
     <div class="storm-summary-row">
-      <span class="storm-badge" data-i18n="storm.badge">🌧️ CHRISTMAS EVE RAIN &amp; CHRISTMAS DAY COLD FRONT • DEC 21–26</span>
+      <span class="storm-badge" data-i18n="storm.badge">🧥 TRAVELER WEATHER: DEC 24 STORMS → 57°F/47°F CHRISTMAS COLD FRONT</span>
       <div class="storm-summary-actions">
         <button type="button" class="storm-action-btn storm-action-primary" onclick="activateRainyDayPicks()">
           <span data-i18n="storm.btnIndoor">☔ Indoor &amp; Rainy-Day Picks</span>
         </button>
         <button type="button" class="storm-action-btn storm-expand-btn" id="stormToggleBtn" aria-expanded="false" aria-controls="stormDetailsPanel" onclick="toggleStormDetails()">
-          <span data-i18n="storm.detailsBtn">Details ▾</span>
+          <span data-i18n="storm.detailsBtn">Forecast ▾</span>
         </button>
       </div>
     </div>
     <div class="storm-details-panel hidden" id="stormDetailsPanel">
+      <div class="storm-forecast-strip" id="stormForecastStrip" aria-label="Christmas week daily Orlando forecast"></div>
       <p class="storm-disclaimer-text" data-i18n-html="storm.body">
-        <strong>Best outdoor light nights: Mon–Tue (Dec. 21–22)!</strong> Mild &amp; mostly cloudy (<strong>70°F Mon / 76°F Tue</strong>, only 10–20% daytime showers; 50% late-night). <strong>Wed–Thu Christmas Eve rain alert:</strong> warm &amp; breezy (<strong>81°F Wed / 77°F Thu</strong>, gusts 25–30 mph) with <strong>60–80% showers &amp; possible storms</strong> (clearing ~1 AM Thu night) — keep indoor &amp; drive-thru backups handy! <strong>Christmas Day (Fri, Dec. 25):</strong> sharp cold front brings <strong>dry, sunny &amp; chilly weather (high 56°F, low 48°F — bundle up!)</strong>; Sat <strong>64°F</strong>. <strong>Venue updates:</strong> <strong>St. Johns River flooding</strong> keeps <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> closed (<strong>extended thru Feb. 14, 2027</strong>); <strong>Disney's Blizzard Beach</strong> reopens <strong>Mon, Dec. 21</strong> after its 7-day cold closure.
+        <strong>Best mild outdoor nights: Mon–Tue (Dec 21–22, 68°–75°F)!</strong> <strong>Christmas Eve (Thu, Dec 24) storm alert:</strong> warm (<strong>81°F</strong>) turning wet &amp; breezy with <strong>80%+ rain &amp; thunderstorms</strong> ahead of an Arctic front — plan early, pick indoor spots, or stay cozy in the car! <strong>Christmas Day (Fri, Dec 25) 24°F cold drop:</strong> clearing, brisk &amp; chilly (<strong>high 57°F, low 47°F</strong> — travelers, pack real coats &amp; layers!). <strong>Dec 26–27:</strong> sunny &amp; crisp (<strong>70°F</strong>, &lt;10% rain). <strong>Venue note:</strong> Central FL Zoo's <strong>Asian Lantern Festival</strong> remains paused for river flooding (extended thru Feb 14, 2027).
       </p>
       <div class="storm-disclaimer-actions">
-        <button type="button" class="storm-action-btn" id="stormFilterBtn" aria-pressed="false" onclick="toggleStormAffectedFilter()">
-          <span data-i18n="storm.btnAffected">⛈️ Storm-Affected Events</span>
+        <button type="button" class="storm-action-btn" onclick="selectHolidayOpenDay('2026-12-25')">
+          <span data-i18n="holidayOpen.btnXmasDay">🎁 Open Christmas Day</span>
         </button>
-        <button type="button" class="storm-action-btn" onclick="openCoffeeModal({ filter: 'open_now', triggerEl: this })">
+        <button type="button" class="storm-action-btn" id="stormFilterBtn" aria-pressed="false" onclick="toggleStormAffectedFilter()">
+          <span data-i18n="storm.btnAffected">⛈️ Weather-Watch Events</span>
+        </button>
+        <button type="button" class="storm-action-btn" onclick="openCoffeeModal({ triggerEl: this })">
           <span data-i18n="coffee.btnCozyCafe">☕ Cozy Coffee Shops</span>
         </button>
         <button type="button" class="storm-action-btn" onclick="openMoviesRainyShortcut()">
@@ -162,6 +170,8 @@
   <section id="view-events" data-i18n-aria="explore.sectionAria" aria-label="Explore Holiday Events">
     <!-- 12 Days of Orlando Lyric & Advent Strip (auto-hides after Dec 25) -->
     <div class="twelve-days-strip hidden" id="twelveDaysStrip" role="region" data-i18n-aria="twelveDays.stripAria" aria-label="12 Days of Orlando countdown"></div>
+    <!-- Prominent What's Open Holiday Quick Bar (Visible in Simple & Full Mode) -->
+    <div class="holiday-open-bar" id="holidayOpenBar" role="region" data-i18n-aria="holidayOpen.barAria" aria-label="What's open on holiday dates"></div>
     <!-- Season Switcher + Dual-Audience Toggle -->
     <div class="season-audience-bar">
       <div class="season-switcher" id="seasonSwitcher" role="tablist" data-i18n-aria="season.switcherAria" aria-label="Holiday season">
@@ -247,6 +257,7 @@
       <span data-i18n="explore.legendHint">• Tap clusters to zoom in &amp; save stops</span>
     </div>
     <div id="eventsMapWrap" class="map-box hidden"></div>
+    <div class="holiday-day-callout hidden" id="holidayDayCallout" role="status"></div>
     <div class="cards-grid" id="eventsGrid"></div>
     <div id="loadMoreWrap" class="load-more-wrap hidden"></div>
   </section>
@@ -1075,6 +1086,8 @@
         <button type="button" class="mini-toggle hidden" id="coffeeClearRefBtn" onclick="clearCoffeeRefLocation()" data-i18n="coffee.showAllAreas">All Areas</button>
       </div>
 
+      <div class="coffee-holiday-banner hidden" id="coffeeHolidayBanner" role="status"></div>
+
       <div class="coffee-controls">
         <div class="coffee-search-wrap">
           <span class="search-icon" aria-hidden="true">
@@ -1122,12 +1135,40 @@
   </button>
 </div>
 
+<!-- NATIVE MODAL DIALOG: Phase-Aware Holiday Thank You & Three Kings Roadmap -->
+<dialog class="holiday-welcome-dialog" id="holidayWelcomeDialog" closedby="any" aria-labelledby="holidayWelcomeTitle">
+  <div class="hw-card">
+    <div class="hw-top-row">
+      <span class="hw-phase-kicker" id="holidayWelcomeKicker">✨ CENTRAL FLORIDA HOLIDAY HUB</span>
+      <button type="button" class="close-modal-btn hw-close-btn" data-i18n-aria="modals.close" aria-label="Close dialog" onclick="dismissHolidayWelcomeDialog()">&times;</button>
+    </div>
+    <h1 class="hw-title" id="holidayWelcomeTitle" data-i18n="welcome.title">Thank You for Lighting Up Orlando With Us!</h1>
+    <p class="hw-thanks" id="holidayWelcomeBody" data-i18n-html="welcome.body">
+      Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! The fun doesn't end Dec 25: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>.
+    </p>
+
+    <div class="hw-roadmap" id="holidayWelcomeRoadmap" aria-label="Holiday season roadmap"></div>
+
+    <div class="hw-quick-wrap">
+      <div class="hw-quick-label" id="holidayWelcomeQuickLabel" data-i18n="welcome.quickLabel">Jump straight to:</div>
+      <div class="hw-quick-row" id="holidayWelcomeQuickJumps"></div>
+    </div>
+
+    <form method="dialog" class="hw-cta-form">
+      <button type="submit" value="continue" class="btn btn-gold hw-continue-btn" id="holidayWelcomeContinueBtn" autofocus>
+        <span data-i18n="welcome.tapContinue">✨ Tap to Continue →</span>
+      </button>
+      <div class="hw-foot-note" id="holidayWelcomeFootNote" data-i18n="welcome.footNote">Shown once per holiday phase • Re-open anytime at the top of the page</div>
+    </form>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.25"></script>
-<script src="/i18n.js?v=10.25"></script>
-<script src="/app.js?v=10.25"></script>
+<script src="/data/baked-data.js?v=10.26"></script>
+<script src="/i18n.js?v=10.26"></script>
+<script src="/app.js?v=10.26"></script>
 <script data-goatcounter="https://orlando-lights-2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
