@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Termina {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "PAUSADO TEMPORALMENTE:",
-    "stormDayDisclaimer": "Aviso de tormenta (lun 14 – mar 15 dic): Evento al aire libre — confirma el clima y el aviso oficial antes de salir.",
+    "stormDayDisclaimer": "Aviso de tormenta en Nochebuena (jue 24 dic): Evento al aire libre — 80%+ de lluvias y tormentas antes del frente frío navideño (57°/47°F); confirma el clima y el organizador antes de salir.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Desfile en bote",
     "pillParade": "🎺 Desfile",
@@ -814,7 +814,7 @@
     "d2Filter": "🚗 Las 11 Rutas de Luces →",
     "d1Lyric": "1 noche mágica de Nochebuena",
     "d1Filter": "🎄 Nochebuena Hoy →",
-    "stormDriveNote": "⛈️ Alerta de tormenta (14–15 dic.): Muchos shows de luces apagan con lluvia fuerte — guarda esta ruta para el mié. 16 dic. en adelante."
+    "stormDriveNote": "⛈️ Aviso de tormenta en Nochebuena (jue 24 dic): Muchos shows de luces apagan con lluvia fuerte — ¡disfruta esta ruta lun–mar (21–22 dic) o la fresca noche de Navidad (25 dic, 57°/47°F)!"
   },
   "movies": {
     "sectionAria": "Guía de Películas Navideñas En Casa",

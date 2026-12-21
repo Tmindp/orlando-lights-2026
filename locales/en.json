@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Ends {day} ({days}d left)",
     "canceledBanner": "EVENT CANCELED:",
     "pausedBanner": "TEMPORARILY PAUSED:",
-    "stormDayDisclaimer": "Storm Alert (Mon Dec 14 – Tue Dec 15): Outdoor event — check organizer & local weather before heading out.",
+    "stormDayDisclaimer": "Christmas Eve Storm Watch (Thu Dec 24): Outdoor event — 80%+ rain & storms ahead of a chilly Christmas cold front (57°/47°F); check weather & organizer before going.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Boat Parade",
     "pillParade": "🎺 Parade",
@@ -814,7 +814,7 @@
     "d2Filter": "🚗 All 11 Light Drives →",
     "d1Lyric": "1 Christmas Eve glow",
     "d1Filter": "🎄 Christmas Eve Tonight →",
-    "stormDriveNote": "⛈️ Storm & Flood Watch (Dec 14–15): Most home light shows turn off in heavy rain/wind — save this drive for clear skies Wed Dec 16+."
+    "stormDriveNote": "⛈️ Christmas Eve Storm Watch (Thu Dec 24): Most home light shows pause in heavy rain/wind — enjoy this drive Mon–Tue (Dec 21–22) or crisp Christmas Night (Dec 25, 57°/47°F)!"
   },
   "movies": {
     "sectionAria": "Cozy Night In Holiday Movie Guide",

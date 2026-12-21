@@ -377,9 +377,9 @@ function updateCountdown() {
 
 // ===== v10.1: 12 Days of Orlando (Interactive Advent Doors + Playful Lyric Strip) =====
 const TWELVE_DAYS_DATA = [
-  { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", stormDrive: true, filter: { type: "fmLights" } },
-  { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-203", lightId: "LGT-34", stormDrive: true, filter: { type: "indoor" } },
-  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-35", stormDrive: true, filter: { type: "vibe", value: "CONCERTS" } },
+  { day: 12, date: "2026-12-13", icon: "📻", eventId: "EVT-010", lightId: "LGT-57", filter: { type: "fmLights" } },
+  { day: 11, date: "2026-12-14", icon: "☔", eventId: "EVT-203", lightId: "LGT-34", filter: { type: "indoor" } },
+  { day: 10, date: "2026-12-15", icon: "🎵", eventId: "EVT-082", lightId: "LGT-35", filter: { type: "vibe", value: "CONCERTS" } },
   { day:  9, date: "2026-12-16", icon: "✨", eventId: "EVT-009", lightId: "LGT-20", filter: { type: "flag", value: "free" } },
   { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
   { day:  7, date: "2026-12-18", icon: "🎅", eventId: "EVT-114", lightId: "LGT-13", filter: { type: "vibe", value: "SANTA" } },
@@ -388,7 +388,7 @@ const TWELVE_DAYS_DATA = [
   { day:  4, date: "2026-12-21", icon: "❄️", eventId: "EVT-003", lightId: "LGT-30", filter: { type: "vibe", value: "SNOW" } },
   { day:  3, date: "2026-12-22", icon: "🕯️", eventId: "EVT-107", lightId: "LGT-16", filter: { type: "flag", value: "tonight" } },
   { day:  2, date: "2026-12-23", icon: "🌟", eventId: "EVT-024", lightId: "LGT-28", filter: { type: "allLights" } },
-  { day:  1, date: "2026-12-24", icon: "🎄", eventId: "EVT-237", lightId: "LGT-26", filter: { type: "christmasTonight" } }
+  { day:  1, date: "2026-12-24", icon: "🎄", eventId: "EVT-237", lightId: "LGT-26", stormDrive: true, filter: { type: "christmasTonight" } }
 ];
 
 let twelveDaysOpened = store.getJSON("cfl_twelve_days_opened_2026", []);
@@ -621,7 +621,8 @@ function renderTwelveDaysModal() {
     if (lg) {
       const lgPhoto = safePhotoUrl(lg.Photo_URL);
       const fm = isFmSyncedLight(lg) ? `📻 ${lg.FM_Radio_Station}` : "";
-      const stormWarnHtml = activeItem.stormDrive
+      const orlIsoTd = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
+      const stormWarnHtml = (activeItem.stormDrive && orlIsoTd <= activeItem.date)
         ? `<div class="td-storm-caution">${esc(t("twelveDays.stormDriveNote"))}</div>`
         : "";
       lgCardHtml = `
@@ -1500,19 +1501,23 @@ function isPausedEvent(ev) {
 
 function isStormAdjustedEvent(ev) {
   const tip = ev.Insider_Tip || "";
-  return tip.includes("⛈️ STORM ADJUSTMENT") || tip.includes("⛈️ STORM WATCH");
+  return tip.includes("⛈️ STORM ADJUSTMENT") || tip.includes("⛈️ STORM WATCH") || tip.includes("🌧️ CHRISTMAS EVE RAIN WATCH");
 }
 
 function isStormAffectedEvent(ev) {
-  return isStormAdjustedEvent(ev) || ev.ID === "EVT-027" || ev.ID === "EVT-020" || ev.ID === "EVT-029" || ev.ID === "EVT-030";
+  return isStormAdjustedEvent(ev) || isPausedEvent(ev) || ev.ID === "EVT-027" || ev.ID === "EVT-020" || ev.ID === "EVT-258" || ev.ID === "EVT-029" || ev.ID === "EVT-030";
 }
 
 function overlapsStormWindow(ev) {
   if (!ev || isPastEvent(ev) || isIndoorFriendly(ev)) return false;
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
+  if (orlIso > "2026-12-24") return false;
+  if (typeof selectedDate === "string" && selectedDate && selectedDate !== "2026-12-24") return false;
+  if (typeof isEventClosedOnHolidayIso === "function" && isEventClosedOnHolidayIso(ev, "2026-12-24")) return false;
   const s = String(ev.Start_Date || "").trim();
   const e = String(ev.End_Date || s).trim();
   if (!s) return false;
-  return s <= "2026-12-15" && e >= "2026-12-13";
+  return s <= "2026-12-24" && e >= "2026-12-24";
 }
 
 function isPastEvent(ev) {
@@ -3212,6 +3217,14 @@ function renderWeatherModalBody() {
     : tonightRainChance >= 40 ? t("modals.weather.rainLikely", { pct: tonightRainChance })
     : t("modals.weather.rainClear", { pct: tonightRainChance, time: sunsetFriendly });
 
+  const orlIsoModal = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const advisoryActiveModal = orlIsoModal ? (orlIsoModal <= "2026-12-27") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  const stormBoxHtml = advisoryActiveModal ? `
+    <div class="storm-modal-box">
+      <strong>${esc(t("modals.weather.stormTitle"))}</strong>
+      <div>${t("modals.weather.stormDesc")}</div>
+    </div>` : "";
+
   document.getElementById("weatherModalBody").innerHTML = `
     <div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px; display:grid; gap:6px;">
       <div>${t("modals.weather.nowAt8", { temp: snap.temp, temp8pm: snap.temp8pm })}</div>
@@ -3219,10 +3232,7 @@ function renderWeatherModalBody() {
       <div>${rainCue}</div>
       <div>${jacketCue}</div>
     </div>
-    <div class="storm-modal-box">
-      <strong>${esc(t("modals.weather.stormTitle"))}</strong>
-      <div>${t("modals.weather.stormDesc")}</div>
-    </div>
+    ${stormBoxHtml}
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
       <button class="btn btn-link" onclick="closeModal('weatherModal'); if(!filterFlags.indoor) toggleFilterFlag('indoor');">${esc(t("modals.weather.showIndoor"))}</button>
       <button class="btn btn-link" onclick="closeModal('weatherModal'); openMoviesRainyShortcut();">${esc(t("modals.weather.showMovies"))}</button>
