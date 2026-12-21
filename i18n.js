@@ -3,7 +3,14 @@
   "use strict";
 
   const STORAGE_KEY = "cfl_lang_2026";
-  const LOCALE_VERSION = "10.20";
+  const LOCALE_VERSION = (() => {
+    try {
+      const s = document.currentScript && document.currentScript.src;
+      const v = s ? new URL(s, global.location.href).searchParams.get("v") : "";
+      if (v) return v;
+    } catch (e) {}
+    return "10.23";
+  })();
 
   const LANGUAGES = [
     { code: "en", nativeName: "English", shortLabel: "EN", bcp47: "en-US" },

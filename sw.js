@@ -1,14 +1,14 @@
 // Orlando Lights & Holiday Hub 2026 — Offline-Ready Service Worker
-const CACHE_NAME = "orlando-lights-v10-23";
+const CACHE_NAME = "orlando-lights-v10-24";
 // Keep install precache lean (7 core assets); other locales, icons, and live JSON cache on demand
 // so mobile browsers don't burst 17 simultaneous downloads (which caused 499 client-abort logs).
 const APP_SHELL = [
   "/index.html",
-  "/styles.css?v=10.22",
-  "/data/baked-data.js?v=10.22",
-  "/i18n.js?v=10.22",
-  "/app.js?v=10.22",
-  "/locales/en.json?v=10.22",
+  "/styles.css?v=10.23",
+  "/data/baked-data.js?v=10.23",
+  "/i18n.js?v=10.23",
+  "/app.js?v=10.23",
+  "/locales/en.json?v=10.23",
   "/manifest.webmanifest"
 ];
 
@@ -59,8 +59,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Live data proxy & JSON snapshot: network-first with cached fallback
-  if (url.pathname === "/api/sheet-data" || url.pathname === "/data/holiday-data.json") {
+  // Live data proxy, JSON snapshot & locale files: network-first with cached fallback
+  if (url.pathname === "/api/sheet-data" || url.pathname === "/data/holiday-data.json" || url.pathname.startsWith("/locales/")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
