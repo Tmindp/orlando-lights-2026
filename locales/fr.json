@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "🧥 MÉTÉO VOYAGEURS : ORAGES 24 DÉC → FRONT FROID 57°F/47°F À NOËL",
-    "body": "<strong>Meilleures soirées douces : lun–mar (21–22 déc, 68°–75°F) !</strong> <strong>Veille de Noël (jeu 24 déc) :</strong> doux (<strong>81°F</strong>) puis <strong>80%+ de pluie et d'orages</strong> avant un front froid — privilégiez les sorties couvertes ou en voiture ! <strong>Jour de Noël (ven 25 déc) :</strong> chute des températures (<strong>max 57°F, min 47°F</strong> — prévoyez un manteau chaud !). <strong>26–27 déc :</strong> ensoleillé (<strong>70°F</strong>).",
+    "badge": "🧥 MÉTÉO VOYAGEURS : ORAGES 24 DÉC (80–90 %) → FRONT FROID 52°F/44°F À NOËL",
+    "body": "<strong>Mer (23 déc) :</strong> chaud et venteux (<strong>81°F</strong>, 30 % apm / 50 % nuit). <strong>Veille de Noël (jeu 24 déc) :</strong> <strong>80–90 % de pluie et d’orages</strong> (risque marginal d’orage fort, max <strong>79°F</strong>, rafales 30 mph, éclaircie ~1 h) — privilégiez les sorties couvertes ou en voiture ! <strong>Jour de Noël (ven 25 déc) chute de 35°F :</strong> sec et froid (<strong>max 52°F, min 44°F / nuit 46°F</strong> — prévoyez un vrai manteau !). <strong>26–27 déc :</strong> ensoleillé (<strong>69°–70°F</strong>). <strong>Lieux :</strong> <strong>Blizzard Beach</strong> fermé <strong>25–27 déc</strong> (froid) ; <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> visent une réouverture <strong>29 déc–1er jan</strong> (prolongé jusqu’au 14 fév 2027).",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Fin {day} ({days} j)",
     "canceledBanner": "ÉVÉNEMENT ANNULÉ :",
     "pausedBanner": "TEMPORAIREMENT EN PAUSE :",
-    "stormDayDisclaimer": "Vigilance orages — Veille de Noël (jeu 24 déc) : Événement en plein air — 80%+ de pluie et d'orages avant le front froid de Noël (57°/47°F) ; vérifiez la météo et l'organisateur avant de partir.",
+    "stormDayDisclaimer": "Vigilance orages — Veille de Noël (jeu 24 déc) : Événement en plein air — 80–90 % de pluie et d’orages avant le front froid de Noël (52°/44°F) ; vérifiez la météo et l’organisateur avant de partir.",
     "pillSanta": "🎅 Père Noël",
     "pillBoatParade": "⛵ Parade nautique",
     "pillParade": "🎺 Parade",
@@ -360,8 +360,8 @@
     "endedBadge": "Terminé pour la saison",
     "showEnded": "Afficher {count} illuminations terminées",
     "hideEnded": "Masquer les illuminations terminées",
-    "stormNoteTitle": "⛈️ Orages de la Veille de Noël (24 déc) → Nuit fraîche de Noël (47°F)",
-    "stormNoteBody": "Les fortes pluies/orages du 24 déc peuvent brièvement interrompre les shows lumineux et émetteurs FM — lun–mar (21–22 déc) et la fraîche nuit de Noël (25 déc, 57°/47°F) sont parfaits pour les circuits en voiture !",
+    "stormNoteTitle": "⛈️ Orages de la Veille de Noël (24 déc) → Noël Frais (44°F–52°F)",
+    "stormNoteBody": "Les fortes pluies/orages du 24 déc (80–90 %) peuvent interrompre les shows lumineux et émetteurs FM — mer en début de soirée, la nuit fraîche de Noël (25 déc, 52°/46°F) et sam–dim (26–27 déc, 69°–70°F) sont idéaux en voiture !",
     "backseatBingo": "Bingo Auto",
     "playBingoBtn": "🎲 Bingo des Lumières",
     "driveAllStops": "🚗 Itinéraire des {count} Arrêts ↗",
@@ -587,8 +587,8 @@
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
-      "stormTitle": "🌧️ Pluie au Réveillon & Front Froid de Noël (21–26 Déc)",
-      "stormDesc": "Meilleures soirées pour les lumières : lun.–mar. 21–22 déc. (70°F lun. / 76°F mar., 10–20 % d’averses en journée ; 50 % tard dans la nuit). Alerte pluie mer.–jeu. réveillon : chaud et venteux (81°F mer. / 77°F jeu., rafales 25–30 mph) avec 60–80 % d’averses et orages possibles (éclaircie ~1 h) — prévoyez un plan intérieur ou en voiture ! Jour de Noël (ven. 25 déc.) : front froid apportant soleil sec et frais — max. 56°F, min. 48°F (couvrez-vous !) ; sam. 64°F. Points lieux : la crue du St. Johns maintient fermés Central FL Zoo et Asian Lantern Festival (prolongé jusqu’au 14 fév. 2027) ; Blizzard Beach rouvre lun. 21 déc.",
+      "stormTitle": "🧥 Orages du Réveillon & Front Froid 52°F (23–27 Déc)",
+      "stormDesc": "Mer 23 déc chaud et venteux (81°F, 30 % apm / 50 % nuit). Jeu 24 déc Veille de Noël : 80–90 % d’averses et d’orages (risque marginal d’orage fort, rafales 30 mph, éclaircie ~1 h), chute à 44°F ! Jour de Noël (ven 25 déc) : sec et froid (max 52°F / nuit 46°F — prenez un manteau chaud !). Sam–dim 26–27 déc ensoleillé 69°–70°F. Lieux : Blizzard Beach fermé 25–27 déc (rouvre 28 déc) ; Central FL Zoo & Asian Lantern Festival visent le 29 déc–1er jan (prolongé jusqu’au 14 fév 2027).",
       "showMovies": "🍿 Soirée Ciné Douillette"
     },
     "calendar": {
@@ -816,7 +816,7 @@
     "d2Filter": "🚗 Les 11 Parcours →",
     "d1Lyric": "1 réveillon magique",
     "d1Filter": "🎄 Réveillon ce Soir →",
-    "stormDriveNote": "⛈️ Vigilance orages — Veille de Noël (jeu 24 déc) : La plupart des maisons éteignent sous forte pluie — profitez de ce parcours lun–mar (21–22 déc) ou la fraîche soirée de Noël (25 déc, 57°/47°F) !"
+    "stormDriveNote": "⛈️ Vigilance orages — Veille de Noël (jeu 24 déc) : La plupart des maisons éteignent sous forte pluie — profitez de ce parcours mer tôt (23 déc), la fraîche soirée de Noël (25 déc, 52°/46°F) ou sam–dim (26–27 déc) !"
   },
   "movies": {
     "sectionAria": "Guide Films de Noël à la Maison",
@@ -1063,7 +1063,7 @@
     "title": "Merci d'Illuminer Orlando Avec Nous !",
     "body": "Merci d'avoir utilisé ce guide communautaire gratuit pendant les fêtes ! La magie continue après le 25 décembre avec des activités vérifiées jusqu'au <strong>Nouvel An</strong> et la <strong>Fête des Rois (Día de los Reyes, 6 janvier)</strong>.",
     "p1Title": "21–25 déc • Semaine de Noël & Lieux Ouverts",
-    "p1Desc": "Sorties ouvertes les 24 et 25 déc, fermetures des cafés, alerte météo (47°F à Noël) et {lights} circuits lumineux gratuits.",
+    "p1Desc": "Sorties ouvertes les 24 et 25 déc, fermetures des cafés, alerte orages 24 déc → front froid (44°F) et {lights} circuits lumineux gratuits.",
     "p2Title": "26 déc – 1 janv • Maisons Illuminées & Nouvel An",
     "p2Desc": "Illuminations actives après Noël, fêtes familiales à midi, feux d'artifice et sorties ouvertes le 1er janvier.",
     "p3Title": "2–6+ janv • Fête des Rois (Día de los Reyes)",
