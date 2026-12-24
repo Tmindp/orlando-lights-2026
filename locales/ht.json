@@ -76,7 +76,10 @@
     "countdownToReyes": "👑 Rete {days} jou anvan Fèt Wa yo (Día de los Reyes)",
     "countdownVispera": "🌿 Aswè a se Víspera de Reyes! Koupe zèb pou chamo yo",
     "countdownReyesToday": "👑 Jwaye Jou Wa yo! Fèt ak aktivite jodi a",
-    "countdownOctavitas": "✨ Octavitas! Limyè yo rete limen jis 18 janvye"
+    "countdownOctavitas": "✨ Octavitas! Limyè yo rete limen jis 18 janvye",
+    "utilTwelveDays": "🎁 12 Jou Nwèl",
+    "utilSurprise": "🎲 Sipriz Mwen",
+    "utilBingo": "🎯 Bingo Fèt"
   },
   "offline": {
     "banner": "Pa gen siyal kounye a — n ap montre kopi ou te anrejistre a.",
@@ -381,7 +384,8 @@
     "awayMeta": "{miles} mi · ~{mins} min",
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Limen jiska {date}",
-    "stillLitWeek": "✨ Limen semèn sa a"
+    "stillLitWeek": "✨ Limen semèn sa a",
+    "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)"
   },
   "plan": {
     "sectionAria": "Lis Mwen",
@@ -488,7 +492,8 @@
     "moreTools": "⋯ Plis Zouti ▾",
     "lessTools": "⋯ Mwens ▴",
     "eventDetailsTitle": "✨ Tout Detay Evènman an",
-    "viewFullCardAria": "Ouvri fich konplè pou {title}"
+    "viewFullCardAria": "Ouvri fich konplè pou {title}",
+    "weekPlannerDrawer": "📅 Planifikatè Semèn Fèt (Chwazi Sware & Meteyo)"
   },
   "support": {
     "aria": "Sipòte pwojè sa a",

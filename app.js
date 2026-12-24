@@ -4804,11 +4804,16 @@ function renderLightsStormNote() {
   }
   el.classList.remove("hidden");
   el.innerHTML = `
-    <div class="lights-storm-text">
-      <strong>${esc(t("lights.stormNoteTitle"))}</strong>
-      <span>${esc(t("lights.stormNoteBody"))}</span>
-    </div>
-    <button type="button" class="storm-action-btn" onclick="onWeatherClick()">${esc(t("storm.btnForecast"))}</button>`;
+    <details class="lights-storm-details">
+      <summary class="lights-storm-summary">
+        <strong>${esc(t("lights.stormNoteTitle"))}</strong>
+        <span aria-hidden="true">▾</span>
+      </summary>
+      <div class="lights-storm-expand">
+        <span>${esc(t("lights.stormNoteBody"))}</span>
+        <button type="button" class="storm-action-btn" onclick="onWeatherClick()">${esc(t("storm.btnForecast"))}</button>
+      </div>
+    </details>`;
 }
 
 function renderLightsSummary() {
@@ -6090,7 +6095,7 @@ function renderPlan() {
     </details>
   `;
 
-  container.innerHTML = summaryHtml + budgetHtml + checklistHtml + stopsHtml + lightPairingHtml + curatedLauncherHtml;
+  container.innerHTML = summaryHtml + stopsHtml + lightPairingHtml + budgetHtml + checklistHtml + curatedLauncherHtml;
   if (planMapVisible) {
     ensureLeaflet().then(() => renderPlanMap(chosen)).catch(() => {});
   }

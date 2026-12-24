@@ -76,7 +76,10 @@
     "countdownToReyes": "👑 {days} days to Three Kings Day (Día de los Reyes)",
     "countdownVispera": "🌿 Tonight is Víspera de Reyes! Cut grass for the camels",
     "countdownReyesToday": "👑 ¡Feliz Día de los Reyes! Three Kings Day festivals today",
-    "countdownOctavitas": "✨ ¡Que vivan las Octavitas! Extended lights through Jan 18"
+    "countdownOctavitas": "✨ ¡Que vivan las Octavitas! Extended lights through Jan 18",
+    "utilTwelveDays": "🎁 12 Days Advent",
+    "utilSurprise": "🎲 Surprise Me",
+    "utilBingo": "🎯 Holiday Bingo"
   },
   "offline": {
     "banner": "No signal right now — showing your saved copy.",
@@ -381,7 +384,8 @@
     "awayMeta": "{miles} mi · ~{mins} min",
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Still lit thru {date}",
-    "stillLitWeek": "✨ Still lit this week"
+    "stillLitWeek": "✨ Still lit this week",
+    "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)"
   },
   "plan": {
     "sectionAria": "My Lineup",
@@ -488,7 +492,8 @@
     "moreTools": "⋯ More Tools ▾",
     "lessTools": "⋯ Less Tools ▴",
     "eventDetailsTitle": "✨ Full Event Details",
-    "viewFullCardAria": "Open full event card for {title}"
+    "viewFullCardAria": "Open full event card for {title}",
+    "weekPlannerDrawer": "📅 Holiday Week Planner (Assign Nights & Forecast)"
   },
   "support": {
     "aria": "Support this project",

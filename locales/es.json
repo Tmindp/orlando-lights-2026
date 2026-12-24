@@ -76,7 +76,10 @@
     "countdownToReyes": "👑 Faltan {days} días para el Día de los Reyes",
     "countdownVispera": "🌿 ¡Hoy es Víspera de Reyes! Busca la yerba para los camellos",
     "countdownReyesToday": "👑 ¡Feliz Día de los Reyes! Festivales de Reyes hoy",
-    "countdownOctavitas": "✨ ¡Que vivan las Octavitas! Luces hasta el 18 de ene"
+    "countdownOctavitas": "✨ ¡Que vivan las Octavitas! Luces hasta el 18 de ene",
+    "utilTwelveDays": "🎁 12 Días Navideños",
+    "utilSurprise": "🎲 Sorpréndeme",
+    "utilBingo": "🎯 Bingo Navideño"
   },
   "offline": {
     "banner": "Sin señal ahora mismo — mostrando tu copia guardada.",
@@ -381,7 +384,8 @@
     "awayMeta": "{miles} mi · ~{mins} min",
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Encendido hasta {date}",
-    "stillLitWeek": "✨ Encendido esta semana"
+    "stillLitWeek": "✨ Encendido esta semana",
+    "extrasSummary": "🎧 Extras del Recorrido (Bingo, Música, Pasaporte y Sugerir)"
   },
   "plan": {
     "sectionAria": "Mi Plan",
@@ -488,7 +492,8 @@
     "moreTools": "⋯ Más Herramientas ▾",
     "lessTools": "⋯ Menos ▴",
     "eventDetailsTitle": "✨ Detalles Completos del Evento",
-    "viewFullCardAria": "Abrir tarjeta completa de {title}"
+    "viewFullCardAria": "Abrir tarjeta completa de {title}",
+    "weekPlannerDrawer": "📅 Planificador Semanal (Asignar Noches y Clima)"
   },
   "support": {
     "aria": "Apoyar este proyecto",

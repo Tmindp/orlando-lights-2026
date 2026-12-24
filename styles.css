@@ -853,10 +853,11 @@ pre {
   background: #0F291E;
   color: #fff;
   border: 1px solid rgba(252, 211, 77, 0.55);
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  padding: 10px 15px;
+  border-radius: 14px;
+  font-size: 0.83rem;
   font-weight: 700;
+  line-height: 1.35;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   opacity: 0;
   pointer-events: none;
@@ -6703,27 +6704,39 @@ body.simple-mode #eventDetailModal .coffee-pair-all-btn {
   }
 }
 
-/* ===== v10.31: Calm Mobile-First Header & Above-the-Fold Simple Mode ===== */
-body.simple-mode .hero-sub,
-body.simple-mode .simple-mode-hint,
-body.simple-mode #openWelcomePillBtn {
+/* ===== v10.32: Calm Compact Header & Useful Power-User Full Mode ===== */
+/* Hide top-of-page clutter pills in BOTH Simple & Full Mode (all available 1 tap away in Options) */
+.hero-sub,
+.simple-mode-hint,
+#countdownPill,
+#openWelcomePillBtn,
+#openGuideBtn,
+#twelveDaysStrip,
+.explore-toolbar .surprise-toolbar-btn {
   display: none !important;
 }
-body.simple-mode .hero {
+body.simple-mode .lights-full-chip,
+body.simple-mode .lights-view-toggle,
+body.simple-mode .lights-extras-drawer,
+body.simple-mode .week-planner-drawer {
+  display: none !important;
+}
+
+.hero {
   padding: calc(9px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
   border-bottom-width: 2px;
 }
-body.simple-mode .hero-top-pills {
+.hero-top-pills {
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 7px;
   margin-bottom: 6px;
 }
-body.simple-mode .hero-status-pills {
+.hero-status-pills {
   min-width: 0;
   flex: 1 1 auto;
   flex-wrap: nowrap;
 }
-body.simple-mode .hero-top-pills .weather-pill {
+.hero-top-pills .weather-pill {
   display: block;
   min-height: 30px;
   height: 30px;
@@ -6735,20 +6748,20 @@ body.simple-mode .hero-top-pills .weather-pill {
   text-overflow: ellipsis;
   max-width: 100%;
 }
-body.simple-mode .hero-actions {
+.hero-actions {
   width: auto !important;
   flex: 0 0 auto;
   flex-wrap: nowrap;
   justify-content: flex-end !important;
   gap: 6px;
 }
-body.simple-mode .lang-switcher-btn {
+.lang-switcher-btn {
   min-height: 30px;
   height: 30px;
   padding: 3px 9px;
   font-size: 0.74rem;
 }
-body.simple-mode .theme-btn {
+.theme-btn {
   min-width: 30px;
   min-height: 30px;
   width: 30px;
@@ -6756,7 +6769,14 @@ body.simple-mode .theme-btn {
   padding: 0;
   font-size: 0.86rem;
 }
-body.simple-mode .hero-row > div {
+.menu-btn {
+  min-height: 30px;
+  height: 30px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.hero-row > div {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -6764,35 +6784,35 @@ body.simple-mode .hero-row > div {
   justify-content: space-between;
   gap: 5px 10px;
 }
-body.simple-mode .hero h1 {
+.hero h1 {
   font-size: clamp(1.16rem, 4.4vw, 1.55rem);
   line-height: 1.15;
   margin: 0;
 }
-body.simple-mode .hero-cta-row {
+.hero-cta-row {
   margin-top: 0;
   gap: 6px;
 }
-body.simple-mode .mode-toggle-group {
+.mode-toggle-group {
   padding: 2px;
 }
-body.simple-mode .mode-toggle-btn {
+.mode-toggle-btn {
   min-height: 28px;
   padding: 3px 10px;
   font-size: 0.74rem;
 }
 
-/* Slim 1-row Weather Strip when collapsed in Simple Mode */
-body.simple-mode .storm-disclaimer-banner.is-collapsed {
+/* Slim 1-row Weather Strip when collapsed in BOTH Simple & Full Mode */
+.storm-disclaimer-banner.is-collapsed {
   padding: 6px 10px;
   margin-bottom: 7px;
   border-radius: 13px;
 }
-body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-summary-row {
+.storm-disclaimer-banner.is-collapsed .storm-summary-row {
   flex-wrap: nowrap;
   gap: 7px;
 }
-body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-badge {
+.storm-disclaimer-banner.is-collapsed .storm-badge {
   display: block;
   flex: 1 1 auto;
   min-width: 0;
@@ -6803,63 +6823,71 @@ body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-badge {
   padding: 4px 10px;
   line-height: 1.3;
 }
-body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-summary-actions {
+.storm-disclaimer-banner.is-collapsed .storm-summary-actions {
   width: auto !important;
   flex: 0 0 auto;
   flex-wrap: nowrap;
   gap: 5px;
 }
-body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-action-primary {
+.storm-disclaimer-banner.is-collapsed .storm-action-primary {
   display: none;
 }
-body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-expand-btn {
+.storm-disclaimer-banner.is-collapsed .storm-expand-btn {
   min-height: 30px !important;
   padding: 4px 10px;
   font-size: 0.74rem;
   white-space: nowrap;
 }
 
-/* Borderless compact Holiday Open chips row in Simple Mode */
-body.simple-mode .holiday-open-bar {
+/* Borderless compact Holiday Open chips row in BOTH Simple & Full Mode */
+.holiday-open-bar {
   padding: 0;
   border: none;
   background: transparent;
   margin-bottom: 7px;
   gap: 0;
 }
-body.simple-mode .holiday-open-head {
+.holiday-open-head {
   display: none;
 }
-body.simple-mode .holiday-open-btn {
+.holiday-open-btn {
   min-height: 34px;
   padding: 5px 11px;
   font-size: 0.78rem;
   border-radius: 999px;
 }
 
-/* Tighter toolbar & single-row swipeable quick chips (Near Me #1!) in Simple Mode */
-body.simple-mode main {
+/* Tighter Explore Toolbar & Single-Row Quick Chips across Simple & Full Mode */
+main {
   margin-top: 8px;
 }
-body.simple-mode .season-audience-bar {
+.season-audience-bar {
   margin-bottom: 7px;
+  gap: 6px;
 }
-body.simple-mode .explore-toolbar {
+.audience-mode-group .aud-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+}
+.explore-toolbar {
   margin-bottom: 7px;
   gap: 7px;
 }
-body.simple-mode #searchInput,
-body.simple-mode #movieSearchInput {
+#searchInput,
+#movieSearchInput {
   min-height: 40px;
   font-size: 0.9rem;
 }
-body.simple-mode .explore-toolbar .coffee-toolbar-btn,
-body.simple-mode .explore-toolbar .filters-open-btn {
+.explore-toolbar .coffee-toolbar-btn,
+.explore-toolbar .filters-open-btn {
   min-height: 38px;
   padding: 0 11px;
   font-size: 0.82rem;
+  flex: 1 1 auto;
+  justify-content: center;
 }
-body.simple-mode #view-events .chip-scroller {
+#view-events .chip-scroller {
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
@@ -6867,9 +6895,10 @@ body.simple-mode #view-events .chip-scroller {
   padding: 2px 2px 4px;
   margin-bottom: 6px;
 }
-body.simple-mode #view-events .chip-scroller::-webkit-scrollbar {
+#view-events .chip-scroller::-webkit-scrollbar {
   display: none;
 }
+#view-events .chip-scroller .vibe-chip,
 body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
   flex: 0 0 auto;
   min-height: 36px;
@@ -6877,37 +6906,164 @@ body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
   font-size: 0.82rem;
   white-space: nowrap;
 }
-body.simple-mode .feed-head-bar {
+.feed-head-bar {
   margin-bottom: 8px;
+  gap: 6px;
 }
-body.simple-mode #mainFeedHeading {
+#mainFeedHeading {
   font-size: 1.04rem;
+}
+.feed-head-controls {
+  gap: 6px;
+}
+.feed-head-controls .sort-select {
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+}
+.feed-head-controls .view-toggle-btn,
+.lights-view-toggle .view-toggle-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+}
+
+/* Full Mode Light Drives Driver Co-Pilot Layout */
+.lights-header-row {
+  margin-bottom: 6px;
+}
+.lights-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lights-quick-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding: 2px 2px 6px;
+  margin-bottom: 6px;
+}
+.lights-quick-bar::-webkit-scrollbar {
+  display: none;
+}
+.lights-quick-bar .vibe-chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.lights-storm-note {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.77rem;
+}
+.lights-storm-details {
+  width: 100%;
+}
+.lights-storm-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.77rem;
+  line-height: 1.3;
+}
+.lights-storm-summary::-webkit-details-marker {
+  display: none;
+}
+.lights-storm-expand {
+  padding: 0 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+.lights-storm-note .storm-action-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  align-self: flex-start;
+}
+.toast {
+  width: min(350px, calc(100% - 28px));
+}
+
+/* Collapsible Extras Drawer (Lights Road-Trip Extras & Lineup Week Planner) */
+.lights-extras-drawer {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.lights-extras-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.lights-extras-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+.lights-extras-drawer[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.lights-extras-body,
+.week-planner-drawer .week-planner-wrap {
+  padding: 12px;
+}
+.lights-extras-body .carpool-banner {
+  margin-bottom: 0;
+}
+.week-planner-drawer .week-planner-card {
+  margin-bottom: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 @media (max-width: 600px) {
-  body.simple-mode .season-switcher {
+  .season-switcher {
     padding: 3px;
     gap: 3px;
   }
-  body.simple-mode .season-tab {
+  .season-tab {
     padding: 6px 9px;
     font-size: 0.76rem;
     min-height: 32px;
   }
+  .lights-subtitle {
+    display: none;
+  }
   body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
     flex: 0 0 auto;
   }
-  /* Also keep Full Mode mobile header tidier without double-wrapping top row */
-  .hero {
-    padding: calc(10px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+}
+@media (max-width: 440px) {
+  /* Keep top bar 1-row in Full Mode on narrow phones by making Options a sleek icon button */
+  #utilityToggle span[data-i18n="hero.options"] {
+    display: none;
   }
-  .hero-top-pills {
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .hero-sub {
-    font-size: 0.8rem;
-    line-height: 1.35;
+  #utilityToggle {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
   }
 }
 

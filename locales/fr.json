@@ -76,7 +76,10 @@
     "countdownToReyes": "👑 {days} jours avant le Jour des Rois",
     "countdownVispera": "🌿 C'est la Veille des Rois ! Préparez l'herbe pour les chameaux",
     "countdownReyesToday": "👑 Joyeux Jour des Rois ! Fêtes et parades aujourd'hui",
-    "countdownOctavitas": "✨ Octavitas ! Illuminations prolongées jusqu'au 18 jan"
+    "countdownOctavitas": "✨ Octavitas ! Illuminations prolongées jusqu'au 18 jan",
+    "utilTwelveDays": "🎁 12 Jours de l'Avent",
+    "utilSurprise": "🎲 Surprenez-moi",
+    "utilBingo": "🎯 Bingo des Fêtes"
   },
   "offline": {
     "banner": "Pas de réseau pour le moment — affichage de votre copie enregistrée.",
@@ -381,7 +384,8 @@
     "awayMeta": "{miles} mi · ~{mins} min",
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Illuminé jusqu'au {date}",
-    "stillLitWeek": "✨ Illuminé cette semaine"
+    "stillLitWeek": "✨ Illuminé cette semaine",
+    "extrasSummary": "🎧 Extras Route (Bingo, Playlist, Passeport & Suggérer)"
   },
   "plan": {
     "sectionAria": "Mon Plan",
@@ -488,7 +492,8 @@
     "moreTools": "⋯ Plus d’outils ▾",
     "lessTools": "⋯ Moins ▴",
     "eventDetailsTitle": "✨ Détails Complets de l'Événement",
-    "viewFullCardAria": "Ouvrir la fiche complète de {title}"
+    "viewFullCardAria": "Ouvrir la fiche complète de {title}",
+    "weekPlannerDrawer": "📅 Planificateur de la Semaine (Soirées & Météo)"
   },
   "support": {
     "aria": "Soutenir ce projet",

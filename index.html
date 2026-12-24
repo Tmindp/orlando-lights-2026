@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.31" />
+  <link rel="stylesheet" href="/styles.css?v=10.32" />
 </head>
 <body class="simple-mode">
 
@@ -101,6 +101,9 @@
       </div>
       <div class="utility-actions">
         <button class="util-btn" onclick="openHolidayWelcomeDialog(true)" data-i18n="welcome.utilBtn">💌 Holiday Note &amp; Jan 6 Roadmap</button>
+        <button class="util-btn" onclick="toggleUtilityDrawer(); onCountdownPillClick(this)" data-i18n="hero.utilTwelveDays">🎁 12 Days Advent</button>
+        <button class="util-btn" onclick="toggleUtilityDrawer(); surpriseMe()" data-i18n="hero.utilSurprise">🎲 Surprise Me</button>
+        <button class="util-btn" onclick="toggleUtilityDrawer(); openBingoModal('events', this)" data-i18n="hero.utilBingo">🎯 Holiday Bingo</button>
         <button class="util-btn" onclick="openModal('guideModal', this)" data-i18n="hero.utilGuide">✨ Feature Guide</button>
         <button class="util-btn" onclick="openCommunityModal('event', this)" data-i18n="hero.utilSuggest">📬 Suggest / Report</button>
         <button class="util-btn" onclick="openModal('installModal', this)" data-i18n="hero.utilInstall">📲 Save App</button>
@@ -262,25 +265,21 @@
 
   <!-- VIEW 2: GAMIFIED LIGHT DRIVES -->
   <section id="view-lights" class="hidden" data-i18n-aria="lights.sectionAria" aria-label="Neighborhood Light Drives">
-    <div class="lights-header-row" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 12px;">
-      <div>
-        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="lights.title">Neighborhood Light Drives</h2>
-        <p class="lights-subtitle" style="font-size:0.84rem; color:var(--muted);" data-i18n="lights.subtitle">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
-      </div>
-      <div class="lights-toolbar-controls" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <button class="vibe-chip toggle-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> <span data-i18n="lights.fmSynced">FM Synced</span></button>
-        <button class="vibe-chip toggle-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> <span data-i18n="lights.favorites">Favorites</span></button>
-        <button type="button" class="vibe-chip bingo-launch-chip" onclick="openBingoModal('lights', this)"><span aria-hidden="true">🎲</span> <span data-i18n="lights.backseatBingo">Backseat Bingo</span></button>
-        <div class="view-toggle-group" role="group" data-i18n-aria="lights.viewModeAria" aria-label="Light drives view mode">
+    <div class="lights-header-row">
+      <div class="lights-header-top">
+        <h2 class="section-title" style="font-size:1.25rem;" data-i18n="lights.title">Neighborhood Light Drives</h2>
+        <div class="view-toggle-group lights-view-toggle" role="group" data-i18n-aria="lights.viewModeAria" aria-label="Light drives view mode">
           <button class="view-toggle-btn active" id="lgListBtn" aria-pressed="true" onclick="setLightsViewMode('list')" data-i18n="explore.list">📋 List</button>
           <button class="view-toggle-btn" id="lgMapBtn" aria-pressed="false" onclick="setLightsViewMode('map')" data-i18n="explore.map">🗺️ Map</button>
         </div>
-        <button type="button" class="btn btn-link" onclick="openCommunityModal('display', this)" data-i18n="lights.suggestDisplay">✨ Suggest Display</button>
-        <button class="btn btn-gold admin-only hidden" onclick="openModal('submitModal', this)">+ Copy a display for the sheet</button>
       </div>
+      <p class="lights-subtitle" style="font-size:0.84rem; color:var(--muted);" data-i18n="lights.subtitle">Stamp each house as you visit, star favorites, and follow Next Stop directions.</p>
     </div>
     <div class="lights-quick-bar" role="region" data-i18n-aria="lights.quickBarAria" aria-label="Light drive controls">
       <button type="button" class="vibe-chip toggle-chip" id="lightsNearMeBtn" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
+      <button class="vibe-chip toggle-chip lights-full-chip" id="toggle-FMONLY" aria-pressed="false" onclick="toggleFmOnly()"><span aria-hidden="true">📻</span> <span data-i18n="lights.fmSynced">FM Synced</span></button>
+      <button class="vibe-chip toggle-chip lights-full-chip" id="toggle-FAVLIGHTS" aria-pressed="false" onclick="toggleFavLightsOnly()"><span aria-hidden="true">⭐</span> <span data-i18n="lights.favorites">Favorites</span></button>
+      <button type="button" class="vibe-chip lights-full-chip" onclick="openCoffeeModal({ filter: 'open_late', triggerEl: this })" data-i18n="coffee.lightsBtn">☕ Evening Coffee</button>
       <button type="button" class="vibe-chip lights-expand-all-btn" id="lightsToggleAllBtn" aria-expanded="false" onclick="toggleAllLightClusters()">
         <span class="expand-label" data-i18n="lights.expandAll">Expand all</span>
         <span class="collapse-label" data-i18n="lights.collapseAll">Collapse all</span>
@@ -288,21 +287,30 @@
       <button type="button" class="vibe-chip lights-resume-btn hidden" id="lightsResumeBtn" onclick="resumeLastLightStop()"></button>
     </div>
     <div id="lightsStormNote" class="lights-storm-note hidden" role="status"></div>
-    <div id="lightsSummaryBanner" class="lights-summary-banner"></div>
-    <div class="carpool-banner">
-      <div>
-        <div style="font-weight:800; font-size:0.9rem;" data-i18n="lights.carpoolTitle">🎧 Holiday Carpool Soundtrack</div>
-        <div style="font-size:0.78rem; color:var(--muted);" data-i18n="lights.carpoolSub">Queue festive tunes between FM-synced houses on your light drive.</div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn btn-gold" onclick="openBingoModal('lights', this)" data-i18n="lights.playBingoBtn">🎲 Play Light Bingo</button>
-        <button type="button" class="btn btn-link" onclick="openCoffeeModal({ filter: 'open_late', triggerEl: this })" data-i18n="coffee.lightsBtn">☕ Evening Coffee</button>
-        <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener" data-i18n="lights.carpoolBtn">🎵 Open Spotify Playlists ↗</a>
-      </div>
-    </div>
     <div id="lightsMapLegend" class="map-legend hidden" role="group" aria-label="Jump to light drive route on map"></div>
     <div id="lightsMapWrap" class="map-box hidden"></div>
     <div id="lightsContainer"></div>
+    <details class="lights-extras-drawer" id="lightsExtrasDrawer">
+      <summary>
+        <span data-i18n="lights.extrasSummary">🎧 Road-Trip Extras (Bingo, Playlist, Passport &amp; Suggest)</span>
+        <span aria-hidden="true">▾</span>
+      </summary>
+      <div class="lights-extras-body">
+        <div id="lightsSummaryBanner" class="lights-summary-banner"></div>
+        <div class="carpool-banner">
+          <div>
+            <div style="font-weight:800; font-size:0.9rem;" data-i18n="lights.carpoolTitle">🎧 Holiday Carpool Soundtrack</div>
+            <div style="font-size:0.78rem; color:var(--muted);" data-i18n="lights.carpoolSub">Queue festive tunes between FM-synced houses on your light drive.</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-gold" onclick="openBingoModal('lights', this)" data-i18n="lights.playBingoBtn">🎲 Play Light Bingo</button>
+            <a class="btn btn-route" href="https://open.spotify.com/search/christmas%20carpool%20holiday%20lights%20playlist/playlists" target="_blank" rel="noopener" data-i18n="lights.carpoolBtn">🎵 Open Spotify Playlists ↗</a>
+            <button type="button" class="btn btn-link" onclick="openCommunityModal('display', this)" data-i18n="lights.suggestDisplay">✨ Suggest Display</button>
+            <button class="btn btn-gold admin-only hidden" onclick="openModal('submitModal', this)">+ Copy a display for the sheet</button>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- VIEW 3: COZY NIGHT IN (HOLIDAY MOVIE GUIDE) -->
@@ -432,9 +440,15 @@
         </div>
       </div>
     </div>
-    <div id="weekPlannerWrap" class="week-planner-wrap"></div>
     <div id="planMapWrap" class="map-box plan-map-box hidden" data-i18n-aria="plan.mapAria" aria-label="My Lineup route map"></div>
     <div id="planContainer"></div>
+    <details class="lights-extras-drawer week-planner-drawer" id="weekPlannerDrawer">
+      <summary>
+        <span data-i18n="plan.weekPlannerDrawer">📅 Holiday Week Planner (Assign Nights &amp; Forecast)</span>
+        <span aria-hidden="true">▾</span>
+      </summary>
+      <div id="weekPlannerWrap" class="week-planner-wrap"></div>
+    </details>
   </section>
 
   <div class="simple-unlock-banner" id="simpleUnlockBanner" role="region" data-i18n-aria="mode.unlockAria" aria-label="Unlock extra features">
@@ -1162,9 +1176,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.31"></script>
-<script src="/i18n.js?v=10.31"></script>
-<script src="/app.js?v=10.31"></script>
+<script src="/data/baked-data.js?v=10.32"></script>
+<script src="/i18n.js?v=10.32"></script>
+<script src="/app.js?v=10.32"></script>
 <script data-goatcounter="https://orlando-lights-2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
