@@ -180,7 +180,7 @@ function handlePhotoError(imgEl, cls, icon, label, rawUrl = "") {
   }
   const zoomHint = wrap.querySelector(".zoom-hint");
   if (zoomHint) zoomHint.remove();
-  imgEl.outerHTML = `<div class="fallback-banner ${cls}"><span class="fallback-icon">${icon}</span><span class="fallback-label">${label}</span></div>`;
+  imgEl.outerHTML = `<div class="fallback-banner ${esc(cls)}"><span class="fallback-icon">${esc(icon)}</span><span class="fallback-label">${esc(label)}</span></div>`;
 }
 
 function handleLightThumbError(imgEl, rawUrl = "") {
@@ -3849,8 +3849,8 @@ function buildEventCardHtml(ev) {
   const igUrl = `https://www.instagram.com/explore/search/keyword/?q=${vibeSearchQuery}`;
 
   const mediaInner = validPhoto
-    ? `<img class="card-photo" src="${validPhoto}" alt="${esc(ev.Title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handlePhotoError(this, '${banner.cls}', '${banner.icon}', '${banner.label}', '${jsArg(ev.Photo_URL)}')" />`
-    : `<div class="fallback-banner ${banner.cls}"><span class="fallback-icon">${banner.icon}</span><span class="fallback-label">${banner.label}</span></div>`;
+    ? `<img class="card-photo" src="${validPhoto}" alt="${esc(ev.Title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handlePhotoError(this, '${jsArg(banner.cls)}', '${jsArg(banner.icon)}', '${jsArg(banner.label)}', '${jsArg(ev.Photo_URL)}')" />`
+    : `<div class="fallback-banner ${esc(banner.cls)}"><span class="fallback-icon">${esc(banner.icon)}</span><span class="fallback-label">${esc(banner.label)}</span></div>`;
 
   const lightboxAttr = validPhoto
     ? `onclick="openPhotoLightbox('${jsArg(validPhoto)}', '${jsArg(ev.Title)}', '${jsArg(ev.City + ' • ' + friendlyDates)}')"`
