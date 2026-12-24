@@ -5953,14 +5953,12 @@ function renderPlan() {
   if (typeof renderWeekPlanner === "function") renderWeekPlanner();
   const container = document.getElementById("planContainer");
   const actionsEl = document.getElementById("planActions");
-  const supportNoteEl = document.getElementById("planSupportNote");
   const routeLink = document.getElementById("planRouteLink");
   const optBtn = document.getElementById("planOptimizeBtn");
   const mapBtn = document.getElementById("planMapBtn");
   const mapWrap = document.getElementById("planMapWrap");
   const chosen = getSavedEvents();
   if (actionsEl) actionsEl.classList.toggle("hidden", !chosen.length);
-  if (supportNoteEl) supportNoteEl.classList.toggle("hidden", !chosen.length);
   if (optBtn) optBtn.classList.toggle("hidden", chosen.length < 3);
   if (mapBtn) mapBtn.classList.toggle("hidden", !chosen.length);
 
