@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.30" />
+  <link rel="stylesheet" href="/styles.css?v=10.31" />
 </head>
 <body class="simple-mode">
 
@@ -208,17 +208,17 @@
       </div>
     </div>
 
-    <!-- Curated Quick Chips (Simple mode shows 4 core chips; Full mode shows all) -->
+    <!-- Curated Quick Chips (Simple mode shows 5 core chips in a clean single row; Full mode shows all) -->
     <div class="quick-chips-wrap">
       <div class="chip-scroller" role="group" data-i18n-aria="explore.quickFiltersAria" aria-label="Quick holiday filters">
+        <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-simple-keep="1" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span aria-hidden="true">☔</span> <span data-i18n="filters.indoorShort">Indoor</span></button>
+        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="tonight" aria-pressed="false" onclick="toggleFilterFlag('tonight')"><span aria-hidden="true">🌙</span> <span data-i18n="filters.tonight">Tonight</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="weekend" aria-pressed="false" onclick="toggleFilterFlag('weekend')"><span aria-hidden="true">🗓️</span> <span data-i18n="filters.weekend">This Weekend</span></button>
-        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
-        <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span aria-hidden="true">☔</span> <span data-i18n="filters.indoorShort">Indoor</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="afterxmas" aria-pressed="false" onclick="toggleFilterFlag('afterxmas')"><span aria-hidden="true">❄️</span> <span data-i18n="filters.afterxmas">Open Dec 26+</span></button>
         <button type="button" class="vibe-chip" data-vibe="FRIENDS" aria-pressed="false" onclick="setVibe('FRIENDS')"><span aria-hidden="true">👯</span> <span data-i18n="filters.friends">Teens &amp; Squad</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-flag="stroller" aria-pressed="false" onclick="toggleFilterFlag('stroller')"><span aria-hidden="true">🚼</span> <span data-i18n="filters.stroller">Stroller OK</span></button>
-        <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
         <button type="button" class="vibe-chip" data-vibe="SANTA" aria-pressed="false" onclick="setVibe('SANTA')"><span aria-hidden="true">🎅</span> <span data-i18n="filters.santa">Santa</span></button>
         <button type="button" class="vibe-chip" data-vibe="CONCERTS" aria-pressed="false" onclick="setVibe('CONCERTS')"><span aria-hidden="true">🎵</span> <span data-i18n="filters.concerts">Concerts</span></button>
         <button type="button" class="vibe-chip" data-vibe="SNOW" aria-pressed="false" onclick="setVibe('SNOW')"><span aria-hidden="true">❄️</span> <span data-i18n="filters.snow">Snow</span></button>
@@ -1162,9 +1162,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.30"></script>
-<script src="/i18n.js?v=10.30"></script>
-<script src="/app.js?v=10.30"></script>
+<script src="/data/baked-data.js?v=10.31"></script>
+<script src="/i18n.js?v=10.31"></script>
+<script src="/app.js?v=10.31"></script>
 <script data-goatcounter="https://orlando-lights-2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

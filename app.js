@@ -2539,6 +2539,9 @@ function restoreFiltersFromUrl() {
 
 function toggleFilterFlag(flag) {
   filterFlags[flag] = !filterFlags[flag];
+  if (filterFlags[flag]) {
+    trackFeature("filter-" + flag, "🎛️ Filter: " + flag);
+  }
   if (filterFlags[flag] && (flag === "tonight" || flag === "weekend")) {
     selectedDate = "";
     if (flag === "tonight") filterFlags.weekend = false;
@@ -3265,6 +3268,7 @@ function applyNearLocation(lat, lon, areaLabel = "") {
   userLocation = { lat, lon };
   userAreaLabel = areaLabel;
   nearMeActive = true;
+  trackFeature(areaLabel ? "near-me-area" : "near-me-gps", areaLabel ? ("📍 Near Me: " + areaLabel) : "📍 Near Me: GPS");
   try {
     store.set("cfl_user_loc_2026", JSON.stringify({ lat, lon, areaLabel, ts: Date.now() }));
   } catch {}
@@ -3503,6 +3507,7 @@ async function setEventsViewMode(mode) {
   const loadMore = document.getElementById("loadMoreWrap");
   if (loadMore && mode === "map") loadMore.classList.add("hidden");
   if (mode === "map") {
+    trackFeature("map-events", "🗺️ Map: Events");
     await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection")));
     renderEvents(true);
   } else {
@@ -3521,7 +3526,11 @@ async function setLightsViewMode(mode) {
   document.getElementById("lightsMapLegend").classList.toggle("hidden", mode !== "map");
   document.getElementById("lightsMapWrap").classList.toggle("hidden", mode !== "map");
   document.getElementById("lightsContainer").classList.toggle("hidden", mode === "map");
-  if (mode === "map") { await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection"))); renderLightsMap(); }
+  if (mode === "map") {
+    trackFeature("map-lights", "🗺️ Map: Light Drives");
+    await ensureLeaflet().catch(() => showToast(t("toasts.mapNeedsConnection")));
+    renderLightsMap();
+  }
 }
 
 function renderEventsMap(filteredEvents) {
@@ -9295,9 +9304,8 @@ function initHolidayWelcomeDialog() {
 
   if (typeof urlParams !== "undefined" && urlParams.get("nolanding") === "1") return;
   const forceOpen = typeof urlParams !== "undefined" && urlParams.get("welcome") === "1";
-  const currentPhase = getActiveHolidayPhase();
-  const seenPhase = store.get(WELCOME_PHASE_STORAGE_KEY, "");
-  if (forceOpen || seenPhase !== currentPhase) {
+  // Do not block first-time mobile visitors with an auto-popup; keep roadmap opt-in via Options or ?welcome=1.
+  if (forceOpen) {
     openHolidayWelcomeDialog(false);
   }
 }

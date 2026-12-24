@@ -6703,6 +6703,214 @@ body.simple-mode #eventDetailModal .coffee-pair-all-btn {
   }
 }
 
+/* ===== v10.31: Calm Mobile-First Header & Above-the-Fold Simple Mode ===== */
+body.simple-mode .hero-sub,
+body.simple-mode .simple-mode-hint,
+body.simple-mode #openWelcomePillBtn {
+  display: none !important;
+}
+body.simple-mode .hero {
+  padding: calc(9px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  border-bottom-width: 2px;
+}
+body.simple-mode .hero-top-pills {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+body.simple-mode .hero-status-pills {
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+}
+body.simple-mode .hero-top-pills .weather-pill {
+  display: block;
+  min-height: 30px;
+  height: 30px;
+  line-height: 22px;
+  padding: 3px 10px;
+  font-size: 0.73rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+body.simple-mode .hero-actions {
+  width: auto !important;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-end !important;
+  gap: 6px;
+}
+body.simple-mode .lang-switcher-btn {
+  min-height: 30px;
+  height: 30px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+}
+body.simple-mode .theme-btn {
+  min-width: 30px;
+  min-height: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 0.86rem;
+}
+body.simple-mode .hero-row > div {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+}
+body.simple-mode .hero h1 {
+  font-size: clamp(1.16rem, 4.4vw, 1.55rem);
+  line-height: 1.15;
+  margin: 0;
+}
+body.simple-mode .hero-cta-row {
+  margin-top: 0;
+  gap: 6px;
+}
+body.simple-mode .mode-toggle-group {
+  padding: 2px;
+}
+body.simple-mode .mode-toggle-btn {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+}
+
+/* Slim 1-row Weather Strip when collapsed in Simple Mode */
+body.simple-mode .storm-disclaimer-banner.is-collapsed {
+  padding: 6px 10px;
+  margin-bottom: 7px;
+  border-radius: 13px;
+}
+body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-summary-row {
+  flex-wrap: nowrap;
+  gap: 7px;
+}
+body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-badge {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.73rem;
+  padding: 4px 10px;
+  line-height: 1.3;
+}
+body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-summary-actions {
+  width: auto !important;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-action-primary {
+  display: none;
+}
+body.simple-mode .storm-disclaimer-banner.is-collapsed .storm-expand-btn {
+  min-height: 30px !important;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+/* Borderless compact Holiday Open chips row in Simple Mode */
+body.simple-mode .holiday-open-bar {
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin-bottom: 7px;
+  gap: 0;
+}
+body.simple-mode .holiday-open-head {
+  display: none;
+}
+body.simple-mode .holiday-open-btn {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+
+/* Tighter toolbar & single-row swipeable quick chips (Near Me #1!) in Simple Mode */
+body.simple-mode main {
+  margin-top: 8px;
+}
+body.simple-mode .season-audience-bar {
+  margin-bottom: 7px;
+}
+body.simple-mode .explore-toolbar {
+  margin-bottom: 7px;
+  gap: 7px;
+}
+body.simple-mode #searchInput,
+body.simple-mode #movieSearchInput {
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+body.simple-mode .explore-toolbar .coffee-toolbar-btn,
+body.simple-mode .explore-toolbar .filters-open-btn {
+  min-height: 38px;
+  padding: 0 11px;
+  font-size: 0.82rem;
+}
+body.simple-mode #view-events .chip-scroller {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding: 2px 2px 4px;
+  margin-bottom: 6px;
+}
+body.simple-mode #view-events .chip-scroller::-webkit-scrollbar {
+  display: none;
+}
+body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+body.simple-mode .feed-head-bar {
+  margin-bottom: 8px;
+}
+body.simple-mode #mainFeedHeading {
+  font-size: 1.04rem;
+}
+
+@media (max-width: 600px) {
+  body.simple-mode .season-switcher {
+    padding: 3px;
+    gap: 3px;
+  }
+  body.simple-mode .season-tab {
+    padding: 6px 9px;
+    font-size: 0.76rem;
+    min-height: 32px;
+  }
+  body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
+    flex: 0 0 auto;
+  }
+  /* Also keep Full Mode mobile header tidier without double-wrapping top row */
+  .hero {
+    padding: calc(10px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+  }
+  .hero-top-pills {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+}
+
 
 
 
