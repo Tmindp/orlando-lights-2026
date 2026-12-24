@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Aviso meteorológico navideño de Florida Central",
-    "badge": "🧥 CLIMA VIAJEROS: TORMENTAS 24 DIC (80–90%) → FRENTE FRÍO 52°F/44°F EN NAVIDAD",
-    "body": "<strong>Mié (23 dic):</strong> cálido y ventoso (<strong>81°F</strong>, 30% tarde / 50% noche). <strong>Nochebuena (jue 24 dic):</strong> <strong>80–90% lluvias y tormentas</strong> (riesgo marginal severo, máx. <strong>79°F</strong>, ráfagas 30 mph, despeja ~1 AM) — ¡elige planes bajo techo o en auto! <strong>Navidad (vie 25 dic) baja 35°F:</strong> seco y frío (<strong>máx. 52°F, mín. 44°F / noche 46°F</strong> — ¡trae abrigo grueso!). <strong>26–27 dic:</strong> sol y <strong>69°–70°F</strong>. <strong>Sedes:</strong> <strong>Blizzard Beach</strong> cerrado <strong>25–27 dic</strong> por frío; <strong>Central FL Zoo y Asian Lantern Festival</strong> apuntan a reabrir <strong>29 dic–1 ene</strong> (extendido hasta 14 feb 2027).",
+    "badge": "⛈️ HOY 24 DIC: 80–90% TORMENTAS → FRÍO 50°F/43°F EN NAVIDAD (SENSACIÓN 30s)",
+    "body": "<strong>HOY Nochebuena (jue 24 dic):</strong> <strong>80–90% lluvias y tormentas</strong> (máx. <strong>80°F</strong>, riesgo marginal severo con ráfagas 30–50 mph en la tarde, despeja ~2 AM) — ¡elige planes bajo techo o en auto! <strong>Navidad (vie 25 dic) baja 37°F:</strong> seco y muy frío (<strong>máx. 50°F, mín. 43°F / sensación en los 30s</strong>, noche <strong>44°F</strong> — ¡trae abrigo grueso!). <strong>Sáb–dom (26–27 dic):</strong> sol y <strong>68°F sáb</strong>; <strong>71°F dom</strong> (30% lluvias AM); <strong>65°F lun–mié</strong>. <strong>Sedes:</strong> <strong>Blizzard Beach</strong> cerrado <strong>25–27 dic</strong> por frío; <strong>Central FL Zoo y Asian Lantern Festival</strong> apuntan a reabrir <strong>29 dic–1 ene</strong> (extendido hasta 14 feb 2027).",
     "btnAffected": "⛈️ Eventos con aviso",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Termina {day} ({days}d)",
     "canceledBanner": "EVENTO CANCELADO:",
     "pausedBanner": "PAUSADO TEMPORALMENTE:",
-    "stormDayDisclaimer": "Aviso de Tormenta en Nochebuena (jue 24 dic): Evento al aire libre — 80–90% lluvias y tormentas aisladas antes del frente frío navideño (52°/44°F); confirma clima y organizador antes de salir.",
+    "stormDayDisclaimer": "Alerta de Tormenta en Nochebuena (HOY jue 24 dic): Evento al aire libre — 80–90% lluvias y tormentas aisladas (ráfagas 30–50 mph) antes del frente frío navideño (50°/43°F); confirma clima y organizador.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Desfile en bote",
     "pillParade": "🎺 Desfile",
@@ -360,8 +360,8 @@
     "endedBadge": "Terminó por esta temporada",
     "showEnded": "Mostrar {count} exhibiciones terminadas",
     "hideEnded": "Ocultar exhibiciones terminadas",
-    "stormNoteTitle": "⛈️ Tormentas en Nochebuena (24 dic) → Navidad Fría (44°F–52°F)",
-    "stormNoteBody": "Las lluvias fuertes del 24 dic (80–90%) pueden pausar shows musicales en casas; mié temprano, la noche fresca de Navidad (25 dic, 52°/46°F) y sáb–dom (26–27 dic, 69°–70°F) son ideales para ver luces en auto.",
+    "stormNoteTitle": "⛈️ HOY Tormentas Nochebuena (24 dic) → Navidad Fría (43°F–50°F)",
+    "stormNoteBody": "Las lluvias fuertes de hoy 24 dic (80–90%, despeja ~2 AM) pueden pausar shows en casas; la noche fresca de Navidad (25 dic, 50°/44°F) y sáb–dom soleado (26–27 dic, 68°–71°F) son ideales para ver luces en auto.",
     "backseatBingo": "Bingo en Auto",
     "playBingoBtn": "🎲 Jugar Bingo de Luces",
     "driveAllStops": "🚗 Ruta por las {count} Paradas ↗",
@@ -587,8 +587,8 @@
       "rainLikely": "☔ {pct}% probabilidad de lluvia esta noche — recomendamos planes bajo techo.",
       "rainClear": "✨ Cielo despejado ({pct}% lluvia) — las luces brillan mejor tras el atardecer ({time}).",
       "showIndoor": "☔ Ver opciones bajo techo",
-      "stormTitle": "🧥 Tormentas en Nochebuena y Frente Frío 52°F (23–27 Dic)",
-      "stormDesc": "Mié 23 dic cálido y ventoso (81°F, 30% tarde / 50% noche). Jue 24 dic Nochebuena: 80–90% lluvias y tormentas (riesgo marginal severo, ráfagas 30 mph, despeja ~1 AM), desplomándose a 44°F. Navidad (vie 25 dic): seco y frío (máx. 52°F / noche 46°F — ¡lleva abrigo!). Sáb–dom 26–27 dic soleado 69°–70°F. Sedes: Blizzard Beach cierra 25–27 dic (reabre 28 dic); Central FL Zoo y Asian Lantern Festival apuntan a reabrir 29 dic–1 ene (extendido hasta 14 feb 2027).",
+      "stormTitle": "⛈️ Tormentas Hoy y Frío 50°F en Navidad (24–28 Dic)",
+      "stormDesc": "HOY jue 24 dic Nochebuena: 80–90% lluvias y tormentas (máx. 80°F, riesgo marginal severo con ráfagas 30–50 mph, despeja ~2 AM), desplomándose 37°F a 43°F (sensación en los 30s). Navidad (vie 25 dic): seco y frío (máx. 50°F / noche 44°F — ¡abrígate bien!). Sáb 26 dic sol 68°F, dom 71°F (30% lluvias AM) y lun–mié 65°F. Sedes: Blizzard Beach cierra 25–27 dic (reabre 28 dic); Central FL Zoo y Asian Lantern Festival apuntan a reabrir 29 dic–1 ene (extendido hasta 14 feb 2027).",
       "showMovies": "🍿 Noche de Películas"
     },
     "calendar": {
@@ -816,7 +816,7 @@
     "d2Filter": "🚗 Las 11 Rutas de Luces →",
     "d1Lyric": "1 noche mágica de Nochebuena",
     "d1Filter": "🎄 Nochebuena Hoy →",
-    "stormDriveNote": "⛈️ Aviso de tormenta en Nochebuena (jue 24 dic): Muchos shows apagan con lluvia fuerte — ¡disfruta esta ruta mié temprano (23 dic), la fresca noche de Navidad (25 dic, 52°/46°F) o sáb–dom (26–27 dic)!"
+    "stormDriveNote": "⛈️ Alerta de tormenta HOY Nochebuena (jue 24 dic): Muchos shows apagan con lluvia fuerte — ¡disfruta esta ruta la fresca noche de Navidad (25 dic, 50°/44°F) o sáb–dom soleado (26–27 dic)!"
   },
   "movies": {
     "sectionAria": "Guía de Películas Navideñas En Casa",
@@ -1063,7 +1063,7 @@
     "title": "¡Gracias por Iluminar Orlando con Nosotros!",
     "body": "Ya sea que recorriste luces en tu vecindario, tomaste chocolate caliente en familia o compartiste tu ruta — <strong>¡gracias</strong> por usar esta guía comunitaria gratuita! La temporada sigue después del 25 de diciembre con eventos verificados hasta <strong>Fin de Año</strong> y el <strong>Día de los Reyes (6 de enero)</strong>.",
     "p1Title": "21–25 dic • Semana de Navidad y Qué Abre",
-    "p1Desc": "Lugares abiertos en Nochebuena y Navidad, avisos de cafeterías cerradas, alerta de tormenta 24 dic → frente frío (44°F) y {lights} rutas de luces gratis.",
+    "p1Desc": "Lugares abiertos en Nochebuena y Navidad, avisos de cafeterías cerradas, alerta de tormenta 24 dic → frío (43°F) y {lights} rutas de luces gratis.",
     "p2Title": "26 dic – 1 ene • Luces Encendidas y Fin de Año",
     "p2Desc": "Casas que siguen iluminadas, fiestas familiares al mediodía, fuegos artificiales y qué abre el 1 de enero.",
     "p3Title": "2–6+ ene • Día de los Reyes y Octavitas",

@@ -3053,12 +3053,11 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-22", dayFb: "Tue 12/22", high: 76, low: 68, rainPct: 40, icon: "⛅", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Warm & breezy" },
-  { iso: "2026-12-23", dayFb: "Wed 12/23", high: 81, low: 72, rainPct: 50, icon: "⛅", cls: "", noteKey: "storm.dayNoteWed", noteFb: "Warm • PM/night rain" },
-  { iso: "2026-12-24", dayFb: "Xmas Eve", high: 79, low: 44, rainPct: 90, icon: "⛈️", cls: "is-alert", noteKey: "storm.dayNoteThu", noteFb: "80–90% storms → front" },
-  { iso: "2026-12-25", dayFb: "Xmas Day", high: 52, low: 46, rainPct: 10, icon: "🧥", cls: "is-cold", noteKey: "storm.dayNoteFri", noteFb: "Cold drop! Pack coat" },
-  { iso: "2026-12-26", dayFb: "Sat 12/26", high: 69, low: 57, rainPct: 10, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2026-12-27", dayFb: "Sun 12/27", high: 70, low: 50, rainPct: 20, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & mild" }
+  { iso: "2026-12-24", dayFb: "Xmas Eve", high: 80, low: 43, rainPct: 80, icon: "⛈️", cls: "is-alert", noteKey: "storm.dayNoteThu", noteFb: "80–90% storms → front" },
+  { iso: "2026-12-25", dayFb: "Xmas Day", high: 50, low: 44, rainPct: 0, icon: "🧥", cls: "is-cold", noteKey: "storm.dayNoteFri", noteFb: "Cold snap! Pack coat" },
+  { iso: "2026-12-26", dayFb: "Sat 12/26", high: 68, low: 57, rainPct: 10, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
+  { iso: "2026-12-27", dayFb: "Sun 12/27", high: 71, low: 50, rainPct: 30, icon: "⛅", cls: "", noteKey: "storm.dayNoteWed", noteFb: "AM shower • mild" },
+  { iso: "2026-12-28", dayFb: "Mon 12/28", high: 65, low: 50, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" }
 ];
 
 function renderStormForecastStrip() {
@@ -9144,7 +9143,7 @@ function renderHolidayWelcomeDialog() {
       id: "xmas_week",
       icon: "🎄",
       name: tDef("welcome.p1Title", "Dec 21–25 • Christmas Week & What's Open"),
-      desc: tDef("welcome.p1Desc", "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 44°F cold-front alert & {lights} free Light Drives.", { lights: activeLights }),
+      desc: tDef("welcome.p1Desc", "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 43°F cold-snap alert & {lights} free Light Drives.", { lights: activeLights }),
       jump: "open_xmas"
     },
     {

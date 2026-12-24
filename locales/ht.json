@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "🧥 METEYO VWAYAJÈ: LORAJ 24 DES (80–90%) → FWON FRÈT 52°F/44°F JOU NWÈL",
-    "body": "<strong>Mèk (23 des):</strong> cho ak van (<strong>81°F</strong>, 30% apremidi / 50% aswè). <strong>Lavèy Nwèl (jed 24 des):</strong> <strong>80–90% lapli ak loraj</strong> (risk tanpèt fò, maks <strong>79°F</strong>, rafal 30 mph, klè ~1 AM) — chwazi kote andedan oswa toune nan machin! <strong>Jou Nwèl (van 25 des) desann 35°F:</strong> sèk ak anpil frèt (<strong>maks 52°F, min 44°F / aswè 46°F</strong> — pote manto cho!). <strong>26–27 des:</strong> bèl solèy (<strong>69°–70°F</strong>). <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>25–27 des</strong> (frèt); <strong>Central FL Zoo ak Asian Lantern Festival</strong> vize relouvri <strong>29 des–1 jan</strong> (pwolonje jiska 14 fev 2027).",
+    "badge": "⛈️ JODI A 24 DES: 80–90% LORAJ → GWO FRÈT 50°F/43°F JOU NWÈL (VAN 30s)",
+    "body": "<strong>JODI A Lavèy Nwèl (jed 24 des):</strong> <strong>80–90% lapli ak loraj</strong> (maks <strong>80°F</strong>, risk tanpèt fò ak rafal 30–50 mph apremidi, klè ~2 AM) — chwazi kote andedan oswa nan machin! <strong>Jou Nwèl (van 25 des) desann 37°F:</strong> sèk ak anpil frèt (<strong>maks 50°F, min 43°F / van frèt nan 30s</strong>, aswè <strong>44°F</strong> — pote gwo manto!). <strong>Sam–dim (26–27 des):</strong> solèy <strong>68°F sam</strong>; <strong>71°F dim</strong> (30% lapli maten); <strong>65°F len–mèk</strong>. <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>25–27 des</strong>; <strong>Central FL Zoo ak Asian Lantern Festival</strong> vize relouvri <strong>29 des–1 jan</strong> (pwolonje jiska 14 fev 2027).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Fini {day} ({days}j rete)",
     "canceledBanner": "EVÈNMAN ANILE:",
     "pausedBanner": "KANPE POU YON TI TAN:",
-    "stormDayDisclaimer": "Alèt Tanpèt Lavèy Nwèl (jed 24 des): Evènman deyò — 80–90% lapli ak loraj anvan fwon frèt Nwèl la (52°/44°F); tcheke meteyo ak òganizatè a anvan ou soti.",
+    "stormDayDisclaimer": "Alèt Tanpèt Lavèy Nwèl (JODI A jed 24 des): Evènman deyò — 80–90% lapli ak loraj (rafal 30–50 mph) anvan gwo frèt Nwèl la (50°/43°F); tcheke meteyo ak òganizatè a anvan ou soti.",
     "pillSanta": "🎅 Tonton Nwèl",
     "pillBoatParade": "⛵ Parad bato",
     "pillParade": "🎺 Parad",
@@ -360,8 +360,8 @@
     "endedBadge": "Fini pou sezon an",
     "showEnded": "Montre {count} ekspozisyon ki fini",
     "hideEnded": "Kache ekspozisyon ki fini yo",
-    "stormNoteTitle": "⛈️ Loraj Lavèy Nwèl (24 des) → Jou Nwèl Frèt (44°F–52°F)",
-    "stormNoteBody": "Gwo lapli ak loraj jedi 24 des (80–90%) ka fè show limyè kay yo ak radyo FM fè yon poz — mèk bonè, bèl sware fre Jou Nwèl la (25 des, 52°/46°F) ak sam–dim (26–27 des, 69°–70°F) pafè pou toune limyè nan machin!",
+    "stormNoteTitle": "⛈️ Loraj Jodi a (24 des) → Jou Nwèl Trè Frèt (43°F–50°F)",
+    "stormNoteBody": "Gwo lapli ak loraj jodi 24 des (80–90%, fini ~2 AM) ka fè show limyè kay yo ak radyo FM fè yon poz — sware fre Jou Nwèl la (25 des, 50°/44°F) ak sam–dim solèy (26–27 des, 68°–71°F) pafè pou toune nan machin!",
     "backseatBingo": "Bingo Machin",
     "playBingoBtn": "🎲 Jwe Bingo Limyè",
     "driveAllStops": "🚗 Wout Tout {count} Kanpe yo ↗",
@@ -587,8 +587,8 @@
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
       "showIndoor": "☔ Wè kote andedan yo",
-      "stormTitle": "🧥 Loraj Lavèy Nwèl & Fwon Frèt 52°F (23–27 Des)",
-      "stormDesc": "Mèk 23 des cho ak van (81°F, 30% apremidi / 50% aswè). Jed 24 des Lavèy Nwèl: 80–90% lapli ak loraj (risk tanpèt fò, rafal 30 mph, klè ~1 AM), tanperati desann a 44°F! Jou Nwèl (van 25 des): sèk ak frèt (maks 52°F / aswè 46°F — pote manto cho!). Sam–dim 26–27 des solèy 69°–70°F. Kote yo: Blizzard Beach fèmen 25–27 des (relouvri 28 des); Central FL Zoo ak Asian Lantern Festival vize relouvri 29 des–1 jan (pwolonje jiska 14 fev 2027).",
+      "stormTitle": "⛈️ Loraj Jodi a & Gwo Frèt 50°F Nwèl (24–28 Des)",
+      "stormDesc": "JODI A jed 24 des Lavèy Nwèl: 80–90% lapli ak loraj (maks 80°F, risk tanpèt fò ak rafal 30–50 mph, klè ~2 AM), desann 37°F rive 43°F (van frèt 30s)! Jou Nwèl (van 25 des): sèk ak anpil frèt (maks 50°F / aswè 44°F — pote manto cho!). Sam 26 des solèy 68°F, dim 71°F (30% lapli maten) epi 65°F len–mèk. Kote yo: Blizzard Beach fèmen 25–27 des (relouvri 28 des); Central FL Zoo ak Asian Lantern Festival vize relouvri 29 des–1 jan (pwolonje jiska 14 fev 2027).",
       "showMovies": "🍿 Sware Fim Lakay"
     },
     "calendar": {
@@ -816,7 +816,7 @@
     "d2Filter": "🚗 Tout 11 Wout Limyè →",
     "d1Lyric": "1 bèl sware lavèy Nwèl",
     "d1Filter": "🎄 Lavèy Nwèl Aswè a →",
-    "stormDriveNote": "⛈️ Alèt tanpèt Lavèy Nwèl (jed 24 des): Pifò kay limyè fèmen lè gen gwo lapli — fè wout sa a mèk bonè (23 des), bèl sware fre Jou Nwèl la (25 des, 52°/46°F) oswa sam–dim (26–27 des)!"
+    "stormDriveNote": "⛈️ Alèt tanpèt JODI A Lavèy Nwèl (jed 24 des): Pifò kay limyè fèmen lè gen gwo lapli — fè wout sa a sware fre Jou Nwèl la (25 des, 50°/44°F) oswa sam–dim solèy (26–27 des)!"
   },
   "movies": {
     "sectionAria": "Gid Fim Nwèl Lakay",
@@ -1063,7 +1063,7 @@
     "title": "Mèsi paske ou Klere Orlando Avèk Nou!",
     "body": "Mèsi anpil paske ou te itilize gid kominotè gratis sa a pandan fèt yo! Aktivite yo kontinye apre 25 desanm jiska <strong>Lavèy Joudlan</strong> ak <strong>Fèt Wa Maj (Three Kings Day, 6 janvye)</strong>.",
     "p1Title": "21–25 des • Semèn Nwèl & Sa Ki Louvri",
-    "p1Desc": "Kote ki louvri Lavèy Nwèl ak Jou Nwèl, avètisman pou kafe ki fèmen, alèt loraj 24 des → fwon frèt (44°F) ak {lights} wout limyè gratis.",
+    "p1Desc": "Kote ki louvri Lavèy Nwèl ak Jou Nwèl, avètisman pou kafe ki fèmen, alèt loraj 24 des → gwo frèt (43°F) ak {lights} wout limyè gratis.",
     "p2Title": "26 des – 1 janv • Limyè ki Limen Toujou & Joudlan",
     "p2Desc": "Kay ki toujou limen apre Nwèl, fèt midi pou timoun, fedatifis ak sa ki louvri 1ye janvye.",
     "p3Title": "2–6+ janv • Fèt Wa Maj (Three Kings Day)",

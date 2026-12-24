@@ -84,8 +84,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "🧥 TRAVELER WEATHER: DEC 24 STORMS (80–90%) → 52°F/44°F CHRISTMAS COLD FRONT",
-    "body": "<strong>Wed (Dec. 23):</strong> warm &amp; breezy (<strong>81°F</strong>, 30% PM / 50% night showers). <strong>Christmas Eve (Thu, Dec. 24) storm alert:</strong> <strong>80–90% rain &amp; thunderstorms</strong> (Marginal Severe Risk, high <strong>79°F</strong>, gusts 30 mph, clearing ~1 AM) — plan indoor spots or stay cozy in the car! <strong>Christmas Day (Fri, Dec. 25) 35°F plunge:</strong> dry, brisk &amp; biting cold (<strong>high 52°F, AM low 44°F / night 46°F</strong> — pack real coats!). <strong>Dec. 26–27:</strong> sunny rebound (<strong>69°–70°F</strong>). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 25–27</strong> (cold front); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> eyeing <strong>Dec. 29–Jan. 1 reopening</strong> (extended thru Feb. 14, 2027).",
+    "badge": "⛈️ TODAY DEC 24: 80–90% STORMS → 50°F/43°F CHRISTMAS COLD SNAP (30s WIND CHILLS)",
+    "body": "<strong>TODAY Christmas Eve (Thu, Dec. 24 — Weather Aware Day):</strong> <strong>80–90% showers &amp; thunderstorms</strong> (high <strong>80°F</strong>, Marginal Severe Risk w/ afternoon gusts 30–50 mph, clearing ~2 AM) — stick to indoor stops or stay-in-car drives! <strong>Christmas Day (Fri, Dec. 25) 37°F plunge:</strong> dry, brisk &amp; biting cold (<strong>high 50°F, AM low 43°F / wind chills in 30s</strong>, night <strong>44°F</strong> — pack real winter coats!). <strong>Sat–Sun (Dec. 26–27):</strong> sunny rebound (<strong>68°F Sat</strong> dry; <strong>71°F Sun</strong>, 30% AM showers); crisp sunny <strong>65°F Mon–Wed</strong>. <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 25–27</strong> (cold snap); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> eyeing <strong>Dec. 29–Jan. 1 reopening</strong> (extended thru Feb. 14, 2027).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -260,7 +260,7 @@
     "liveEndsDay": "⏳ Ends {day} ({days}d left)",
     "canceledBanner": "EVENT CANCELED:",
     "pausedBanner": "TEMPORARILY PAUSED:",
-    "stormDayDisclaimer": "Christmas Eve Storm Watch (Thu Dec 24): Outdoor event — 80–90% rain & isolated severe storms ahead of a chilly Christmas cold front (52°/44°F); check weather & organizer before going.",
+    "stormDayDisclaimer": "Christmas Eve Storm Alert (TODAY Thu Dec 24): Outdoor event — 80–90% rain & isolated severe storms (gusts 30–50 mph) ahead of a 50°/43°F Christmas cold snap; check weather & organizer before going.",
     "pillSanta": "🎅 Santa",
     "pillBoatParade": "⛵ Boat Parade",
     "pillParade": "🎺 Parade",
@@ -360,8 +360,8 @@
     "endedBadge": "Ended for the season",
     "showEnded": "Show {count} ended displays",
     "hideEnded": "Hide ended displays",
-    "stormNoteTitle": "⛈️ Christmas Eve Storms (Dec 24) → 44°F–52°F Chilly Christmas",
-    "stormNoteBody": "Heavy Dec 24 showers/thunderstorms (80–90%) may briefly pause outdoor home light shows & FM transmitters — Wed evening (early), crisp Christmas Night (Dec 25, 52°/46°F) & Sat–Sun (Dec 26–27, 69°–70°F) are prime stay-in-car cruising nights!",
+    "stormNoteTitle": "⛈️ TODAY Christmas Eve Storms (Dec 24) → 43°F–50°F Cold Christmas",
+    "stormNoteBody": "Heavy Dec 24 showers/thunderstorms (80–90%, clearing ~2 AM) may pause outdoor home light shows & FM transmitters — crisp Christmas Night (Dec 25, 50°/44°F) & sunny Sat–Sun (Dec 26–27, 68°–71°F) are prime stay-in-car cruising nights!",
     "backseatBingo": "Backseat Bingo",
     "playBingoBtn": "🎲 Play Light Bingo",
     "driveAllStops": "🚗 Drive All {count} Stops ↗",
@@ -587,8 +587,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "🧥 Christmas Eve Storms & 52°F Cold Front (Dec 23–27)",
-      "stormDesc": "Wed Dec 23 warm & breezy (81°F, 30% PM / 50% night rain). Thu Dec 24 Christmas Eve: 80–90% showers & storms (Marginal Severe Risk, gusts 30 mph, clearing ~1 AM), plunging 35°F to 44°F! Christmas Day (Fri Dec 25): dry & cold (high 52°F / night 46°F — bring warm coats!). Rebounds sunny 69°–70°F Sat–Sun Dec 26–27. Venues: Disney’s Blizzard Beach closed Dec 25–27 (reopens Dec 28); Central FL Zoo & Asian Lantern Festival eyeing Dec 29–Jan 1 reopening (extended thru Feb 14, 2027).",
+      "stormTitle": "⛈️ Christmas Eve Storms & 50°F Cold Snap (Dec 24–28)",
+      "stormDesc": "TODAY Thu Dec 24 Christmas Eve: 80–90% showers & storms (high 80°F, Marginal Severe Risk w/ gusts 30–50 mph, clearing ~2 AM), plunging 37°F to 43°F with 30s wind chills! Christmas Day (Fri Dec 25): dry & biting cold (high 50°F / night 44°F — pack winter coats!). Rebounds sunny 68°F Sat Dec 26 & 71°F Sun Dec 27 (30% AM showers), then crisp sunny 65°F Mon–Wed. Venues: Disney’s Blizzard Beach closed Dec 25–27 (reopens Dec 28); Central FL Zoo & Asian Lantern Festival eyeing Dec 29–Jan 1 reopening (extended thru Feb 14, 2027).",
       "showMovies": "🍿 Cozy Movie Night"
     },
     "calendar": {
@@ -816,7 +816,7 @@
     "d2Filter": "🚗 All 11 Light Drives →",
     "d1Lyric": "1 Christmas Eve glow",
     "d1Filter": "🎄 Christmas Eve Tonight →",
-    "stormDriveNote": "⛈️ Christmas Eve Storm Watch (Thu Dec 24): Most home light shows pause in heavy rain/wind — enjoy this drive early Wed (Dec 23), crisp Christmas Night (Dec 25, 52°/46°F), or sunny Sat–Sun (Dec 26–27)!"
+    "stormDriveNote": "⛈️ Christmas Eve Storm Alert (TODAY Thu Dec 24): Most home light shows pause in heavy rain/wind — cruise crisp Christmas Night (Dec 25, 50°/44°F) or sunny Sat–Sun (Dec 26–27, 68°–71°F)!"
   },
   "movies": {
     "sectionAria": "Cozy Night In Holiday Movie Guide",
@@ -1063,7 +1063,7 @@
     "title": "Thank You for Lighting Up Orlando With Us!",
     "body": "Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! Don't put the holiday spirit away yet: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>.",
     "p1Title": "Dec 21–25 • Christmas Week & What's Open",
-    "p1Desc": "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 44°F cold-front alert & {lights} free Light Drives.",
+    "p1Desc": "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 43°F cold-snap alert & {lights} free Light Drives.",
     "p2Title": "Dec 26 – Jan 1 • Still-Lit Nights & NYE",
     "p2Desc": "Displays still glowing after Christmas, kid-friendly Noon Year's Eve parties, midnight fireworks & What's Open Jan 1.",
     "p3Title": "Jan 2–6+ • Three Kings Day (Día de los Reyes)",
