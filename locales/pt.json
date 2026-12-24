@@ -385,7 +385,9 @@
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Acesas até {date}",
     "stillLitWeek": "✨ Acesas esta semana",
-    "extrasSummary": "🎧 Extras da Rota (Bingo, Playlist, Passaporte e Sugerir)"
+    "extrasSummary": "🎧 Extras da Rota (Bingo, Playlist, Passaporte e Sugerir)",
+    "previewPhotoAria": "Ampliar foto de {name}",
+    "previewPhotoTitle": "Toque para ampliar a foto"
   },
   "plan": {
     "sectionAria": "Meu Roteiro",

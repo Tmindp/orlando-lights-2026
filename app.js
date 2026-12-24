@@ -159,13 +159,13 @@ function getBannerMeta(ev) {
   return { cls: "theme-lights", icon: "🎄", label: t("card.bannerLights") };
 }
 
-function openPhotoLightbox(url, title, caption) {
+function openPhotoLightbox(url, title, caption, triggerEl = null) {
   document.getElementById("photoModalTitle").textContent = title;
   const img = document.getElementById("lightboxImg");
   img.src = url;
   img.alt = title;
   document.getElementById("lightboxCaption").textContent = caption;
-  openModal("photoModal");
+  openModal("photoModal", triggerEl);
 }
 
 function handlePhotoError(imgEl, cls, icon, label, rawUrl = "") {
@@ -181,6 +181,12 @@ function handlePhotoError(imgEl, cls, icon, label, rawUrl = "") {
   const zoomHint = wrap.querySelector(".zoom-hint");
   if (zoomHint) zoomHint.remove();
   imgEl.outerHTML = `<div class="fallback-banner ${cls}"><span class="fallback-icon">${icon}</span><span class="fallback-label">${label}</span></div>`;
+}
+
+function handleLightThumbError(imgEl, rawUrl = "") {
+  if (rawUrl) markPhotoFailed(rawUrl);
+  const btn = imgEl.closest(".stop-thumb-btn, .map-popup-thumb-btn");
+  if (btn) btn.remove();
 }
 
 function safeUrl(url) {
@@ -384,7 +390,7 @@ const TWELVE_DAYS_DATA = [
   { day:  8, date: "2026-12-17", icon: "🛍️", eventId: "EVT-184", lightId: "LGT-52", filter: { type: "christmasFree" } },
   { day:  7, date: "2026-12-18", icon: "🎅", eventId: "EVT-114", lightId: "LGT-13", filter: { type: "vibe", value: "SANTA" } },
   { day:  6, date: "2026-12-19", icon: "⛵", eventId: "EVT-061", lightId: "LGT-48", filter: { type: "flag", value: "weekend" } },
-  { day:  5, date: "2026-12-20", icon: "🎁", eventId: "EVT-099", lightId: "LGT-04", filter: { type: "flag", value: "stroller" } },
+  { day:  5, date: "2026-12-20", icon: "🎁", eventId: "EVT-099", lightId: "LGT-33", filter: { type: "flag", value: "stroller" } },
   { day:  4, date: "2026-12-21", icon: "❄️", eventId: "EVT-003", lightId: "LGT-30", filter: { type: "vibe", value: "SNOW" } },
   { day:  3, date: "2026-12-22", icon: "🕯️", eventId: "EVT-107", lightId: "LGT-16", filter: { type: "flag", value: "tonight" } },
   { day:  2, date: "2026-12-23", icon: "🌟", eventId: "EVT-024", lightId: "LGT-28", filter: { type: "allLights" } },
@@ -3663,8 +3669,16 @@ function renderLightsMap() {
         : t("card.openInGoogleMaps");
       const fmSynced = isFmSyncedLight(s);
       const popupThumb = safePhotoUrl(s.Photo_URL);
+      const popupCaption = [
+        s.Street_Address ? `📍 ${s.Street_Address}` : "",
+        fmSynced && s.FM_Radio_Station ? `📻 ${s.FM_Radio_Station}` : "",
+        s.Hours ? `🕒 ${s.Hours}` : ""
+      ].filter(Boolean).join(" • ");
       const popupThumbHtml = popupThumb
-        ? `<img class="map-popup-thumb" src="${popupThumb}" alt="${esc(s.Display_Name)}" referrerpolicy="no-referrer" onerror="this.remove();" />`
+        ? `<button type="button" class="map-popup-thumb-btn" aria-label="${esc(t("lights.previewPhotoAria", { name: s.Display_Name }))}" title="${esc(t("lights.previewPhotoTitle"))}" onclick="openPhotoLightbox('${jsArg(popupThumb)}', '${jsArg(s.Display_Name)}', '${jsArg(popupCaption)}', this)">
+             <img class="map-popup-thumb" src="${popupThumb}" alt="${esc(s.Display_Name)}" referrerpolicy="no-referrer" onerror="handleLightThumbError(this, '${jsArg(popupThumb)}')" />
+             <span class="stop-thumb-zoom" aria-hidden="true">⤢</span>
+           </button>`
         : "";
       const popup = `
         <div style="min-width:190px;">
@@ -5237,18 +5251,36 @@ function renderLights(opts = {}) {
         </details>
       `;
 
+      const stopPhoto = safePhotoUrl(s.Photo_URL);
+      const stopPhotoCaption = [
+        s.Street_Address ? `📍 ${s.Street_Address}` : "",
+        fmSynced && s.FM_Radio_Station ? `📻 ${s.FM_Radio_Station}` : "",
+        s.Hours ? `🕒 ${s.Hours}` : ""
+      ].filter(Boolean).join(" • ");
+      const stopThumbHtml = stopPhoto
+        ? `<button type="button" class="stop-thumb-btn" aria-label="${esc(t("lights.previewPhotoAria", { name: s.Display_Name }))}" title="${esc(t("lights.previewPhotoTitle"))}" onclick="openPhotoLightbox('${jsArg(stopPhoto)}', '${jsArg(s.Display_Name)}', '${jsArg(stopPhotoCaption)}', this)">
+             <img src="${stopPhoto}" alt="${esc(s.Display_Name)}" width="84" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleLightThumbError(this, '${jsArg(stopPhoto)}')" />
+             <span class="stop-thumb-zoom" aria-hidden="true">⤢</span>
+           </button>`
+        : "";
+
       return `
         <div class="stop-row ${isMulti ? 'is-multi-stop' : ''} ${isLastOpened ? 'is-last-stop' : ''}" data-route-id="${esc(s.Route_ID)}">
-          <div style="flex:1; min-width:210px;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
-              <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
-              ${stopDistBadge}
-              ${lastOpenedBadge}
-              <span class="fm-tuner ${fmSynced ? '' : 'visual-only'}">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</span>
-              ${lightEndBadgeHtml(s)}
+          <div class="stop-content">
+            <div class="stop-info-wrap ${stopPhoto ? 'has-thumb' : ''}">
+              ${stopThumbHtml}
+              <div class="stop-copy">
+                <div class="stop-head-line">
+                  <strong style="font-size:0.98rem;">${idx + 1}. ${esc(s.Display_Name)}</strong>
+                  ${stopDistBadge}
+                  ${lastOpenedBadge}
+                  <span class="fm-tuner ${fmSynced ? '' : 'visual-only'}">${fmSynced ? '📻' : '✨'} ${esc(s.FM_Radio_Station)}</span>
+                  ${lightEndBadgeHtml(s)}
+                </div>
+                <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
+                <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
+              </div>
             </div>
-            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">📍 ${esc(s.Street_Address)} • 🕒 ${esc(s.Hours)}</div>
-            <div style="font-size:0.82rem;">${esc(s.Highlights_and_Notes)}</div>
             ${subStopsHtml}
             ${socialDrawerHtml}
           </div>

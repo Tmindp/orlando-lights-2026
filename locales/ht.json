@@ -385,7 +385,9 @@
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Limen jiska {date}",
     "stillLitWeek": "✨ Limen semèn sa a",
-    "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)"
+    "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)",
+    "previewPhotoAria": "Elaji foto {name}",
+    "previewPhotoTitle": "Peze pou elaji foto a"
   },
   "plan": {
     "sectionAria": "Lis Mwen",

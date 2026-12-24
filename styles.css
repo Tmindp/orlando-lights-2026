@@ -7067,8 +7067,109 @@ body.simple-mode #view-events .chip-scroller .vibe-chip[data-simple-keep] {
   }
 }
 
-
-
-
-
-
+/* v10.34: Compact expandable photo preview thumbnails on Light Drive stops & map popups */
+.stop-content {
+  flex: 1;
+  min-width: 240px;
+}
+.stop-info-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.stop-copy {
+  flex: 1;
+  min-width: 0;
+}
+.stop-head-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.stop-thumb-btn {
+  position: relative;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: rgba(7, 16, 12, 0.72);
+  cursor: pointer;
+  display: block;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.stop-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+.stop-thumb-btn:hover,
+.stop-thumb-btn:focus-visible {
+  border-color: var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+  outline: none;
+}
+.stop-thumb-btn:hover img,
+.stop-thumb-btn:focus-visible img {
+  transform: scale(1.05);
+}
+.stop-thumb-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--gold-bright), 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+.stop-thumb-zoom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(7, 16, 12, 0.78);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.7rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+body.day-mode .stop-thumb-btn {
+  border-color: rgba(180, 83, 9, 0.28);
+  background: rgba(241, 245, 249, 0.9);
+}
+body.day-mode .stop-thumb-btn:hover,
+body.day-mode .stop-thumb-btn:focus-visible {
+  border-color: rgba(180, 83, 9, 0.65);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+.map-popup-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 6px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #07100C;
+  cursor: pointer;
+}
+.map-popup-thumb-btn .map-popup-thumb {
+  margin-bottom: 0;
+}
+@media (max-width: 520px) {
+  .stop-info-wrap {
+    gap: 10px;
+  }
+  .stop-thumb-btn {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 58px;
+  }
+}

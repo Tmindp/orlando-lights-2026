@@ -385,7 +385,9 @@
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Still lit thru {date}",
     "stillLitWeek": "✨ Still lit this week",
-    "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)"
+    "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)",
+    "previewPhotoAria": "Expand photo of {name}",
+    "previewPhotoTitle": "Tap to expand photo"
   },
   "plan": {
     "sectionAria": "My Lineup",

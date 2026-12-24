@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "bakedAt": "2026-12-24T14:10:06Z",
+  "bakedAt": "2026-12-24T17:38:05Z",
   "source": "Central_Florida_Holiday_Hub_2026",
   "eventCount": 259,
-  "lightCount": 91,
+  "lightCount": 90,
   "movieCount": 98,
   "coffeeCount": 57,
   "events": [
@@ -3072,7 +3072,7 @@
       "Parking_Details": "Free mall surface & garage parking (451 E Altamonte Dr)",
       "Best_Time": "Daily mall hours thru Christmas Eve (Dec 24)",
       "Insider_Tip": "Final days through Christmas Eve (Dec. 24)! Reserve a time online to skip the holiday line at Altamonte Mall.",
-      "Status": "Open Now",
+      "Status": "Tickets Selling Fast",
       "Source_URL": "https://whereissanta.com/mall/0171",
       "Photo_URL": "https://www.altamonte.org/ImageRepository/Document?documentID=6232",
       "Treat_Spot": "Foxtail Coffee or Cinnabon (Altamonte Mall)",
@@ -3156,7 +3156,7 @@
       "Parking_Details": "Free covered parking garage + free valet",
       "Best_Time": "Inside Sky Lounge at The Orlando Eye (Reserve online)",
       "Insider_Tip": "Photo purchase includes a free ride on The Carousel at the Promenade for kids under 13, plus discounts on SEA LIFE, The Orlando Eye & Madame Tussauds.",
-      "Status": "Open Now",
+      "Status": "Tickets Selling Fast",
       "Source_URL": "https://iconparkorlando.com/events/the-santa-workshop-experience/",
       "Photo_URL": "https://visitorlando.widen.net/content/nm1gojfwj4/jpeg/141264_christmas_santa_children.jpg?crop=true&keep=c&q=65&color=ffffffff&u=f46jg8&w=640&h=640",
       "Treat_Spot": "Sugar Factory or Ben & Jerry's (ICON Park)",
@@ -7544,7 +7544,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4241+N+Econlockhatchee+Trail+Orlando+FL",
       "Lat": 28.601651,
       "Lng": -81.261446,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792284002/yardgazing/christmas-2025/yg-location-cross-christmas-orlando-fl.jpg",
       "End_Date": "2027-01-01"
     },
     {
@@ -7559,8 +7559,7 @@
       "Best_Order_Stop": "Stop 2",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2826+Kinloch+Dr+Orlando+FL",
       "Lat": 28.585283,
-      "Lng": -81.261685,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
+      "Lng": -81.261685
     },
     {
       "Route_ID": "LGT-03",
@@ -7575,23 +7574,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512+E+Washington+St%2C+Orlando%2C+FL+32801",
       "Lat": 28.54356,
       "Lng": -81.370404,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
-    },
-    {
-      "Route_ID": "LGT-04",
-      "Cluster_Name": "Route B: Lake Nona & East Park",
-      "Display_Name": "Fiction Avenue Holiday Display (Lake Nona)",
-      "Neighborhood_City": "Lake Nona",
-      "Street_Address": "11814 Fiction Ave, Orlando, FL 32832",
-      "FM_Radio_Station": "Visual Display",
-      "Hours": "6:00 PM – 10:00 PM Nightly",
-      "Highlights_and_Notes": "Verified 2026 Lake Nona residential light display right off Moss Park Rd — easy pairing with Lake Nona Lights (9800 Old Patina Way) & Great Commission Way.",
-      "Best_Order_Stop": "Stop 1",
-      "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=11814%20Fiction%20Ave%2C%20Orlando%2C%20FL%2032832",
-      "Lat": 28.424412,
-      "Lng": -81.213129,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg",
-      "End_Date": "2026-12-31"
+      "Photo_URL": "https://tha-images.s3.amazonaws.com/Orlando/Residential/OR-RS-2811+Clemwood+St.jpg"
     },
     {
       "Route_ID": "LGT-05",
@@ -7606,7 +7589,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=8195%20Upper%20Perse%20Cir%2C%20Orlando%2C%20FL%2032827",
       "Lat": 28.369115,
       "Lng": -81.264534,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/laureate-park-lights-christmas-lights-orlando-fl.webp"
     },
     {
       "Route_ID": "LGT-06",
@@ -7621,7 +7604,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9800+Old+Patina+Way%2C+Orlando%2C+FL+32832",
       "Lat": 28.424745,
       "Lng": -81.238234,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg",
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792284009/yardgazing/christmas-2025/yg-location-lake-nona-lights-orlando-fl.jpg",
       "End_Date": "2027-01-01"
     },
     {
@@ -7637,7 +7620,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4999%20Tangerine%20Ave%2C%20Winter%20Park%2C%20FL%2032792",
       "Lat": 28.61086,
       "Lng": -81.29266,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7653,7 +7635,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=150%20W%20Morse%20Blvd%2C%20Winter%20Park%2C%20FL%2032789",
       "Lat": 28.597705,
       "Lng": -81.351902,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg",
+      "Photo_URL": "https://www.orlandodatenightguide.com/wp-content/uploads/2024/06/Park-Avenue-Christmas-Cathedral-of-Lights-image-by-Dani-Meyering-1024x768.jpg",
       "End_Date": "2027-01-03"
     },
     {
@@ -7669,7 +7651,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4424+New+Broad+St+Orlando+FL",
       "Lat": 28.562062,
       "Lng": -81.330825,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
+      "Photo_URL": "https://theholidayatlas.com/wp-content/uploads/2022/12/0A548376-6515-42CC-B4BD-E7ED0FE9ACB3-1024x768.jpeg"
     },
     {
       "Route_ID": "LGT-10",
@@ -7684,7 +7666,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2216%20Chippewa%20Trl%2C%20Maitland%2C%20FL%2032751",
       "Lat": 28.636555,
       "Lng": -81.335288,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7700,7 +7681,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/dir/?api=1&destination=2437%20Whitehall%20Cir%2C%20Winter%20Park%2C%20FL%2032792&waypoints=659%20Greene%20Dr%2C%20Winter%20Park%2C%20FL%2032792&travelmode=driving",
       "Lat": 28.58812,
       "Lng": -81.319766,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7715,8 +7695,7 @@
       "Best_Order_Stop": "Stop 6",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3640%20Oak%20Vista%20Ln%20%26%201752%20W%20Cheryl%20Dr%2C%20Winter%20Park%2C%20FL%2032792",
       "Lat": 28.632497,
-      "Lng": -81.281959,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
+      "Lng": -81.281959
     },
     {
       "Route_ID": "LGT-13",
@@ -7731,7 +7710,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1621%20Hempel%20Ave%2C%20Windermere%2C%20FL%2034786",
       "Lat": 28.522052,
       "Lng": -81.522657,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
       "End_Date": "2026-12-31"
     },
     {
@@ -7747,7 +7725,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=300%20W%20Plant%20St%2C%20Winter%20Garden%2C%20FL%2034787",
       "Lat": 28.565038,
       "Lng": -81.589084,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/downtown-winter-garden-holiday-lights-christmas-lights-winter-garden-fl.webp",
       "End_Date": "2027-01-03"
     },
     {
@@ -7762,8 +7740,7 @@
       "Best_Order_Stop": "Stop 3",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=9659+Castle+Way+Dr%2C+Windermere%2C+FL+34786",
       "Lat": 28.510208,
-      "Lng": -81.518099,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
+      "Lng": -81.518099
     },
     {
       "Route_ID": "LGT-16",
@@ -7794,7 +7771,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=10%20N%20Forest%20Ave%2C%20Apopka%2C%20FL%2032703",
       "Lat": 28.678118,
       "Lng": -81.507474,
-      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7810,7 +7786,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=274%20Cranes%20Roost%20Blvd%2C%20Altamonte%20Springs%2C%20FL%2032701",
       "Lat": 28.665672,
       "Lng": -81.383835,
-      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg",
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/cranes-roost-park-christmas-lights-altamonte-springs-fl.webp",
       "End_Date": "2027-01-03"
     },
     {
@@ -7826,7 +7802,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512%20Applewood%20Ave%2C%20Altamonte%20Springs%2C%20FL%2032714",
       "Lat": 28.670899,
       "Lng": -81.406162,
-      "Photo_URL": "https://wekivaisland.com/wp-content/uploads/2025/09/Winter-Wonderland-2-scaled.jpg",
+      "Photo_URL": "https://theholidayatlas.com/wp-content/uploads/2023/12/IMG_7167-1024x768.jpeg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7842,7 +7818,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1601+N+Wind+Ct+Winter+Springs+FL",
       "Lat": 28.674987,
       "Lng": -81.235119,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792283998/yardgazing/christmas-2025/yg-location-bivona-christmas-light-show-winter-springs-fl.png"
     },
     {
       "Route_ID": "LGT-21",
@@ -7857,7 +7833,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1054%20Chokecherry%20Dr%2C%20Winter%20Springs%2C%20FL%2032708",
       "Lat": 28.674367,
       "Lng": -81.277039,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp",
       "End_Date": "2026-12-31"
     },
     {
@@ -7873,7 +7848,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=680%20Neile%20Ct%20%26%202754%20Running%20Springs%20Loop%2C%20Oviedo%2C%20FL%2032765",
       "Lat": 28.67919,
       "Lng": -81.186533,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp",
       "End_Date": "2026-12-31"
     },
     {
@@ -7905,7 +7879,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=Sultan+Cir%2C+Chuluota%2C+FL+32766",
       "Lat": 28.625976,
       "Lng": -81.109375,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp",
       "End_Date": "2026-12-31"
     },
     {
@@ -7921,7 +7894,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=407+Eagle+Cir%2C+Casselberry%2C+FL+32707",
       "Lat": 28.659282,
       "Lng": -81.307462,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792284004/yardgazing/christmas-2025/yg-location-fyes-crazy-christmas-house-casselberry-fl.jpg"
     },
     {
       "Route_ID": "LGT-26",
@@ -7936,7 +7909,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=6877%20Tamarind%20Cir%2C%20Orlando%2C%20FL%2032819",
       "Lat": 28.46398,
       "Lng": -81.494788,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1877_1409270950586927570-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7952,7 +7924,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=14111%20Shoreside%20Way%2C%20Winter%20Garden%2C%20FL%2034787",
       "Lat": 28.47238,
       "Lng": -81.622946,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1877_1409270950586927570-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -7984,7 +7955,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=120%20S%20Florida%20Ave%2C%20DeLand%2C%20FL%2032720",
       "Lat": 29.027849,
       "Lng": -81.305537,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w",
+      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/5a763c9412abd99bc623a086/1796146823982-FKJ8I9C56Z8Q9S36BGGC/Light+Up+DeLand+with+Santa+and+Tree.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8000,7 +7971,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1100+Celebration+Ave%2C+Celebration%2C+FL+34747",
       "Lat": 28.311967,
       "Lng": -81.548728,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg",
+      "Photo_URL": "https://tha-images.s3.amazonaws.com/Orlando/Residential/OR-RS-celebration.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8015,8 +7986,7 @@
       "Best_Order_Stop": "Stop 7",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1209+Wolverine+Trl%2C+Winter+Springs%2C+FL+32708",
       "Lat": 28.667374,
-      "Lng": -81.266637,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
+      "Lng": -81.266637
     },
     {
       "Route_ID": "LGT-32",
@@ -8030,8 +8000,7 @@
       "Best_Order_Stop": "Stop 8",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=991+Sleeping+Rock+Ct%2C+Winter+Springs%2C+FL+32708",
       "Lat": 28.676216,
-      "Lng": -81.235843,
-      "Photo_URL": "https://kidseventsthisweek.com/img/best/lake-mary-central-park-christmas-lights-lake-mary-fl.webp"
+      "Lng": -81.235843
     },
     {
       "Route_ID": "LGT-33",
@@ -8046,7 +8015,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=11403+Great+Commission+Way%2C+Orlando%2C+FL+32832",
       "Lat": 28.417606,
       "Lng": -81.207855,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/Lake_Nona_Lights-1024x576.jpg"
+      "Photo_URL": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/8ac3f5e3-b1a5-4f61-aade-aaa0b736b82e/image.jpg?api_key=clickorlando_488cff2bcc157b2e"
     },
     {
       "Route_ID": "LGT-34",
@@ -8061,7 +8030,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1424+Newbridge+Ln+Orlando+FL+32825",
       "Lat": 28.527346,
       "Lng": -81.269731,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8077,7 +8045,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=7510%20Waunaqua%20Dr%2C%20Winter%20Park%2C%20FL%2032792",
       "Lat": 28.599902,
       "Lng": -81.285823,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lights-on-waunaqua-christmas-lights-winter-park-fl.webp"
     },
     {
       "Route_ID": "LGT-36",
@@ -8092,7 +8060,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2606+Topsail+Hill+St+Orlando+FL+32828",
       "Lat": 28.516277,
       "Lng": -81.150206,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
+      "Photo_URL": "https://img1.wsimg.com/isteam/ip/736efd5e-675f-40a9-9bea-9789576fabec/65C047D8-0336-4032-8618-A497782B5147.jpeg"
     },
     {
       "Route_ID": "LGT-37",
@@ -8107,7 +8075,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4320%20Meadowood%20St%20%26%204101%20Summerwood%20Ave%2C%20Orlando%2C%20FL%2032812",
       "Lat": 28.489347,
       "Lng": -81.334202,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg"
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/summerwood-ave-light-show-christmas-lights-orlando-fl.webp"
     },
     {
       "Route_ID": "LGT-38",
@@ -8121,8 +8089,7 @@
       "Best_Order_Stop": "Stop 8",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1901+Mosher+Dr+Orlando+FL+32810",
       "Lat": 28.610927,
-      "Lng": -81.407742,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/Events/Nights-of-Lights/848134/NOL-plaza-2b_91852798b59be8b28fc00edfe4aec23a.jpg"
+      "Lng": -81.407742
     },
     {
       "Route_ID": "LGT-39",
@@ -8137,7 +8104,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2121+White+Feather+Loop+Winter+Garden+FL+34787",
       "Lat": 28.551771,
       "Lng": -81.655181,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
+      "Photo_URL": "https://www.lapradalights.com/assets/img/hero.jpg",
       "End_Date": "2027-01-06"
     },
     {
@@ -8153,7 +8120,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=15304+E+Oakland+Ave+Winter+Garden+FL+34787",
       "Lat": 28.554703,
       "Lng": -81.613484,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646"
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/oakland-ave-light-show-christmas-lights-oakland-fl.webp"
     },
     {
       "Route_ID": "LGT-41",
@@ -8168,7 +8135,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1701+Bonser+Rd+Minneola+FL+34715",
       "Lat": 28.583647,
       "Lng": -81.733991,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
       "End_Date": "2025-12-31"
     },
     {
@@ -8184,7 +8150,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1362+Cavender+Creek+Rd+Minneola+FL+34715",
       "Lat": 28.583893,
       "Lng": -81.732981,
-      "Photo_URL": "https://www.cwgdn.com/ImageRepository/Document?documentId=8646",
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/lights-on-cavender-creek-christmas-lights-minneola-fl.webp",
       "End_Date": "2025-12-31"
     },
     {
@@ -8200,7 +8166,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=503%20N%20Spring%20Garden%20Ave%2C%20DeLand%2C%20FL%2032720",
       "Lat": 29.034735,
       "Lng": -81.324347,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w",
+      "Photo_URL": "https://api.thechurchco.com/v1/media/72109/crop/opengraph/file.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8216,7 +8182,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=860+N+US+Hwy+17-92+DeBary+FL+32713",
       "Lat": 28.883276,
       "Lng": -81.308683,
-      "Photo_URL": "https://images.squarespace-cdn.com/content/v1/57bc67529f7456ac2435b64d/1653409898215-OE85ZJWZB1IOXJIE7MPD/Light+Up+Mount+Dora.jpg?format=1500w",
       "End_Date": "2026-12-20"
     },
     {
@@ -8231,8 +8196,7 @@
       "Best_Order_Stop": "Stop 2",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=922%20Dartmouth%20Ct%2C%20Kissimmee%2C%20FL%2034758",
       "Lat": 28.177417,
-      "Lng": -81.493435,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
+      "Lng": -81.493435
     },
     {
       "Route_ID": "LGT-46",
@@ -8247,7 +8211,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3501+Rhapsody+St+St+Cloud+FL+34769",
       "Lat": 28.179025,
       "Lng": -81.30062,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg",
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792284022/yardgazing/christmas-2025/yg-location-the-goelz-dancing-christmas-lights-st-cloud-fl.jpg",
       "End_Date": "2025-12-31"
     },
     {
@@ -8263,7 +8227,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=4314+Shadow+Wood+Trl+Winter+Haven+FL+33880",
       "Lat": 28.00119,
       "Lng": -81.786331,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_983_1412120245131707086-1024x366.jpg"
+      "Photo_URL": "https://s3-media0.fl.yelpcdn.com/bphoto/n7fizIw6aYYQ9WdKCo3bpg/o.jpg"
     },
     {
       "Route_ID": "LGT-48",
@@ -8294,7 +8258,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1125+Ridgewood+Ave+Holly+Hill+FL+32117",
       "Lat": 29.246317,
       "Lng": -81.041765,
-      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
+      "Photo_URL": "https://tha-images.s3.amazonaws.com/Daytona/Twilight+Motel.jpeg"
     },
     {
       "Route_ID": "LGT-50",
@@ -8308,8 +8272,7 @@
       "Best_Order_Stop": "Stop 3",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=6826+Forkmead+Ln+Port+Orange+FL+32128",
       "Lat": 29.058439,
-      "Lng": -81.039064,
-      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg"
+      "Lng": -81.039064
     },
     {
       "Route_ID": "LGT-51",
@@ -8324,7 +8287,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2930%20Turnbull%20Bay%20Rd%2C%20New%20Smyrna%20Beach%2C%20FL%2032168",
       "Lat": 29.057907,
       "Lng": -80.991018,
-      "Photo_URL": "https://assets.simpleviewinc.com/sv-daytonabeach/image/fetch/c_fill,h_534,q_75,w_766/https://assets.simpleviewinc.com/simpleview/image/upload/crm/daytonabeach/Riverfront-Esplanade-holidays-AB-1_F2C624AC-E5C5-0228-4C1576318A995848_f2d8a56e-f435-d506-036ac7c2c3909200.jpg",
       "End_Date": "2027-01-03"
     },
     {
@@ -8340,7 +8302,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=100+Belleaire+Dr+Palm+Coast+FL+32137",
       "Lat": 29.55908,
       "Lng": -81.230847,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg",
+      "Photo_URL": "https://fun4auggiekids.com/media/com_mtree/images/listings/o/15045.jpg",
       "End_Date": "2027-01-03"
     },
     {
@@ -8356,7 +8318,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=101%20Palm%20Harbor%20Pkwy%2C%20Palm%20Coast%2C%20FL%2032137",
       "Lat": 29.571468,
       "Lng": -81.189926,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8372,7 +8333,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=350%20A1A%20Beach%20Blvd%2C%20St.%20Augustine%2C%20FL%2032080",
       "Lat": 29.857074,
       "Lng": -81.267132,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg",
+      "Photo_URL": "https://www.visitstaugustine.com/sites/default/files/styles/hero_desktop/public/2026-11/surf-illumination-25x15-WEB.jpg?itok=xXKeOw4H",
       "End_Date": "2026-12-31"
     },
     {
@@ -8388,7 +8349,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=975%20Central%20Ave%2C%20Palm%20Coast%2C%20FL%2032164",
       "Lat": 29.482732,
       "Lng": -81.205075,
-      "Photo_URL": "https://www.floridashistoriccoast.com/imager/cmsimages/main-images/815023/Nights-of-LIghts-Lightner-1920-1080_26e0b9aeeaf756a39a565edb1a58484e.jpg",
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/fantasy-lights-festival-christmas-lights-palm-coast-fl.webp",
       "End_Date": "2026-12-30"
     },
     {
@@ -8452,7 +8413,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=15635+Turkey+Farm+Rd%2C+Minneola%2C+FL+34715",
       "Lat": 28.573262,
       "Lng": -81.723456,
-      "Photo_URL": "https://lifeinlake.com/wp-content/uploads/2022/12/The-HoLedet-Show-e1670104766105-jpg.webp",
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/the-holedet-show-christmas-lights-minneola-fl.webp",
       "End_Date": "2027-01-06"
     },
     {
@@ -8482,7 +8443,8 @@
       "Best_Order_Stop": "Stop 9",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2812+Pewter+Mist+Ct%2C+Oviedo%2C+FL+32765",
       "Lat": 28.647534,
-      "Lng": -81.254035
+      "Lng": -81.254035,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/hilo-family-lights-christmas-lights-oviedo-fl.webp"
     },
     {
       "Route_ID": "LGT-62",
@@ -8496,7 +8458,8 @@
       "Best_Order_Stop": "Stop 10",
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1003+McKinnon+Ave%2C+Oviedo%2C+FL+32765",
       "Lat": 28.643379,
-      "Lng": -81.193547
+      "Lng": -81.193547,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/mckinnon-ave-light-show-christmas-lights-oviedo-fl.webp"
     },
     {
       "Route_ID": "LGT-63",
@@ -8527,7 +8490,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1502+Oakley+St%2C+Orlando%2C+FL+32806",
       "Lat": 28.521219,
       "Lng": -81.360923,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1"
+      "Photo_URL": "https://tha-images.s3.amazonaws.com/Orlando/Residential/OR-RS-Vine+Street.jpg"
     },
     {
       "Route_ID": "LGT-65",
@@ -8542,7 +8505,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1012%20Beckstrom%20Dr%2C%20Oviedo%2C%20FL%2032765",
       "Lat": 28.635388,
       "Lng": -81.187706,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8558,7 +8520,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=113%20Pacific%20Ave%2C%20Clermont%2C%20FL%2034711",
       "Lat": 28.561458,
       "Lng": -81.724713,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
+      "Photo_URL": "https://images.foxtv.com/static-media.fox.com/fmcv3/prod/fts/vey2r2umiu0ldyiv/0/100/d3bqpli7x0s4ysc4.jpg?ve=1&tl=1",
       "End_Date": "2027-01-01"
     },
     {
@@ -8574,7 +8536,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=110%20Arla%20Ct%2C%20Winter%20Park%2C%20FL%2032792",
       "Lat": 28.61747,
       "Lng": -81.326211,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8590,7 +8551,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=321%20Pleasant%20St%2C%20Lake%20Helen%2C%20FL%2032744",
       "Lat": 28.980049,
       "Lng": -81.229593,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-23"
     },
     {
@@ -8606,7 +8566,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=3151%20Lakeland%20Ave%20SW%2C%20Palm%20Bay%2C%20FL%2032908",
       "Lat": 27.916785,
       "Lng": -80.679483,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8622,7 +8581,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=2862%20English%20Dr%2C%20Deltona%2C%20FL%2032738",
       "Lat": 28.918509,
       "Lng": -81.188231,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8638,7 +8596,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=311%20W%20Warren%20Ave%2C%20Longwood%2C%20FL%2032750",
       "Lat": 28.700164,
       "Lng": -81.349517,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8654,7 +8611,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=20404%20Marlin%20St%2C%20Orlando%2C%20FL%2032833",
       "Lat": 28.512085,
       "Lng": -81.073633,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8670,7 +8626,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=129%20Buck%20Ct%2C%20Casselberry%2C%20FL%2032707",
       "Lat": 28.658457,
       "Lng": -81.3087,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8686,7 +8641,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=1442%20Carrington%20Ct%2C%20Winter%20Springs%2C%20FL%2032708",
       "Lat": 28.678514,
       "Lng": -81.242065,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8702,7 +8656,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=480%20Eagle%20Cir%2C%20Casselberry%2C%20FL%2032707",
       "Lat": 28.662919,
       "Lng": -81.3007,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8718,7 +8671,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=14290%20Southern%20Red%20Maple%20Dr%2C%20Orlando%2C%20FL%2032828",
       "Lat": 28.524657,
       "Lng": -81.144074,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8734,7 +8686,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=5234%20Hammock%20Cir%20%26%205409%20Dove%20Cottage%20Ln%2C%20St.%20Cloud%2C%20FL%2034771",
       "Lat": 28.336905,
       "Lng": -81.231953,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8750,7 +8701,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=541%20Upsala%20Rd%2C%20Sanford%2C%20FL%2032771",
       "Lat": 28.794838,
       "Lng": -81.316394,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8766,7 +8716,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=673%20Murphy%20Rd%2C%20Winter%20Springs%2C%20FL%2032708",
       "Lat": 28.679732,
       "Lng": -81.309299,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8782,7 +8731,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=459%20S%20Summerlin%20Ave%2C%20Sanford%2C%20FL%2032771",
       "Lat": 28.806127,
       "Lng": -81.252485,
-      "Photo_URL": "https://i0.wp.com/liveloveruntravel.com/wp-content/uploads/2023/12/Best-Christmas-Lights-in-Orlando-1.jpg?resize=1200%2C900&ssl=1",
       "End_Date": "2026-12-31"
     },
     {
@@ -8798,7 +8746,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=13201%20Grand%20Terrace%20Dr%2C%20Grand%20Island%2C%20FL%2032735",
       "Lat": 28.877751,
       "Lng": -81.737036,
-      "Photo_URL": "https://fun4lakekids.com/media/com_mtree/images/listings/s/6114.jpg",
+      "Photo_URL": "https://fun4lakekids.com/media/com_mtree/images/listings/o/6114.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8814,7 +8762,6 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=101%20Mill%20Run%20Dr%2C%20Lake%20Mary%2C%20FL%2032746",
       "Lat": 28.746623,
       "Lng": -81.352673,
-      "Photo_URL": "https://www.tackylighttour.com/wp-content/uploads/2025/05/2_5_1134_1512280703164258103-1.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8875,6 +8822,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=32246%20Thoroughbred%20Trail%2C%20Sorrento%2C%20FL%2032776",
       "Lat": 28.819364,
       "Lng": -81.548127,
+      "Photo_URL": "https://fun4lakekids.com/media/com_mtree/images/listings/o/10344.jpg",
       "End_Date": "2027-01-02"
     },
     {
@@ -8890,6 +8838,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=8819%20Eden%20Cove%20Dr%2C%20Winter%20Garden%2C%20FL%2034787",
       "Lat": 28.425104,
       "Lng": -81.63686,
+      "Photo_URL": "https://res.cloudinary.com/dygisz1xm/image/upload/v1792284003/yardgazing/christmas-2025/yg-location-eden-cove-lights-winter-garden-fl.jpg",
       "End_Date": "2026-12-31"
     },
     {
@@ -8935,6 +8884,7 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=95%20Triplet%20Lake%20Dr%2C%20Casselberry%2C%20FL%2032707",
       "Lat": 28.67171,
       "Lng": -81.337696,
+      "Photo_URL": "https://kidseventsthisweek.com/img/best/casselberry-lake-concord-park-christmas-lights-casselberry-fl.webp",
       "End_Date": "2027-01-01"
     },
     {

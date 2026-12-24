@@ -385,7 +385,9 @@
     "milesShort": "{miles} mi",
     "stillLitThru": "✨ Illuminé jusqu'au {date}",
     "stillLitWeek": "✨ Illuminé cette semaine",
-    "extrasSummary": "🎧 Extras Route (Bingo, Playlist, Passeport & Suggérer)"
+    "extrasSummary": "🎧 Extras Route (Bingo, Playlist, Passeport & Suggérer)",
+    "previewPhotoAria": "Agrandir la photo de {name}",
+    "previewPhotoTitle": "Appuyer pour agrandir la photo"
   },
   "plan": {
     "sectionAria": "Mon Plan",
