@@ -268,6 +268,7 @@ function normalizeCoffeeRow(rawObj, rowIndex) {
     Size: lookup.size || "",
     Instagram: lookup.instagram || "",
     TikTok: lookup.tiktok || "",
+    Holiday_Hours: lookup.holiday_hours || "",
   };
   if (lat !== null && lng !== null) {
     out.Lat = lat;

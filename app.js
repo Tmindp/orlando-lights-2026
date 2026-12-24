@@ -8284,7 +8284,8 @@ function normalizeCoffeeRow(rawObj, rowIndex) {
     Workspace: lookup.workspace || "",
     Size: lookup.size || "",
     Instagram: lookup.instagram || "",
-    TikTok: lookup.tiktok || ""
+    TikTok: lookup.tiktok || "",
+    Holiday_Hours: lookup.holiday_hours || ""
   };
 }
 
@@ -8313,9 +8314,10 @@ const COFFEE_DAY_LABELS = { sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu:
 
 // Verified Coffee Shop Holiday Closures & Early-Close Overrides (Dec 24 – Jan 1)
 const COFFEE_HOLIDAY_OVERRIDES = {
+  "COF-08": { closed25: true, early24: true }, // Easy Luck Coffee & Bodega — Dec 24 7 AM–1 PM, closed Dec 25
   "COF-39": { closed25: true, early24: true }, // True Coffee (Apopka) — confirmed closed Christmas Day
   "COF-25": { closed24: true, closed25: true }, // Orlando Cat Café & Minch Coffee (Clermont) — closed Dec 24 & Dec 25
-  "COF-56": { closed24: true, closed31: true }  // Chiffon Culture Bakery Cafe (Sanford) — closed Thursdays (Dec 24 & Dec 31)
+  "COF-56": { closed24: true, closed31: true }  // Chiffon Culture Bakery Cafe (Winter Springs) — closed Thursdays (Dec 24 & Dec 31)
 };
 
 function getOrlandoNow(refDate = null) {
@@ -8405,6 +8407,10 @@ function formatClockMins(totalMins) {
 function getCoffeeHolidayPillHtml(shop, orlIso) {
   if (!shop || !orlIso) return "";
   const ov = COFFEE_HOLIDAY_OVERRIDES[shop.Shop_ID] || {};
+  if (shop.Holiday_Hours) {
+    const isClosedTone = /closed/i.test(shop.Holiday_Hours) || ov.closed24 || ov.closed25;
+    return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill ${isClosedTone ? 'is-closed' : 'is-warn'}">🎄 ${esc(shop.Holiday_Hours)}</span></div>`;
+  }
   if (orlIso >= "2026-12-20" && orlIso <= "2026-12-24") {
     if (ov.closed24 && ov.closed25) {
       return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed2425", "🚫 Closed Dec 24 & Christmas Day"))}</span></div>`;
@@ -8999,7 +9005,7 @@ function renderCoffeeModal() {
     const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.Name}, ${shop.Address}`)}&travelmode=driving`;
     const reviewsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.Name} ${shop.Address}`)}`;
     const hasCustomSite = shop.Website && !shop.Website.includes("google.com/maps");
-    const igHref = shop.Instagram || `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(`${shop.Name} ${shop.City}`)}`;
+    const igHref = shop.Instagram || `https://www.google.com/search?q=${encodeURIComponent(`${shop.Name} ${shop.City} FL Instagram`)}`;
     const ttHref = shop.TikTok || `https://www.tiktok.com/search?q=${encodeURIComponent(`${shop.Name} ${shop.City} FL coffee`)}`;
     const reviewsText = shop.Review_Count >= 1000
       ? `${(shop.Review_Count / 1000).toFixed(1)}k`
