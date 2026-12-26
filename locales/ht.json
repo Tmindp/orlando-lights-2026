@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "⛈️ JODI A 24 DES: 80–90% LORAJ → GWO FRÈT 50°F/43°F JOU NWÈL (VAN 30s)",
-    "body": "<strong>JODI A Lavèy Nwèl (jed 24 des):</strong> <strong>80–90% lapli ak loraj</strong> (maks <strong>80°F</strong>, risk tanpèt fò ak rafal 30–50 mph apremidi, klè ~2 AM) — chwazi kote andedan oswa nan machin! <strong>Jou Nwèl (van 25 des) desann 37°F:</strong> sèk ak anpil frèt (<strong>maks 50°F, min 43°F / van frèt nan 30s</strong>, aswè <strong>44°F</strong> — pote gwo manto!). <strong>Sam–dim (26–27 des):</strong> solèy <strong>68°F sam</strong>; <strong>71°F dim</strong> (30% lapli maten); <strong>65°F len–mèk</strong>. <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>25–27 des</strong>; <strong>Central FL Zoo ak Asian Lantern Festival</strong> vize relouvri <strong>29 des–1 jan</strong> (pwolonje jiska 14 fev 2027).",
+    "badge": "✨ METEYO SEMÈN NOUVÈL AN: SÈK & SOLÈY TOUT SEMÈN NAN • 70°F/51°F 31 DES",
+    "body": "<strong>Bèl semèn klè e sèk pou Nouvèl An!</strong> <strong>Sam–dim (26–27 des):</strong> apre frèt maten an, bèl solèy ak tan dous (<strong>68°F sam / 72°F dim</strong>, sèk!). <strong>Len–mèk (28–30 des):</strong> solèy e fre (<strong>64°–66°F</strong> lajounen, <strong>46°–50°F</strong> aswè — pote jakèt!). <strong>Lavèy Nouvèl An (jed 31 des) &amp; 1ye janvye:</strong> <strong>tan pafè pou fedatifis</strong> — solèy <strong>70°F</strong>, syèl klè <strong>51°F</strong> a minwi (0% lapli!). <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>26–27 des</strong> (relouvri len 28 des); <strong>Central FL Zoo ak Asian Lantern Festival</strong> an poz jiska <strong>27 des</strong> (espere relouvri <strong>29 des–1 jan</strong>; pwolonje jiska 14 fev 2027).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -363,8 +363,8 @@
     "endedBadge": "Fini pou sezon an",
     "showEnded": "Montre {count} ekspozisyon ki fini",
     "hideEnded": "Kache ekspozisyon ki fini yo",
-    "stormNoteTitle": "⛈️ Loraj Jodi a (24 des) → Jou Nwèl Trè Frèt (43°F–50°F)",
-    "stormNoteBody": "Gwo lapli ak loraj jodi 24 des (80–90%, fini ~2 AM) ka fè show limyè kay yo ak radyo FM fè yon poz — sware fre Jou Nwèl la (25 des, 50°/44°F) ak sam–dim solèy (26–27 des, 68°–71°F) pafè pou toune nan machin!",
+    "stormNoteTitle": "✨ Semèn Klè e Sèk (26–31 Des) — Tan Pafè pou Toune Limyè!",
+    "stormNoteBody": "Syèl sèk e fre tout semèn nan (aswè 46°–56°F, 0% lapli jiska Nouvèl An!) — kondisyon pafè pou gade kay limyè ak show radyo FM anvan yo fini 1–6 janvye!",
     "backseatBingo": "Bingo Machin",
     "playBingoBtn": "🎲 Jwe Bingo Limyè",
     "driveAllStops": "🚗 Wout Tout {count} Kanpe yo ↗",
@@ -594,8 +594,8 @@
       "rainLikely": "☔ {pct}% chans lapli aswè a — nou konseye kote andedan.",
       "rainClear": "✨ Syèl la klè ({pct}% lapli) — limyè yo bèl anpil apre solèy kouche ({time}).",
       "showIndoor": "☔ Wè kote andedan yo",
-      "stormTitle": "⛈️ Loraj Jodi a & Gwo Frèt 50°F Nwèl (24–28 Des)",
-      "stormDesc": "JODI A jed 24 des Lavèy Nwèl: 80–90% lapli ak loraj (maks 80°F, risk tanpèt fò ak rafal 30–50 mph, klè ~2 AM), desann 37°F rive 43°F (van frèt 30s)! Jou Nwèl (van 25 des): sèk ak anpil frèt (maks 50°F / aswè 44°F — pote manto cho!). Sam 26 des solèy 68°F, dim 71°F (30% lapli maten) epi 65°F len–mèk. Kote yo: Blizzard Beach fèmen 25–27 des (relouvri 28 des); Central FL Zoo ak Asian Lantern Festival vize relouvri 29 des–1 jan (pwolonje jiska 14 fev 2027).",
+      "stormTitle": "✨ Semèn Sèk & Solèy Nouvèl An (26 Des–1 Jan)",
+      "stormDesc": "Syèl klè e sèk tout semèn nan! Sam 26 des solèy 68°F ak dim 27 des 72°F. Len–mèk 28–30 des solèy e fre (64°–66°F / 46°–50°F). Lavèy Nouvèl An (jed 31 des) ak 1ye janvye: tan pafè pou fedatifis — solèy 70°F, syèl klè 51°F a minwi (0% lapli!). Kote yo: Blizzard Beach fèmen 26–27 des (relouvri len 28 des); Central FL Zoo ak Asian Lantern Festival an poz jiska 27 des (espere relouvri 29 des–1 jan; pwolonje jiska 14 fev 2027).",
       "showMovies": "🍿 Sware Fim Lakay"
     },
     "calendar": {
@@ -823,7 +823,7 @@
     "d2Filter": "🚗 Tout 11 Wout Limyè →",
     "d1Lyric": "1 bèl sware lavèy Nwèl",
     "d1Filter": "🎄 Lavèy Nwèl Aswè a →",
-    "stormDriveNote": "⛈️ Alèt tanpèt JODI A Lavèy Nwèl (jed 24 des): Pifò kay limyè fèmen lè gen gwo lapli — fè wout sa a sware fre Jou Nwèl la (25 des, 50°/44°F) oswa sam–dim solèy (26–27 des)!"
+    "stormDriveNote": "✨ Syèl klè e sèk tout semèn nan (aswè 46°–56°F, 0% lapli) — bèl tan pou toune limyè nan machin!"
   },
   "movies": {
     "sectionAria": "Gid Fim Nwèl Lakay",

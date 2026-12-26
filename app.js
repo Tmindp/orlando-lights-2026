@@ -3052,7 +3052,7 @@ let isRainingNow = false;
 let weatherLoadFailed = false;
 
 const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
-const STORM_ADVISORY_EXPIRES_MS = Date.parse("2026-12-27T23:59:59-05:00");
+const STORM_ADVISORY_EXPIRES_MS = Date.parse("2027-01-01T23:59:59-05:00");
 window._dailyForecast = window._dailyForecast || {};
 
 function wmoIcon(code, rainPct = 0) {
@@ -3062,17 +3062,19 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-24", dayFb: "Xmas Eve", high: 80, low: 43, rainPct: 80, icon: "⛈️", cls: "is-alert", noteKey: "storm.dayNoteThu", noteFb: "80–90% storms → front" },
-  { iso: "2026-12-25", dayFb: "Xmas Day", high: 50, low: 44, rainPct: 0, icon: "🧥", cls: "is-cold", noteKey: "storm.dayNoteFri", noteFb: "Cold snap! Pack coat" },
-  { iso: "2026-12-26", dayFb: "Sat 12/26", high: 68, low: 57, rainPct: 10, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2026-12-27", dayFb: "Sun 12/27", high: 71, low: 50, rainPct: 30, icon: "⛅", cls: "", noteKey: "storm.dayNoteWed", noteFb: "AM shower • mild" },
-  { iso: "2026-12-28", dayFb: "Mon 12/28", high: 65, low: 50, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" }
+  { iso: "2026-12-26", dayFb: "Sat 12/26", high: 68, low: 56, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
+  { iso: "2026-12-27", dayFb: "Sun 12/27", high: 72, low: 51, rainPct: 10, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mild & dry eve" },
+  { iso: "2026-12-28", dayFb: "Mon 12/28", high: 64, low: 47, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
+  { iso: "2026-12-29", dayFb: "Tue 12/29", high: 64, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
+  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 66, low: 50, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
+  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 70, low: 51, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
+  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 70, low: 52, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" }
 ];
 
 function renderStormForecastStrip() {
   const strip = document.getElementById("stormForecastStrip");
   if (!strip) return;
-  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-21";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-26";
   const dMap = window._dailyForecast || {};
   const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
   if (!visibleDays.length) {
@@ -3084,7 +3086,7 @@ function renderStormForecastStrip() {
     const high = live ? live.high : d.high;
     const low = live ? live.low : d.low;
     const rainPct = live ? (live.outingRainPct ?? live.rainPct) : d.rainPct;
-    const icon = d.iso === "2026-12-25" && high <= 62 ? "🧥" : (live ? wmoIcon(live.code, rainPct) : d.icon);
+    const icon = d.iso === "2026-12-31" && rainPct < 30 ? "🎆" : (live ? wmoIcon(live.code, rainPct) : d.icon);
     const lbl = d.iso === "2026-12-24"
       ? tDef("storm.lblXmasEve", "Thu • Xmas Eve")
       : d.iso === "2026-12-25"
@@ -3104,7 +3106,7 @@ function syncWeatherBanners() {
   const stormEl = document.getElementById("stormDisclaimerBanner");
   const planBEl = document.getElementById("rainPlanBBanner");
   const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
-  const advisoryActive = orlIso ? (orlIso <= "2026-12-27") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  const advisoryActive = orlIso ? (orlIso <= "2027-01-01") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
   if (stormEl) {
     stormEl.classList.toggle("hidden", !advisoryActive);
     if (advisoryActive) renderStormForecastStrip();
@@ -3226,7 +3228,7 @@ function renderWeatherModalBody() {
     : t("modals.weather.rainClear", { pct: tonightRainChance, time: sunsetFriendly });
 
   const orlIsoModal = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
-  const advisoryActiveModal = orlIsoModal ? (orlIsoModal <= "2026-12-27") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  const advisoryActiveModal = orlIsoModal ? (orlIsoModal <= "2027-01-01") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
   const stormBoxHtml = advisoryActiveModal ? `
     <div class="storm-modal-box">
       <strong>${esc(t("modals.weather.stormTitle"))}</strong>

@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "⛈️ HOJE 24 DEZ: 80–90% CHUVAS → FRIO 50°F/43°F NO NATAL (SENSAÇÃO 30s)",
-    "body": "<strong>HOJE Véspera de Natal (qui 24 dez):</strong> <strong>80–90% de chuva e trovoadas</strong> (máx. <strong>80°F</strong>, risco marginal severo com rajadas 30–50 mph à tarde, limpa ~2h) — prefira locais cobertos ou passeios de carro! <strong>Dia de Natal (sex 25 dez) queda de 37°F:</strong> seco e muito frio (<strong>máx. 50°F, mín. 43°F / sensação nos 30s</strong>, noite <strong>44°F</strong> — leve casaco pesado!). <strong>Sáb–dom (26–27 dez):</strong> sol <strong>68°F sáb</strong>; <strong>71°F dom</strong> (30% chuva manhã); <strong>65°F seg–qua</strong>. <strong>Locais:</strong> <strong>Blizzard Beach</strong> fechado <strong>25–27 dez</strong>; <strong>Central FL Zoo e Asian Lantern Festival</strong> miram reabertura em <strong>29 dez–1º jan</strong> (estendido até 14 fev 2027).",
+    "badge": "✨ CLIMA SEMANA ANO NOVO: SOL E SECO A SEMANA TODA • 70°F/51°F NO RÉVEILLON",
+    "body": "<strong>Semana limpa e seca rumo ao Ano Novo!</strong> <strong>Sáb–dom (26–27 dez):</strong> após aviso de geada cedo, sol e clima agradável (<strong>68°F sáb / 72°F dom</strong>, seco!). <strong>Seg–qua (28–30 dez):</strong> sol e fresco (<strong>64°–66°F</strong> máx., <strong>46°–50°F</strong> noites — leve casaco!). <strong>Réveillon (qui 31 dez) e Ano Novo (1º jan):</strong> <strong>clima perfeito para fogos</strong> — sol <strong>70°F</strong>, céu limpo <strong>51°F</strong> à meia-noite (0% chuva!). <strong>Locais:</strong> <strong>Blizzard Beach</strong> fechado <strong>26–27 dez</strong> (reabre seg 28 dez); <strong>Central FL Zoo e Asian Lantern Festival</strong> pausados até <strong>27 dez</strong> (esperam reabrir <strong>29 dez–1º jan</strong>; estendido até 14 fev 2027).",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -363,8 +363,8 @@
     "endedBadge": "Encerrado nesta temporada",
     "showEnded": "Mostrar {count} exibições encerradas",
     "hideEnded": "Ocultar exibições encerradas",
-    "stormNoteTitle": "⛈️ Chuvas Hoje (24 dez) → Natal Muito Frio (43°F–50°F)",
-    "stormNoteBody": "Chuvas fortes e trovoadas hoje 24 dez (80–90%, limpa ~2h) podem pausar shows residenciais e transmissores FM — a noite fria de Natal (25 dez, 50°/44°F) e sáb–dom de sol (26–27 dez, 68°–71°F) são ideais para curtir de carro!",
+    "stormNoteTitle": "✨ Semana Limpa e Seca (26–31 Dez) — Clima Perfeito para Luzes!",
+    "stormNoteBody": "Céu seco e fresco a semana toda (noites de 46°–56°F, 0% chuva até o Réveillon!) — condições ideais para curtir casas iluminadas e shows de FM antes de encerrarem entre 1 e 6 de jan!",
     "backseatBingo": "Bingo no Carro",
     "playBingoBtn": "🎲 Jogar Bingo de Luzes",
     "driveAllStops": "🚗 Rota das {count} Paradas ↗",
@@ -594,8 +594,8 @@
       "rainLikely": "☔ {pct}% de chance de chuva hoje — recomendamos locais fechados.",
       "rainClear": "✨ Céu limpo ({pct}% chuva) — as luzes ficam lindas após o pôr do sol ({time}).",
       "showIndoor": "☔ Ver locais fechados",
-      "stormTitle": "⛈️ Chuvas Hoje e Frio de 50°F no Natal (24–28 Dez)",
-      "stormDesc": "HOJE qui 24 dez Véspera de Natal: 80–90% de chuva e trovoadas (máx. 80°F, risco marginal severo com rajadas 30–50 mph, limpa ~2h), caindo 37°F para 43°F (sensação nos 30s)! Dia de Natal (sex 25 dez): seco e muito frio (máx. 50°F / noite 44°F — leve casaco quente!). Sáb 26 dez sol 68°F, dom 71°F (30% chuva manhã) e seg–qua 65°F. Locais: Blizzard Beach fechado 25–27 dez (reabre 28 dez); Central FL Zoo e Asian Lantern Festival miram reabertura 29 dez–1º jan (estendido até 14 fev 2027).",
+      "stormTitle": "✨ Semana Seca e Ensolarada de Ano Novo (26 Dez–1º Jan)",
+      "stormDesc": "Céu limpo e seco a semana toda! Sáb 26 dez sol 68°F e dom 27 dez 72°F. Seg–qua 28–30 dez sol e fresco (64°–66°F máx. / 46°–50°F mín.). Réveillon (qui 31 dez) e Ano Novo (1º jan): clima perfeito para fogos — sol 70°F, céu limpo 51°F à meia-noite (0% chuva!). Locais: Blizzard Beach fechado 26–27 dez (reabre seg 28 dez); Central FL Zoo e Asian Lantern Festival pausados até 27 dez (esperam reabrir 29 dez–1º jan; estendido até 14 fev 2027).",
       "showMovies": "🍿 Noite de Filmes"
     },
     "calendar": {
@@ -823,7 +823,7 @@
     "d2Filter": "🚗 Todas as 11 Rotas →",
     "d1Lyric": "1 noite mágica de Véspera",
     "d1Filter": "🎄 Véspera Hoje →",
-    "stormDriveNote": "⛈️ Alerta de tempestade HOJE Véspera de Natal (qui 24 dez): A maioria das casas desliga as luzes na chuva forte — curta esta rota na noite fria de Natal (25 dez, 50°/44°F) ou sáb–dom de sol (26–27 dez)!"
+    "stormDriveNote": "✨ Céu limpo e seco a semana toda (noites 46°–56°F, 0% chuva) — clima ideal para rotas de luzes!"
   },
   "movies": {
     "sectionAria": "Guia de Filmes de Natal Em Casa",

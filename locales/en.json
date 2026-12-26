@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "⛈️ TODAY DEC 24: 80–90% STORMS → 50°F/43°F CHRISTMAS COLD SNAP (30s WIND CHILLS)",
-    "body": "<strong>TODAY Christmas Eve (Thu, Dec. 24 — Weather Aware Day):</strong> <strong>80–90% showers &amp; thunderstorms</strong> (high <strong>80°F</strong>, Marginal Severe Risk w/ afternoon gusts 30–50 mph, clearing ~2 AM) — stick to indoor stops or stay-in-car drives! <strong>Christmas Day (Fri, Dec. 25) 37°F plunge:</strong> dry, brisk &amp; biting cold (<strong>high 50°F, AM low 43°F / wind chills in 30s</strong>, night <strong>44°F</strong> — pack real winter coats!). <strong>Sat–Sun (Dec. 26–27):</strong> sunny rebound (<strong>68°F Sat</strong> dry; <strong>71°F Sun</strong>, 30% AM showers); crisp sunny <strong>65°F Mon–Wed</strong>. <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 25–27</strong> (cold snap); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> eyeing <strong>Dec. 29–Jan. 1 reopening</strong> (extended thru Feb. 14, 2027).",
+    "badge": "✨ NYE WEEK WEATHER: DRY & SUNNY ALL WEEK • 70°F/51°F NEW YEAR’S EVE FIREWORKS",
+    "body": "<strong>Clear, dry holiday week ahead!</strong> <strong>Sat–Sun (Dec. 26–27):</strong> chilly early-morning Frost Advisory clears to sunny &amp; mild skies (<strong>68°F Sat / 72°F Sun</strong>, dry!). <strong>Mon–Wed (Dec. 28–30):</strong> sunny &amp; crisp (<strong>64°–66°F</strong> highs, <strong>46°–50°F</strong> nights — bring a jacket for evening lights!). <strong>New Year’s Eve (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> <strong>ideal dry fireworks weather</strong> — sunny <strong>70°F</strong>, clear <strong>51°F</strong> at midnight (0% rain!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 26–27</strong> (reopens Mon Dec. 28); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> paused thru <strong>Dec. 27</strong> (hoping for <strong>Dec. 29–Jan. 1 reopening</strong>; extended thru Feb. 14, 2027).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -363,8 +363,8 @@
     "endedBadge": "Ended for the season",
     "showEnded": "Show {count} ended displays",
     "hideEnded": "Hide ended displays",
-    "stormNoteTitle": "⛈️ TODAY Christmas Eve Storms (Dec 24) → 43°F–50°F Cold Christmas",
-    "stormNoteBody": "Heavy Dec 24 showers/thunderstorms (80–90%, clearing ~2 AM) may pause outdoor home light shows & FM transmitters — crisp Christmas Night (Dec 25, 50°/44°F) & sunny Sat–Sun (Dec 26–27, 68°–71°F) are prime stay-in-car cruising nights!",
+    "stormNoteTitle": "✨ Clear, Dry NYE Week (Dec 26–31) — Prime Light-Drive Weather!",
+    "stormNoteBody": "Dry, crisp skies all week (46°–56°F evenings, 0% rain thru New Year’s Eve!) — perfect conditions for neighborhood light displays & FM-synchronized shows before displays start coming down Jan 1–6!",
     "backseatBingo": "Backseat Bingo",
     "playBingoBtn": "🎲 Play Light Bingo",
     "driveAllStops": "🚗 Drive All {count} Stops ↗",
@@ -594,8 +594,8 @@
       "rainLikely": "☔ {pct}% chance of rain tonight — indoor picks recommended.",
       "rainClear": "✨ Clear skies ({pct}% rain) — lights look best after sunset ({time}).",
       "showIndoor": "☔ Show Indoor Picks",
-      "stormTitle": "⛈️ Christmas Eve Storms & 50°F Cold Snap (Dec 24–28)",
-      "stormDesc": "TODAY Thu Dec 24 Christmas Eve: 80–90% showers & storms (high 80°F, Marginal Severe Risk w/ gusts 30–50 mph, clearing ~2 AM), plunging 37°F to 43°F with 30s wind chills! Christmas Day (Fri Dec 25): dry & biting cold (high 50°F / night 44°F — pack winter coats!). Rebounds sunny 68°F Sat Dec 26 & 71°F Sun Dec 27 (30% AM showers), then crisp sunny 65°F Mon–Wed. Venues: Disney’s Blizzard Beach closed Dec 25–27 (reopens Dec 28); Central FL Zoo & Asian Lantern Festival eyeing Dec 29–Jan 1 reopening (extended thru Feb 14, 2027).",
+      "stormTitle": "✨ Dry & Sunny NYE Week Forecast (Dec 26–Jan 1)",
+      "stormDesc": "Clear, dry skies all week! Sat Dec 26 sunny 68°F (after early AM Frost Advisory) & Sun Dec 27 mild 72°F. Mon–Wed Dec 28–30 sunny & crisp (64°–66°F highs / 46°–50°F lows). New Year’s Eve (Thu Dec 31) & New Year’s Day (Jan 1): perfect dry fireworks weather — sunny 70°F, clear 51°F at midnight (0% rain!). Venues: Disney’s Blizzard Beach closed Dec 26–27 (reopens Mon Dec 28); Central FL Zoo & Asian Lantern Festival paused thru Dec 27 (hoping for Dec 29–Jan 1 reopening; extended thru Feb 14, 2027).",
       "showMovies": "🍿 Cozy Movie Night"
     },
     "calendar": {
@@ -823,7 +823,7 @@
     "d2Filter": "🚗 All 11 Light Drives →",
     "d1Lyric": "1 Christmas Eve glow",
     "d1Filter": "🎄 Christmas Eve Tonight →",
-    "stormDriveNote": "⛈️ Christmas Eve Storm Alert (TODAY Thu Dec 24): Most home light shows pause in heavy rain/wind — cruise crisp Christmas Night (Dec 25, 50°/44°F) or sunny Sat–Sun (Dec 26–27, 68°–71°F)!"
+    "stormDriveNote": "✨ Clear, dry skies all week (46°–56°F evenings, 0% rain) — prime cruising weather for neighborhood light shows!"
   },
   "movies": {
     "sectionAria": "Cozy Night In Holiday Movie Guide",

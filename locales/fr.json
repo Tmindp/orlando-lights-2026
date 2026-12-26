@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "⛈️ AUJ. 24 DÉC : 80–90 % ORAGES → COUP DE FROID 50°F/43°F À NOËL",
-    "body": "<strong>AUJOURD’HUI Veille de Noël (jeu 24 déc) :</strong> <strong>80–90 % de pluie et d’orages</strong> (max <strong>80°F</strong>, risque marginal d’orage fort, rafales 30–50 mph, éclaircie ~2 h) — privilégiez l’intérieur ou la voiture ! <strong>Jour de Noël (ven 25 déc) chute de 37°F :</strong> sec et glacial (<strong>max 50°F, min 43°F / ressenti dans les 30s</strong>, nuit <strong>44°F</strong> — prévoyez un vrai manteau !). <strong>Sam–dim (26–27 déc) :</strong> soleil <strong>68°F sam</strong> ; <strong>71°F dim</strong> (30 % averses matin) ; <strong>65°F lun–mer</strong>. <strong>Lieux :</strong> <strong>Blizzard Beach</strong> fermé <strong>25–27 déc</strong> ; <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> visent le <strong>29 déc–1er jan</strong> (prolongé jusqu’au 14 fév 2027).",
+    "badge": "✨ MÉTÉO NOUVEL AN : SEC & ENSOLEILLÉ TOUTE LA SEMAINE • 70°F/51°F LE 31 DÉC",
+    "body": "<strong>Semaine lumineuse et sèche jusqu’au Nouvel An !</strong> <strong>Sam–dim (26–27 déc) :</strong> après l’avis de gel matinal, soleil et douceur (<strong>68°F sam / 72°F dim</strong>, sec). <strong>Lun–mer (28–30 déc) :</strong> ensoleillé et frais (<strong>64°–66°F</strong> max, <strong>46°–50°F</strong> nuits — prenez une veste !). <strong>Réveillon (jeu 31 déc) &amp; 1er janvier :</strong> <strong>météo idéale pour les feux d’artifice</strong> — soleil <strong>70°F</strong>, ciel dégagé <strong>51°F</strong> à minuit (0 % pluie !). <strong>Lieux :</strong> <strong>Blizzard Beach</strong> fermé <strong>26–27 déc</strong> (rouvre lun 28 déc) ; <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> en pause jusqu’au <strong>27 déc</strong> (réouverture espérée <strong>29 déc–1er jan</strong> ; prolongé jusqu’au 14 fév 2027).",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -363,8 +363,8 @@
     "endedBadge": "Terminé pour la saison",
     "showEnded": "Afficher {count} illuminations terminées",
     "hideEnded": "Masquer les illuminations terminées",
-    "stormNoteTitle": "⛈️ Orages du 24 déc → Noël Glacial (43°F–50°F)",
-    "stormNoteBody": "Les fortes pluies/orages du 24 déc (80–90 %, fin ~2 h) peuvent interrompre les shows lumineux et émetteurs FM — la nuit fraîche de Noël (25 déc, 50°/44°F) et sam–dim (26–27 déc, 68°–71°F) sont parfaits en voiture !",
+    "stormNoteTitle": "✨ Semaine Sèche & Claire (26–31 Déc) — Idéal pour les Circuits !",
+    "stormNoteBody": "Ciel sec et frais toute la semaine (soirées 46°–56°F, 0 % de pluie jusqu’au Nouvel An !) — conditions parfaites pour les maisons illuminées et shows FM avant la fin de saison (1er–6 jan) !",
     "backseatBingo": "Bingo Auto",
     "playBingoBtn": "🎲 Bingo des Lumières",
     "driveAllStops": "🚗 Itinéraire des {count} Arrêts ↗",
@@ -594,8 +594,8 @@
       "rainLikely": "☔ {pct}% de risque de pluie ce soir — sorties en intérieur conseillées.",
       "rainClear": "✨ Ciel dégagé ({pct}% de pluie) — idéal après le coucher du soleil ({time}).",
       "showIndoor": "☔ Voir les sorties en intérieur",
-      "stormTitle": "⛈️ Orages du Réveillon & Froid 50°F (24–28 Déc)",
-      "stormDesc": "AUJ. jeu 24 déc Veille de Noël : 80–90 % d’averses et d’orages (max 80°F, risque marginal d’orage fort, rafales 30–50 mph, fin ~2 h), chute de 37°F à 43°F (ressenti 30s) ! Jour de Noël (ven 25 déc) : sec et froid (max 50°F / nuit 44°F — manteau indispensable !). Sam 26 déc soleil 68°F, dim 71°F (30 % averses matin) puis 65°F lun–mer. Lieux : Blizzard Beach fermé 25–27 déc (rouvre 28 déc) ; Central FL Zoo & Asian Lantern Festival visent le 29 déc–1er jan (prolongé jusqu’au 14 fév 2027).",
+      "stormTitle": "✨ Semaine Sèche & Ensoleillée du Nouvel An (26 Déc–1er Jan)",
+      "stormDesc": "Temps clair et sec toute la semaine ! Sam 26 déc soleil 68°F et dim 27 déc 72°F. Lun–mer 28–30 déc soleil et fraîcheur (64°–66°F / 46°–50°F). Réveillon (jeu 31 déc) & 1er janvier : météo parfaite pour les feux d’artifice — soleil 70°F, ciel dégagé 51°F à minuit (0 % pluie !). Lieux : Blizzard Beach fermé 26–27 déc (rouvre lun 28 déc) ; Central FL Zoo & Asian Lantern Festival en pause jusqu’au 27 déc (réouverture espérée 29 déc–1er jan ; prolongé jusqu’au 14 fév 2027).",
       "showMovies": "🍿 Soirée Ciné Douillette"
     },
     "calendar": {
@@ -823,7 +823,7 @@
     "d2Filter": "🚗 Les 11 Parcours →",
     "d1Lyric": "1 réveillon magique",
     "d1Filter": "🎄 Réveillon ce Soir →",
-    "stormDriveNote": "⛈️ Alerte orages AUJ. Veille de Noël (jeu 24 déc) : La plupart des maisons éteignent sous forte pluie — profitez de ce parcours la soirée de Noël (25 déc, 50°/44°F) ou sam–dim ensoleillé (26–27 déc) !"
+    "stormDriveNote": "✨ Ciel clair et sec toute la semaine (soirées 46°–56°F, 0 % pluie) — météo idéale pour les parcours lumineux !"
   },
   "movies": {
     "sectionAria": "Guide Films de Noël à la Maison",
