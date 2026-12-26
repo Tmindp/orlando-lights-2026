@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "✨ METEYO SEMÈN NOUVÈL AN: SÈK & SOLÈY TOUT SEMÈN NAN • 70°F/51°F 31 DES",
+    "badge": "☀️ JODI A & SEMÈN NOUVÈL AN: SÈK & SOLÈY • 60s–70s JISKA LAVÈY NOUVÈL AN",
     "body": "<strong>Bèl semèn klè e sèk pou Nouvèl An!</strong> <strong>Sam–dim (26–27 des):</strong> apre frèt maten an, bèl solèy ak tan dous (<strong>60s–ba 70s</strong>, sèk!). <strong>Len–mèk (28–30 des):</strong> solèy e fre (<strong>mitan 60s</strong>, aswè <strong>46°–50°F</strong> — pote jakèt!). <strong>Lavèy Nouvèl An (jed 31 des) &amp; 1ye janvye:</strong> <strong>tan pafè pou fedatifis</strong> — solèy <strong>toupre 70°F</strong>, syèl klè <strong>ba 50s</strong> a minwi (0% lapli!). <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>26–27 des</strong> (relouvri len 28 des); <strong>Central FL Zoo ak Asian Lantern Festival</strong> an poz jiska <strong>27 des</strong> (espere relouvri <strong>29 des–1 jan</strong>; pwolonje jiska 14 fev 2027).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
@@ -154,7 +154,7 @@
     "emptyTitle": "Pa gen evènman ki koresponn ak filtre sa yo",
     "emptyDesc": "Efase rechèch ou ak filtre yo pou wè tout sa k ap fèt nan Sant Florid.",
     "emptyClearBtn": "Efase tout filtre yo",
-    "headingDefault": "Tout evènman sezon an ak sa k ap vini yo",
+    "headingDefault": "Sa k ap pase jodi a ak k ap vini",
     "headingMatching": "Evènman yo jwenn",
     "headingOnDate": "📅 Evènman jou {date}",
     "headingWeekend": "🗓️ Wikenn sa a",
@@ -1086,7 +1086,8 @@
     "jumpLights": "🚗 {lights} Wout Limyè",
     "jumpCoffee": "☕ Orè Kafe pou Fèt yo",
     "tapContinue": "✨ Peze pou Kontinye →",
-    "footNote": "Parèt yon sèl fwa pa faz fèt • Ou ka relouvri li anlè paj la"
+    "footNote": "Parèt yon sèl fwa pa faz fèt • Ou ka relouvri li anlè paj la",
+    "jumpToday": "✨ Sa k ap pase jodi a"
   },
   "holidayOpen": {
     "barAria": "Sa ki louvri nan jou fèt yo",
@@ -1113,7 +1114,12 @@
     "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
     "driveLightsBtn": "🚗 {lights} Wout Limyè Gratis →",
     "seeReyesBtn": "👑 Wè Fèt Wa Maj →",
-    "btnNye": "🎆 Plan Nouvèl An (31 Des)"
+    "btnNye": "🎆 Plan Nouvèl An (31 Des)",
+    "btnToday": "✨ Sa k ap pase jodi a",
+    "chipToday": "Ouvè jodi a ({date})",
+    "headingToday": "✨ Sa k ap pase jodi a ({date})",
+    "todayCalloutTitle": "Sa k ap pase jodi a ({date}):",
+    "todayCalloutBody": "N ap montre {count} evènman verifye ki ouvè jodi a (kote ki fèmen oswa an poz yo retire). Plis {lights} wout limyè katye ki toujou limen aswè a!"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "✨ CLIMA SEMANA ANO NOVO: SOL E SECO A SEMANA TODA • 70°F/51°F NO RÉVEILLON",
+    "badge": "☀️ HOJE E SEMANA DE ANO NOVO: SECO E ENSOLARADO • 16–22 °C ATÉ A VIRADA",
     "body": "<strong>Semana limpa e seca rumo ao Ano Novo!</strong> <strong>Sáb–dom (26–27 dez):</strong> após o frio cedo, tardes ensolaradas e agradáveis (<strong>60s–início dos 70s</strong>, seco!). <strong>Seg–qua (28–30 dez):</strong> sol e fresco (<strong>meados dos 60s</strong>, noites <strong>46°–50°F</strong> — leve casaco!). <strong>Réveillon (qui 31 dez) e Ano Novo (1º jan):</strong> <strong>clima perfeito para fogos</strong> — sol <strong>perto de 70°F</strong>, céu limpo <strong>início dos 50s</strong> à meia-noite (0% chuva!). <strong>Locais:</strong> <strong>Blizzard Beach</strong> fechado <strong>26–27 dez</strong> (reabre seg 28 dez); <strong>Central FL Zoo e Asian Lantern Festival</strong> pausados até <strong>27 dez</strong> (esperam reabrir <strong>29 dez–1º jan</strong>; estendido até 14 fev 2027).",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
@@ -154,7 +154,7 @@
     "emptyTitle": "Nenhum evento encontrado",
     "emptyDesc": "Limpe sua busca e os filtros para ver tudo o que acontece na Flórida Central.",
     "emptyClearBtn": "Limpar todos os filtros",
-    "headingDefault": "Todos os eventos da temporada",
+    "headingDefault": "Acontecendo hoje e próximos eventos",
     "headingMatching": "Eventos encontrados",
     "headingOnDate": "📅 Eventos em {date}",
     "headingWeekend": "🗓️ Neste fim de semana",
@@ -1086,7 +1086,8 @@
     "jumpLights": "🚗 {lights} Rotas de Luzes",
     "jumpCoffee": "☕ Horários dos Cafés",
     "tapContinue": "✨ Toque para Continuar →",
-    "footNote": "Exibido uma vez por fase festiva • Reabra a qualquer momento no topo"
+    "footNote": "Exibido uma vez por fase festiva • Reabra a qualquer momento no topo",
+    "jumpToday": "✨ Acontecendo hoje"
   },
   "holidayOpen": {
     "barAria": "O que abre nos feriados",
@@ -1113,7 +1114,12 @@
     "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
     "driveLightsBtn": "🚗 {lights} Rotas de Luzes Grátis →",
     "seeReyesBtn": "👑 Ver Dia de Reis →",
-    "btnNye": "🎆 Atrações de Réveillon"
+    "btnNye": "🎆 Atrações de Réveillon",
+    "btnToday": "✨ Acontecendo hoje",
+    "chipToday": "Aberto hoje ({date})",
+    "headingToday": "✨ Acontecendo hoje ({date})",
+    "todayCalloutTitle": "Acontecendo hoje ({date}):",
+    "todayCalloutBody": "Mostrando {count} eventos verificados abertos hoje (locais fechados ou pausados filtrados). Além disso, {lights} rotas de luzes nos bairros continuam acesas hoje à noite!"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

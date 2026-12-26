@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "✨ NYE WEEK WEATHER: DRY & SUNNY ALL WEEK • 70°F/51°F NEW YEAR’S EVE FIREWORKS",
+    "badge": "☀️ TODAY & NYE WEEK: DRY & SUNNY • 60s–70s THRU NEW YEAR’S EVE",
     "body": "<strong>Clear, dry holiday week ahead!</strong> <strong>Sat–Sun (Dec. 26–27):</strong> chilly early-morning frost clears to sunny, mild afternoons (<strong>60s–low 70s</strong>, dry!). <strong>Mon–Wed (Dec. 28–30):</strong> sunny &amp; crisp (<strong>mid-60s</strong> highs, <strong>46°–50°F</strong> nights — bring a jacket for evening lights!). <strong>New Year’s Eve (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> <strong>ideal dry fireworks weather</strong> — sunny <strong>near 70°F</strong>, clear <strong>low 50s</strong> at midnight (0% rain!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 26–27</strong> (reopens Mon Dec. 28); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> paused thru <strong>Dec. 27</strong> (hoping for <strong>Dec. 29–Jan. 1 reopening</strong>; extended thru Feb. 14, 2027).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
@@ -154,7 +154,7 @@
     "emptyTitle": "No events match those filters",
     "emptyDesc": "Reset your search and filters to see everything happening in Central Florida.",
     "emptyClearBtn": "Clear all filters",
-    "headingDefault": "All seasonal & upcoming events",
+    "headingDefault": "Happening today & upcoming",
     "headingMatching": "Matching events",
     "headingOnDate": "📅 Events on {date}",
     "headingWeekend": "🗓️ Happening this weekend",
@@ -1086,7 +1086,8 @@
     "jumpLights": "🚗 {lights} Light Drives",
     "jumpCoffee": "☕ Café Holiday Hours",
     "tapContinue": "✨ Tap to Continue →",
-    "footNote": "Shown once per holiday phase • Re-open anytime at the top of the page"
+    "footNote": "Shown once per holiday phase • Re-open anytime at the top of the page",
+    "jumpToday": "✨ Happening Today"
   },
   "holidayOpen": {
     "barAria": "What's open on holiday dates",
@@ -1113,7 +1114,12 @@
     "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
     "driveLightsBtn": "🚗 {lights} Free Light Drives →",
     "seeReyesBtn": "👑 Preview Three Kings →",
-    "btnNye": "🎆 New Year’s Eve Picks"
+    "btnNye": "🎆 New Year’s Eve Picks",
+    "btnToday": "✨ Happening Today",
+    "chipToday": "Open Today ({date})",
+    "headingToday": "✨ Happening Today ({date})",
+    "todayCalloutTitle": "Happening Today ({date}):",
+    "todayCalloutBody": "Showing {count} verified events open today (temporarily closed & paused venues filtered out). Plus {lights} neighborhood light displays still glowing tonight!"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

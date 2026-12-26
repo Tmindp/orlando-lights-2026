@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Aviso meteorológico navideño de Florida Central",
-    "badge": "✨ CLIMA SEMANA AÑO NUEVO: SOL Y SECO TODA LA SEMANA • 70°F/51°F EN FIN DE AÑO",
+    "badge": "☀️ HOY Y SEMANA DE AÑO NUEVO: SECO Y SOLEADO • 60s–70s HASTA FIN DE AÑO",
     "body": "<strong>¡Semana despejada y seca rumbo a Año Nuevo!</strong> <strong>Sáb–dom (26–27 dic):</strong> tras el frío matutino, tardes soleadas y agradables (<strong>60s–70s bajos</strong>, seco). <strong>Lun–mié (28–30 dic):</strong> sol y fresco (<strong>mediados de los 60s</strong>, noches <strong>46°–50°F</strong> — ¡lleva chaqueta!). <strong>Nochevieja (jue 31 dic) y Año Nuevo (1 ene):</strong> <strong>clima perfecto para fuegos artificiales</strong> — sol <strong>cerca de 70°F</strong>, despejado <strong>bajos 50s</strong> a medianoche (0% lluvia). <strong>Sedes:</strong> <strong>Blizzard Beach</strong> cerrado <strong>26–27 dic</strong> (reabre lun 28 dic); <strong>Central FL Zoo y Asian Lantern Festival</strong> en pausa hasta <strong>27 dic</strong> (esperan reabrir <strong>29 dic–1 ene</strong>; extendido hasta 14 feb 2027).",
     "btnAffected": "⛈️ Eventos con aviso",
     "btnIndoor": "☔ Opciones Bajo Techo",
@@ -154,7 +154,7 @@
     "emptyTitle": "Ningún evento coincide con esos filtros",
     "emptyDesc": "Restablece tu búsqueda y filtros para ver todo lo que sucede en Florida Central.",
     "emptyClearBtn": "Limpiar todos los filtros",
-    "headingDefault": "Todos los eventos de temporada y próximos",
+    "headingDefault": "Hoy y próximos eventos",
     "headingMatching": "Eventos encontrados",
     "headingOnDate": "📅 Eventos el {date}",
     "headingWeekend": "🗓️ Este fin de semana",
@@ -1086,7 +1086,8 @@
     "jumpLights": "🚗 {lights} Rutas de Luces",
     "jumpCoffee": "☕ Horario Festivo de Cafés",
     "tapContinue": "✨ Toca para Continuar →",
-    "footNote": "Se muestra una vez por etapa festiva • Ábrelo cuando quieras arriba"
+    "footNote": "Se muestra una vez por etapa festiva • Ábrelo cuando quieras arriba",
+    "jumpToday": "✨ Qué hay hoy"
   },
   "holidayOpen": {
     "barAria": "Qué está abierto en días festivos",
@@ -1113,7 +1114,12 @@
     "nydCalloutBody": "Empieza 2027 con paseos al aire libre, {lights} casas iluminadas esta noche y los festivales del Día de los Reyes (2–6 de enero).",
     "driveLightsBtn": "🚗 {lights} Rutas de Luces Gratis →",
     "seeReyesBtn": "👑 Ver Día de los Reyes →",
-    "btnNye": "🎆 Planes de Año Nuevo"
+    "btnNye": "🎆 Planes de Año Nuevo",
+    "btnToday": "✨ Qué hay hoy",
+    "chipToday": "Abierto hoy ({date})",
+    "headingToday": "✨ Qué hay hoy ({date})",
+    "todayCalloutTitle": "Qué hay hoy ({date}):",
+    "todayCalloutBody": "Mostrando {count} eventos verificados abiertos hoy (lugares cerrados o en pausa filtrados). ¡Además, {lights} recorridos de luces navideñas siguen encendidos esta noche!"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Cerrado en Navidad",

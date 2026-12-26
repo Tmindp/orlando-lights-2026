@@ -1555,9 +1555,10 @@ function getEventDurationDays(ev) {
 }
 
 function compareEventsSmart(a, b) {
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
-  const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
+  const todayDate = parseLocalDate(orlIso) || new Date();
+  const todayStart = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate(), 0, 0, 0);
+  const todayEnd = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate(), 23, 59, 59);
 
   const getRank = (ev) => {
     const start = parseLocalDate(ev.Start_Date);
@@ -1566,20 +1567,21 @@ function compareEventsSmart(a, b) {
     if (past) return { tier: 3, primary: -(end ? end.getTime() : 0), secondary: 0 };
 
     const duration = getEventDurationDays(ev);
-    const isToday = !!start && !!end && start <= todayEnd && end >= todayStart;
+    const paused = isPausedEvent(ev);
+    const openToday = !paused && !isCanceledEvent(ev) && isHappeningOnDate(ev, todayStart);
     const isFree = (ev.Price_Tier || "").toLowerCase() === "free" ? 0 : 1;
 
     // Tier 0: Today's special events (single-day or short-run <= 4 days) — free first
-    if (isToday && duration <= 4) {
+    if (openToday && duration <= 4) {
       return { tier: 0, primary: isFree, secondary: duration };
     }
-    // Tier 1: Soonest upcoming events (starts after today) — chronological by Start_Date
-    if (start && start > todayEnd) {
-      return { tier: 1, primary: start.getTime(), secondary: isFree };
+    // Tier 1: Verified open today (ongoing seasonal events) — ending soonest first, then free first
+    if (openToday) {
+      return { tier: 1, primary: end ? end.getTime() : Number.MAX_SAFE_INTEGER, secondary: isFree };
     }
-    // Tier 2: Ongoing all-season displays — soonest End_Date first
-    if (isToday) {
-      return { tier: 2, primary: end ? end.getTime() : Number.MAX_SAFE_INTEGER, secondary: isFree };
+    // Tier 2: Upcoming events starting after today (or paused/closed today) — chronological by Start_Date
+    if (start && start > todayEnd) {
+      return { tier: 2, primary: start.getTime(), secondary: isFree };
     }
     return { tier: 2, primary: Number.MAX_SAFE_INTEGER, secondary: isFree };
   };
@@ -2271,9 +2273,12 @@ function renderDatePresets() {
 }
 
 function selectHolidayOpenDay(isoStr) {
-  const val = String(isoStr || "").trim();
+  let val = String(isoStr || "").trim();
   switchView("events", document.getElementById("dock-events"));
   if (!val) return;
+  if (val === "TODAY") {
+    val = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
+  }
   if (val === "REYES") {
     selectedDate = "";
     filterFlags.tonight = false;
@@ -2317,6 +2322,17 @@ function renderHolidayOpenBar() {
     return;
   }
   const items = [];
+  const explicitHolidayIsos = new Set(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
+  if (!explicitHolidayIsos.has(orlIso)) {
+    items.push({
+      id: orlIso,
+      icon: "✨",
+      label: tDef("holidayOpen.chipToday", "Open Today ({date})", { date: formatShortDateLabel(orlIso) }),
+      count: countVerifiedOpenOnIso(orlIso),
+      active: selectedDate === orlIso,
+      featured: true
+    });
+  }
   if (orlIso <= "2026-12-24") {
     items.push({
       id: "2026-12-24",
@@ -2334,7 +2350,7 @@ function renderHolidayOpenBar() {
       label: tDef("holidayOpen.chipXmasDay", "Open Christmas Day (Dec 25)"),
       count: countVerifiedOpenOnIso("2026-12-25"),
       active: selectedDate === "2026-12-25",
-      featured: true
+      featured: orlIso === "2026-12-25"
     });
   }
   if (orlIso <= "2026-12-31") {
@@ -2344,7 +2360,7 @@ function renderHolidayOpenBar() {
       label: tDef("holidayOpen.chipNye", "New Year's Eve (Dec 31)"),
       count: countVerifiedOpenOnIso("2026-12-31"),
       active: selectedDate === "2026-12-31",
-      featured: orlIso >= "2026-12-26" && orlIso <= "2026-12-31"
+      featured: orlIso === "2026-12-31"
     });
   }
   if (orlIso <= "2027-01-01") {
@@ -2364,7 +2380,7 @@ function renderHolidayOpenBar() {
     label: tDef("holidayOpen.chipReyes", "Three Kings (Thru Jan 6)"),
     count: reyesCount,
     active: activeSeason === "REYES" && !selectedDate,
-    featured: orlIso >= "2027-01-02"
+    featured: orlIso === "2027-01-06"
   });
 
   bar.classList.remove("hidden");
@@ -2394,6 +2410,7 @@ function renderHolidayDayCallout() {
   const el = document.getElementById("holidayDayCallout");
   if (!el) return;
   const activeLights = getActiveLightDrivesCount();
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
   if (selectedDate === "2026-12-25") {
     el.classList.remove("hidden");
     el.innerHTML = `
@@ -2430,6 +2447,20 @@ function renderHolidayDayCallout() {
       </div>
       <div class="holiday-day-callout-actions">
         <button type="button" class="btn btn-gold" onclick="selectHolidayOpenDay('REYES')">${esc(tDef("holidayOpen.seeReyesBtn", "👑 Preview Three Kings →"))}</button>
+      </div>
+    `;
+    return;
+  }
+  if (selectedDate && selectedDate === orlIso && selectedDate !== "2026-12-31") {
+    const todayOpenCount = countVerifiedOpenOnIso(orlIso);
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="holiday-day-callout-text">
+        ✨ <strong>${esc(tDef("holidayOpen.todayCalloutTitle", "Happening Today ({date}):", { date: formatShortDateLabel(orlIso) }))}</strong>
+        ${esc(tDef("holidayOpen.todayCalloutBody", "Showing {count} verified events open today (temporarily closed & paused venues filtered out). Plus {lights} neighborhood light displays still glowing tonight!", { count: todayOpenCount, lights: activeLights }))}
+      </div>
+      <div class="holiday-day-callout-actions">
+        <button type="button" class="btn btn-gold" onclick="switchView('lights', document.getElementById('dock-lights'))">${esc(tDef("holidayOpen.driveLightsBtn", "🚗 {lights} Free Light Drives →", { lights: activeLights }))}</button>
       </div>
     `;
     return;
@@ -4124,6 +4155,7 @@ function renderEvents(preserveLimit = false) {
   renderHolidayDayCallout();
   renderActiveFiltersStrip(q, zone);
 
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
   let hiddenCanceledCount = 0;
   const filtered = allEvents.filter(ev => {
     if (!showPast && !pickedDateObj && isPastEvent(ev)) return false;
@@ -4142,6 +4174,7 @@ function renderEvents(preserveLimit = false) {
     if (zone !== "ALL" && !(ev.Drive_Zone || "").includes(zone)) return false;
 
     if (pickedDateObj && !isHappeningOnDate(ev, pickedDateObj)) return false;
+    if (pickedDateObj && selectedDate === orlIso && isPausedEvent(ev)) return false;
     if (filterFlags.tonight && !isHappeningTonight(ev)) return false;
     if (filterFlags.weekend && !isHappeningThisWeekend(ev)) return false;
     if (filterFlags.free && (ev.Price_Tier || "").toLowerCase() !== "free") return false;
@@ -4201,6 +4234,7 @@ function renderEvents(preserveLimit = false) {
     selectedDate === "2026-12-24" ? tDef("holidayOpen.headingXmasEve", "🎄 Open on Christmas Eve (Thu, Dec 24)") :
     selectedDate === "2026-12-31" ? tDef("holidayOpen.headingNyeDate", "🎆 Happening on New Year's Eve (Thu, Dec 31)") :
     selectedDate === "2027-01-01" ? tDef("holidayOpen.headingNewYearsDay", "🥂 Open on New Year's Day (Fri, Jan 1)") :
+    (selectedDate && selectedDate === orlIso) ? tDef("holidayOpen.headingToday", "✨ Happening Today ({date})", { date: formatShortDateLabel(selectedDate) }) :
     selectedDate ? t("explore.headingOnDate", { date: formatShortDateLabel(selectedDate) }) :
     activeSeason === "NYE" && activeSeasonSub === "NOON" ? t("explore.headingNyeNoon") :
     activeSeason === "NYE" && activeSeasonSub === "MIDNIGHT" ? t("explore.headingNyeMidnight") :
@@ -9239,20 +9273,27 @@ function renderHolidayWelcomeDialog() {
   }
 
   if (quickRowEl) {
+    const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+    const isPreNyeWeek = phase === "nye_week" && orlIso < "2026-12-31";
     const primaryJump = phase === "xmas_week"
       ? { act: "open_xmas", cls: "is-highlight", lbl: tDef("welcome.jumpXmasDay", "🎁 Open Christmas Day") }
+      : isPreNyeWeek
+      ? { act: "today", cls: "is-highlight", lbl: tDef("welcome.jumpToday", "✨ Happening Today") }
       : phase === "nye_week"
       ? { act: "nye", cls: "is-highlight", lbl: tDef("welcome.jumpNye", "🎆 NYE & Open Jan 1") }
       : { act: "reyes", cls: "is-highlight", lbl: tDef("welcome.jumpReyes", "👑 Three Kings Picks") };
-    const secondaryJump = phase === "reyes_week"
+    const secondJump = isPreNyeWeek
+      ? { act: "nye", cls: "", lbl: tDef("welcome.jumpNye", "🎆 NYE & Open Jan 1") }
+      : { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) };
+    const thirdJump = isPreNyeWeek
+      ? { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) }
+      : phase === "reyes_week"
       ? { act: "reyes_kit", cls: "", lbl: tDef("welcome.jumpReyesKit", "🌿 Reyes Panadería Trail") }
       : { act: "reyes", cls: "", lbl: tDef("welcome.jumpReyes", "👑 Three Kings (Jan 6)") };
-    const jumps = [
-      primaryJump,
-      { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) },
-      secondaryJump,
-      { act: "coffee", cls: "", lbl: tDef("welcome.jumpCoffee", "☕ Café Holiday Hours") }
-    ];
+    const fourthJump = isPreNyeWeek
+      ? { act: "reyes", cls: "", lbl: tDef("welcome.jumpReyes", "👑 Three Kings (Jan 6)") }
+      : { act: "coffee", cls: "", lbl: tDef("welcome.jumpCoffee", "☕ Café Holiday Hours") };
+    const jumps = [primaryJump, secondJump, thirdJump, fourthJump];
     quickRowEl.innerHTML = jumps.map(j =>
       `<button type="button" class="hw-quick-btn ${j.cls}" onclick="holidayWelcomeJump('${j.act}')">${esc(j.lbl)}</button>`
     ).join("");
@@ -9295,7 +9336,9 @@ function holidayWelcomeJump(action) {
     else dlg.removeAttribute("open");
   }
   trackFeature("welcome-jump-" + action, "💌 Welcome Jump: " + action);
-  if (action === "open_xmas") {
+  if (action === "today") {
+    selectHolidayOpenDay("TODAY");
+  } else if (action === "open_xmas") {
     selectHolidayOpenDay("2026-12-25");
   } else if (action === "nye") {
     const orlIso = getOrlandoNow().isoDate || "";
