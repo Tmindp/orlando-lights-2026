@@ -3056,9 +3056,9 @@ const STORM_ADVISORY_EXPIRES_MS = Date.parse("2027-01-01T23:59:59-05:00");
 window._dailyForecast = window._dailyForecast || {};
 
 function wmoIcon(code, rainPct = 0) {
-  if (RAIN_WMO_CODES.has(code) || rainPct >= 55) return "🌧️";
-  if (rainPct >= 30 || code === 3) return "⛅";
-  return "✨";
+  if (rainPct >= 45 || (RAIN_WMO_CODES.has(code) && rainPct >= 25)) return "🌧️";
+  if (rainPct >= 20 || RAIN_WMO_CODES.has(code) || code === 3) return "⛅";
+  return "☀️";
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
@@ -3095,8 +3095,8 @@ function renderStormForecastStrip() {
     return `
       <div class="storm-day-card ${d.cls}">
         <div class="storm-day-lbl"><span>${esc(lbl)}</span><span aria-hidden="true">${icon}</span></div>
-        <div class="storm-day-temps">${high}° / ${low}°F <span style="font-weight:600; font-size:0.71rem; color:var(--muted);">• ${rainPct}%💧</span></div>
-        <div class="storm-day-note-mini">${esc(tDef(d.noteKey, d.noteFb))}</div>
+        <div class="storm-day-temps">${high}° / ${low}°F</div>
+        <div class="storm-day-note-mini"><span class="storm-day-rain">💧 ${rainPct}%</span> · ${esc(tDef(d.noteKey, d.noteFb))}</div>
       </div>
     `;
   }).join("");

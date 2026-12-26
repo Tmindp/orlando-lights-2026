@@ -88,7 +88,7 @@
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
     "badge": "✨ METEYO SEMÈN NOUVÈL AN: SÈK & SOLÈY TOUT SEMÈN NAN • 70°F/51°F 31 DES",
-    "body": "<strong>Bèl semèn klè e sèk pou Nouvèl An!</strong> <strong>Sam–dim (26–27 des):</strong> apre frèt maten an, bèl solèy ak tan dous (<strong>68°F sam / 72°F dim</strong>, sèk!). <strong>Len–mèk (28–30 des):</strong> solèy e fre (<strong>64°–66°F</strong> lajounen, <strong>46°–50°F</strong> aswè — pote jakèt!). <strong>Lavèy Nouvèl An (jed 31 des) &amp; 1ye janvye:</strong> <strong>tan pafè pou fedatifis</strong> — solèy <strong>70°F</strong>, syèl klè <strong>51°F</strong> a minwi (0% lapli!). <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>26–27 des</strong> (relouvri len 28 des); <strong>Central FL Zoo ak Asian Lantern Festival</strong> an poz jiska <strong>27 des</strong> (espere relouvri <strong>29 des–1 jan</strong>; pwolonje jiska 14 fev 2027).",
+    "body": "<strong>Bèl semèn klè e sèk pou Nouvèl An!</strong> <strong>Sam–dim (26–27 des):</strong> apre frèt maten an, bèl solèy ak tan dous (<strong>60s–ba 70s</strong>, sèk!). <strong>Len–mèk (28–30 des):</strong> solèy e fre (<strong>mitan 60s</strong>, aswè <strong>46°–50°F</strong> — pote jakèt!). <strong>Lavèy Nouvèl An (jed 31 des) &amp; 1ye janvye:</strong> <strong>tan pafè pou fedatifis</strong> — solèy <strong>toupre 70°F</strong>, syèl klè <strong>ba 50s</strong> a minwi (0% lapli!). <strong>Kote yo:</strong> <strong>Blizzard Beach</strong> fèmen <strong>26–27 des</strong> (relouvri len 28 des); <strong>Central FL Zoo ak Asian Lantern Festival</strong> an poz jiska <strong>27 des</strong> (espere relouvri <strong>29 des–1 jan</strong>; pwolonje jiska 14 fev 2027).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -1112,7 +1112,8 @@
     "nydCalloutTitle": "Happy New Year's Day (Jan 1):",
     "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
     "driveLightsBtn": "🚗 {lights} Wout Limyè Gratis →",
-    "seeReyesBtn": "👑 Wè Fèt Wa Maj →"
+    "seeReyesBtn": "👑 Wè Fèt Wa Maj →",
+    "btnNye": "🎆 Plan Nouvèl An (31 Des)"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

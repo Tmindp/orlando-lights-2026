@@ -6525,13 +6525,18 @@ body.day-mode .storm-day-card.is-cold {
 }
 .storm-day-temps {
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink);
+  white-space: nowrap;
+}
+.storm-day-rain {
+  font-weight: 700;
+  white-space: nowrap;
 }
 .storm-day-note-mini {
   font-size: 0.69rem;
   color: var(--muted);
-  line-height: 1.24;
+  line-height: 1.28;
 }
 
 @media (max-width: 600px) {
@@ -6549,12 +6554,26 @@ body.day-mode .storm-day-card.is-cold {
     overflow-x: auto;
     scrollbar-width: none;
     padding-bottom: 2px;
+    gap: 7px;
   }
   .storm-forecast-strip::-webkit-scrollbar {
     display: none;
   }
   .storm-day-card {
-    flex: 0 0 112px;
+    flex: 0 0 104px;
+  }
+  .storm-disclaimer-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .storm-disclaimer-actions .storm-action-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
   }
   .holiday-day-callout-actions {
     width: 100%;

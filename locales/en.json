@@ -88,7 +88,7 @@
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
     "badge": "✨ NYE WEEK WEATHER: DRY & SUNNY ALL WEEK • 70°F/51°F NEW YEAR’S EVE FIREWORKS",
-    "body": "<strong>Clear, dry holiday week ahead!</strong> <strong>Sat–Sun (Dec. 26–27):</strong> chilly early-morning Frost Advisory clears to sunny &amp; mild skies (<strong>68°F Sat / 72°F Sun</strong>, dry!). <strong>Mon–Wed (Dec. 28–30):</strong> sunny &amp; crisp (<strong>64°–66°F</strong> highs, <strong>46°–50°F</strong> nights — bring a jacket for evening lights!). <strong>New Year’s Eve (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> <strong>ideal dry fireworks weather</strong> — sunny <strong>70°F</strong>, clear <strong>51°F</strong> at midnight (0% rain!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 26–27</strong> (reopens Mon Dec. 28); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> paused thru <strong>Dec. 27</strong> (hoping for <strong>Dec. 29–Jan. 1 reopening</strong>; extended thru Feb. 14, 2027).",
+    "body": "<strong>Clear, dry holiday week ahead!</strong> <strong>Sat–Sun (Dec. 26–27):</strong> chilly early-morning frost clears to sunny, mild afternoons (<strong>60s–low 70s</strong>, dry!). <strong>Mon–Wed (Dec. 28–30):</strong> sunny &amp; crisp (<strong>mid-60s</strong> highs, <strong>46°–50°F</strong> nights — bring a jacket for evening lights!). <strong>New Year’s Eve (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> <strong>ideal dry fireworks weather</strong> — sunny <strong>near 70°F</strong>, clear <strong>low 50s</strong> at midnight (0% rain!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed <strong>Dec. 26–27</strong> (reopens Mon Dec. 28); <strong>Central FL Zoo &amp; Asian Lantern Festival</strong> paused thru <strong>Dec. 27</strong> (hoping for <strong>Dec. 29–Jan. 1 reopening</strong>; extended thru Feb. 14, 2027).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -1112,7 +1112,8 @@
     "nydCalloutTitle": "Happy New Year's Day (Jan 1):",
     "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
     "driveLightsBtn": "🚗 {lights} Free Light Drives →",
-    "seeReyesBtn": "👑 Preview Three Kings →"
+    "seeReyesBtn": "👑 Preview Three Kings →",
+    "btnNye": "🎆 New Year’s Eve Picks"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",
