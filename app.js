@@ -2550,10 +2550,7 @@ function restoreFiltersFromUrl() {
   if (["ALL", "CHRISTMAS", "NYE", "REYES"].includes(seasonParam)) {
     activeSeason = seasonParam;
   } else {
-    const now = new Date();
-    const m = now.getMonth(), d = now.getDate();
-    if (m === 11 && d >= 26) activeSeason = "NYE";
-    else if (m === 0 && d >= 1 && d <= 10) activeSeason = "REYES";
+    activeSeason = "ALL";
   }
   const subParam = (urlParams.get("sub") || "").trim().toUpperCase();
   if (subParam) activeSeasonSub = subParam;
@@ -2885,6 +2882,32 @@ function getEventHolidayBadgesHtml(ev) {
   return badges.length ? `<div class="event-holiday-row">${badges.join("")}</div>` : "";
 }
 
+function matchesOpenDays(openDaysStr, dayOfWeek) {
+  const lower = String(openDaysStr || "").toLowerCase().trim();
+  if (!lower || lower.includes("daily") || lower.includes("select")) return true;
+  const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const allowed = new Set();
+  const rangeRe = /\b(sun|mon|tue|wed|thu|fri|sat)\s*[-–—]\s*(sun|mon|tue|wed|thu|fri|sat)\b/g;
+  let m;
+  while ((m = rangeRe.exec(lower)) !== null) {
+    const s = days.indexOf(m[1]);
+    const e = days.indexOf(m[2]);
+    if (s >= 0 && e >= 0) {
+      let cur = s;
+      for (let step = 0; step < 7; step++) {
+        allowed.add(cur);
+        if (cur === e) break;
+        cur = (cur + 1) % 7;
+      }
+    }
+  }
+  days.forEach((d, idx) => {
+    if (new RegExp(`\\b${d}\\b`).test(lower)) allowed.add(idx);
+  });
+  if (!allowed.size) return true;
+  return allowed.has(dayOfWeek);
+}
+
 function isHappeningOnDate(ev, dateObj) {
   if (!dateObj || isCanceledEvent(ev)) return false;
   const iso = toLocalIsoDate(dateObj);
@@ -2894,12 +2917,7 @@ function isHappeningOnDate(ev, dateObj) {
   const start = parseLocalDate(ev.Start_Date);
   const end = parseLocalDate(ev.End_Date, true);
   if (!start || !end || start > dayEnd || end < dayStart) return false;
-  if (ev.Open_Days && ev.Open_Days.trim()) {
-    const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-    const key = days[dateObj.getDay()];
-    const lower = ev.Open_Days.toLowerCase();
-    if (!lower.includes("daily") && !lower.includes(key)) return false;
-  }
+  if (ev.Open_Days && ev.Open_Days.trim() && !matchesOpenDays(ev.Open_Days, dateObj.getDay())) return false;
   return true;
 }
 

@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "☀️ HOJE E SEMANA DE ANO NOVO: SECO E ENSOLARADO • 16–22 °C ATÉ A VIRADA",
+    "badge": "☀️ HOJE: SECO E SOL • 16–22 °C ATÉ A VIRADA",
     "body": "<strong>Semana limpa e seca rumo ao Ano Novo!</strong> <strong>Sáb–dom (26–27 dez):</strong> após o frio cedo, tardes ensolaradas e agradáveis (<strong>60s–início dos 70s</strong>, seco!). <strong>Seg–qua (28–30 dez):</strong> sol e fresco (<strong>meados dos 60s</strong>, noites <strong>46°–50°F</strong> — leve casaco!). <strong>Réveillon (qui 31 dez) e Ano Novo (1º jan):</strong> <strong>clima perfeito para fogos</strong> — sol <strong>perto de 70°F</strong>, céu limpo <strong>início dos 50s</strong> à meia-noite (0% chuva!). <strong>Locais:</strong> <strong>Blizzard Beach</strong> fechado <strong>26–27 dez</strong> (reabre seg 28 dez); <strong>Central FL Zoo e Asian Lantern Festival</strong> pausados até <strong>27 dez</strong> (esperam reabrir <strong>29 dez–1º jan</strong>; estendido até 14 fev 2027).",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",

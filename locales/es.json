@@ -87,7 +87,7 @@
   },
   "storm": {
     "bannerAria": "Aviso meteorológico navideño de Florida Central",
-    "badge": "☀️ HOY Y SEMANA DE AÑO NUEVO: SECO Y SOLEADO • 60s–70s HASTA FIN DE AÑO",
+    "badge": "☀️ HOY: SECO Y SOLEADO • 60s–70s HASTA FIN DE AÑO",
     "body": "<strong>¡Semana despejada y seca rumbo a Año Nuevo!</strong> <strong>Sáb–dom (26–27 dic):</strong> tras el frío matutino, tardes soleadas y agradables (<strong>60s–70s bajos</strong>, seco). <strong>Lun–mié (28–30 dic):</strong> sol y fresco (<strong>mediados de los 60s</strong>, noches <strong>46°–50°F</strong> — ¡lleva chaqueta!). <strong>Nochevieja (jue 31 dic) y Año Nuevo (1 ene):</strong> <strong>clima perfecto para fuegos artificiales</strong> — sol <strong>cerca de 70°F</strong>, despejado <strong>bajos 50s</strong> a medianoche (0% lluvia). <strong>Sedes:</strong> <strong>Blizzard Beach</strong> cerrado <strong>26–27 dic</strong> (reabre lun 28 dic); <strong>Central FL Zoo y Asian Lantern Festival</strong> en pausa hasta <strong>27 dic</strong> (esperan reabrir <strong>29 dic–1 ene</strong>; extendido hasta 14 feb 2027).",
     "btnAffected": "⛈️ Eventos con aviso",
     "btnIndoor": "☔ Opciones Bajo Techo",
