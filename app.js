@@ -3111,18 +3111,17 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-28", dayFb: "Mon 12/28", high: 64, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2026-12-29", dayFb: "Tue 12/29", high: 65, low: 44, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 66, low: 50, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 71, low: 51, rainPct: 7, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
-  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 70, low: 52, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp" },
-  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 71, low: 53, rainPct: 2, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mild & dry eve" }
+  { iso: "2026-12-29", dayFb: "Tue 12/29", high: 61, low: 39, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Crisp • 39°F eve" },
+  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 59, low: 44, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & cool" },
+  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 67, low: 45, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
+  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 69, low: 45, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
+  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 69, low: 49, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" }
 ];
 
 function renderStormForecastStrip() {
   const strip = document.getElementById("stormForecastStrip");
   if (!strip) return;
-  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-28";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-29";
   const dMap = window._dailyForecast || {};
   const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
   if (!visibleDays.length) {
