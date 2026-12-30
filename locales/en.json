@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "☀️ TODAY: DRY & CRISP • 39°F TONIGHT • CLEAR NYE",
-    "body": "<strong>Crisp, dry New Year’s week (0% rain)!</strong> <strong>Tue–Wed (Dec. 29–30):</strong> sunny &amp; cool (<strong>59°–61°F</strong> highs), dropping to a <strong>chilly 39°F tonight</strong> &amp; <strong>44°F Wed night</strong> — bundle up for lights &amp; Wed’s early Magic Kingdom fireworks! <strong>NYE (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> <strong>crystal-clear fireworks skies</strong> — sunny <strong>67°–69°F</strong>, brisk <strong>mid-40s</strong> overnight. <strong>Big Venue News:</strong> <strong>Central FL Zoo</strong> officially <strong>reopens Thu, Dec. 31</strong> (daytime) &amp; <strong>Asian Lantern Festival resumes Sat, Jan. 2</strong> thru Feb. 14 (Dec. 31 NYE lantern night canceled); <strong>Disney’s Blizzard Beach</strong> cold-weather closure extended through <strong>Wed, Dec. 30</strong> (6 straight days; tentatively reopens Thu, Dec. 31). <strong>Ends Tomorrow (Wed, Dec. 30):</strong> <em>EPCOT Festival of the Holidays</em> &amp; <em>KSC Holidays in Space</em> 1,000-Drone Show!",
+    "badge": "☀️ TODAY: DRY & CRISP (60°/42°) • CLEAR 0% RAIN NYE",
+    "body": "<strong>Crystal-clear New Year’s countdown (0% rain)!</strong> <strong>Today (Wed, Dec. 30):</strong> sunny &amp; cool (<strong>60°F / 42°F</strong>) — <strong>FINAL NIGHT</strong> for <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000-Drone Show</em> &amp; <em>Palm Coast Fantasy Lights</em>, plus <strong>Magic Kingdom’s early NYE fireworks TONIGHT</strong> (6:30 &amp; 11:50 PM)! <strong>NYE (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> sunny <strong>67°–70°F</strong>, clear <strong>mid-40s</strong> overnight — ideal fireworks skies (bring a jacket!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed through <strong>Thu, Dec. 31</strong> (7 straight days; earliest reopen Fri, Jan. 1); <strong>Disney Springs</strong> extended NYE hours to <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> reopens <strong>tomorrow (Dec. 31, 9 AM–4 PM)</strong> &amp; <strong>Asian Lantern Festival resumes Sat, Jan. 2</strong>!",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -387,7 +387,9 @@
     "stillLitWeek": "✨ Still lit this week",
     "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)",
     "previewPhotoAria": "Expand photo of {name}",
-    "previewPhotoTitle": "Tap to expand photo"
+    "previewPhotoTitle": "Tap to expand photo",
+    "nyeNoteTitle": "✨ Final Nights for 40+ Displays (Dec 30–31) • 19+ Lit Into Jan 1–18",
+    "nyeNoteBody": "Clear 0% rain evenings (42°–47°F — bring cocoa!) for stay-in-car drives. 41 neighborhood displays wrap up Dec 31, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"
   },
   "plan": {
     "sectionAria": "My Lineup",
@@ -1040,7 +1042,7 @@
     "igVibeBtn": "📸 IG Vibe ↗",
     "tiktokVibeBtn": "🎵 TikTok ↗",
     "holidayBannerXmas": "🎄 <strong>Christmas Eve &amp; Day Heads-Up:</strong> Most local independent cafés (including <strong>True Coffee</strong> &amp; <strong>Orlando Cat Café</strong>) are <strong>closed Christmas Day (Dec 25)</strong> and close early (<strong>1–3 PM</strong>) on <strong>Christmas Eve (Dec 24)</strong>. Indie shops post holiday hours on Instagram Stories — tap <strong>📸 IG Vibe ↗</strong> before driving!",
-    "holidayBannerNye": "🥂 <strong>New Year's Eve &amp; Day Heads-Up:</strong> Many local cafés close early on <strong>Dec 31</strong> or open late on <strong>Jan 1</strong>. Tap <strong>📸 IG Vibe ↗</strong> to check their latest Instagram Story before heading out!",
+    "holidayBannerNye": "🥂 <strong>NYE (Dec 31) &amp; New Year’s Day (Jan 1) Café Guide:</strong> <strong>Stardust Video &amp; Coffee</strong> is confirmed open both NYE &amp; Jan 1 (6 PM benefit show!); <strong>Qreate Mills 50</strong> has its <strong>FINAL DAY Thu Dec 31</strong> (Creative Village stays open Jan 1+); <strong>Chiffon Culture</strong> is closed Thu Dec 31. Most other indie cafés close early afternoon on Dec 31 or open late on Jan 1 — tap <strong>📸 IG Vibe ↗</strong> for live Stories!",
     "pillClosed2425": "🚫 Closed Dec 24 & Christmas Day",
     "pillClosed25": "🚫 Closed Christmas Day (Dec 25) • Check IG for Dec 24",
     "pillClosed24": "🚫 Closed Christmas Eve (Thu) • Check IG for Dec 25",
@@ -1059,7 +1061,8 @@
     "earlyCloseNyeAftern": "⚠️ NYE — Check IG for Early Close",
     "openEarlyCloseWarn": "⚠️ Open Morning • Early Close Likely (Check IG)",
     "todayJan1Warn": "Jan 1 Holiday Hours — Check IG",
-    "jan1VerifyIg": "⚠️ Jan 1 Hours May Vary (Check IG)"
+    "jan1VerifyIg": "⚠️ Jan 1 Hours May Vary (Check IG)",
+    "closedJan1": "🚫 Closed Starting Jan 1 (Mills 50 — Visit Creative Village)"
   },
   "welcome": {
     "reopenPill": "Thru Three Kings (Jan 6)",

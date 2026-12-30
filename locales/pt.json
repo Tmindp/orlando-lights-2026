@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Alerta de tempestade severa na Flórida Central",
-    "badge": "☀️ HOJE: SECO E FRIO • 4 °C HOJE À NOITE • VIRADA LIMPA",
-    "body": "<strong>Semana de Ano Novo seca e fria (0% chuva)!</strong> <strong>Ter–Qua (29–30 dez.):</strong> sol e frescor (<strong>15–16 °C</strong>), caindo para <strong>4 °C hoje à noite</strong> e <strong>7 °C na quarta</strong> — leve casaco pesado para as luzes e os fogos antecipados do Magic Kingdom! <strong>Réveillon (Qui, 31 dez.) e Ano Novo (1º jan.):</strong> <strong>céu limpo perfeito para os fogos</strong> — sol de <strong>19–21 °C</strong>, noite fria por volta de <strong>7 °C</strong>. <strong>Novidades dos parques:</strong> o <strong>Central FL Zoo</strong> <strong>reabre oficialmente na Qui, 31 dez.</strong> (diurno) e o <strong>Asian Lantern Festival retorna no Sáb, 2 jan.</strong> até 14 fev. (noite das lanternas de 31 dez. cancelada); o <strong>Disney’s Blizzard Beach</strong> estendeu o fechamento por frio até <strong>Qua, 30 dez.</strong> (6 dias seguidos; previsão de reabertura Qui, 31 dez.). <strong>Termina amanhã (Qua, 30 dez.):</strong> <em>EPCOT Festival of the Holidays</em> e show de 1.000 drones no <em>Kennedy Space Center</em>!",
+    "badge": "☀️ HOJE: SECO E FRESCO (16°/6°) • VIRADA 0% CHUVA",
+    "body": "<strong>Contagem regressiva de céu limpo (0% chuva)!</strong> <strong>Hoje (Qua, 30 dez.):</strong> sol e frescor (<strong>16 °C / 6 °C</strong>) — <strong>ÚLTIMA NOITE</strong> do <em>EPCOT Festival of the Holidays</em>, <em>KSC 1.000 Drones</em> e <em>Palm Coast Fantasy Lights</em>, mais <strong>fogos antecipados do Magic Kingdom HOJE À NOITE</strong> (18h30 e 23h50)! <strong>Réveillon (Qui, 31 dez.) e Ano Novo (1º jan.):</strong> sol <strong>19–21 °C</strong>, noite limpa de <strong>8 °C</strong> — perfeito para os fogos (leve casaco!). <strong>Parques:</strong> <strong>Disney’s Blizzard Beach</strong> fechado até <strong>Qui, 31 dez.</strong> (7 dias seguidos; reabertura prevista Sex, 1º jan.); <strong>Disney Springs</strong> estendeu o Réveillon até <strong>23h30</strong>; <strong>Central FL Zoo</strong> reabre <strong>amanhã (31 dez., 9h–16h)</strong> e o <strong>Asian Lantern Festival retorna Sáb, 2 jan.</strong>!",
     "btnAffected": "⛈️ Eventos Afetados",
     "btnIndoor": "☔ Opções em Local Fechado",
     "btnForecast": "🌡️ Clima ao Vivo",
@@ -387,7 +387,9 @@
     "stillLitWeek": "✨ Acesas esta semana",
     "extrasSummary": "🎧 Extras da Rota (Bingo, Playlist, Passaporte e Sugerir)",
     "previewPhotoAria": "Ampliar foto de {name}",
-    "previewPhotoTitle": "Toque para ampliar a foto"
+    "previewPhotoTitle": "Toque para ampliar a foto",
+    "nyeNoteTitle": "✨ Últimas noites de 40+ luzes (30–31 dez.) • 19+ acesas até 1–18 jan.",
+    "nyeNoteBody": "Noites limpas sem chuva (6–8 °C — leve chocolate quente!) para rotas de carro. 41 casas encerram em 31 dez., enquanto 19+ grandes pontos (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada e St. Augustine) seguem acesos de 1 a 18 de janeiro!"
   },
   "plan": {
     "sectionAria": "Meu Roteiro",
@@ -1040,7 +1042,7 @@
     "igVibeBtn": "📸 IG Vibe ↗",
     "tiktokVibeBtn": "🎵 TikTok ↗",
     "holidayBannerXmas": "🎄 <strong>Aviso de Natal:</strong> A maioria das cafeterias independentes (incluindo <strong>True Coffee</strong> e <strong>Orlando Cat Café</strong>) fica <strong>fechada no Dia de Natal (25 dez)</strong> e fecha cedo (<strong>13h–15h</strong>) na <strong>Véspera (24 dez)</strong>. Confira nos Stories do Instagram — toque em <strong>📸 IG Vibe ↗</strong> antes de ir!",
-    "holidayBannerNye": "🥂 <strong>Aviso de Ano Novo:</strong> Muitas cafeterias fecham cedo em <strong>31 dez</strong> ou abrem mais tarde em <strong>1º jan</strong>. Toque em <strong>📸 IG Vibe ↗</strong> para conferir o Instagram Story antes de sair!",
+    "holidayBannerNye": "🥂 <strong>Cafés no Réveillon (31 dez.) e Ano Novo (1º jan.):</strong> <strong>Stardust Video &amp; Coffee</strong> confirmado aberto nos dois dias; <strong>Qreate Mills 50</strong> faz seu <strong>ÚLTIMO DIA Qui, 31 dez.</strong> (Creative Village continua aberto); <strong>Chiffon Culture</strong> fecha Qui, 31 dez. A maioria dos cafés locais fecha mais cedo em 31 dez. ou abre tarde em 1º jan. — toque em <strong>📸 IG Vibe ↗</strong> para conferir os Stories!",
     "pillClosed2425": "🚫 Fechado em 24 e 25 dez",
     "pillClosed25": "🚫 Fechado no Natal (25 dez) • Veja IG para dia 24",
     "pillClosed24": "🚫 Fechado na Véspera (qui) • Veja IG para dia 25",
@@ -1059,7 +1061,8 @@
     "earlyCloseNyeAftern": "⚠️ Réveillon — Veja IG para horário reduzido",
     "openEarlyCloseWarn": "⚠️ Aberto de Manhã • Pode Fechar Cedo (Veja IG)",
     "todayJan1Warn": "Horário 1º jan — Veja IG",
-    "jan1VerifyIg": "⚠️ Horários de 1º jan podem variar (Veja IG)"
+    "jan1VerifyIg": "⚠️ Horários de 1º jan podem variar (Veja IG)",
+    "closedJan1": "🚫 Fechado a partir de 1º jan. (Mills 50 — Visite Creative Village)"
   },
   "welcome": {
     "reopenPill": "Até Dia de Reis (6 jan)",

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "bakedAt": "2026-12-29T16:58:14Z",
+  "bakedAt": "2026-12-30T14:54:15Z",
   "source": "Central_Florida_Holiday_Hub_2026",
   "eventCount": 259,
   "lightCount": 90,
@@ -20,7 +20,7 @@
       "Price_Tier": "Free",
       "Parking_Details": "Free in Orange, Lime & Grapefruit Garages",
       "Best_Time": "Sun–Wed after 7:30 PM",
-      "Insider_Tip": "Pick up the free map at Hallmark Pop-Up Shop (Town Center) or City Works; 20 trees in 2026 including new Bluey, Monsters Inc. & Hallmark trees.",
+      "Insider_Tip": "Pick up the free map at Hallmark Pop-Up Shop (Town Center) or City Works; 20 trees in 2026 including new Bluey, Monsters Inc. & Hallmark trees. NYE update: Disney Springs extended hours to 10 AM–11:30 PM on Thu, Dec. 31 (resumes 11 PM Fri Jan. 1; no Disney Springs fireworks). Runs thru Sun, Jan. 3!",
       "Status": "Open Now",
       "Source_URL": "https://www.disneysprings.com/holidays-at-disney-springs/",
       "Photo_URL": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/768/432/75/vision-dam/digital/parks-platform/parks-global-assets/disney-springs/holidays/merchandise/1215ZO_1530KP_JB-16x9.jpg",
@@ -280,7 +280,7 @@
       "Parking_Details": "$35 + tax Resort Self-Parking",
       "Best_Time": "Weekday mornings or after 6:00 PM",
       "Insider_Tip": "Kept at 9°F with 2 million lbs of hand-carved ice; blue parkas provided, but bring warm gloves and closed-toe shoes.",
-      "Status": "Open Now",
+      "Status": "Tickets Selling Fast",
       "Source_URL": "https://tickets.gaylordpalms.com/",
       "Photo_URL": "https://www.christmasatgaylordpalms.com/resourcefiles/home-holidays/gh-ice-polar-express-lifestyle-9841.jpg",
       "Treat_Spot": "Gaylord Palms Alpine Village Hot Cocoa or Krispy Kreme (192)",
@@ -7574,7 +7574,8 @@
       "Google_Maps_Route_Link": "https://www.google.com/maps/search/?api=1&query=512+E+Washington+St%2C+Orlando%2C+FL+32801",
       "Lat": 28.54356,
       "Lng": -81.370404,
-      "Photo_URL": "https://tha-images.s3.amazonaws.com/Orlando/Residential/OR-RS-2811+Clemwood+St.jpg"
+      "Photo_URL": "https://tha-images.s3.amazonaws.com/Orlando/Residential/OR-RS-2811+Clemwood+St.jpg",
+      "End_Date": "2027-01-06"
     },
     {
       "Route_ID": "LGT-05",
@@ -10952,7 +10953,7 @@
       "Size": "Large",
       "Instagram": "https://www.google.com/search?q=Propagate%20Social%20House%20Apopka%20FL%20Instagram",
       "TikTok": "https://www.tiktok.com/search?q=Propagate%20Social%20House%20Apopka%20FL%20coffee",
-      "Holiday_Hours": "",
+      "Holiday_Hours": "🥂 Regular Thu 8 AM–4 PM / Fri 8 AM–10 PM (Downtown Apopka 5th St NYE nearby) — check IG for Dec 31/Jan 1 hours",
       "Lat": 28.6713,
       "Lng": -81.5091
     },
@@ -10976,7 +10977,7 @@
       "Size": "Medium",
       "Instagram": "https://www.instagram.com/theglassknifewp/",
       "TikTok": "https://www.tiktok.com/@theglassknifewp",
-      "Holiday_Hours": "",
+      "Holiday_Hours": "🍰 Two Winter Park cafés (Orlando Ave 8 AM–10 PM / Park Ave 8 AM–9 PM) — check @theglassknifewp IG for NYE/Jan 1 hours",
       "Lat": 28.596,
       "Lng": -81.3652
     },
@@ -11024,7 +11025,7 @@
       "Size": "Large",
       "Instagram": "https://www.google.com/search?q=Stardust%20Video%20%26%20Coffee%20Orlando%20FL%20Instagram",
       "TikTok": "https://www.tiktok.com/search?q=Stardust%20Video%20and%20Coffee%20Orlando%20FL%20coffee",
-      "Holiday_Hours": "",
+      "Holiday_Hours": "🥂 Open NYE (Dec 31) & New Year's Day (Jan 1) • Hosts Life After Lou's Art + Music Benefit Jan 1 (6 PM–12 AM)",
       "Lat": 28.5679,
       "Lng": -81.3471
     },
@@ -11096,7 +11097,7 @@
       "Size": "Tiny",
       "Instagram": "https://www.instagram.com/easyluckorl/",
       "TikTok": "https://www.tiktok.com/search?q=Easy%20Luck%20Coffee%20Orlando%20FL%20coffee",
-      "Holiday_Hours": "Christmas Eve (Dec 24): 7 AM–1 PM • Christmas Day (Dec 25): Closed",
+      "Holiday_Hours": "⚠️ NYE (Dec 31) & Jan 1: Holiday hours vary (closed early 1 PM on Dec 24) — check @easyluckorl IG Story before driving",
       "Lat": 28.5396,
       "Lng": -81.3516
     },
@@ -11168,7 +11169,7 @@
       "Size": "Medium",
       "Instagram": "https://www.google.com/search?q=Qreate%20Coffee%20%2B%20Studio%20Orlando%20FL%20Instagram",
       "TikTok": "https://www.tiktok.com/search?q=Qreate%20Coffee%20Orlando%20FL%20coffee",
-      "Holiday_Hours": "Mills 50 shop temporarily closing after Dec 31 — check IG for final holiday week hours",
+      "Holiday_Hours": "⚠️ FINAL DAY in Mills 50: Thu Dec 31 (7:30 AM–6 PM; closes until 2028) • Visit Creative Village (591 Chatham Ave) starting Jan 1",
       "Lat": 28.5546,
       "Lng": -81.3639
     },
@@ -11504,7 +11505,7 @@
       "Size": "Large",
       "Instagram": "https://www.instagram.com/orlandocatcafe/",
       "TikTok": "https://www.tiktok.com/@orlandocatcafe",
-      "Holiday_Hours": "",
+      "Holiday_Hours": "🐱 Minch Coffee regular 9 AM–6 PM (Cat Play Area 10 AM–6 PM; reserve online) — check IG for Dec 31/Jan 1 hours",
       "Lat": 28.3526,
       "Lng": -81.6788
     },
@@ -11720,7 +11721,7 @@
       "Size": "Large",
       "Instagram": "https://www.instagram.com/blackandbrew/",
       "TikTok": "https://www.tiktok.com/search?q=Black%20and%20Brew%20Lakeland%20FL%20coffee",
-      "Holiday_Hours": "",
+      "Holiday_Hours": "✅ Open NYE Morning (Dec 31) • Check IG for NYE afternoon close & New Year's Day (Jan 1) hours",
       "Lat": 28.0439,
       "Lng": -81.9554
     },
@@ -12248,7 +12249,7 @@
       "Size": "Medium",
       "Instagram": "https://www.instagram.com/chiffonculture/",
       "TikTok": "https://www.tiktok.com/search?q=Chiffon%20Culture%20Winter%20Springs%20FL",
-      "Holiday_Hours": "Closed Thursdays (including Christmas Eve Dec 24 & NYE Dec 31)",
+      "Holiday_Hours": "🚫 Closed NYE (Thu Dec 31 — closed Thursdays) • Check IG for New Year's Day (Jan 1) hours",
       "Lat": 28.6476,
       "Lng": -81.2765
     },

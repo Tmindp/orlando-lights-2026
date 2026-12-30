@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "☀️ JODI A: SÈK & FRÈT • 39°F ASWÈ A • LAVÈY NOUVÈL AN KLÈ",
-    "body": "<strong>Semèn Nouvèl An sèk e fre (0% lapli)!</strong> <strong>Mad–Mèk (29–30 des.):</strong> solèy ak frechè (<strong>59°–61°F</strong>), desann jis <strong>39°F aswè a</strong> ak <strong>44°F mèkredi swa</strong> — mete rad cho pou gade limyè yo ak fedatifis Magic Kingdom mèkredi! <strong>Lavèy Nouvèl An (Jed 31 des.) &amp; 1ye Janvye:</strong> <strong>syèl klè nèt pou fedatifis yo</strong> — solèy <strong>67°–69°F</strong>, lannwit fre nan <strong>mitan 40°F</strong>. <strong>Gwo Nouvèl:</strong> <strong>Central FL Zoo</strong> ap <strong>reouvri ofisyèlman Jed 31 des.</strong> (lajounen) epi <strong>Asian Lantern Festival ap reprann Sam 2 janv.</strong> jiska 14 fev. (sware lantèn 31 des. anile); <strong>Disney’s Blizzard Beach</strong> pwolonje fèmti frèt la jiska <strong>Mèk 30 des.</strong> (6 jou konsekitif; prevwa reouvri Jed 31 des.). <strong>Fini demen (Mèk 30 des.):</strong> <em>EPCOT Festival of the Holidays</em> ak spektak 1,000 dwòn <em>Kennedy Space Center</em>!",
+    "badge": "☀️ JODI A: SÈK & FRE (60°/42°) • LAVÈY NOUVÈL AN 0% LAPLI",
+    "body": "<strong>Kòntrebou Nouvèl An klè nèt (0% lapli)!</strong> <strong>Jodi a (Mèk 30 des.):</strong> solèy ak frechè (<strong>60°F / 42°F</strong>) — <strong>DÈNYE SWARE</strong> pou <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000 Dwòn</em> ak <em>Palm Coast Fantasy Lights</em>, plis <strong>fedatifis Magic Kingdom ASWÈ A</strong> (6:30 &amp; 11:50 PM)! <strong>Lavèy Nouvèl An (Jed 31 des.) &amp; 1ye Janvye:</strong> solèy <strong>67°–70°F</strong>, syèl klè <strong>46°–47°F</strong> — tan pafè pou fedatifis (pote jakèt!). <strong>Kote yo:</strong> <strong>Disney’s Blizzard Beach</strong> fèmen jiska <strong>Jed 31 des.</strong> (7 jou konsekitif; ka reouvri Van 1ye janv.); <strong>Disney Springs</strong> pwolonje lè 31 des. jiska <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> ap reouvri <strong>demen (31 des., 9 AM–4 PM)</strong> epi <strong>Asian Lantern Festival ap reprann Sam 2 janv.</strong>!",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -387,7 +387,9 @@
     "stillLitWeek": "✨ Limen semèn sa a",
     "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)",
     "previewPhotoAria": "Elaji foto {name}",
-    "previewPhotoTitle": "Peze pou elaji foto a"
+    "previewPhotoTitle": "Peze pou elaji foto a",
+    "nyeNoteTitle": "✨ Dènye sware 40+ limyè (30–31 des.) • 19+ rete limen 1–18 janv.",
+    "nyeNoteBody": "Sware klè san lapli (42°–47°F — pote chokola cho!) pou wout limyè nan machin. 41 kay fini 31 des., men 19+ gwo kote (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) rete limen jiska 1–18 janvye!"
   },
   "plan": {
     "sectionAria": "Lis Mwen",
@@ -1040,7 +1042,7 @@
     "igVibeBtn": "📸 IG Vibe ↗",
     "tiktokVibeBtn": "🎵 TikTok ↗",
     "holidayBannerXmas": "🎄 <strong>Orè Lavèy &amp; Jou Nwèl:</strong> Pifò kafe endepandan lokal yo (tankou <strong>True Coffee</strong> ak <strong>Orlando Cat Café</strong>) <strong>fèmen Jou Nwèl (25 des)</strong> epi fèmen bonè (<strong>1–3 PM</strong>) <strong>Lavèy Nwèl (24 des)</strong>. Tcheke Story Instagram yo — peze <strong>📸 IG Vibe ↗</strong> anvan ou ale!",
-    "holidayBannerNye": "🥂 <strong>Orè Lavèy &amp; Jou Dèlan:</strong> Anpil kafe lokal fèmen bonè <strong>31 des</strong> oswa ouvri ta <strong>1ye janv</strong>. Peze <strong>📸 IG Vibe ↗</strong> pou tcheke Story Instagram yo anvan ou soti!",
+    "holidayBannerNye": "🥂 <strong>Lè Kafe 31 des. &amp; 1ye janvye:</strong> <strong>Stardust Video &amp; Coffee</strong> konfime ouvè toude jou yo; <strong>Qreate Mills 50</strong> gen <strong>DÈNYE JOU li Jed 31 des.</strong> (Creative Village rete ouvè); <strong>Chiffon Culture</strong> fèmen Jed 31 des. Pifò kafe lokal fèmen bonè 31 des. oswa ouvri ta 1ye janv. — peze <strong>📸 IG Vibe ↗</strong> pou verifye Stories yo!",
     "pillClosed2425": "🚫 Fèmen 24 & 25 des",
     "pillClosed25": "🚫 Fèmen Jou Nwèl (25 des) • Tcheke IG pou 24 la",
     "pillClosed24": "🚫 Fèmen Lavèy Nwèl (jed) • Tcheke IG pou 25 la",
@@ -1059,7 +1061,8 @@
     "earlyCloseNyeAftern": "⚠️ 31 des — Tcheke IG pou fèmen bonè",
     "openEarlyCloseWarn": "⚠️ Ouvri Maten • Ka Fèmen Bonè (Tcheke IG)",
     "todayJan1Warn": "Orè 1ye janv — Tcheke IG",
-    "jan1VerifyIg": "⚠️ Orè 1ye janv Ka Chanje (Tcheke IG)"
+    "jan1VerifyIg": "⚠️ Orè 1ye janv Ka Chanje (Tcheke IG)",
+    "closedJan1": "🚫 Fèmen apati 1ye janv. (Mills 50 — Ale Creative Village)"
   },
   "welcome": {
     "reopenPill": "Jiska Wa Maj (6 janv.)",

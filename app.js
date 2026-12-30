@@ -3111,17 +3111,17 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-29", dayFb: "Tue 12/29", high: 61, low: 39, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Crisp • 39°F eve" },
-  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 59, low: 44, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & cool" },
-  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 67, low: 45, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
-  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 69, low: 45, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
-  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 69, low: 49, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" }
+  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 60, low: 42, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Crisp • 42°F eve" },
+  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 67, low: 47, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
+  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 70, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
+  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 70, low: 48, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" },
+  { iso: "2027-01-03", dayFb: "Sun 1/3", high: 73, low: 55, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Warm & dry" }
 ];
 
 function renderStormForecastStrip() {
   const strip = document.getElementById("stormForecastStrip");
   if (!strip) return;
-  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-29";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-30";
   const dMap = window._dailyForecast || {};
   const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
   if (!visibleDays.length) {
@@ -4857,29 +4857,45 @@ function toggleShowEndedLights() {
   if (lightsViewMode === "map") renderLightsMap();
 }
 
-// Christmas Week Weather note for drives — auto-hides once Dec 25 passes.
+// Christmas Week / New Year's Light Drives Weather & Final-Nights note
 const LIGHTS_STORM_WINDOW = { start: "2026-12-21", end: "2026-12-25" };
+const LIGHTS_NYE_WINDOW = { start: "2026-12-29", end: "2027-01-03" };
 function renderLightsStormNote() {
   const el = document.getElementById("lightsStormNote");
   if (!el) return;
   const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || toLocalIsoDate(new Date());
-  if (orlIso > LIGHTS_STORM_WINDOW.end) {
-    el.classList.add("hidden");
-    el.innerHTML = "";
+  if (orlIso >= LIGHTS_STORM_WINDOW.start && orlIso <= LIGHTS_STORM_WINDOW.end) {
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <details class="lights-storm-details">
+        <summary class="lights-storm-summary">
+          <strong>${esc(t("lights.stormNoteTitle"))}</strong>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="lights-storm-expand">
+          <span>${esc(t("lights.stormNoteBody"))}</span>
+          <button type="button" class="storm-action-btn" onclick="onWeatherClick()">${esc(t("storm.btnForecast"))}</button>
+        </div>
+      </details>`;
     return;
   }
-  el.classList.remove("hidden");
-  el.innerHTML = `
-    <details class="lights-storm-details">
-      <summary class="lights-storm-summary">
-        <strong>${esc(t("lights.stormNoteTitle"))}</strong>
-        <span aria-hidden="true">▾</span>
-      </summary>
-      <div class="lights-storm-expand">
-        <span>${esc(t("lights.stormNoteBody"))}</span>
-        <button type="button" class="storm-action-btn" onclick="onWeatherClick()">${esc(t("storm.btnForecast"))}</button>
-      </div>
-    </details>`;
+  if (orlIso >= LIGHTS_NYE_WINDOW.start && orlIso <= LIGHTS_NYE_WINDOW.end) {
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <details class="lights-storm-details">
+        <summary class="lights-storm-summary">
+          <strong>${esc(tDef("lights.nyeNoteTitle", "✨ Final Nights for 40+ Displays (Dec 30–31) • 19+ Lit Into Jan 1–18"))}</strong>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="lights-storm-expand">
+          <span>${esc(tDef("lights.nyeNoteBody", "Clear 0% rain evenings (42°–47°F — bring cocoa!) for stay-in-car drives. 41 neighborhood displays wrap up Dec 31, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"))}</span>
+          <button type="button" class="storm-action-btn" onclick="openCoffeeModal({ triggerEl: this })">${esc(t("coffee.btnCozyCafe"))}</button>
+        </div>
+      </details>`;
+    return;
+  }
+  el.classList.add("hidden");
+  el.innerHTML = "";
 }
 
 function renderLightsSummary() {
@@ -8396,12 +8412,14 @@ function parseCoffeeCsv(csvText) {
 const COFFEE_DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const COFFEE_DAY_LABELS = { sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat" };
 
-// Verified Coffee Shop Holiday Closures & Early-Close Overrides (Dec 24 – Jan 1)
+// Verified Coffee Shop Holiday Closures & Early-Close Overrides (Dec 24 – Jan 1+)
 const COFFEE_HOLIDAY_OVERRIDES = {
-  "COF-08": { closed25: true, early24: true }, // Easy Luck Coffee & Bodega — Dec 24 7 AM–1 PM, closed Dec 25
-  "COF-39": { closed25: true, early24: true }, // True Coffee (Apopka) — confirmed closed Christmas Day
-  "COF-25": { closed24: true, closed25: true }, // Orlando Cat Café & Minch Coffee (Clermont) — closed Dec 24 & Dec 25
-  "COF-56": { closed24: true, closed31: true }  // Chiffon Culture Bakery Cafe (Winter Springs) — closed Thursdays (Dec 24 & Dec 31)
+  "COF-05": { openLate31: true, openJan1: true }, // Stardust Video & Coffee — confirmed open NYE & Jan 1 (hosts Life After Lou's Benefit Jan 1)
+  "COF-08": { closed25: true, early24: true },    // Easy Luck Coffee & Bodega — Dec 24 7 AM–1 PM, closed Dec 25; check IG for NYE/Jan 1
+  "COF-11": { closedJan1: true },                 // Qreate Coffee + Studio (Mills 50) — FINAL DAY Thu Dec 31; closed starting Jan 1 until 2028 (visit Creative Village)
+  "COF-39": { closed25: true, early24: true },    // True Coffee (Apopka) — confirmed closed Christmas Day
+  "COF-25": { closed24: true, closed25: true },   // Orlando Cat Café & Minch Coffee (Clermont) — closed Dec 24 & Dec 25
+  "COF-56": { closed24: true, closed31: true }    // Chiffon Culture Bakery Cafe (Winter Springs) — closed Thursdays (Dec 24 & NYE Dec 31)
 };
 
 function getOrlandoNow(refDate = null) {
@@ -8492,8 +8510,11 @@ function getCoffeeHolidayPillHtml(shop, orlIso) {
   if (!shop || !orlIso) return "";
   const ov = COFFEE_HOLIDAY_OVERRIDES[shop.Shop_ID] || {};
   if (shop.Holiday_Hours) {
-    const isClosedTone = /closed/i.test(shop.Holiday_Hours) || ov.closed24 || ov.closed25;
-    return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill ${isClosedTone ? 'is-closed' : 'is-warn'}">🎄 ${esc(shop.Holiday_Hours)}</span></div>`;
+    const txt = String(shop.Holiday_Hours).trim();
+    const isClosedTone = /closed|final day/i.test(txt) || (orlIso === "2026-12-31" && ov.closed31) || (orlIso >= "2027-01-01" && ov.closedJan1);
+    const hasLeadingIcon = /^[^\w\s]/.test(txt);
+    const icon = hasLeadingIcon ? "" : (orlIso >= "2026-12-26" ? "🥂 " : "🎄 ");
+    return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill ${isClosedTone ? 'is-closed' : 'is-warn'}">${icon}${esc(txt)}</span></div>`;
   }
   if (orlIso >= "2026-12-20" && orlIso <= "2026-12-24") {
     if (ov.closed24 && ov.closed25) {
@@ -8507,9 +8528,12 @@ function getCoffeeHolidayPillHtml(shop, orlIso) {
     }
     return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-warn">${esc(tDef("coffee.pillHolidayWarn", "⚠️ Dec 24–25 Holiday Hours: Early close / closed likely — check IG Story"))}</span></div>`;
   }
-  if (orlIso >= "2026-12-28" && orlIso <= "2026-12-30") {
-    if (ov.closed31) {
+  if (orlIso >= "2026-12-28" && orlIso <= "2027-01-01") {
+    if (ov.closed31 && orlIso <= "2026-12-31") {
       return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.pillClosed31", "🚫 Closed New Year's Eve (Thu) • Check IG for Jan 1"))}</span></div>`;
+    }
+    if (ov.closedJan1 && orlIso >= "2027-01-01") {
+      return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-closed">${esc(tDef("coffee.closedJan1", "🚫 Closed Starting Jan 1 (Mills 50 — Visit Creative Village)"))}</span></div>`;
     }
     return `<div style="margin:4px 0 6px;"><span class="coffee-holiday-pill is-warn">${esc(tDef("coffee.pillNyeWarn", "⚠️ Dec 31–Jan 1: Many cafés close early NYE — check IG Story"))}</span></div>`;
   }
@@ -8559,9 +8583,10 @@ function getCoffeeOpenStatus(shop, refDate = null) {
     }
   }
 
-  // Holiday Safety Guardrail 2: Christmas Eve (Thu, Dec 24) & New Year's Eve (Thu, Dec 31)
-  if ((now.isoDate === "2026-12-24" && ov.closed24) || (now.isoDate === "2026-12-31" && ov.closed31)) {
+  // Holiday Safety Guardrail 2: Christmas Eve (Thu, Dec 24), NYE (Thu, Dec 31), & Jan 1+ Permanent/Temp Closures
+  if ((now.isoDate === "2026-12-24" && ov.closed24) || (now.isoDate === "2026-12-31" && ov.closed31) || (now.isoDate >= "2027-01-01" && ov.closedJan1)) {
     const isXmasEve = now.isoDate === "2026-12-24";
+    const isJan1Closed = now.isoDate >= "2027-01-01" && ov.closedJan1;
     return {
       isOpen: false,
       closesSoon: false,
@@ -8569,11 +8594,13 @@ function getCoffeeOpenStatus(shop, refDate = null) {
       openPast7Tonight: false,
       openUntil7OrLater: false,
       hasLateNights,
-      todayLabel: isXmasEve ? "Dec 24 Closed" : "Dec 31 Closed",
+      todayLabel: isXmasEve ? "Dec 24 Closed" : isJan1Closed ? "Closed Jan 1+" : "Dec 31 Closed",
       closeLabel: "",
       statusCls: "coffee-status-closed",
       statusText: isXmasEve
         ? tDef("coffee.closedXmasEve", "🚫 Closed Christmas Eve")
+        : isJan1Closed
+        ? tDef("coffee.closedJan1", "🚫 Closed Starting Jan 1 (Mills 50 — Visit Creative Village)")
         : tDef("coffee.closedNye", "🚫 Closed New Year's Eve")
     };
   }
