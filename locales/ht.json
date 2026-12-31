@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "☀️ JODI A: SÈK & FRE (60°/42°) • LAVÈY NOUVÈL AN 0% LAPLI",
-    "body": "<strong>Kòntrebou Nouvèl An klè nèt (0% lapli)!</strong> <strong>Jodi a (Mèk 30 des.):</strong> solèy ak frechè (<strong>60°F / 42°F</strong>) — <strong>DÈNYE SWARE</strong> pou <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000 Dwòn</em> ak <em>Palm Coast Fantasy Lights</em>, plis <strong>fedatifis Magic Kingdom ASWÈ A</strong> (6:30 &amp; 11:50 PM)! <strong>Lavèy Nouvèl An (Jed 31 des.) &amp; 1ye Janvye:</strong> solèy <strong>67°–70°F</strong>, syèl klè <strong>46°–47°F</strong> — tan pafè pou fedatifis (pote jakèt!). <strong>Kote yo:</strong> <strong>Disney’s Blizzard Beach</strong> fèmen jiska <strong>Jed 31 des.</strong> (7 jou konsekitif; ka reouvri Van 1ye janv.); <strong>Disney Springs</strong> pwolonje lè 31 des. jiska <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> ap reouvri <strong>demen (31 des., 9 AM–4 PM)</strong> epi <strong>Asian Lantern Festival ap reprann Sam 2 janv.</strong>!",
+    "badge": "🎆 LAVÈY ANE A ASWÈ A: 0% LAPLI • 67°/47° • FEDATIFIS!",
+    "body": "<strong>Bòn Lavèy Nouvèl Ane — Syèl klè nèt (0% lapli)!</strong> <strong>Jodi a (jed. 31 des.):</strong> solèy <strong>67°F</strong>, syèl klè <strong>47°F</strong> aswè a (pote yon jakèt!) avèk <strong>29 fèt Nouvèl Ane ak 19 spektak fedatifis/dwòn</strong> — ki gen 8 GRATIS (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach ak Daytona). <strong>Jour de l'An (1 janv.) ak sam. 2 janv.:</strong> solèy <strong>68°–69°F</strong>, fre lannwit (~46°F). <strong>Kote yo:</strong> <strong>Central FL Zoo reouvri JODI A (9 AM–4 PM)</strong> epi <em>Asian Lantern Festival</em> reprann <strong>sam. 2 janv.</strong>; <strong>Disney Springs</strong> rete ouvè jiska <strong>11:30 PM</strong> aswè a; <strong>Blizzard Beach</strong> fèmen pou frèt jiska <strong>sam. 2 janv.</strong> (9 jou youn apre lòt).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -110,7 +110,8 @@
     "dayNoteWed": "Cho • ti lapli",
     "dayNoteThu": "80%+ loraj → frèt",
     "dayNoteFri": "Frèt! Pote manto",
-    "dayNoteSat": "Solèy epi fre"
+    "dayNoteSat": "Solèy epi fre",
+    "btnFireworks": "🎆 Tout Spektak Fedatifis"
   },
   "nav": {
     "primaryAria": "Navigasyon prensipal",
@@ -182,7 +183,8 @@
     "headingFamilyMode": "👨‍👩‍👧 Evènman pou Tout Fanmi an",
     "headingStroller": "🚼 Bon ak Pousèt Timoun",
     "headingBedtime": "🌙 Bonè / Anvan Dòmi (Fini ≤ 8:30 PM)",
-    "headingLowCrowd": "😌 Kote Kalm (Pa twò plen moun)"
+    "headingLowCrowd": "😌 Kote Kalm (Pa twò plen moun)",
+    "headingFireworks": "🎆 Spektak Fedatifis ak Dwòn"
   },
   "filters": {
     "tonight": "Aswè a",
@@ -233,7 +235,8 @@
     "bedtime": "Bonè / Dòmi",
     "lowcrowd": "Mwens moun",
     "afterxmas": "Louvri 26 Des+",
-    "indoorShort": "Anndan"
+    "indoorShort": "Anndan",
+    "fireworks": "Fedatifis"
   },
   "card": {
     "bannerSanta": "Foto ak Tonton Nwèl",
@@ -315,7 +318,8 @@
     "pillReyes": "👑 Jou Wa yo",
     "pillParranda": "🥁 Parranda",
     "pillCajita": "🌿 Bwat Zèb",
-    "pillStroller": "🚼 Pousèt OK"
+    "pillStroller": "🚼 Pousèt OK",
+    "pillFireworks": "🎆 Fedatifis"
   },
   "lights": {
     "sectionAria": "Wout Limyè nan Katye yo",
@@ -388,8 +392,8 @@
     "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)",
     "previewPhotoAria": "Elaji foto {name}",
     "previewPhotoTitle": "Peze pou elaji foto a",
-    "nyeNoteTitle": "✨ Dènye sware 40+ limyè (30–31 des.) • 19+ rete limen 1–18 janv.",
-    "nyeNoteBody": "Sware klè san lapli (42°–47°F — pote chokola cho!) pou wout limyè nan machin. 41 kay fini 31 des., men 19+ gwo kote (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) rete limen jiska 1–18 janvye!"
+    "nyeNoteTitle": "✨ DÈNYE ASWÈ pou 41 Limyè (31 des.) • 19+ Limen 1–18 Janv.",
+    "nyeNoteBody": "Syèl klè san lapli (47°F aswè a — pote chokola cho!) pou promenade nan machin. Aswè a se DÈNYE ASWÈ pou 41 limyè katye yo, pandan 19+ gwo kote (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada ak St. Augustine) rete limen jiska 1–18 janv.!"
   },
   "plan": {
     "sectionAria": "Lis Mwen",
@@ -463,6 +467,10 @@
       "winter-break-open": {
         "badge": "Louvri 26 Des – 4 Jan",
         "title": "Pak Vakans Ivè (Toujou Louvri Apre Nwèl)"
+      },
+      "nye-free-fireworks": {
+        "badge": "🎆 31 Des. • Gratis • Orlando",
+        "title": "Wout Gratis Fedatifis ak Ball Drop Orlando"
       }
     },
     "plotMap": "🗺️ Wè Wout la",
@@ -497,7 +505,8 @@
     "lessTools": "⋯ Mwens ▴",
     "eventDetailsTitle": "✨ Tout Detay Evènman an",
     "viewFullCardAria": "Ouvri fich konplè pou {title}",
-    "weekPlannerDrawer": "📅 Planifikatè Semèn Fèt (Chwazi Sware & Meteyo)"
+    "weekPlannerDrawer": "📅 Planifikatè Semèn Fèt (Chwazi Sware & Meteyo)",
+    "browseFireworks": "🎆 Wè Fedatifis Nouvèl Ane"
   },
   "support": {
     "aria": "Sipòte pwojè sa a",
@@ -903,7 +912,10 @@
     "flagLiveUpcoming": "Premyè TV an Dirèk",
     "liveBroadcastBadge": "Premyè TV an Dirèk:",
     "remindMeBtn": "📅 Raple m",
-    "toastReminderSaved": "📅 Rapèl kalandriye sove pou {title}!"
+    "toastReminderSaved": "📅 Rapèl kalandriye sove pou {title}!",
+    "nyeStripTitle": "Ou rete lakay ou pou Lavèy oswa Jour de l'An?",
+    "nyeStripBody": "Fè yon maraton fim bèl anbyans — oswa soti wè fedatifis san lapli aswè a!",
+    "nyeFireworksBtn": "🎆 Spektak Fedatifis →"
   },
   "bingo": {
     "modalTitle": "🎲 Bingo Nwèl",
@@ -1122,7 +1134,10 @@
     "chipToday": "Ouvè jodi a ({date})",
     "headingToday": "✨ Sa k ap pase jodi a ({date})",
     "todayCalloutTitle": "Sa k ap pase jodi a ({date}):",
-    "todayCalloutBody": "N ap montre {count} evènman verifye ki ouvè jodi a (kote ki fèmen oswa an poz yo retire). Plis {lights} wout limyè katye ki toujou limen aswè a!"
+    "todayCalloutBody": "N ap montre {count} evènman verifye ki ouvè jodi a (kote ki fèmen oswa an poz yo retire). Plis {lights} wout limyè katye ki toujou limen aswè a!",
+    "nyeCalloutTitle": "Bòn Lavèy Nouvèl Ane (jed. 31 des.) — Syèl Klè 0% Lapli:",
+    "nyeCalloutBody": "67°F solèy / 47°F aswè a (pote yon jakèt!) avèk {fw} spektak Fedatifis ak Dwòn nan Florid Santral, plis DÈNYE ASWÈ pou 41 limyè katye yo!",
+    "fireworksOnlyBtn": "🎆 Tout {fw} Fedatifis →"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

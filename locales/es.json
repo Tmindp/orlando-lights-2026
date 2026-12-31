@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Aviso meteorológico navideño de Florida Central",
-    "badge": "☀️ HOY: SECO Y FRESCO (60°/42°) • FIN DE AÑO 0% LLUVIA",
-    "body": "<strong>¡Cuenta regresiva despejada (0% lluvia)!</strong> <strong>Hoy (Mié 30 dic.):</strong> soleado y fresco (<strong>60°F / 42°F</strong>) — <strong>ÚLTIMA NOCHE</strong> de <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000 Drones</em> y <em>Palm Coast Fantasy Lights</em>, ¡más los <strong>fuegos adelantados de Magic Kingdom ESTA NOCHE</strong> (6:30 y 11:50 PM)! <strong>Nochevieja (Jue 31 dic.) y Año Nuevo (1 ene.):</strong> soleado <strong>67°–70°F</strong>, despejado en los <strong>46°–47°F</strong> — cielo ideal para fuegos artificiales (¡trae chaqueta!). <strong>Lugares:</strong> <strong>Disney’s Blizzard Beach</strong> cerrado hasta el <strong>Jue 31 dic.</strong> (7 días seguidos; reapertura más temprana Vie 1 ene.); <strong>Disney Springs</strong> extiende horario de Nochevieja hasta las <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> reabre <strong>mañana (31 dic., 9 AM–4 PM)</strong> y <strong>Asian Lantern Festival regresa el Sáb 2 ene.</strong>!",
+    "badge": "🎆 FIN DE AÑO HOY: 0% LLUVIA • 67°/47° • ¡FUEGOS ARTIFICIALES!",
+    "body": "<strong>¡Feliz Víspera de Año Nuevo — Cielos despejados (0% lluvia)!</strong> <strong>Hoy (jue. 31 dic):</strong> soleado <strong>67°F</strong>, despejado <strong>47°F</strong> esta noche (¡trae chaqueta!) con <strong>29 fiestas de Fin de Año y 19 shows de fuegos artificiales/drones</strong> — incluyendo 8 GRATIS (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach y Daytona). <strong>Año Nuevo (1 ene) y sáb. 2 ene:</strong> soleado <strong>68°–69°F</strong>, noches frescas (~46°F). <strong>Lugares:</strong> <strong>Central FL Zoo reabre HOY (9 AM–4 PM)</strong> y el <em>Festival de Linternas Asiáticas</em> vuelve el <strong>sáb. 2 ene</strong>; <strong>Disney Springs</strong> abre hasta las <strong>11:30 PM</strong> hoy; <strong>Blizzard Beach</strong> cerrado por frío hasta el <strong>sáb. 2 ene</strong> (9 días seguidos).",
     "btnAffected": "⛈️ Eventos con aviso",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -110,7 +110,8 @@
     "dayNoteWed": "Cálido • lluvia aislada",
     "dayNoteThu": "80%+ tormentas → frente",
     "dayNoteFri": "¡Frente frío! Abrígate",
-    "dayNoteSat": "Soleado y fresco"
+    "dayNoteSat": "Soleado y fresco",
+    "btnFireworks": "🎆 Todos los Fuegos Artificiales"
   },
   "nav": {
     "primaryAria": "Navegación principal",
@@ -182,7 +183,8 @@
     "headingFamilyMode": "👨‍👩‍👧 Eventos para Toda la Familia",
     "headingStroller": "🚼 Apto para Coches / Carriolas",
     "headingBedtime": "🌙 Temprano (Termina antes de 8:30 PM)",
-    "headingLowCrowd": "😌 Ambiente Tranquilo (Poca gente)"
+    "headingLowCrowd": "😌 Ambiente Tranquilo (Poca gente)",
+    "headingFireworks": "🎆 Shows de Fuegos Artificiales y Drones"
   },
   "filters": {
     "tonight": "Esta noche",
@@ -233,7 +235,8 @@
     "bedtime": "Temprano",
     "lowcrowd": "Poca gente",
     "afterxmas": "Abierto Dic 26+",
-    "indoorShort": "Bajo techo"
+    "indoorShort": "Bajo techo",
+    "fireworks": "Fuegos Artificiales"
   },
   "card": {
     "bannerSanta": "Fotos con Santa",
@@ -315,7 +318,8 @@
     "pillReyes": "👑 Día de los Reyes",
     "pillParranda": "🥁 Parranda",
     "pillCajita": "🌿 Cajita de Yerba",
-    "pillStroller": "🚼 Con cochecito"
+    "pillStroller": "🚼 Con cochecito",
+    "pillFireworks": "🎆 Fuegos Artificiales"
   },
   "lights": {
     "sectionAria": "Rutas de Luces por Vecindarios",
@@ -388,8 +392,8 @@
     "extrasSummary": "🎧 Extras del Recorrido (Bingo, Música, Pasaporte y Sugerir)",
     "previewPhotoAria": "Ampliar foto de {name}",
     "previewPhotoTitle": "Toca para ampliar la foto",
-    "nyeNoteTitle": "✨ Últimas noches de 40+ luces (30–31 dic.) • 19+ siguen hasta 1–18 ene.",
-    "nyeNoteBody": "¡Noches despejadas sin lluvia (42°–47°F — trae chocolate caliente!) para recorridos en auto. 41 exhibiciones terminan el 31 dic., mientras 19+ paradas principales (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada y St. Augustine) siguen encendidas del 1 al 18 de enero!"
+    "nyeNoteTitle": "✨ ÚLTIMA NOCHE para 41 Luces (31 dic) • 19+ Siguen del 1 al 18 ene",
+    "nyeNoteBody": "Cielos despejados (0% lluvia, 47°F esta noche — ¡trae chocolate caliente!) para paseos en auto. Hoy es la ÚLTIMA NOCHE para 41 casas iluminadas, mientras 19+ paradas clave (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada y St. Augustine) brillan hasta el 1–18 ene."
   },
   "plan": {
     "sectionAria": "Mi Plan",
@@ -463,6 +467,10 @@
       "winter-break-open": {
         "badge": "Abierto Dic 26 – Ene 4",
         "title": "Guía de Vacaciones (Aún Abierto tras Navidad)"
+      },
+      "nye-free-fireworks": {
+        "badge": "🎆 Fin de Año 31 dic • Gratis • Orlando",
+        "title": "Ruta Gratis de Fuegos y Caída de Bola en Orlando"
       }
     },
     "plotMap": "🗺️ Ver Mapa",
@@ -497,7 +505,8 @@
     "lessTools": "⋯ Menos ▴",
     "eventDetailsTitle": "✨ Detalles Completos del Evento",
     "viewFullCardAria": "Abrir tarjeta completa de {title}",
-    "weekPlannerDrawer": "📅 Planificador Semanal (Asignar Noches y Clima)"
+    "weekPlannerDrawer": "📅 Planificador Semanal (Asignar Noches y Clima)",
+    "browseFireworks": "🎆 Ver Fuegos de Fin de Año"
   },
   "support": {
     "aria": "Apoyar este proyecto",
@@ -903,7 +912,10 @@
     "flagLiveUpcoming": "Estrenos TV en Vivo",
     "liveBroadcastBadge": "Estreno en Vivo:",
     "remindMeBtn": "📅 Recordarme",
-    "toastReminderSaved": "📅 ¡Recordatorio guardado para {title}!"
+    "toastReminderSaved": "📅 ¡Recordatorio guardado para {title}!",
+    "nyeStripTitle": "¿Te quedas en casa en Fin de Año o Año Nuevo?",
+    "nyeStripBody": "Arma un maratón festivo en casa — ¡o sal a ver los fuegos artificiales con 0% lluvia hoy!",
+    "nyeFireworksBtn": "🎆 Fuegos Artificiales →"
   },
   "bingo": {
     "modalTitle": "🎲 Bingo Navideño",
@@ -1122,7 +1134,10 @@
     "chipToday": "Abierto hoy ({date})",
     "headingToday": "✨ Qué hay hoy ({date})",
     "todayCalloutTitle": "Qué hay hoy ({date}):",
-    "todayCalloutBody": "Mostrando {count} eventos verificados abiertos hoy (lugares cerrados o en pausa filtrados). ¡Además, {lights} recorridos de luces navideñas siguen encendidos esta noche!"
+    "todayCalloutBody": "Mostrando {count} eventos verificados abiertos hoy (lugares cerrados o en pausa filtrados). ¡Además, {lights} recorridos de luces navideñas siguen encendidos esta noche!",
+    "nyeCalloutTitle": "¡Feliz Fin de Año (jue. 31 dic) — Cielos despejados (0% lluvia):",
+    "nyeCalloutBody": "67°F soleado / 47°F esta noche (¡trae chaqueta!) con {fw} shows de Fuegos Artificiales y Drones en Florida Central, ¡además de la ÚLTIMA NOCHE para 41 luces vecinales!",
+    "fireworksOnlyBtn": "🎆 Ver los {fw} Fuegos →"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Cerrado en Navidad",

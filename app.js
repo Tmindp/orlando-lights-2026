@@ -1676,7 +1676,19 @@ function isPhotoSpot(ev) {
          blob.includes("tiffany") || blob.includes("projection");
 }
 
+function isFireworksEvent(ev) {
+  if (!ev || isCanceledEvent(ev)) return false;
+  const tags = String(ev.Cultural_Tags || "").toLowerCase();
+  if (tags.includes("fireworks") || tags.includes("drone show")) return true;
+  const primary = `${ev.Title || ""} ${ev.Category || ""} ${ev.Best_Time || ""}`.toLowerCase();
+  if (/\b(fireworks?|pyrotechnics?|drone show|fantasy in the sky)\b/.test(primary)) return true;
+  const tipClean = String(ev.Insider_Tip || "").toLowerCase()
+    .replace(/\b(?:no|without|not|nearby)\b[^.;,]*\b(?:fireworks?|pyrotechnics?|drone shows?)\b/g, "");
+  return /\b(fireworks?|pyrotechnics?|drone show|fantasy in the sky)\b/.test(tipClean);
+}
+
 const filterFlags = {
+  fireworks: false,
   tonight: false,
   weekend: false,
   free: false,
@@ -2145,7 +2157,7 @@ function syncFiltersToUrl() {
     if (activeSeasonSub && activeSeasonSub !== "ALL") p.set("sub", activeSeasonSub.toLowerCase()); else p.delete("sub");
     if (activeAudience && activeAudience !== "ALL") p.set("mode", activeAudience.toLowerCase()); else p.delete("mode");
     if (activeVibe && activeVibe !== "ALL") p.set("cat", activeVibe.toLowerCase()); else p.delete("cat");
-    ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+    ["fireworks", "tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
       if (filterFlags[k]) p.set(k, "1"); else p.delete(k);
     });
     if (selectedDate) p.set("date", selectedDate); else p.delete("date");
@@ -2438,6 +2450,21 @@ function renderHolidayDayCallout() {
     `;
     return;
   }
+  if (selectedDate === "2026-12-31" || (!selectedDate && orlIso === "2026-12-31" && !filterFlags.fireworks && (activeSeason === "ALL" || activeSeason === "NYE"))) {
+    const fwCount = allEvents.filter(ev => !isPastEvent(ev) && isFireworksEvent(ev)).length;
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="holiday-day-callout-text">
+        🎆 <strong>${esc(tDef("holidayOpen.nyeCalloutTitle", "Happy New Year's Eve (Thu, Dec 31) — Clear 0% Rain Skies:"))}</strong>
+        ${esc(tDef("holidayOpen.nyeCalloutBody", "67°F sunny / 47°F tonight (bring a jacket!) with {fw} Fireworks & Drone Shows across Central Florida, plus FINAL NIGHT for 41 neighborhood light displays!", { fw: fwCount }))}
+      </div>
+      <div class="holiday-day-callout-actions">
+        <button type="button" class="btn btn-gold" onclick="activateFireworksPicks()">${esc(tDef("holidayOpen.fireworksOnlyBtn", "🎆 All {fw} Fireworks →", { fw: fwCount }))}</button>
+        <button type="button" class="btn btn-link" onclick="switchView('lights', document.getElementById('dock-lights'))">${esc(tDef("holidayOpen.driveLightsBtn", "🚗 {lights} Free Light Drives →", { lights: activeLights }))}</button>
+      </div>
+    `;
+    return;
+  }
   if (selectedDate === "2027-01-01") {
     el.classList.remove("hidden");
     el.innerHTML = `
@@ -2496,6 +2523,7 @@ function updateFilterSheetCounts() {
   if (!allEvents.length) return;
   const base = allEvents.filter(ev => (showPast || !isPastEvent(ev)) && (showCanceled || !isCanceledEvent(ev)) && matchesSeason(ev) && matchesAudience(ev));
   const flagTests = {
+    fireworks: isFireworksEvent,
     tonight: isHappeningTonight,
     weekend: isHappeningThisWeekend,
     free: e => (e.Price_Tier || "").toLowerCase() === "free",
@@ -2543,7 +2571,7 @@ function openFiltersSheet(triggerEl = null) {
 }
 
 function restoreFiltersFromUrl() {
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+  ["fireworks", "tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     if (urlParams.get(k) === "1") filterFlags[k] = true;
   });
   const seasonParam = (urlParams.get("season") || "").trim().toUpperCase();
@@ -3111,17 +3139,17 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-30", dayFb: "Wed 12/30", high: 60, low: 42, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Crisp • 42°F eve" },
   { iso: "2026-12-31", dayFb: "Thu 12/31", high: 67, low: 47, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
-  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 70, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
-  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 70, low: 48, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" },
-  { iso: "2027-01-03", dayFb: "Sun 1/3", high: 73, low: 55, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Warm & dry" }
+  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 69, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
+  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 68, low: 47, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" },
+  { iso: "2027-01-03", dayFb: "Sun 1/3", high: 73, low: 57, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Warm & dry" },
+  { iso: "2027-01-04", dayFb: "Mon 1/4", high: 74, low: 61, rainPct: 12, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mostly sunny" }
 ];
 
 function renderStormForecastStrip() {
   const strip = document.getElementById("stormForecastStrip");
   if (!strip) return;
-  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-30";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-31";
   const dMap = window._dailyForecast || {};
   const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
   if (!visibleDays.length) {
@@ -3844,6 +3872,21 @@ function activateRainyDayPicks() {
   if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function activateFireworksPicks() {
+  ensureEventsView();
+  stormOnly = false;
+  if (stormForcedCanceled) {
+    showCanceled = false;
+    stormForcedCanceled = false;
+  }
+  if (!filterFlags.fireworks) filterFlags.fireworks = true;
+  syncFilterControlsUI();
+  syncFiltersToUrl();
+  renderEvents();
+  const head = document.getElementById("mainFeedHeading");
+  if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function clearAllFilters() {
   activeVibe = "ALL";
   activeSeason = "ALL";
@@ -3855,7 +3898,7 @@ function clearAllFilters() {
   stormForcedCanceled = false;
   selectedDate = "";
   activeSort = "smart";
-  ["tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
+  ["fireworks", "tonight", "weekend", "free", "treats", "schoolbreak", "afterxmas", "under15", "late", "nocar", "indoor", "stroller", "bedtime", "lowcrowd"].forEach(k => {
     filterFlags[k] = false;
   });
   if (nearMeActive) {
@@ -3879,6 +3922,7 @@ function buildEventCardHtml(ev) {
   const indoor = isIndoorFriendly(ev);
   const concert = isConcertEvent(ev);
   const santa = isSantaEvent(ev);
+  const fireworks = isFireworksEvent(ev);
   const sponsorLabel = getSponsorLabel(ev);
   const giveBackNote = getGiveBackNote(ev);
   const photoSpot = isPhotoSpot(ev);
@@ -3934,6 +3978,7 @@ function buildEventCardHtml(ev) {
 
   // Keep photo overlays and quick-meta crisp; overflow badges move cleanly into the details drawer.
   const mediaPills = [];
+  if (fireworks) mediaPills.push(`<span class="pill pill-fireworks">${esc(tDef("card.pillFireworks", "🎆 Fireworks"))}</span>`);
   if (sponsorLabel) mediaPills.push(`<span class="pill pill-partner">💙 ${esc(sponsorLabel)}</span>`);
   if (reyesDed) mediaPills.push(`<span class="pill pill-reyes">${esc(t("card.pillReyes"))}</span>`);
   else if (nyeDed) mediaPills.push(`<span class="pill pill-nye">${esc(t("card.pillNye"))}</span>`);
@@ -4116,6 +4161,7 @@ function renderActiveFiltersStrip(q, zone) {
     const aLbl = activeAudience === "FAMILY" ? t("audience.family") : t("audience.teens");
     pills.push(`<button class="af-pill" onclick="setAudienceMode('ALL')">${esc(aLbl)} <span aria-hidden="true">×</span></button>`);
   }
+  if (filterFlags.fireworks) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('fireworks')">🎆 ${esc(tDef("filters.fireworks", "Fireworks"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.tonight) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('tonight')">🌙 ${esc(t("filters.tonight"))} <span aria-hidden="true">×</span></button>`);
   if (filterFlags.weekend) pills.push(`<button class="af-pill" onclick="toggleFilterFlag('weekend')">🗓️ ${esc(t("filters.weekend"))} <span aria-hidden="true">×</span></button>`);
   if (selectedDate) pills.push(`<button class="af-pill" onclick="onDateFilterChange('')">📅 ${esc(formatShortDateLabel(selectedDate))} <span aria-hidden="true">×</span></button>`);
@@ -4191,6 +4237,7 @@ function renderEvents(preserveLimit = false) {
 
     if (pickedDateObj && !isHappeningOnDate(ev, pickedDateObj)) return false;
     if (pickedDateObj && selectedDate === orlIso && isPausedEvent(ev)) return false;
+    if (filterFlags.fireworks && !isFireworksEvent(ev)) return false;
     if (filterFlags.tonight && !isHappeningTonight(ev)) return false;
     if (filterFlags.weekend && !isHappeningThisWeekend(ev)) return false;
     if (filterFlags.free && (ev.Price_Tier || "").toLowerCase() !== "free") return false;
@@ -4246,6 +4293,7 @@ function renderEvents(preserveLimit = false) {
   document.getElementById("mainFeedHeading").textContent =
     stacked ? t("explore.headingMatching") :
     stormOnly ? t("storm.headingAffected") :
+    filterFlags.fireworks ? tDef("explore.headingFireworks", "🎆 Fireworks & Drone Shows") :
     selectedDate === "2026-12-25" ? tDef("holidayOpen.headingXmasDay", "🎁 Verified Open on Christmas Day (Fri, Dec 25)") :
     selectedDate === "2026-12-24" ? tDef("holidayOpen.headingXmasEve", "🎄 Open on Christmas Eve (Thu, Dec 24)") :
     selectedDate === "2026-12-31" ? tDef("holidayOpen.headingNyeDate", "🎆 Happening on New Year's Eve (Thu, Dec 31)") :
@@ -4884,11 +4932,11 @@ function renderLightsStormNote() {
     el.innerHTML = `
       <details class="lights-storm-details">
         <summary class="lights-storm-summary">
-          <strong>${esc(tDef("lights.nyeNoteTitle", "✨ Final Nights for 40+ Displays (Dec 30–31) • 19+ Lit Into Jan 1–18"))}</strong>
+          <strong>${esc(tDef("lights.nyeNoteTitle", "✨ FINAL NIGHT for 41 Displays (Dec 31) • 19+ Lit Jan 1–18"))}</strong>
           <span aria-hidden="true">▾</span>
         </summary>
         <div class="lights-storm-expand">
-          <span>${esc(tDef("lights.nyeNoteBody", "Clear 0% rain evenings (42°–47°F — bring cocoa!) for stay-in-car drives. 41 neighborhood displays wrap up Dec 31, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"))}</span>
+          <span>${esc(tDef("lights.nyeNoteBody", "Clear 0% rain NYE skies (47°F tonight — bring hot cocoa!) for stay-in-car drives. Tonight is the FINAL NIGHT for 41 neighborhood displays, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"))}</span>
           <button type="button" class="storm-action-btn" onclick="openCoffeeModal({ triggerEl: this })">${esc(t("coffee.btnCozyCafe"))}</button>
         </div>
       </details>`;
@@ -5430,6 +5478,18 @@ function renderLights(opts = {}) {
 
 const CURATED_ITINERARIES = [
   {
+    id: "nye-free-fireworks",
+    badge: "🎆 NYE Dec 31 • Free • Orlando",
+    title: "Free Orlando NYE Fireworks & Ball Drop Hop",
+    eventIds: ["EVT-264", "EVT-262", "EVT-255"]
+  },
+  {
+    id: "nye-family-kissimmee",
+    badge: "NYE Dec 31 • Kissimmee",
+    title: "Kissimmee Noon-to-Midnight NYE Loop",
+    eventIds: ["EVT-212", "EVT-220", "EVT-219"]
+  },
+  {
     id: "downtown-walk",
     badge: "Free • Walkable • Core",
     title: "Free Downtown Orlando Lights Walk",
@@ -5458,12 +5518,6 @@ const CURATED_ITINERARIES = [
     badge: "Iconic 80-Mi Road Trip",
     title: "St. Augustine Nights of Lights Day Trip",
     eventIds: ["EVT-018", "EVT-198", "EVT-189", "EVT-190"]
-  },
-  {
-    id: "nye-family-kissimmee",
-    badge: "NYE Dec 31 • Kissimmee",
-    title: "Kissimmee Noon-to-Midnight NYE Loop",
-    eventIds: ["EVT-212", "EVT-220", "EVT-219"]
   },
   {
     id: "reyes-boricua-weekend",
@@ -6088,7 +6142,10 @@ function renderPlan() {
       <div class="route-card" style="text-align:center; padding:26px 16px;">
         <p style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">${esc(t("plan.emptyTitle"))}</p>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${t("plan.emptyDesc")}</p>
-        <button class="btn btn-gold" onclick="switchView('events', document.getElementById('dock-events'))">${esc(t("plan.browseEvents"))}</button>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="activateFireworksPicks()">${esc(tDef("plan.browseFireworks", "🎆 Browse NYE Fireworks"))}</button>
+          <button class="btn btn-link" onclick="switchView('events', document.getElementById('dock-events'))">${esc(t("plan.browseEvents"))}</button>
+        </div>
         <div class="curated-section-head">
           <h3>${esc(t("plan.curatedHead"))}</h3>
           <p>${esc(t("plan.curatedSub"))}</p>
@@ -7656,7 +7713,16 @@ function renderMoviesProgressBanner() {
     ? t("movies.areaNear", { area: ref.label })
     : t("movies.areaPickPrompt");
 
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const nyeMoviesStrip = (orlIso === "2026-12-31" || orlIso === "2027-01-01") ? `
+    <div class="movies-nye-strip" role="status">
+      <span>🎆 <strong>${esc(tDef("movies.nyeStripTitle", "Staying in for NYE or New Year's Day?"))}</strong> ${esc(tDef("movies.nyeStripBody", "Queue a cozy holiday countdown marathon—or head out for clear 0% rain fireworks tonight!"))}</span>
+      <button type="button" class="light-pair-btn" onclick="activateFireworksPicks()">${esc(tDef("movies.nyeFireworksBtn", "🎆 Fireworks Shows →"))}</button>
+    </div>
+  ` : "";
+
   banner.innerHTML = `
+    ${nyeMoviesStrip}
     <div class="lights-summary-top">
       <div class="lights-summary-stats">
         <span>✅ <span class="stat-accent">${watchedCount}/${total}</span> ${esc(t("movies.watchedCountLabel"))}</span>

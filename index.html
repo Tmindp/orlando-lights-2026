@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=10.42" />
+  <link rel="stylesheet" href="/styles.css?v=10.43" />
 </head>
 <body class="simple-mode">
 
@@ -119,9 +119,9 @@
     <span id="offlineBannerText" data-i18n="offline.banner">No signal right now — showing your saved copy.</span>
     <button onclick="refreshAll()" data-i18n="offline.retry">↻ Try again</button>
   </div>
-  <div class="storm-disclaimer-banner is-collapsed" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida Christmas week weather advisory">
+  <div class="storm-disclaimer-banner is-collapsed" id="stormDisclaimerBanner" role="region" data-i18n-aria="storm.bannerAria" aria-label="Central Florida New Year's Eve weather advisory">
     <div class="storm-summary-row">
-      <span class="storm-badge" data-i18n="storm.badge">☀️ TODAY: DRY &amp; CRISP (60°/42°) • CLEAR 0% RAIN NYE</span>
+      <span class="storm-badge" data-i18n="storm.badge">🎆 NYE TONIGHT: CLEAR 0% RAIN • 67°/47° • FIREWORKS GO!</span>
       <div class="storm-summary-actions">
         <button type="button" class="storm-action-btn storm-action-primary" onclick="selectHolidayOpenDay('TODAY')">
           <span data-i18n="holidayOpen.btnToday">✨ Happening Today</span>
@@ -134,11 +134,11 @@
     <div class="storm-details-panel hidden" id="stormDetailsPanel">
       <div class="storm-forecast-strip" id="stormForecastStrip" aria-label="New Year's Eve week daily Orlando forecast"></div>
       <p class="storm-disclaimer-text" data-i18n-html="storm.body">
-        <strong>Crystal-clear New Year's countdown (0% rain)!</strong> <strong>Today (Wed, Dec. 30):</strong> sunny &amp; cool (<strong>60°F / 42°F</strong>) — <strong>FINAL NIGHT</strong> for <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000-Drone Show</em> &amp; <em>Palm Coast Fantasy Lights</em>, plus <strong>Magic Kingdom's early NYE fireworks TONIGHT</strong> (6:30 &amp; 11:50 PM)! <strong>NYE (Thu, Dec. 31) &amp; New Year's Day (Jan. 1):</strong> sunny <strong>67°–70°F</strong>, clear <strong>mid-40s</strong> overnight — ideal fireworks skies (bring a jacket!). <strong>Venues:</strong> <strong>Disney's Blizzard Beach</strong> closed through <strong>Thu, Dec. 31</strong> (7 straight days; earliest reopen Fri, Jan. 1); <strong>Disney Springs</strong> extended NYE hours to <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> reopens <strong>tomorrow (Dec. 31, 9 AM–4 PM)</strong> &amp; <strong>Asian Lantern Festival resumes Sat, Jan. 2</strong>!
+        <strong>Happy New Year's Eve — Crystal-Clear Fireworks Skies (0% Rain)!</strong> <strong>Today (Thu, Dec. 31):</strong> sunny <strong>67°F</strong>, clear <strong>47°F</strong> overnight (bring a jacket!) with <strong>29 NYE celebrations &amp; 19 fireworks/drone shows</strong> — including 8 FREE displays (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach &amp; Daytona). <strong>New Year's Day (Jan. 1) &amp; Sat, Jan. 2:</strong> sunny <strong>68°–69°F</strong>, clear mid-40s. <strong>Venues:</strong> <strong>Central FL Zoo reopens TODAY (9 AM–4 PM)</strong> &amp; <em>Asian Lantern Festival</em> resumes <strong>Sat, Jan. 2</strong>; <strong>Disney Springs</strong> stays open late till <strong>11:30 PM</strong> tonight; <strong>Disney's Blizzard Beach</strong> cold-weather closure extended through <strong>Sat, Jan. 2</strong> (9 straight days; earliest reopen Sun, Jan. 3).
       </p>
       <div class="storm-disclaimer-actions">
-        <button type="button" class="storm-action-btn" onclick="selectHolidayOpenDay('2026-12-31')">
-          <span data-i18n="holidayOpen.btnNye">🎆 New Year's Eve Picks</span>
+        <button type="button" class="storm-action-btn" onclick="activateFireworksPicks()">
+          <span data-i18n="storm.btnFireworks">🎆 All Fireworks Shows</span>
         </button>
         <button type="button" class="storm-action-btn" onclick="switchView('lights', document.getElementById('dock-lights'))">
           <span data-i18n="storm.btnStayInCar">🚗 Stay-in-Car Lights</span>
@@ -208,9 +208,10 @@
       </div>
     </div>
 
-    <!-- Curated Quick Chips (Simple mode shows 5 core chips in a clean single row; Full mode shows all) -->
+    <!-- Curated Quick Chips (Simple mode shows 6 core chips in a clean grid; Full mode shows all) -->
     <div class="quick-chips-wrap">
       <div class="chip-scroller" role="group" data-i18n-aria="explore.quickFiltersAria" aria-label="Quick holiday filters">
+        <button type="button" class="vibe-chip toggle-chip vibe-chip-fireworks" data-simple-keep="1" data-flag="fireworks" aria-pressed="false" onclick="toggleFilterFlag('fireworks')"><span aria-hidden="true">🎆</span> <span data-i18n="filters.fireworks">Fireworks</span></button>
         <button type="button" class="vibe-chip toggle-chip" id="chip-NEAR" data-simple-keep="1" data-near-btn="1" aria-pressed="false" onclick="toggleNearMe()"><span aria-hidden="true">📍</span> <span data-i18n="filters.nearMe">Near me</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="indoor" aria-pressed="false" onclick="toggleFilterFlag('indoor')"><span aria-hidden="true">☔</span> <span data-i18n="filters.indoorShort">Indoor</span></button>
         <button type="button" class="vibe-chip toggle-chip" data-simple-keep="1" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span aria-hidden="true">💸</span> <span data-i18n="filters.free">Free</span></button>
@@ -501,6 +502,7 @@
       <div class="sheet-section">
         <div class="sheet-section-title" data-i18n="filters.quickTogglesTitle">Quick Toggles (Combine any)</div>
         <div class="sheet-chip-grid" role="group" aria-label="Combinable filter toggles">
+          <button type="button" class="sheet-chip toggle-chip" data-flag="fireworks" aria-pressed="false" onclick="toggleFilterFlag('fireworks')"><span>🎆 <span data-i18n="filters.fireworks">Fireworks</span></span><span class="chip-count" data-count-flag="fireworks"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="free" aria-pressed="false" onclick="toggleFilterFlag('free')"><span>💸 <span data-i18n="filters.free">Free</span></span><span class="chip-count" data-count-flag="free"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="under15" aria-pressed="false" onclick="toggleFilterFlag('under15')"><span>💵 <span data-i18n="filters.under15">Under $15</span></span><span class="chip-count" data-count-flag="under15"></span></button>
           <button type="button" class="sheet-chip toggle-chip" data-flag="treats" aria-pressed="false" onclick="toggleFilterFlag('treats')"><span>🍪 <span data-i18n="filters.treats">Free treats</span></span><span class="chip-count" data-count-flag="treats"></span></button>
@@ -1173,9 +1175,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
 
-<script src="/data/baked-data.js?v=10.42"></script>
-<script src="/i18n.js?v=10.42"></script>
-<script src="/app.js?v=10.42"></script>
+<script src="/data/baked-data.js?v=10.43"></script>
+<script src="/i18n.js?v=10.43"></script>
+<script src="/app.js?v=10.43"></script>
 <script data-goatcounter="https://orlando-lights-2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

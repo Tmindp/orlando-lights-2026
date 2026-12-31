@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Alerte météo violente en Floride centrale",
-    "badge": "☀️ AUJOURD’HUI : SEC & FRAIS (16°/6°) • RÉVEILLON 0 % PLUIE",
-    "body": "<strong>Compte à rebours dégagé (0 % de pluie) !</strong> <strong>Aujourd’hui (Mer 30 déc.) :</strong> ensoleillé et frais (<strong>16 °C / 6 °C</strong>) — <strong>DERNIER SOIR</strong> pour <em>EPCOT Festival of the Holidays</em>, les <em>1 000 drones du KSC</em> et <em>Palm Coast Fantasy Lights</em>, plus les <strong>feux anticipés de Magic Kingdom CE SOIR</strong> (18h30 &amp; 23h50) ! <strong>Réveillon (Jeu 31 déc.) &amp; Jour de l’An (1er janv.) :</strong> ensoleillé <strong>19–21 °C</strong>, ciel clair à <strong>8 °C</strong> — parfait pour les feux d’artifice (prévoir une veste !). <strong>Lieux :</strong> <strong>Disney’s Blizzard Beach</strong> fermé jusqu’au <strong>Jeu 31 déc.</strong> (7 jours de suite ; réouverture au plus tôt Ven 1er janv.) ; <strong>Disney Springs</strong> prolongé jusqu’à <strong>23h30</strong> le 31 déc. ; <strong>Central FL Zoo</strong> rouvre <strong>demain (31 déc., 9h–16h)</strong> et l’<strong>Asian Lantern Festival reprend le Sam 2 janv.</strong> !",
+    "badge": "🎆 RÉVEILLON CE SOIR : 0% PLUIE • 67°/47° • FEUX D'ARTIFICE !",
+    "body": "<strong>Joyeux Réveillon — Ciel parfaitement dégagé (0% pluie) !</strong> <strong>Aujourd'hui (jeu. 31 déc.) :</strong> ensoleillé <strong>67°F</strong>, dégagé <strong>47°F</strong> cette nuit (apportez une veste !) avec <strong>29 soirées du Nouvel An et 19 feux d'artifice/drones</strong> — dont 8 GRATUITS (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach et Daytona). <strong>Jour de l'An (1er janv.) et sam. 2 janv. :</strong> ensoleillé <strong>68°–69°F</strong>, nuits fraîches (~46°F). <strong>Lieux :</strong> <strong>Central FL Zoo rouvre AUJOURD'HUI (9h–16h)</strong> et le <em>Festival des Lanternes Asiatiques</em> reprend le <strong>sam. 2 janv.</strong> ; <strong>Disney Springs</strong> ouvert tard jusqu'à <strong>23h30</strong> ce soir ; <strong>Blizzard Beach</strong> fermé pour froid jusqu'au <strong>sam. 2 janv.</strong> (9 jours de suite).",
     "btnAffected": "⛈️ Événements Affectés",
     "btnIndoor": "☔ Sorties en Intérieur",
     "btnForecast": "🌡️ Météo en Direct",
@@ -110,7 +110,8 @@
     "dayNoteWed": "Doux • averse possible",
     "dayNoteThu": "80%+ orages → froid",
     "dayNoteFri": "Froid ! Manteau requis",
-    "dayNoteSat": "Ensoleillé et frais"
+    "dayNoteSat": "Ensoleillé et frais",
+    "btnFireworks": "🎆 Tous les Feux d'artifice"
   },
   "nav": {
     "primaryAria": "Navigation principale",
@@ -182,7 +183,8 @@
     "headingFamilyMode": "👨‍👩‍👧 Événements Familiaux",
     "headingStroller": "🚼 Accessible aux Poussettes",
     "headingBedtime": "🌙 Tôt / Avant le coucher (Fin ≤ 20h30)",
-    "headingLowCrowd": "😌 Ambiance Calme"
+    "headingLowCrowd": "😌 Ambiance Calme",
+    "headingFireworks": "🎆 Feux d'artifice et spectacles de drones"
   },
   "filters": {
     "tonight": "Ce soir",
@@ -233,7 +235,8 @@
     "bedtime": "Tôt / Coucher",
     "lowcrowd": "Calme / Peu de monde",
     "afterxmas": "Ouvert 26 déc+",
-    "indoorShort": "Intérieur"
+    "indoorShort": "Intérieur",
+    "fireworks": "Feux d'artifice"
   },
   "card": {
     "bannerSanta": "Photos avec le Père Noël",
@@ -315,7 +318,8 @@
     "pillReyes": "👑 Jour des Rois",
     "pillParranda": "🥁 Parranda",
     "pillCajita": "🌿 Boîte d'herbe",
-    "pillStroller": "🚼 Poussette OK"
+    "pillStroller": "🚼 Poussette OK",
+    "pillFireworks": "🎆 Feux d'artifice"
   },
   "lights": {
     "sectionAria": "Parcours Lumineux de Quartier",
@@ -388,8 +392,8 @@
     "extrasSummary": "🎧 Extras Route (Bingo, Playlist, Passeport & Suggérer)",
     "previewPhotoAria": "Agrandir la photo de {name}",
     "previewPhotoTitle": "Appuyer pour agrandir la photo",
-    "nyeNoteTitle": "✨ Derniers soirs pour 40+ parcours (30–31 déc.) • 19+ jusqu’au 1–18 janv.",
-    "nyeNoteBody": "Soirées claires sans pluie (6–8 °C — prenez un chocolat chaud !) pour admirer les lumières en voiture. 41 maisons s’éteignent le 31 déc., mais 19+ sites majeurs (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) brillent jusqu’au 1–18 janvier !"
+    "nyeNoteTitle": "✨ DERNIÈRE SOIRÉE pour 41 Illuminations (31 déc.) • 19+ jusqu'au 18 janv.",
+    "nyeNoteBody": "Ciel dégagé sans pluie (47°F ce soir — apportez un chocolat chaud !) pour admirer les lumières en voiture. Ce soir est la DERNIÈRE SOIRÉE pour 41 maisons illuminées, tandis que 19+ grands sites (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada et St. Augustine) brillent jusqu'au 1er–18 janv. !"
   },
   "plan": {
     "sectionAria": "Mon Plan",
@@ -463,6 +467,10 @@
       "winter-break-open": {
         "badge": "Ouvert 26 déc – 4 jan",
         "title": "Pack Vacances d'Hiver (Ouvert Après Noël)"
+      },
+      "nye-free-fireworks": {
+        "badge": "🎆 Réveillon 31 déc. • Gratuit • Orlando",
+        "title": "Circuit Gratuit Feux d'artifice & Ball Drop à Orlando"
       }
     },
     "plotMap": "🗺️ Voir la Carte",
@@ -497,7 +505,8 @@
     "lessTools": "⋯ Moins ▴",
     "eventDetailsTitle": "✨ Détails Complets de l'Événement",
     "viewFullCardAria": "Ouvrir la fiche complète de {title}",
-    "weekPlannerDrawer": "📅 Planificateur de la Semaine (Soirées & Météo)"
+    "weekPlannerDrawer": "📅 Planificateur de la Semaine (Soirées & Météo)",
+    "browseFireworks": "🎆 Voir les Feux du Nouvel An"
   },
   "support": {
     "aria": "Soutenir ce projet",
@@ -903,7 +912,10 @@
     "flagLiveUpcoming": "Diffusions TV à Venir",
     "liveBroadcastBadge": "Diffusion TV en Direct :",
     "remindMeBtn": "📅 Rappel .ics",
-    "toastReminderSaved": "📅 Rappel ajouté pour {title} !"
+    "toastReminderSaved": "📅 Rappel ajouté pour {title} !",
+    "nyeStripTitle": "Soirée cocooning pour le Réveillon ou le 1er janvier ?",
+    "nyeStripBody": "Lancez un marathon festif à la maison — ou sortez admirer les feux d'artifice sous un ciel dégagé ce soir !",
+    "nyeFireworksBtn": "🎆 Feux d'artifice →"
   },
   "bingo": {
     "modalTitle": "🎲 Bingo de Noël",
@@ -1122,7 +1134,10 @@
     "chipToday": "Ouvert aujourd’hui ({date})",
     "headingToday": "✨ Aujourd’hui ({date})",
     "todayCalloutTitle": "Aujourd’hui ({date}) :",
-    "todayCalloutBody": "{count} événements vérifiés ouverts aujourd’hui (lieux fermés ou en pause masqués). En bonus : {lights} parcours de lumières de quartier brillent encore ce soir !"
+    "todayCalloutBody": "{count} événements vérifiés ouverts aujourd’hui (lieux fermés ou en pause masqués). En bonus : {lights} parcours de lumières de quartier brillent encore ce soir !",
+    "nyeCalloutTitle": "Joyeux Réveillon (jeu. 31 déc.) — Ciel dégagé (0% pluie) :",
+    "nyeCalloutBody": "67°F ensoleillé / 47°F ce soir (apportez une veste !) avec {fw} feux d'artifice et shows de drones en Floride centrale, plus la DERNIÈRE SOIRÉE pour 41 illuminations de quartier !",
+    "fireworksOnlyBtn": "🎆 Voir les {fw} Feux →"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

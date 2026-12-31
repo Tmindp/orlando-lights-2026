@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "☀️ TODAY: DRY & CRISP (60°/42°) • CLEAR 0% RAIN NYE",
-    "body": "<strong>Crystal-clear New Year’s countdown (0% rain)!</strong> <strong>Today (Wed, Dec. 30):</strong> sunny &amp; cool (<strong>60°F / 42°F</strong>) — <strong>FINAL NIGHT</strong> for <em>EPCOT Festival of the Holidays</em>, <em>KSC 1,000-Drone Show</em> &amp; <em>Palm Coast Fantasy Lights</em>, plus <strong>Magic Kingdom’s early NYE fireworks TONIGHT</strong> (6:30 &amp; 11:50 PM)! <strong>NYE (Thu, Dec. 31) &amp; New Year’s Day (Jan. 1):</strong> sunny <strong>67°–70°F</strong>, clear <strong>mid-40s</strong> overnight — ideal fireworks skies (bring a jacket!). <strong>Venues:</strong> <strong>Disney’s Blizzard Beach</strong> closed through <strong>Thu, Dec. 31</strong> (7 straight days; earliest reopen Fri, Jan. 1); <strong>Disney Springs</strong> extended NYE hours to <strong>11:30 PM</strong>; <strong>Central FL Zoo</strong> reopens <strong>tomorrow (Dec. 31, 9 AM–4 PM)</strong> &amp; <strong>Asian Lantern Festival resumes Sat, Jan. 2</strong>!",
+    "badge": "🎆 NYE TONIGHT: CLEAR 0% RAIN • 67°/47° • FIREWORKS GO!",
+    "body": "<strong>Happy New Year's Eve — Crystal-Clear Fireworks Skies (0% Rain)!</strong> <strong>Today (Thu, Dec. 31):</strong> sunny <strong>67°F</strong>, clear <strong>47°F</strong> overnight (bring a jacket!) with <strong>29 NYE celebrations &amp; 19 fireworks/drone shows</strong> — including 8 FREE displays (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach &amp; Daytona). <strong>New Year's Day (Jan. 1) &amp; Sat, Jan. 2:</strong> sunny <strong>68°–69°F</strong>, clear mid-40s. <strong>Venues:</strong> <strong>Central FL Zoo reopens TODAY (9 AM–4 PM)</strong> &amp; <em>Asian Lantern Festival</em> resumes <strong>Sat, Jan. 2</strong>; <strong>Disney Springs</strong> stays open late till <strong>11:30 PM</strong> tonight; <strong>Disney's Blizzard Beach</strong> cold-weather closure extended through <strong>Sat, Jan. 2</strong> (9 straight days; earliest reopen Sun, Jan. 3).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -110,7 +110,8 @@
     "dayNoteWed": "Warm • stray shower",
     "dayNoteThu": "80%+ storms → front",
     "dayNoteFri": "Cold drop! Pack coat",
-    "dayNoteSat": "Sunny & crisp"
+    "dayNoteSat": "Sunny & crisp",
+    "btnFireworks": "🎆 All Fireworks Shows"
   },
   "nav": {
     "primaryAria": "Primary navigation",
@@ -182,7 +183,8 @@
     "headingFamilyMode": "👨‍👩‍👧 Family-Friendly Events",
     "headingStroller": "🚼 Stroller-Friendly Picks",
     "headingBedtime": "🌙 Early / Bedtime-Friendly Picks (Ends by 8:30 PM)",
-    "headingLowCrowd": "😌 Chill Crowd Picks"
+    "headingLowCrowd": "😌 Chill Crowd Picks",
+    "headingFireworks": "🎆 Fireworks & Drone Shows"
   },
   "filters": {
     "tonight": "Tonight",
@@ -233,7 +235,8 @@
     "bedtime": "Early / Bedtime",
     "lowcrowd": "Chill crowds",
     "afterxmas": "Open Dec 26+",
-    "indoorShort": "Indoor"
+    "indoorShort": "Indoor",
+    "fireworks": "Fireworks"
   },
   "card": {
     "bannerSanta": "Photos with Santa",
@@ -315,7 +318,8 @@
     "pillReyes": "👑 Día de los Reyes",
     "pillParranda": "🥁 Parranda",
     "pillCajita": "🌿 Cajita de Yerba",
-    "pillStroller": "🚼 Stroller OK"
+    "pillStroller": "🚼 Stroller OK",
+    "pillFireworks": "🎆 Fireworks"
   },
   "lights": {
     "sectionAria": "Neighborhood Light Drives",
@@ -388,8 +392,8 @@
     "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)",
     "previewPhotoAria": "Expand photo of {name}",
     "previewPhotoTitle": "Tap to expand photo",
-    "nyeNoteTitle": "✨ Final Nights for 40+ Displays (Dec 30–31) • 19+ Lit Into Jan 1–18",
-    "nyeNoteBody": "Clear 0% rain evenings (42°–47°F — bring cocoa!) for stay-in-car drives. 41 neighborhood displays wrap up Dec 31, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"
+    "nyeNoteTitle": "✨ FINAL NIGHT for 41 Displays (Dec 31) • 19+ Lit Jan 1–18",
+    "nyeNoteBody": "Clear 0% rain NYE skies (47°F tonight — bring hot cocoa!) for stay-in-car drives. Tonight is the FINAL NIGHT for 41 neighborhood displays, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"
   },
   "plan": {
     "sectionAria": "My Lineup",
@@ -463,6 +467,10 @@
       "winter-break-open": {
         "badge": "Open Dec 26 – Jan 4",
         "title": "Winter Break Survival Pack (Still Open After Xmas)"
+      },
+      "nye-free-fireworks": {
+        "badge": "🎆 NYE Dec 31 • Free • Orlando",
+        "title": "Free Orlando NYE Fireworks & Ball Drop Hop"
       }
     },
     "plotMap": "🗺️ Plot Route",
@@ -497,7 +505,8 @@
     "lessTools": "⋯ Less Tools ▴",
     "eventDetailsTitle": "✨ Full Event Details",
     "viewFullCardAria": "Open full event card for {title}",
-    "weekPlannerDrawer": "📅 Holiday Week Planner (Assign Nights & Forecast)"
+    "weekPlannerDrawer": "📅 Holiday Week Planner (Assign Nights & Forecast)",
+    "browseFireworks": "🎆 Browse NYE Fireworks"
   },
   "support": {
     "aria": "Support this project",
@@ -903,7 +912,10 @@
     "flagLiveUpcoming": "Upcoming Live TV",
     "liveBroadcastBadge": "Live TV Premiere:",
     "remindMeBtn": "📅 Remind Me",
-    "toastReminderSaved": "📅 Calendar reminder saved for {title}!"
+    "toastReminderSaved": "📅 Calendar reminder saved for {title}!",
+    "nyeStripTitle": "Staying in for NYE or New Year's Day?",
+    "nyeStripBody": "Queue a cozy holiday countdown marathon—or head out for clear 0% rain fireworks tonight!",
+    "nyeFireworksBtn": "🎆 Fireworks Shows →"
   },
   "bingo": {
     "modalTitle": "🎲 Holiday Bingo",
@@ -1122,7 +1134,10 @@
     "chipToday": "Open Today ({date})",
     "headingToday": "✨ Happening Today ({date})",
     "todayCalloutTitle": "Happening Today ({date}):",
-    "todayCalloutBody": "Showing {count} verified events open today (temporarily closed & paused venues filtered out). Plus {lights} neighborhood light displays still glowing tonight!"
+    "todayCalloutBody": "Showing {count} verified events open today (temporarily closed & paused venues filtered out). Plus {lights} neighborhood light displays still glowing tonight!",
+    "nyeCalloutTitle": "Happy New Year's Eve (Thu, Dec 31) — Clear 0% Rain Skies:",
+    "nyeCalloutBody": "67°F sunny / 47°F tonight (bring a jacket!) with {fw} Fireworks & Drone Shows across Central Florida, plus FINAL NIGHT for 41 neighborhood light displays!",
+    "fireworksOnlyBtn": "🎆 All {fw} Fireworks →"
   },
   "holidayBadge": {
     "closedXmasDay": "🚫 Closed Christmas Day",

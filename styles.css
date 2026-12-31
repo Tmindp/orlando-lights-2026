@@ -3286,6 +3286,12 @@ body.day-mode .pill-age-family { background: #ECFDF5; color: #065F46; border-col
 body.day-mode .pill-age-adults { background: #FEE2E2; color: #991B1B; border-color: rgba(220, 38, 38, 0.3); }
 
 .pill-nye { background: rgba(79, 70, 229, 0.88); color: #E0E7FF; border: 1px solid rgba(252, 211, 77, 0.55); }
+.pill-fireworks { background: linear-gradient(135deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.92)); color: #111827; border: 1px solid rgba(254, 243, 199, 0.85); font-weight: 800; }
+.vibe-chip-fireworks { border-color: rgba(251, 191, 36, 0.58); background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(79, 70, 229, 0.18)); }
+body.day-mode .vibe-chip-fireworks { border-color: rgba(217, 119, 6, 0.45); background: linear-gradient(135deg, #FEF3C7, #EEF2FF); color: #78350F; }
+.vibe-chip-fireworks.active { background: linear-gradient(135deg, #F59E0B, #D97706) !important; color: #111827 !important; border-color: #FDE68A !important; }
+.movies-nye-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 9px 12px; border-radius: 12px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(245, 158, 11, 0.16)); border: 1px solid rgba(251, 191, 36, 0.4); font-size: 0.82rem; line-height: 1.4; }
+body.day-mode .movies-nye-strip { background: linear-gradient(135deg, #EEF2FF, #FEF3C7); border-color: rgba(217, 119, 6, 0.35); color: #1E1B4B; }
 .pill-reyes { background: rgba(107, 33, 168, 0.90); color: #FEF3C7; border: 1px solid rgba(251, 191, 36, 0.6); }
 .pill-parranda { background: rgba(251, 191, 36, 0.20); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
 body.day-mode .pill-parranda { background: #FEF3C7; color: #92400E; border-color: rgba(217, 119, 6, 0.32); }
