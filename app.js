@@ -2465,15 +2465,16 @@ function renderHolidayDayCallout() {
     `;
     return;
   }
-  if (selectedDate === "2027-01-01") {
+  if (selectedDate === "2027-01-01" || (!selectedDate && orlIso === "2027-01-01" && activeSeason === "ALL")) {
     el.classList.remove("hidden");
     el.innerHTML = `
       <div class="holiday-day-callout-text">
         🥂 <strong>${esc(tDef("holidayOpen.nydCalloutTitle", "Happy New Year's Day (Jan 1):"))}</strong>
-        ${esc(tDef("holidayOpen.nydCalloutBody", "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!", { lights: activeLights }))}
+        ${esc(tDef("holidayOpen.nydCalloutBody", "Start 2027 with daytime strolls, final-day Disney gingerbread displays, or {lights} neighborhood light displays still glowing tonight — plus Asian Lantern Festival reopening tomorrow & Three Kings Day (Jan 2–10)!", { lights: activeLights }))}
       </div>
       <div class="holiday-day-callout-actions">
         <button type="button" class="btn btn-gold" onclick="selectHolidayOpenDay('REYES')">${esc(tDef("holidayOpen.seeReyesBtn", "👑 Preview Three Kings →"))}</button>
+        <button type="button" class="btn btn-link" onclick="switchView('lights', document.getElementById('dock-lights'))">${esc(tDef("holidayOpen.driveLightsBtn", "🚗 {lights} Free Light Drives →", { lights: activeLights }))}</button>
       </div>
     `;
     return;
@@ -3129,7 +3130,7 @@ let isRainingNow = false;
 let weatherLoadFailed = false;
 
 const RAIN_WMO_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
-const STORM_ADVISORY_EXPIRES_MS = Date.parse("2027-01-01T23:59:59-05:00");
+const STORM_ADVISORY_EXPIRES_MS = Date.parse("2027-01-06T23:59:59-05:00");
 window._dailyForecast = window._dailyForecast || {};
 
 function wmoIcon(code, rainPct = 0) {
@@ -3139,17 +3140,18 @@ function wmoIcon(code, rainPct = 0) {
 }
 
 const XMAS_WEEK_FALLBACK_FORECAST = [
-  { iso: "2026-12-31", dayFb: "Thu 12/31", high: 67, low: 47, rainPct: 0, icon: "🎆", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Clear NYE fireworks!" },
-  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 69, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny New Year's!" },
-  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 68, low: 47, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & mild" },
-  { iso: "2027-01-03", dayFb: "Sun 1/3", high: 73, low: 57, rainPct: 1, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Warm & dry" },
-  { iso: "2027-01-04", dayFb: "Mon 1/4", high: 74, low: 61, rainPct: 12, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mostly sunny" }
+  { iso: "2027-01-01", dayFb: "Fri 1/1", high: 67, low: 42, rainPct: 0, icon: "🥂", cls: "", noteKey: "storm.dayNoteSat", noteFb: "Sunny & crisp • 42°F eve" },
+  { iso: "2027-01-02", dayFb: "Sat 1/2", high: 66, low: 46, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny • Lantern Fest!" },
+  { iso: "2027-01-03", dayFb: "Sun 1/3", high: 71, low: 56, rainPct: 0, icon: "☀️", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Sunny & warmer!" },
+  { iso: "2027-01-04", dayFb: "Mon 1/4", high: 71, low: 58, rainPct: 0, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Mild & dry" },
+  { iso: "2027-01-05", dayFb: "Tue 1/5", high: 74, low: 59, rainPct: 20, icon: "⛅", cls: "", noteKey: "storm.dayNoteMon", noteFb: "Warm • slight eve shower" },
+  { iso: "2027-01-06", dayFb: "Wed 1/6", high: 74, low: 59, rainPct: 40, icon: "⛅", cls: "", noteKey: "storm.dayNoteTue", noteFb: "Three Kings Day" }
 ];
 
 function renderStormForecastStrip() {
   const strip = document.getElementById("stormForecastStrip");
   if (!strip) return;
-  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2026-12-31";
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "2027-01-01";
   const dMap = window._dailyForecast || {};
   const visibleDays = XMAS_WEEK_FALLBACK_FORECAST.filter(d => d.iso >= orlIso).slice(0, 5);
   if (!visibleDays.length) {
@@ -3161,7 +3163,7 @@ function renderStormForecastStrip() {
     const high = live ? live.high : d.high;
     const low = live ? live.low : d.low;
     const rainPct = live ? (live.outingRainPct ?? live.rainPct) : d.rainPct;
-    const icon = d.iso === "2026-12-31" && rainPct < 30 ? "🎆" : (live ? wmoIcon(live.code, rainPct) : d.icon);
+    const icon = d.iso === "2027-01-01" && rainPct < 30 ? "🥂" : d.iso === "2027-01-06" && rainPct < 45 ? "👑" : (live ? wmoIcon(live.code, rainPct) : d.icon);
     const lbl = d.iso === "2026-12-24"
       ? tDef("storm.lblXmasEve", "Thu • Xmas Eve")
       : d.iso === "2026-12-25"
@@ -3181,7 +3183,7 @@ function syncWeatherBanners() {
   const stormEl = document.getElementById("stormDisclaimerBanner");
   const planBEl = document.getElementById("rainPlanBBanner");
   const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
-  const advisoryActive = orlIso ? (orlIso <= "2027-01-01") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  const advisoryActive = orlIso ? (orlIso <= "2027-01-06") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
   if (stormEl) {
     stormEl.classList.toggle("hidden", !advisoryActive);
     if (advisoryActive) renderStormForecastStrip();
@@ -3303,7 +3305,7 @@ function renderWeatherModalBody() {
     : t("modals.weather.rainClear", { pct: tonightRainChance, time: sunsetFriendly });
 
   const orlIsoModal = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
-  const advisoryActiveModal = orlIsoModal ? (orlIsoModal <= "2027-01-01") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
+  const advisoryActiveModal = orlIsoModal ? (orlIsoModal <= "2027-01-06") : (Date.now() <= STORM_ADVISORY_EXPIRES_MS);
   const stormBoxHtml = advisoryActiveModal ? `
     <div class="storm-modal-box">
       <strong>${esc(t("modals.weather.stormTitle"))}</strong>
@@ -4907,7 +4909,7 @@ function toggleShowEndedLights() {
 
 // Christmas Week / New Year's Light Drives Weather & Final-Nights note
 const LIGHTS_STORM_WINDOW = { start: "2026-12-21", end: "2026-12-25" };
-const LIGHTS_NYE_WINDOW = { start: "2026-12-29", end: "2027-01-03" };
+const LIGHTS_NYE_WINDOW = { start: "2026-12-29", end: "2027-01-06" };
 function renderLightsStormNote() {
   const el = document.getElementById("lightsStormNote");
   if (!el) return;
@@ -4932,11 +4934,11 @@ function renderLightsStormNote() {
     el.innerHTML = `
       <details class="lights-storm-details">
         <summary class="lights-storm-summary">
-          <strong>${esc(tDef("lights.nyeNoteTitle", "✨ FINAL NIGHT for 41 Displays (Dec 31) • 19+ Lit Jan 1–18"))}</strong>
+          <strong>${esc(tDef("lights.nyeNoteTitle", "✨ 34 Displays Still Lit in 2027! (7 Final Night Tonight Jan 1)"))}</strong>
           <span aria-hidden="true">▾</span>
         </summary>
         <div class="lights-storm-expand">
-          <span>${esc(tDef("lights.nyeNoteBody", "Clear 0% rain NYE skies (47°F tonight — bring hot cocoa!) for stay-in-car drives. Tonight is the FINAL NIGHT for 41 neighborhood displays, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"))}</span>
+          <span>${esc(tDef("lights.nyeNoteBody", "Crisp, clear 0% rain New Year's weekend (42°–46°F tonight — bring hot cocoa!). Tonight (Jan 1) is the FINAL NIGHT for Lake Nona Lights, Cross Christmas, Mount Dora & 4 more stops, while 12+ verified displays (Winter Park, Winter Garden, Cranes Roost, Lake Eola, LaPrada & St. Augustine) keep shining Jan 2–18!"))}</span>
           <button type="button" class="storm-action-btn" onclick="openCoffeeModal({ triggerEl: this })">${esc(t("coffee.btnCozyCafe"))}</button>
         </div>
       </details>`;
@@ -5478,28 +5480,22 @@ function renderLights(opts = {}) {
 
 const CURATED_ITINERARIES = [
   {
-    id: "nye-free-fireworks",
-    badge: "🎆 NYE Dec 31 • Free • Orlando",
-    title: "Free Orlando NYE Fireworks & Ball Drop Hop",
-    eventIds: ["EVT-264", "EVT-262", "EVT-255"]
+    id: "reyes-boricua-weekend",
+    badge: "👑 Día de los Reyes • Jan 2–10",
+    title: "Three Kings Day Boricua Heritage Tour",
+    eventIds: ["EVT-225", "EVT-051", "EVT-227", "EVT-226"]
   },
   {
-    id: "nye-family-kissimmee",
-    badge: "NYE Dec 31 • Kissimmee",
-    title: "Kissimmee Noon-to-Midnight NYE Loop",
-    eventIds: ["EVT-212", "EVT-220", "EVT-219"]
+    id: "winter-break-open",
+    badge: "✨ Still Open Jan 1–4",
+    title: "Winter Break Survival Pack (Still Open After Xmas)",
+    eventIds: ["EVT-009", "EVT-010", "EVT-001", "EVT-230"]
   },
   {
-    id: "downtown-walk",
-    badge: "Free • Walkable • Core",
-    title: "Free Downtown Orlando Lights Walk",
-    eventIds: ["EVT-208", "EVT-107", "EVT-206", "EVT-022"]
-  },
-  {
-    id: "south-snow",
-    badge: "Free • Family Nightly",
-    title: "Snow & Lights South Loop",
-    eventIds: ["EVT-001", "EVT-003", "EVT-023"]
+    id: "st-augustine",
+    badge: "Iconic 80-Mi Road Trip • Thru Jan 18",
+    title: "St. Augustine Nights of Lights Day Trip",
+    eventIds: ["EVT-018", "EVT-198", "EVT-189", "EVT-190"]
   },
   {
     id: "wp-date",
@@ -5514,16 +5510,10 @@ const CURATED_ITINERARIES = [
     eventIds: ["EVT-096", "EVT-024", "EVT-105"]
   },
   {
-    id: "st-augustine",
-    badge: "Iconic 80-Mi Road Trip",
-    title: "St. Augustine Nights of Lights Day Trip",
-    eventIds: ["EVT-018", "EVT-198", "EVT-189", "EVT-190"]
-  },
-  {
-    id: "reyes-boricua-weekend",
-    badge: "Día de los Reyes • Jan 2–10",
-    title: "Three Kings Day Boricua Heritage Tour",
-    eventIds: ["EVT-225", "EVT-051", "EVT-227", "EVT-226"]
+    id: "grandparent-easy",
+    badge: "Easy Parking • All Ages",
+    title: "Grandparent-Friendly & Easy-Parking Gems",
+    eventIds: ["EVT-210", "EVT-096", "EVT-015"]
   },
   {
     id: "visiting-no-parks",
@@ -5532,16 +5522,28 @@ const CURATED_ITINERARIES = [
     eventIds: ["EVT-001", "EVT-003", "EVT-230"]
   },
   {
-    id: "grandparent-easy",
-    badge: "Easy Parking • All Ages",
-    title: "Grandparent-Friendly & Easy-Parking Gems",
-    eventIds: ["EVT-210", "EVT-096", "EVT-015"]
+    id: "downtown-walk",
+    badge: "Free • Walkable • Core",
+    title: "Free Downtown Orlando Lights Walk",
+    eventIds: ["EVT-208", "EVT-107", "EVT-206", "EVT-022"]
   },
   {
-    id: "winter-break-open",
-    badge: "Open Dec 26 – Jan 4",
-    title: "Winter Break Survival Pack (Still Open After Xmas)",
-    eventIds: ["EVT-009", "EVT-010", "EVT-001", "EVT-230"]
+    id: "south-snow",
+    badge: "Free • Family Nightly",
+    title: "Snow & Lights South Loop",
+    eventIds: ["EVT-001", "EVT-003", "EVT-023"]
+  },
+  {
+    id: "nye-free-fireworks",
+    badge: "🎆 NYE Dec 31 • Free • Orlando",
+    title: "Free Orlando NYE Fireworks & Ball Drop Hop",
+    eventIds: ["EVT-264", "EVT-262", "EVT-255"]
+  },
+  {
+    id: "nye-family-kissimmee",
+    badge: "NYE Dec 31 • Kissimmee",
+    title: "Kissimmee Noon-to-Midnight NYE Loop",
+    eventIds: ["EVT-212", "EVT-220", "EVT-219"]
   }
 ];
 
@@ -6143,7 +6145,9 @@ function renderPlan() {
         <p style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">${esc(t("plan.emptyTitle"))}</p>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${t("plan.emptyDesc")}</p>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-gold" onclick="activateFireworksPicks()">${esc(tDef("plan.browseFireworks", "🎆 Browse NYE Fireworks"))}</button>
+          ${((typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "") >= "2027-01-01"
+            ? `<button class="btn btn-gold" onclick="selectHolidayOpenDay('REYES')">${esc(tDef("holidayOpen.seeReyesBtn", "👑 Preview Three Kings →"))}</button>`
+            : `<button class="btn btn-gold" onclick="activateFireworksPicks()">${esc(tDef("plan.browseFireworks", "🎆 Browse NYE Fireworks"))}</button>`}
           <button class="btn btn-link" onclick="switchView('events', document.getElementById('dock-events'))">${esc(t("plan.browseEvents"))}</button>
         </div>
         <div class="curated-section-head">
@@ -7714,7 +7718,12 @@ function renderMoviesProgressBanner() {
     : t("movies.areaPickPrompt");
 
   const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
-  const nyeMoviesStrip = (orlIso === "2026-12-31" || orlIso === "2027-01-01") ? `
+  const nyeMoviesStrip = (orlIso >= "2027-01-01" && orlIso <= "2027-01-04") ? `
+    <div class="movies-nye-strip" role="status">
+      <span>🥂 <strong>${esc(tDef("movies.nydStripTitle", "Happy New Year 2027! Cozy Weekend Movie Night?"))}</strong> ${esc(tDef("movies.nydStripBody", "Pair crisp 42°–46°F evenings with a holiday classic — or preview Three Kings Day (Jan 2–10) & still-lit displays!"))}</span>
+      <button type="button" class="light-pair-btn" onclick="selectHolidayOpenDay('REYES')">${esc(tDef("holidayOpen.seeReyesBtn", "👑 Preview Three Kings →"))}</button>
+    </div>
+  ` : (orlIso === "2026-12-31") ? `
     <div class="movies-nye-strip" role="status">
       <span>🎆 <strong>${esc(tDef("movies.nyeStripTitle", "Staying in for NYE or New Year's Day?"))}</strong> ${esc(tDef("movies.nyeStripBody", "Queue a cozy holiday countdown marathon—or head out for clear 0% rain fireworks tonight!"))}</span>
       <button type="button" class="light-pair-btn" onclick="activateFireworksPicks()">${esc(tDef("movies.nyeFireworksBtn", "🎆 Fireworks Shows →"))}</button>
@@ -9282,11 +9291,12 @@ function guideJump(target) {
 
 // --- Phase-Aware Holiday Thank-You & Three Kings Day Roadmap (<dialog>) ---
 const WELCOME_PHASE_STORAGE_KEY = "cfl_welcome_phase_2026";
+const NEW_YEAR_2027_SEEN_KEY = "cfl_hny_2027_seen";
 
 function getActiveHolidayPhase() {
   const forced = (typeof urlParams !== "undefined" && urlParams.get("phase") || "").trim().toLowerCase();
   if (["xmas_week", "nye_week", "reyes_week"].includes(forced)) return forced;
-  const iso = getOrlandoNow().isoDate || "2026-12-21";
+  const iso = getOrlandoNow().isoDate || "2027-01-01";
   if (iso <= "2026-12-25") return "xmas_week";
   if (iso <= "2027-01-01") return "nye_week";
   return "reyes_week";
@@ -9294,6 +9304,10 @@ function getActiveHolidayPhase() {
 
 function markHolidayWelcomePhaseSeen() {
   store.set(WELCOME_PHASE_STORAGE_KEY, getActiveHolidayPhase());
+  const iso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  if (iso >= "2027-01-01") {
+    store.set(NEW_YEAR_2027_SEEN_KEY, "1");
+  }
 }
 
 function renderHolidayWelcomeDialog() {
@@ -9301,6 +9315,9 @@ function renderHolidayWelcomeDialog() {
   if (!dlg) return;
   const phase = getActiveHolidayPhase();
   const activeLights = getActiveLightDrivesCount();
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const is2027 = orlIso >= "2027-01-01";
+  dlg.classList.toggle("is-new-year-2027", is2027);
 
   const kickerEl = document.getElementById("holidayWelcomeKicker");
   const titleEl = document.getElementById("holidayWelcomeTitle");
@@ -9316,20 +9333,42 @@ function renderHolidayWelcomeDialog() {
     nye_week: tDef("welcome.kickerNye", "🎆 POST-CHRISTMAS & NYE WEEK • THRU JAN 6"),
     reyes_week: tDef("welcome.kickerReyes", "👑 THREE KINGS WEEK (DÍA DE LOS REYES) • THRU JAN 6+")
   };
-  if (kickerEl) kickerEl.textContent = kickers[phase] || kickers.xmas_week;
-  if (titleEl) titleEl.textContent = tDef("welcome.title", "Thank You for Lighting Up Orlando With Us!");
+  if (kickerEl) {
+    kickerEl.textContent = is2027
+      ? tDef("welcome.kickerNewYear2027", "🥂 HAPPY NEW YEAR 2027 • CENTRAL FLORIDA HOLIDAY HUB")
+      : (kickers[phase] || kickers.xmas_week);
+  }
+  if (titleEl) {
+    titleEl.textContent = is2027
+      ? tDef("welcome.titleNewYear2027", "🥂 Happy New Year 2027, Orlando!")
+      : tDef("welcome.title", "Thank You for Lighting Up Orlando With Us!");
+  }
   if (bodyEl) {
-    bodyEl.innerHTML = tDef(
-      "welcome.body",
-      "Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! Don't put the holiday spirit away yet: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>."
-    );
+    bodyEl.innerHTML = is2027
+      ? tDef(
+          "welcome.bodyNewYear2027",
+          "Wishing you and your family a bright, joyful <strong>2027</strong>! Thank you for making this free community guide part of your holidays. The magic keeps glowing into January: explore <strong>what's open today</strong>, <strong>Asian Lantern Festival</strong> reopening <strong>Sat, Jan 2 – Feb 14</strong>, {lights} neighborhood light displays still shining, and <strong>Three Kings Day (Día de los Reyes, Jan 2–10)</strong>!",
+          { lights: activeLights }
+        )
+      : tDef(
+          "welcome.body",
+          "Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! Don't put the holiday spirit away yet: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>."
+        );
   }
   if (quickLabelEl) quickLabelEl.textContent = tDef("welcome.quickLabel", "Jump straight to:");
   if (continueBtn) {
     const sp = continueBtn.querySelector("span");
-    if (sp) sp.textContent = tDef("welcome.tapContinue", "✨ Tap to Continue →");
+    if (sp) {
+      sp.textContent = is2027
+        ? tDef("welcome.tapContinueNewYear2027", "🥂 Cheers to 2027 — Explore Now →")
+        : tDef("welcome.tapContinue", "✨ Tap to Continue →");
+    }
   }
-  if (footEl) footEl.textContent = tDef("welcome.footNote", "Shown once per holiday phase • Re-open anytime at the top of the page");
+  if (footEl) {
+    footEl.textContent = is2027
+      ? tDef("welcome.footNoteNewYear2027", "Shown once on your first 2027 visit • Re-open anytime under Options")
+      : tDef("welcome.footNote", "Shown once per holiday phase • Re-open anytime at the top of the page");
+  }
 
   const phaseOrder = ["xmas_week", "nye_week", "reyes_week"];
   const curIdx = phaseOrder.indexOf(phase);
@@ -9343,16 +9382,16 @@ function renderHolidayWelcomeDialog() {
     },
     {
       id: "nye_week",
-      icon: "🎆",
-      name: tDef("welcome.p2Title", "Dec 26 – Jan 1 • Still-Lit Nights & NYE"),
-      desc: tDef("welcome.p2Desc", "Displays still glowing after Christmas, kid-friendly Noon Year's Eve parties, midnight fireworks & What's Open Jan 1."),
+      icon: "🥂",
+      name: tDef("welcome.p2Title", "Dec 26 – Jan 1 • Still-Lit Nights & New Year's Day"),
+      desc: tDef("welcome.p2Desc", "Displays still glowing into 2027, What's Open New Year's Day, plus final weekend for theme park holiday celebrations (Jan 1–4)."),
       jump: "nye"
     },
     {
       id: "reyes_week",
       icon: "👑",
-      name: tDef("welcome.p3Title", "Jan 2–6+ • Three Kings Day (Día de los Reyes)"),
-      desc: tDef("welcome.p3Desc", "Free Reyes festivals & toy giveaways, Víspera shoebox tradition (Jan 5), local Rosca de Reyes bakeries & Octavitas."),
+      name: tDef("welcome.p3Title", "Jan 2–10 • Three Kings Day & Asian Lanterns Return"),
+      desc: tDef("welcome.p3Desc", "Asian Lantern Festival reopens Sat Jan 2 (thru Feb 14), SeaWorld Three Kings (Jan 2–6), free Reyes festivals & toy giveaways, Víspera shoebox tradition & Rosca bakeries."),
       jump: "reyes"
     }
   ];
@@ -9382,10 +9421,12 @@ function renderHolidayWelcomeDialog() {
   }
 
   if (quickRowEl) {
-    const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
     const isPreNyeWeek = phase === "nye_week" && orlIso < "2026-12-31";
+    const isNewYearsDay = orlIso === "2027-01-01";
     const primaryJump = phase === "xmas_week"
       ? { act: "open_xmas", cls: "is-highlight", lbl: tDef("welcome.jumpXmasDay", "🎁 Open Christmas Day") }
+      : isNewYearsDay
+      ? { act: "today", cls: "is-highlight", lbl: tDef("welcome.jumpNyd", "🥂 Open Today (Jan 1)") }
       : isPreNyeWeek
       ? { act: "today", cls: "is-highlight", lbl: tDef("welcome.jumpToday", "✨ Happening Today") }
       : phase === "nye_week"
@@ -9393,8 +9434,10 @@ function renderHolidayWelcomeDialog() {
       : { act: "reyes", cls: "is-highlight", lbl: tDef("welcome.jumpReyes", "👑 Three Kings Picks") };
     const secondJump = isPreNyeWeek
       ? { act: "nye", cls: "", lbl: tDef("welcome.jumpNye", "🎆 NYE & Open Jan 1") }
+      : isNewYearsDay
+      ? { act: "reyes", cls: "", lbl: tDef("welcome.jumpReyes", "👑 Three Kings (Jan 2–10)") }
       : { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) };
-    const thirdJump = isPreNyeWeek
+    const thirdJump = (isPreNyeWeek || isNewYearsDay)
       ? { act: "lights", cls: "", lbl: tDef("welcome.jumpLights", "🚗 {lights} Light Drives", { lights: activeLights }) }
       : phase === "reyes_week"
       ? { act: "reyes_kit", cls: "", lbl: tDef("welcome.jumpReyesKit", "🌿 Reyes Panadería Trail") }
@@ -9420,7 +9463,9 @@ function openHolidayWelcomeDialog(manual = false) {
     if (util && !util.classList.contains("hidden")) util.classList.add("hidden");
     if (utilBtn) utilBtn.setAttribute("aria-expanded", "false");
   } else {
-    trackFeature("welcome-shown-" + getActiveHolidayPhase(), "💌 Welcome: Shown (" + getActiveHolidayPhase() + ")");
+    const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+    const tag = orlIso >= "2027-01-01" ? "new-year-2027" : getActiveHolidayPhase();
+    trackFeature("welcome-shown-" + tag, "💌 Welcome: Shown (" + tag + ")");
   }
   if (!dlg.open) {
     if (typeof dlg.showModal === "function") dlg.showModal();
@@ -9501,8 +9546,9 @@ function initHolidayWelcomeDialog() {
 
   if (typeof urlParams !== "undefined" && urlParams.get("nolanding") === "1") return;
   const forceOpen = typeof urlParams !== "undefined" && urlParams.get("welcome") === "1";
-  // Do not block first-time mobile visitors with an auto-popup; keep roadmap opt-in via Options or ?welcome=1.
-  if (forceOpen) {
+  const orlIso = (typeof getOrlandoNow === "function" && getOrlandoNow().isoDate) || "";
+  const showFirstTime2027 = orlIso >= "2027-01-01" && store.get(NEW_YEAR_2027_SEEN_KEY, "") !== "1";
+  if (forceOpen || showFirstTime2027) {
     openHolidayWelcomeDialog(false);
   }
 }

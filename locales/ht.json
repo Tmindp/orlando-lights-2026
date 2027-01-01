@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Avètisman move tan grav nan Santral Florid",
-    "badge": "🎆 LAVÈY ANE A ASWÈ A: 0% LAPLI • 67°/47° • FEDATIFIS!",
-    "body": "<strong>Bòn Lavèy Nouvèl Ane — Syèl klè nèt (0% lapli)!</strong> <strong>Jodi a (jed. 31 des.):</strong> solèy <strong>67°F</strong>, syèl klè <strong>47°F</strong> aswè a (pote yon jakèt!) avèk <strong>29 fèt Nouvèl Ane ak 19 spektak fedatifis/dwòn</strong> — ki gen 8 GRATIS (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach ak Daytona). <strong>Jour de l'An (1 janv.) ak sam. 2 janv.:</strong> solèy <strong>68°–69°F</strong>, fre lannwit (~46°F). <strong>Kote yo:</strong> <strong>Central FL Zoo reouvri JODI A (9 AM–4 PM)</strong> epi <em>Asian Lantern Festival</em> reprann <strong>sam. 2 janv.</strong>; <strong>Disney Springs</strong> rete ouvè jiska <strong>11:30 PM</strong> aswè a; <strong>Blizzard Beach</strong> fèmen pou frèt jiska <strong>sam. 2 janv.</strong> (9 jou youn apre lòt).",
+    "badge": "🥂 BÒN ANE 2027! SOLÈY 67°/42° • 0% LAPLI • TWA WA DEMEN",
+    "body": "<strong>Bòn Ane 2027 — Wikenn Solèy, Fre ak 0% Lapli!</strong> <strong>Jodi a (van. 1 janv.):</strong> solèy <strong>67°F</strong>, syèl klè <strong>42°F</strong> aswè a (pote yon jakèt!) — <strong>DÈNYE JOU</strong> pou <em>Kay Gingerbread Disney Resorts</em> ak <strong>DÈNYE ASWÈ</strong> pou 7 limyè katye (Lake Nona, Cross Christmas ak Mount Dora). <strong>Demen (sam. 2 janv., 66°/46°):</strong> <strong>Asian Lantern Festival REOUVRI</strong> (jiska 14 fev.) epi <strong>Fèt Twa Wa nan SeaWorld</strong> kòmanse (2–6 janv.)! <strong>Dènye Wikenn Fèt (3–4 janv., 71°F):</strong> dènye chans pou <em>Disney Springs</em>, <em>Dazzling Nights</em>, <em>Universal</em>, <em>LEGOLAND</em>, <em>SeaWorld</em> ak <em>Busch Gardens</em>! <strong>Blizzard Beach:</strong> fèmen pou frèt jiska <strong>sam. 2 janv.</strong> (reouvèti prevwa <strong>dim. 3 janv.</strong>).",
     "btnAffected": "⛈️ Evènman ki Afekte yo",
     "btnIndoor": "☔ Kote Andedan",
     "btnForecast": "🌡️ Gade Tan an Dirèk",
@@ -392,8 +392,8 @@
     "extrasSummary": "🎧 Sipleman Wout (Bingo, Mizik, Paspò & Sijere)",
     "previewPhotoAria": "Elaji foto {name}",
     "previewPhotoTitle": "Peze pou elaji foto a",
-    "nyeNoteTitle": "✨ DÈNYE ASWÈ pou 41 Limyè (31 des.) • 19+ Limen 1–18 Janv.",
-    "nyeNoteBody": "Syèl klè san lapli (47°F aswè a — pote chokola cho!) pou promenade nan machin. Aswè a se DÈNYE ASWÈ pou 41 limyè katye yo, pandan 19+ gwo kote (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada ak St. Augustine) rete limen jiska 1–18 janv.!"
+    "nyeNoteTitle": "✨ 34 Limyè Toujou Limen an 2027! (7 Dènye Aswè Jodi a 1 Janv.)",
+    "nyeNoteBody": "Wikenn Nouvèl Ane klè san lapli (42°–46°F aswè a — pote chokola cho!). Aswè a (1 janv.) se DÈNYE ASWÈ pou Lake Nona Lights, Cross Christmas, Mount Dora ak 4 lòt kote, pandan 12+ kote verifye (Winter Park, Winter Garden, Cranes Roost, Lake Eola, LaPrada ak St. Augustine) rete limen 2–18 janv.!"
   },
   "plan": {
     "sectionAria": "Lis Mwen",
@@ -915,7 +915,9 @@
     "toastReminderSaved": "📅 Rapèl kalandriye sove pou {title}!",
     "nyeStripTitle": "Ou rete lakay ou pou Lavèy oswa Jour de l'An?",
     "nyeStripBody": "Fè yon maraton fim bèl anbyans — oswa soti wè fedatifis san lapli aswè a!",
-    "nyeFireworksBtn": "🎆 Spektak Fedatifis →"
+    "nyeFireworksBtn": "🎆 Spektak Fedatifis →",
+    "nydStripTitle": "Bòn Ane 2027! Yon Bèl Sware Fim Lakay?",
+    "nydStripBody": "Pwofite aswè fre (42°–46°F) avèk yon bèl klasik — oswa wè Fèt Twa Wa (2–10 janv.) ak limyè ki toujou limen yo!"
   },
   "bingo": {
     "modalTitle": "🎲 Bingo Nwèl",
@@ -1086,10 +1088,10 @@
     "body": "Mèsi anpil paske ou te itilize gid kominotè gratis sa a pandan fèt yo! Aktivite yo kontinye apre 25 desanm jiska <strong>Lavèy Joudlan</strong> ak <strong>Fèt Wa Maj (Three Kings Day, 6 janvye)</strong>.",
     "p1Title": "21–25 des • Semèn Nwèl & Sa Ki Louvri",
     "p1Desc": "Kote ki louvri Lavèy Nwèl ak Jou Nwèl, avètisman pou kafe ki fèmen, alèt loraj 24 des → gwo frèt (43°F) ak {lights} wout limyè gratis.",
-    "p2Title": "26 des – 1 janv • Limyè ki Limen Toujou & Joudlan",
-    "p2Desc": "Kay ki toujou limen apre Nwèl, fèt midi pou timoun, fedatifis ak sa ki louvri 1ye janvye.",
-    "p3Title": "2–6+ janv • Fèt Wa Maj (Three Kings Day)",
-    "p3Desc": "Festival gratis, kado jwèt pou timoun ak patisri lokal.",
+    "p2Title": "26 Des. – 1 Janv. • Limyè ak Jour de l'An",
+    "p2Desc": "Limyè ki toujou klere an 2027, sa ki ouvè 1ye janvye, plis dènye wikenn fèt nan pak yo (1–4 janv.).",
+    "p3Title": "2–10 Janv. • Fèt Twa Wa ak Retou Lanterns",
+    "p3Desc": "Asian Lantern Festival reouvri sam. 2 janv. (jiska 14 fev.), Twa Wa nan SeaWorld (2–6 janv.), festival gratis ak boulanjri Rosca.",
     "pillNow": "Aktif Kounye a",
     "pillDone": "Fini",
     "pillNext": "Ap Vini",
@@ -1102,7 +1104,13 @@
     "jumpCoffee": "☕ Orè Kafe pou Fèt yo",
     "tapContinue": "✨ Peze pou Kontinye →",
     "footNote": "Parèt yon sèl fwa pa faz fèt • Ou ka relouvri li anlè paj la",
-    "jumpToday": "✨ Sa k ap pase jodi a"
+    "jumpToday": "✨ Sa k ap pase jodi a",
+    "kickerNewYear2027": "🥂 BÒN ANE 2027 • GID FÈT FLORID SANTRAL",
+    "titleNewYear2027": "🥂 Bòn Ane 2027, Orlando!",
+    "bodyNewYear2027": "Nou swete ou menm ak fanmi w yon ane <strong>2027</strong> plen limyè ak kè kontan! Mèsi paske ou fè gid kominotè gratis sa a fè pati fèt ou yo. Maji a kontinye nan mwa janvye: dekouvri <strong>sa ki ouvè jodi a</strong>, <strong>Asian Lantern Festival</strong> k ap reouvri <strong>sam. 2 janv. – 14 fev.</strong>, {lights} limyè katye ki toujou limen, ak <strong>Fèt Twa Wa (2–10 janv.)</strong>!",
+    "tapContinueNewYear2027": "🥂 Bòn Ane 2027 — Eksplore Kounye a →",
+    "footNoteNewYear2027": "Parèt yon sèl fwa nan premye vizit 2027 ou • Re-ouvri nenpòt lè nan Opsyon",
+    "jumpNyd": "🥂 Ouvè Jodi a (1 Janv.)"
   },
   "holidayOpen": {
     "barAria": "Sa ki louvri nan jou fèt yo",
@@ -1126,7 +1134,7 @@
     "xmasEveCalloutTitle": "Christmas Eve Heads-Up (Thu, Dec 24):",
     "xmasEveCalloutBody": "80%+ rain/storms expected ahead of the cold front, and malls, Santa stops & indie coffee shops close early (1–5 PM). Check card badges below or cruise stay-in-car Light Drives once rain clears!",
     "nydCalloutTitle": "Happy New Year's Day (Jan 1):",
-    "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
+    "nydCalloutBody": "Kòmanse 2027 ak bèl pwomnad lajounen, dènye jou gingerbread Disney, oswa {lights} limyè katye ki toujou limen aswè a — plis Asian Lantern Festival ki reouvri demen ak Fèt Twa Wa (2–10 janv.)!",
     "driveLightsBtn": "🚗 {lights} Wout Limyè Gratis →",
     "seeReyesBtn": "👑 Wè Fèt Wa Maj →",
     "btnNye": "🎆 Plan Nouvèl An (31 Des)",

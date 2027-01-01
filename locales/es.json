@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Aviso meteorológico navideño de Florida Central",
-    "badge": "🎆 FIN DE AÑO HOY: 0% LLUVIA • 67°/47° • ¡FUEGOS ARTIFICIALES!",
-    "body": "<strong>¡Feliz Víspera de Año Nuevo — Cielos despejados (0% lluvia)!</strong> <strong>Hoy (jue. 31 dic):</strong> soleado <strong>67°F</strong>, despejado <strong>47°F</strong> esta noche (¡trae chaqueta!) con <strong>29 fiestas de Fin de Año y 19 shows de fuegos artificiales/drones</strong> — incluyendo 8 GRATIS (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach y Daytona). <strong>Año Nuevo (1 ene) y sáb. 2 ene:</strong> soleado <strong>68°–69°F</strong>, noches frescas (~46°F). <strong>Lugares:</strong> <strong>Central FL Zoo reabre HOY (9 AM–4 PM)</strong> y el <em>Festival de Linternas Asiáticas</em> vuelve el <strong>sáb. 2 ene</strong>; <strong>Disney Springs</strong> abre hasta las <strong>11:30 PM</strong> hoy; <strong>Blizzard Beach</strong> cerrado por frío hasta el <strong>sáb. 2 ene</strong> (9 días seguidos).",
+    "badge": "🥂 ¡FELIZ AÑO NUEVO 2027! SOL 67°/42° • 0% LLUVIA • REYES MAÑANA",
+    "body": "<strong>¡Feliz Año Nuevo 2027 — Fin de semana soleado y fresco (0% lluvia)!</strong> <strong>Hoy (vie. 1 ene):</strong> soleado <strong>67°F</strong>, despejado <strong>42°F</strong> esta noche (¡trae chaqueta!) — <strong>ÚLTIMO DÍA</strong> de las <em>Casas de Jengibre en Disney Resorts</em> y <strong>ÚLTIMA NOCHE</strong> de 7 luces vecinales (Lake Nona, Cross Christmas y Mount Dora). <strong>Mañana (sáb. 2 ene, 66°/46°):</strong> <strong>REABRE el Festival de Linternas Asiáticas</strong> (hasta 14 feb) y arranca <strong>Tres Reyes en SeaWorld</strong> (2–6 ene). <strong>Último fin de semana festivo (3–4 ene, 71°F):</strong> últimos días de <em>Disney Springs</em>, <em>Dazzling Nights</em>, <em>Universal</em>, <em>LEGOLAND</em>, <em>SeaWorld</em> y <em>Busch Gardens</em>. <strong>Blizzard Beach:</strong> cerrado por frío hasta el <strong>sáb. 2 ene</strong> (reapertura prevista <strong>dom. 3 ene</strong>).",
     "btnAffected": "⛈️ Eventos con aviso",
     "btnIndoor": "☔ Opciones Bajo Techo",
     "btnForecast": "🌡️ Ver Clima en Vivo",
@@ -392,8 +392,8 @@
     "extrasSummary": "🎧 Extras del Recorrido (Bingo, Música, Pasaporte y Sugerir)",
     "previewPhotoAria": "Ampliar foto de {name}",
     "previewPhotoTitle": "Toca para ampliar la foto",
-    "nyeNoteTitle": "✨ ÚLTIMA NOCHE para 41 Luces (31 dic) • 19+ Siguen del 1 al 18 ene",
-    "nyeNoteBody": "Cielos despejados (0% lluvia, 47°F esta noche — ¡trae chocolate caliente!) para paseos en auto. Hoy es la ÚLTIMA NOCHE para 41 casas iluminadas, mientras 19+ paradas clave (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada y St. Augustine) brillan hasta el 1–18 ene."
+    "nyeNoteTitle": "✨ ¡34 Luces Siguen Encendidas en 2027! (7 Última Noche Hoy 1 Ene)",
+    "nyeNoteBody": "Fin de semana fresco y despejado (0% lluvia, 42°–46°F — ¡trae chocolate caliente!). Hoy (1 ene) es la ÚLTIMA NOCHE de Lake Nona Lights, Cross Christmas, Mount Dora y 4 paradas más, mientras 12+ exhibiciones verificadas (Winter Park, Winter Garden, Cranes Roost, Lake Eola, LaPrada y St. Augustine) brillan del 2 al 18 ene."
   },
   "plan": {
     "sectionAria": "Mi Plan",
@@ -915,7 +915,9 @@
     "toastReminderSaved": "📅 ¡Recordatorio guardado para {title}!",
     "nyeStripTitle": "¿Te quedas en casa en Fin de Año o Año Nuevo?",
     "nyeStripBody": "Arma un maratón festivo en casa — ¡o sal a ver los fuegos artificiales con 0% lluvia hoy!",
-    "nyeFireworksBtn": "🎆 Fuegos Artificiales →"
+    "nyeFireworksBtn": "🎆 Fuegos Artificiales →",
+    "nydStripTitle": "¡Feliz Año Nuevo 2027! ¿Noche de Películas en Casa?",
+    "nydStripBody": "Combina noches frescas (42°–46°F) con un clásico festivo — ¡o explora el Día de los Reyes (2–10 ene) y las luces activas!"
   },
   "bingo": {
     "modalTitle": "🎲 Bingo Navideño",
@@ -1086,10 +1088,10 @@
     "body": "Ya sea que recorriste luces en tu vecindario, tomaste chocolate caliente en familia o compartiste tu ruta — <strong>¡gracias</strong> por usar esta guía comunitaria gratuita! La temporada sigue después del 25 de diciembre con eventos verificados hasta <strong>Fin de Año</strong> y el <strong>Día de los Reyes (6 de enero)</strong>.",
     "p1Title": "21–25 dic • Semana de Navidad y Qué Abre",
     "p1Desc": "Lugares abiertos en Nochebuena y Navidad, avisos de cafeterías cerradas, alerta de tormenta 24 dic → frío (43°F) y {lights} rutas de luces gratis.",
-    "p2Title": "26 dic – 1 ene • Luces Encendidas y Fin de Año",
-    "p2Desc": "Casas que siguen iluminadas, fiestas familiares al mediodía, fuegos artificiales y qué abre el 1 de enero.",
-    "p3Title": "2–6+ ene • Día de los Reyes y Octavitas",
-    "p3Desc": "Festivales gratis y entrega de juguetes, tradición de la cajita de yerba (5 ene), Rosca de Reyes y parrandas.",
+    "p2Title": "26 Dic – 1 Ene • Luces Encendidas y Año Nuevo",
+    "p2Desc": "Exhibiciones que siguen brillando en 2027, Qué Abre el 1 de Enero y el último fin de semana festivo en parques (1–4 ene).",
+    "p3Title": "2–10 Ene • Día de los Reyes y Regreso de Linternas",
+    "p3Desc": "Festival de Linternas Asiáticas reabre sáb. 2 ene (hasta 14 feb), Tres Reyes en SeaWorld (2–6 ene), festivales gratuitos, cajita de yerba y panaderías de Rosca.",
     "pillNow": "Activo Ahora",
     "pillDone": "Completado",
     "pillNext": "Próximamente",
@@ -1102,7 +1104,13 @@
     "jumpCoffee": "☕ Horario Festivo de Cafés",
     "tapContinue": "✨ Toca para Continuar →",
     "footNote": "Se muestra una vez por etapa festiva • Ábrelo cuando quieras arriba",
-    "jumpToday": "✨ Qué hay hoy"
+    "jumpToday": "✨ Qué hay hoy",
+    "kickerNewYear2027": "🥂 FELIZ AÑO NUEVO 2027 • GUÍA FESTIVA DE FLORIDA CENTRAL",
+    "titleNewYear2027": "🥂 ¡Feliz Año Nuevo 2027, Orlando!",
+    "bodyNewYear2027": "¡Te deseamos a ti y a tu familia un <strong>2027</strong> lleno de luz y alegría! Gracias por hacer de esta guía comunitaria gratuita parte de tus fiestas. La magia continúa en enero: descubre <strong>qué abre hoy</strong>, el regreso del <strong>Festival de Linternas Asiáticas</strong> (<strong>2 ene – 14 feb</strong>), {lights} exhibiciones de luces aún encendidas y el <strong>Día de los Reyes Magos (2–10 ene)</strong>.",
+    "tapContinueNewYear2027": "🥂 ¡Salud por el 2027 — Explorar →",
+    "footNoteNewYear2027": "Se muestra una vez en tu primera visita de 2027 • Ábrelo cuando quieras en Opciones",
+    "jumpNyd": "🥂 Abierto Hoy (1 Ene)"
   },
   "holidayOpen": {
     "barAria": "Qué está abierto en días festivos",
@@ -1126,7 +1134,7 @@
     "xmasEveCalloutTitle": "Aviso para Nochebuena (Jue 24 dic):",
     "xmasEveCalloutBody": "Se esperan lluvias/tormentas (80%+) antes del frente frío, y centros comerciales, Santa y cafés locales cierran temprano (1–5 PM).",
     "nydCalloutTitle": "¡Feliz Año Nuevo (1 de enero)!",
-    "nydCalloutBody": "Empieza 2027 con paseos al aire libre, {lights} casas iluminadas esta noche y los festivales del Día de los Reyes (2–6 de enero).",
+    "nydCalloutBody": "Arranca el 2027 con paseos diurnos, el último día de casas de jengibre en Disney o {lights} luces vecinales aún encendidas hoy — ¡más la reapertura mañana de Linternas Asiáticas y Día de Reyes (2–10 ene)!",
     "driveLightsBtn": "🚗 {lights} Rutas de Luces Gratis →",
     "seeReyesBtn": "👑 Ver Día de los Reyes →",
     "btnNye": "🎆 Planes de Año Nuevo",

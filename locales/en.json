@@ -87,8 +87,8 @@
   },
   "storm": {
     "bannerAria": "Central Florida Christmas week weather advisory",
-    "badge": "🎆 NYE TONIGHT: CLEAR 0% RAIN • 67°/47° • FIREWORKS GO!",
-    "body": "<strong>Happy New Year's Eve — Crystal-Clear Fireworks Skies (0% Rain)!</strong> <strong>Today (Thu, Dec. 31):</strong> sunny <strong>67°F</strong>, clear <strong>47°F</strong> overnight (bring a jacket!) with <strong>29 NYE celebrations &amp; 19 fireworks/drone shows</strong> — including 8 FREE displays (Avalon Park, Fun Spot, Old Town, Mount Dora, St. Augustine Beach &amp; Daytona). <strong>New Year's Day (Jan. 1) &amp; Sat, Jan. 2:</strong> sunny <strong>68°–69°F</strong>, clear mid-40s. <strong>Venues:</strong> <strong>Central FL Zoo reopens TODAY (9 AM–4 PM)</strong> &amp; <em>Asian Lantern Festival</em> resumes <strong>Sat, Jan. 2</strong>; <strong>Disney Springs</strong> stays open late till <strong>11:30 PM</strong> tonight; <strong>Disney's Blizzard Beach</strong> cold-weather closure extended through <strong>Sat, Jan. 2</strong> (9 straight days; earliest reopen Sun, Jan. 3).",
+    "badge": "🥂 HAPPY NEW YEAR 2027! SUNNY 67°/42° • 0% RAIN • REYES TOMORROW",
+    "body": "<strong>Happy New Year 2027 — Sunny, Crisp &amp; 0% Rain Weekend!</strong> <strong>Today (Fri, Jan. 1):</strong> sunny <strong>67°F</strong>, clear <strong>42°F</strong> tonight (bring a jacket!) — <strong>FINAL DAY</strong> for <em>Disney Resort Gingerbread Displays</em> &amp; <strong>FINAL NIGHT</strong> for 7 light displays (Lake Nona Lights, Cross Christmas &amp; Mount Dora). <strong>Tomorrow (Sat, Jan. 2, 66°/46°):</strong> <strong>Asian Lantern Festival REOPENS</strong> (thru Feb. 14!) &amp; <strong>SeaWorld Three Kings Celebration</strong> kicks off (Jan. 2–6)! <strong>Final Holiday Weekend (Sun–Mon, Jan. 3–4, 71°F):</strong> last chance for <em>Disney Springs Tree Stroll</em>, <em>Dazzling Nights</em>, <em>Universal Holidays</em>, <em>LEGOLAND</em>, <em>SeaWorld</em> &amp; <em>Busch Gardens</em>! <strong>Water Park:</strong> <strong>Blizzard Beach</strong> cold-weather closure continues through <strong>Sat, Jan. 2</strong> (scheduled reopen <strong>Sun, Jan. 3</strong>).",
     "btnAffected": "⛈️ Weather-Watch Events",
     "btnIndoor": "☔ Indoor & Rainy-Day Picks",
     "btnForecast": "🌡️ Live Weather Check",
@@ -392,8 +392,8 @@
     "extrasSummary": "🎧 Road-Trip Extras (Bingo, Playlist, Passport & Suggest)",
     "previewPhotoAria": "Expand photo of {name}",
     "previewPhotoTitle": "Tap to expand photo",
-    "nyeNoteTitle": "✨ FINAL NIGHT for 41 Displays (Dec 31) • 19+ Lit Jan 1–18",
-    "nyeNoteBody": "Clear 0% rain NYE skies (47°F tonight — bring hot cocoa!) for stay-in-car drives. Tonight is the FINAL NIGHT for 41 neighborhood displays, while 19+ major stops (Lake Eola, Cranes Roost, Winter Park, Winter Garden, Lake Nona, Mount Dora, LaPrada & St. Augustine) keep glowing into Jan 1–18!"
+    "nyeNoteTitle": "✨ 34 Displays Still Lit in 2027! (7 Final Night Tonight Jan 1)",
+    "nyeNoteBody": "Crisp, clear 0% rain New Year's weekend (42°–46°F tonight — bring hot cocoa!). Tonight (Jan 1) is the FINAL NIGHT for Lake Nona Lights, Cross Christmas, Mount Dora & 4 more stops, while 12+ verified displays (Winter Park, Winter Garden, Cranes Roost, Lake Eola, LaPrada & St. Augustine) keep shining Jan 2–18!"
   },
   "plan": {
     "sectionAria": "My Lineup",
@@ -915,7 +915,9 @@
     "toastReminderSaved": "📅 Calendar reminder saved for {title}!",
     "nyeStripTitle": "Staying in for NYE or New Year's Day?",
     "nyeStripBody": "Queue a cozy holiday countdown marathon—or head out for clear 0% rain fireworks tonight!",
-    "nyeFireworksBtn": "🎆 Fireworks Shows →"
+    "nyeFireworksBtn": "🎆 Fireworks Shows →",
+    "nydStripTitle": "Happy New Year 2027! Cozy Weekend Movie Night?",
+    "nydStripBody": "Pair crisp 42°–46°F evenings with a holiday classic — or preview Three Kings Day (Jan 2–10) & still-lit displays!"
   },
   "bingo": {
     "modalTitle": "🎲 Holiday Bingo",
@@ -1086,10 +1088,10 @@
     "body": "Whether you drove a neighborhood light loop, grabbed cocoa with family, or shared a lineup with friends — <strong>thank you</strong> for making this free community guide part of your holidays! Don't put the holiday spirit away yet: we track verified activities all the way through <strong>New Year's Eve</strong> and <strong>Three Kings Day (Día de los Reyes, Jan 6)</strong>.",
     "p1Title": "Dec 21–25 • Christmas Week & What's Open",
     "p1Desc": "Verified Open Christmas Eve & Christmas Day picks, café closure warnings, Dec 24 storm → 43°F cold-snap alert & {lights} free Light Drives.",
-    "p2Title": "Dec 26 – Jan 1 • Still-Lit Nights & NYE",
-    "p2Desc": "Displays still glowing after Christmas, kid-friendly Noon Year's Eve parties, midnight fireworks & What's Open Jan 1.",
-    "p3Title": "Jan 2–6+ • Three Kings Day (Día de los Reyes)",
-    "p3Desc": "Free Reyes festivals & toy giveaways, Víspera shoebox tradition (Jan 5), local Rosca de Reyes bakeries & Octavitas.",
+    "p2Title": "Dec 26 – Jan 1 • Still-Lit Nights & New Year's Day",
+    "p2Desc": "Displays still glowing into 2027, What's Open New Year's Day, plus final weekend for theme park holiday celebrations (Jan 1–4).",
+    "p3Title": "Jan 2–10 • Three Kings Day & Asian Lanterns Return",
+    "p3Desc": "Asian Lantern Festival reopens Sat Jan 2 (thru Feb 14), SeaWorld Three Kings (Jan 2–6), free Reyes festivals & toy giveaways, Víspera shoebox tradition & Rosca bakeries.",
     "pillNow": "Active Now",
     "pillDone": "Wrapped",
     "pillNext": "Coming Up",
@@ -1102,7 +1104,13 @@
     "jumpCoffee": "☕ Café Holiday Hours",
     "tapContinue": "✨ Tap to Continue →",
     "footNote": "Shown once per holiday phase • Re-open anytime at the top of the page",
-    "jumpToday": "✨ Happening Today"
+    "jumpToday": "✨ Happening Today",
+    "kickerNewYear2027": "🥂 HAPPY NEW YEAR 2027 • CENTRAL FLORIDA HOLIDAY HUB",
+    "titleNewYear2027": "🥂 Happy New Year 2027, Orlando!",
+    "bodyNewYear2027": "Wishing you and your family a bright, joyful <strong>2027</strong>! Thank you for making this free community guide part of your holidays. The magic keeps glowing into January: explore <strong>what's open today</strong>, <strong>Asian Lantern Festival</strong> reopening <strong>Sat, Jan 2 – Feb 14</strong>, {lights} neighborhood light displays still shining, and <strong>Three Kings Day (Día de los Reyes, Jan 2–10)</strong>!",
+    "tapContinueNewYear2027": "🥂 Cheers to 2027 — Explore Now →",
+    "footNoteNewYear2027": "Shown once on your first 2027 visit • Re-open anytime under Options",
+    "jumpNyd": "🥂 Open Today (Jan 1)"
   },
   "holidayOpen": {
     "barAria": "What's open on holiday dates",
@@ -1126,7 +1134,7 @@
     "xmasEveCalloutTitle": "Christmas Eve Heads-Up (Thu, Dec 24):",
     "xmasEveCalloutBody": "80%+ rain/storms expected ahead of the cold front, and malls, Santa stops & indie coffee shops close early (1–5 PM). Check card badges below or cruise stay-in-car Light Drives once rain clears!",
     "nydCalloutTitle": "Happy New Year's Day (Jan 1):",
-    "nydCalloutBody": "Start 2027 with daytime strolls, theme park holiday finales, or {lights} neighborhood light displays still glowing tonight — plus Three Kings Day celebrations coming up Jan 2–6!",
+    "nydCalloutBody": "Start 2027 with daytime strolls, final-day Disney gingerbread displays, or {lights} neighborhood light displays still glowing tonight — plus Asian Lantern Festival reopening tomorrow & Three Kings Day (Jan 2–10)!",
     "driveLightsBtn": "🚗 {lights} Free Light Drives →",
     "seeReyesBtn": "👑 Preview Three Kings →",
     "btnNye": "🎆 New Year’s Eve Picks",
